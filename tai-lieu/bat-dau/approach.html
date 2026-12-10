@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -280,7 +292,7 @@
       <article class="st-article">
 <div class="callout callout-quan-trong">
 <p><strong>Nguyên văn lập luận trong tài liệu chính thức:</strong> “Sass is for programmatic configuration” — hàm, vòng lặp, mixin, những cấu trúc sinh mã; “CSS is for visual customization” — biến CSS cho màu sắc, khoảng cách, chữ. Các bản lớn trước dùng Sass cho cả hai việc và coi biến CSS là tầng phụ trợ, “phức tạp hơn và không đầy đủ hơn”; v6 đảo lại thứ tự đó.</p>
-<p>Hệ quả đo được ngay trong thư mục này, và nó làm nhiều người bất ngờ: <code>find assets/bootstrap -name '*.scss' | wc -l</code> → <strong>0</strong>. Bản dựng bạn nạp <strong>không kèm nguồn Sass nào</strong>. Sass là công cụ của người bảo trì Bootstrap, không phải bề mặt tiêu thụ của bạn — mọi cái tên <code>$enable-*</code> trong tài liệu đều vô nghĩa với một dự án chỉ nạp <code>bootstrap.css</code>.</p>
+<p>Hệ quả đo được ngay trong thư mục này, và nó làm nhiều người bất ngờ: <code>find assets/bootstrap -name '*.scss' | wc -l</code> → <strong>0</strong>. Bản dựng bạn nạp <strong>không kèm nguồn Sass nào</strong>. Sass là công cụ của người bảo trì Bootstrap, không phải bề mặt tiêu thụ của bạn — mọi cái tên <code class="st-nowrap">$enable-*</code> trong tài liệu đều vô nghĩa với một dự án chỉ nạp <code>bootstrap.css</code>.</p>
 </div>
 <h2 id="tuyên-ngôn-bảng-đối-chiếu">Tuyên ngôn: bảng đối chiếu</h2>
 <p>Tám việc mà tài liệu chính thức gán cho Sass hoặc CSS ở v6, và dấu vết mà bản dist thật để lại cho từng việc. Mọi lệnh dưới đây chạy từ thư mục gốc sổ tay; <code>$C</code> là <code>assets/bootstrap/css/bootstrap.css</code> (544.558 B).</p>
@@ -304,22 +316,22 @@
 <td><code>find assets/bootstrap -name '*.scss' \| wc -l</code> → 0</td>
 </tr>
 <tr>
-<td>Sass: toggle <code>$enable-smooth-scroll</code>, <code>$enable-reduced-motion</code></td>
-<td>không có knob <code>$enable-*</code> nào để bạn cấu hình; thay bằng <strong>65</strong> lần nhắc <code>prefers-reduced-motion</code> mà trình duyệt tự bật</td>
+<td>Sass: toggle <code class="st-nowrap">$enable-smooth-scroll</code>, <code class="st-nowrap">$enable-reduced-motion</code></td>
+<td>không có knob <code class="st-nowrap">$enable-*</code> nào để bạn cấu hình; thay bằng <strong>65</strong> lần nhắc <code class="st-nowrap">prefers-reduced-motion</code> mà trình duyệt tự bật</td>
 <td><code>grep -o 'prefers-reduced-motion' $C \| wc -l</code> → 65</td>
 </tr>
 <tr>
 <td>Sass: map + loop sinh biến thể component</td>
-<td><strong>13</strong> tên lớp <code>.theme-*</code> (15 lượt dùng); <strong>456</strong> tên lớp có prefix cho mỗi tầng <code>sm</code>→<code>2xl</code></td>
+<td><strong>13</strong> tên lớp <code class="st-nowrap">.theme-*</code> (15 lượt dùng); <strong>456</strong> tên lớp có prefix cho mỗi tầng <code>sm</code>→<code>2xl</code></td>
 <td><code>grep -o '\.theme-[a-z]\+' $C \| sort -u \| wc -l</code> → 13</td>
 </tr>
 <tr>
 <td>Sass: bulk sinh token cho mọi bậc màu</td>
-<td><strong>1.119</strong> tên <code>--bs-*</code> được khai báo, gán <strong>1.954</strong> lần</td>
+<td><strong>1.119</strong> tên <code class="st-nowrap">--bs-*</code> được khai báo, gán <strong>1.954</strong> lần</td>
 <td><code>grep -o -- '--bs-[a-zA-Z0-9-]*:' $C \| wc -l</code> → 1954</td>
 </tr>
 <tr>
-<td>CSS: sửa token <code>--bs-border-radius</code>, <code>--bs-alert-padding-x</code>…</td>
+<td>CSS: sửa token <code class="st-nowrap">--bs-border-radius</code>, <code class="st-nowrap">--bs-alert-padding-x</code>…</td>
 <td><code>.alert</code> gán <code>--bs-alert-border-radius: var(--bs-radius-7)</code> rồi đọc lại chính nó</td>
 <td><code>grep -o -- '--bs-alert-[a-z-]*:' $C \| sort -u \| wc -l</code> → 12</td>
 </tr>
@@ -329,20 +341,20 @@
 <td><code>grep -o 'calc(' $C \| wc -l</code> → 594</td>
 </tr>
 <tr>
-<td>CSS: <code>color-mix()</code> trộn màu tạo bậc</td>
-<td><strong>311</strong> lời gọi <code>color-mix(</code>, <strong>262</strong> lời gọi <code>oklch(</code>, hex thuần còn <strong>5</strong></td>
+<td>CSS: <code class="st-nowrap">color-mix()</code> trộn màu tạo bậc</td>
+<td><strong>311</strong> lời gọi <code class="st-nowrap">color-mix(</code>, <strong>262</strong> lời gọi <code>oklch(</code>, hex thuần còn <strong>5</strong></td>
 <td><code>grep -o 'color-mix(' $C \| wc -l</code> → 311</td>
 </tr>
 <tr>
 <td>CSS: cặp giá trị sáng/tối trong một khai báo</td>
-<td><strong>85</strong> lời gọi <code>light-dark(</code></td>
+<td><strong>85</strong> lời gọi <code class="st-nowrap">light-dark(</code></td>
 <td><code>grep -o 'light-dark(' $C \| wc -l</code> → 85</td>
 </tr>
 </tbody>
 </table></div>
 <p>Bốn dòng cuối là phần <strong>bạn</strong> được mời dùng. Bốn dòng đầu là phần Bootstrap dùng hộ bạn — và bạn không chạm tới được nếu chỉ nạp dist.</p>
 <h2 id="token-là-chỗ-hai-hệ-gặp-nhau">Token là chỗ hai hệ gặp nhau</h2>
-<p>Tài liệu chính thức mô tả máy chế như sau: gần như mọi component khai một map Sass mang tên <code>tokens</code> (ví dụ <code>$alert-tokens</code>), rồi lớp của nó gọi <code>@include tokens($alert-tokens)</code> để <strong>sinh</strong> biến CSS custom property ngay trên chính lớp đó. Component vì thế không hard-code giá trị — nó gán token và đọc token.</p>
+<p>Tài liệu chính thức mô tả máy chế như sau: gần như mọi component khai một map Sass mang tên <code>tokens</code> (ví dụ <code class="st-nowrap">$alert-tokens</code>), rồi lớp của nó gọi <code>@include tokens($alert-tokens)</code> để <strong>sinh</strong> biến CSS custom property ngay trên chính lớp đó. Component vì thế không hard-code giá trị — nó gán token và đọc token.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// dang mo ta trong tai lieu chinh thuc (scss/_alert.scss)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">$alert-tokens</span><span class="ch">:</span> (</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  --alert-padding-x: <span class="dv">2</span><span class="dt">rem</span><span class="op">,</span></span>
@@ -386,7 +398,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Bốn dòng đầu nói “component bán mình bằng token”. Dòng cuối thú vị hơn: <code>.btn</code> <strong>không gán</strong> token nào, nó chỉ đọc — nhóm <code>.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text</code> đặt <code>background-color: var(--bs-btn-bg, var(--bs-bg-2))</code>, tức một nút trần vẫn có nền theo bề mặt. Việc gán <code>--bs-btn-bg</code> thuộc về lớp biến thể: <code>.btn-solid</code> đặt <code>--bs-btn-bg: var(--bs-theme-bg)</code>.</p>
+<p>Bốn dòng đầu nói “component bán mình bằng token”. Dòng cuối thú vị hơn: <code>.btn</code> <strong>không gán</strong> token nào, nó chỉ đọc — nhóm <code>.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text</code> đặt <code>background-color: var(--bs-btn-bg, var(--bs-bg-2))</code>, tức một nút trần vẫn có nền theo bề mặt. Việc gán <code class="st-nowrap">--bs-btn-bg</code> thuộc về lớp biến thể: <code class="st-nowrap">.btn-solid</code> đặt <code>--bs-btn-bg: var(--bs-theme-bg)</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Sửa một token, đổi cả khối</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-12 md:col-6"&gt;
     &lt;div class="alert"&gt;Alert mặc định: `--bs-alert-padding-x` đang bằng `var(--bs-spacer)`, `--bs-alert-border-radius` bằng `var(--bs-radius-7)`.&lt;/div&gt;
@@ -397,17 +409,17 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bên phải chỉ khai thêm biến trên phần tử — không lớp mới, không Sass</p></div>
 <p>Token được khai báo <strong>trên chính lớp</strong>, không ở <code>:root</code> — dòng <code>--bs-alert-padding-x: var(--bs-spacer)</code> nằm trong khối <code>.alert</code>. Nên muốn đè thì đè lên phần tử đó hoặc lớp cha trực tiếp của nó; đè lên <code>:root</code> không ăn.</p>
 <div class="callout callout-loi">
-<p><strong>“Tôi sẽ sửa <code>$alert-tokens</code> trong <code>node_modules/bootstrap/scss/_alert.scss</code>.”</strong> Tệp đó không tồn tại: <code>find assets/bootstrap -name '*.scss'</code> trả 0, <code>find assets/bootstrap -name '*.map'</code> cũng trả 0 — dù <code>bootstrap.css</code> vẫn có đúng <strong>1</strong> dòng <code>sourceMappingURL=bootstrap.css.map</code>. Muốn dùng map Sass thật phải tự build từ repo của Bootstrap; nếu không, đường của bạn là <code>bootstrap.css</code> cộng token — xem <a href="css-variables.html">Tuỳ biến bằng CSS biến</a> và <a href="../tuy-bien/color.html">Hệ màu và token</a>.</p>
+<p><strong>“Tôi sẽ sửa <code class="st-nowrap">$alert-tokens</code> trong <code>node_modules/bootstrap/scss/_alert.scss</code>.”</strong> Tệp đó không tồn tại: <code>find assets/bootstrap -name '*.scss'</code> trả 0, <code>find assets/bootstrap -name '*.map'</code> cũng trả 0 — dù <code>bootstrap.css</code> vẫn có đúng <strong>1</strong> dòng <code>sourceMappingURL=bootstrap.css.map</code>. Muốn dùng map Sass thật phải tự build từ repo của Bootstrap; nếu không, đường của bạn là <code>bootstrap.css</code> cộng token — xem <a href="css-variables.html">Tuỳ biến bằng CSS biến</a> và <a href="../tuy-bien/color.html">Hệ màu và token</a>.</p>
 </div>
-<h2 id="postcss-vì-sao-mọi-token-đều-mang-prefix-bs-">PostCSS: vì sao mọi token đều mang prefix <code>bs-</code></h2>
-<p>Tài liệu chính thức gọi tên một mắt xích nằm <strong>sau</strong> Sass: Bootstrap chạy PostCSS với plugin <code>twbs/postcss-prefix-custom-properties</code> để gắn prefix <code>bs-</code> cho biến CSS, đồng thời thêm vendor prefix cho thuộc tính khi cần. Đây là chỗ hay bị nhầm sang Sass — phép đo xác nhận mắt xích đó đã chạy, và chạy triệt để: toàn bộ <strong>1.119</strong> tên custom property khai báo trong <code>bootstrap.css</code> đều bắt đầu bằng <code>--bs-</code>, số tên không có prefix là <strong>0</strong>. Nguồn viết <code>--alert-padding-x</code>, dist chỉ còn <code>--bs-alert-padding-x</code>. Dấu vết thứ hai là các cặp <code>-webkit-user-select: none; user-select: none;</code> đứng liền nhau — sản phẩm của Autoprefixer, không phải thứ người viết Sass gõ tay.</p>
-<p>Hệ quả thực dụng: không được “đoán” tên token bằng cách bỏ prefix. Mọi biến bạn thao tác phải mang <code>--bs-</code>, kể cả biến mà plugin đọc — xem <a href="install.html">Nạp và cài đặt</a>.</p>
+<h2 id="postcss-vì-sao-mọi-token-đều-mang-prefix-bs-">PostCSS: vì sao mọi token đều mang prefix <code class="st-nowrap">bs-</code></h2>
+<p>Tài liệu chính thức gọi tên một mắt xích nằm <strong>sau</strong> Sass: Bootstrap chạy PostCSS với plugin <code>twbs/postcss-prefix-custom-properties</code> để gắn prefix <code class="st-nowrap">bs-</code> cho biến CSS, đồng thời thêm vendor prefix cho thuộc tính khi cần. Đây là chỗ hay bị nhầm sang Sass — phép đo xác nhận mắt xích đó đã chạy, và chạy triệt để: toàn bộ <strong>1.119</strong> tên custom property khai báo trong <code>bootstrap.css</code> đều bắt đầu bằng <code class="st-nowrap">--bs-</code>, số tên không có prefix là <strong>0</strong>. Nguồn viết <code class="st-nowrap">--alert-padding-x</code>, dist chỉ còn <code class="st-nowrap">--bs-alert-padding-x</code>. Dấu vết thứ hai là các cặp <code>-webkit-user-select: none; user-select: none;</code> đứng liền nhau — sản phẩm của Autoprefixer, không phải thứ người viết Sass gõ tay.</p>
+<p>Hệ quả thực dụng: không được “đoán” tên token bằng cách bỏ prefix. Mọi biến bạn thao tác phải mang <code class="st-nowrap">--bs-</code>, kể cả biến mà plugin đọc — xem <a href="install.html">Nạp và cài đặt</a>.</p>
 <h2 id="tên-lớp-utility-api-sáu-tầng-breakpoint">Tên lớp, utility API, sáu tầng breakpoint</h2>
-<p>Nguyên tắc đặt tên tài liệu nêu: lớp gốc mang thuộc tính chung, lớp biến thể và lớp theme cộng phần khác biệt — ví dụ của chính họ là <code>.btn</code>, <code>.btn-solid</code>, <code>.theme-primary</code>. Dist nghiệm lại đúng một chiều và phủ nhận chiều kia.</p>
+<p>Nguyên tắc đặt tên tài liệu nêu: lớp gốc mang thuộc tính chung, lớp biến thể và lớp theme cộng phần khác biệt — ví dụ của chính họ là <code>.btn</code>, <code class="st-nowrap">.btn-solid</code>, <code class="st-nowrap">.theme-primary</code>. Dist nghiệm lại đúng một chiều và phủ nhận chiều kia.</p>
 <ul>
-<li><code>.btn-primary</code> (thói quen v5): <strong>0</strong> lượt xuất hiện trong selector.</li>
-<li><code>.btn-solid</code>: <strong>20</strong> lượt; <code>.theme-*</code>: <strong>13</strong> tên cho <strong>15</strong> lượt dùng.</li>
-<li><code>var(--bs-theme-</code> được <strong>đọc 201 lần</strong> — đó là toàn bộ cơ chế “một lớp đổi nhiều thành phần”.</li>
+<li><code class="st-nowrap">.btn-primary</code> (thói quen v5): <strong>0</strong> lượt xuất hiện trong selector.</li>
+<li><code class="st-nowrap">.btn-solid</code>: <strong>20</strong> lượt; <code class="st-nowrap">.theme-*</code>: <strong>13</strong> tên cho <strong>15</strong> lượt dùng.</li>
+<li><code class="st-nowrap">var(--bs-theme-</code> được <strong>đọc 201 lần</strong> — đó là toàn bộ cơ chế “một lớp đổi nhiều thành phần”.</li>
 <li>Ngoài Reboot, dist chọn bằng lớp chứ không bằng element selector hay chuỗi cha-con bắt buộc.</li>
 </ul>
 <p>Về khối lượng tiện ích: bộ đếm stack at-rule cho thấy <code>bootstrap.css</code> có <strong>4.713</strong> rule block, phân bổ <code>utilities</code> <strong>2.582</strong>, <code>components</code> <strong>1.030</strong>, <code>layout</code> <strong>643</strong>, <code>forms</code> <strong>194</strong>, <code>content</code> <strong>111</strong>, <code>reboot</code> <strong>74</strong>, <code>helpers</code> <strong>55</strong>. Hơn nửa tệp dựng do utility API sinh ra. Kho lớp mà cổng của sổ tay dùng để đối chiếu đếm được <strong>3.587</strong> tên (<code>python3 build/kiem_lop.py</code>, tính cả lớp bundle thêm lúc chạy).</p>
@@ -423,11 +435,11 @@
   &lt;div class="col-12 md:col-6 st-cell"&gt;.col-12 .md:col-6&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ trình duyệt qua mốc 768px — ô chọn bề rộng trên thanh công cụ không đổi được lớp breakpoint</p></div>
 <div class="callout callout-meo">
-<p><strong>Bẫy grep tầng <code>2xl</code>.</strong> Dist escape thành <code>\32 xl</code> trong CSS, nên <code>grep '\.2xl\\:col-6'</code> luôn trả <strong>0</strong> dù lớp có thật: phải giải mã escape trước khi kết luận một prefix vắng mặt (lệnh ở khối “Nghiệm lại bằng lệnh”). Ngược lại trong HTML thì ghi trần <code>class="2xl:col-6"</code> — đừng chép backslash của CSS vào thuộc tính <code>class</code>.</p>
+<p><strong>Bẫy grep tầng <code>2xl</code>.</strong> Dist escape thành <code>\32 xl</code> trong CSS, nên <code>grep '\.2xl\\:col-6'</code> luôn trả <strong>0</strong> dù lớp có thật: phải giải mã escape trước khi kết luận một prefix vắng mặt (lệnh ở khối “Nghiệm lại bằng lệnh”). Ngược lại trong HTML thì ghi trần <code class="st-nowrap">class="2xl:col-6"</code> — đừng chép backslash của CSS vào thuộc tính <code>class</code>.</p>
 </div>
 <h2 id="nền-tảng-toàn-cục-và-sáu-nguyên-tắc">Nền tảng toàn cục và sáu nguyên tắc</h2>
-<p>Phần “modern essentials” của tài liệu chính thức gồm: doctype HTML5 bắt buộc, thẻ viewport cho chiến lược mobile-first, <code>box-sizing</code> đổi toàn cục từ <code>content-box</code> sang <code>border-box</code>, Reboot để san khác biệt giữa trình duyệt, và sàn trình duyệt khai trong <code>.browserslistrc</code> (npm cũng tải tệp đó về <code>node_modules/bootstrap/.browserslistrc</code>). Trên dist, Reboot chiếm đúng <strong>74</strong> rule block trong <code>@layer reboot</code> — nhỏ hơn <code>components</code> (1.030) nhiều lần, nhắc bạn rằng phần lớn thứ bạn thấy không phải reset.</p>
-<p>Sáu nguyên tắc dẫn đường họ nêu, kèm số đo tương ứng trên bản alpha này. Riêng thang <code>z-index</code>, tài liệu mô tả hai bậc: phần tử chồng nhau trong một component dùng <code>0</code>→<code>3</code> (<code>0</code> mặc định, <code>1</code> hover, <code>2</code> active, <code>3</code> focus), component overlay bắt đầu từ <code>1000</code>; cái kiểm được tại chỗ là <strong>13</strong> token <code>--bs-z-*</code>.</p>
+<p>Phần “modern essentials” của tài liệu chính thức gồm: doctype HTML5 bắt buộc, thẻ viewport cho chiến lược mobile-first, <code class="st-nowrap">box-sizing</code> đổi toàn cục từ <code class="st-nowrap">content-box</code> sang <code class="st-nowrap">border-box</code>, Reboot để san khác biệt giữa trình duyệt, và sàn trình duyệt khai trong <code>.browserslistrc</code> (npm cũng tải tệp đó về <code>node_modules/bootstrap/.browserslistrc</code>). Trên dist, Reboot chiếm đúng <strong>74</strong> rule block trong <code>@layer reboot</code> — nhỏ hơn <code>components</code> (1.030) nhiều lần, nhắc bạn rằng phần lớn thứ bạn thấy không phải reset.</p>
+<p>Sáu nguyên tắc dẫn đường họ nêu, kèm số đo tương ứng trên bản alpha này. Riêng thang <code class="st-nowrap">z-index</code>, tài liệu mô tả hai bậc: phần tử chồng nhau trong một component dùng <code>0</code>→<code>3</code> (<code>0</code> mặc định, <code>1</code> hover, <code>2</code> active, <code>3</code> focus), component overlay bắt đầu từ <code>1000</code>; cái kiểm được tại chỗ là <strong>13</strong> token <code class="st-nowrap">--bs-z-*</code>.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -442,19 +454,19 @@
 <tbody>
 <tr>
 <td>Component responsive và mobile-first</td>
-<td><strong>27</strong> khối <code>@media (width &gt;=</code>, <strong>27</strong> khối <code>@media (width &lt;</code>, <strong>36</strong> khối <code>@container</code>; <code>min-width</code>/<code>max-width</code> trong media query: <strong>0</strong></td>
+<td><strong>27</strong> khối <code>@media (width &gt;=</code>, <strong>27</strong> khối <code>@media (width &lt;</code>, <strong>36</strong> khối <code>@container</code>; <code class="st-nowrap">min-width</code>/<code class="st-nowrap">max-width</code> trong media query: <strong>0</strong></td>
 </tr>
 <tr>
 <td>Lớp gốc + lớp biến thể</td>
-<td><code>.btn-solid</code> 20, <code>.theme-*</code> 13 tên, <code>var(--bs-theme-</code> 201 lần đọc</td>
+<td><code class="st-nowrap">.btn-solid</code> 20, <code class="st-nowrap">.theme-*</code> 13 tên, <code class="st-nowrap">var(--bs-theme-</code> 201 lần đọc</td>
 </tr>
 <tr>
-<td>Trạng thái theo một thang <code>z-index</code> chung</td>
-<td><strong>13</strong> token <code>--bs-z-*</code> (từ <code>--bs-z-n1</code> đến <code>--bs-z-tooltip</code>)</td>
+<td>Trạng thái theo một thang <code class="st-nowrap">z-index</code> chung</td>
+<td><strong>13</strong> token <code class="st-nowrap">--bs-z-*</code> (từ <code class="st-nowrap">--bs-z-n1</code> đến <code class="st-nowrap">--bs-z-tooltip</code>)</td>
 </tr>
 <tr>
 <td>Ưu tiên HTML/CSS thay vì JavaScript</td>
-<td><strong>12</strong> giá trị <code>data-bs-toggle</code>, <strong>19</strong> lớp export, <strong>11</strong> thuộc tính <code>data-bs-*</code> mà CSS thật đọc</td>
+<td><strong>12</strong> giá trị <code class="st-nowrap">data-bs-toggle</code>, <strong>19</strong> lớp export, <strong>11</strong> thuộc tính <code class="st-nowrap">data-bs-*</code> mà CSS thật đọc</td>
 </tr>
 <tr>
 <td>Dùng utility thay vì CSS tự viết</td>
@@ -469,7 +481,7 @@
 <p>Plugin nào ghi gì lên phần tử — xem <a href="javascript.html">Nền tảng JavaScript</a>.</p>
 <h2 id="css-thuần-hiện-đại-và-cái-giá-phải-trả">CSS thuần hiện đại, và cái giá phải trả</h2>
 <p><strong><code>@layer</code> và đặc tính thấp.</strong> Đầu tệp có đúng <strong>một</strong> câu khai báo: <code>@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;</code> — <strong>11</strong> tên. Nhưng dist chỉ <strong>mở</strong> 7 trong số đó; <code>@layer custom {</code> xuất hiện <strong>0</strong> lần. <code>custom</code> tồn tại như một chỗ trống có chủ đích, xếp dưới helpers/utilities và trên components. Đi kèm là <code>:where()</code> <strong>469</strong> lần: rule viết sao cho một lớp của bạn đè được mà không cần <code>!important</code>.</p>
-<p><strong><code>light-dark()</code> và <code>color-scheme</code>.</strong> <strong>85</strong> cặp giá trị sáng/tối nằm ngay trong token. Cái lật nhánh là <code>color-scheme</code>, không phải một bảng màu tối thứ hai: hai khối <code>[data-bs-theme=dark]</code> và <code>[data-bs-theme=light]</code> nằm <strong>ngoài mọi layer</strong> và chỉ đổi <code>--bs-shadow-strength</code> cùng <code>color-scheme</code>.</p>
+<p><strong><code class="st-nowrap">light-dark()</code> và <code class="st-nowrap">color-scheme</code>.</strong> <strong>85</strong> cặp giá trị sáng/tối nằm ngay trong token. Cái lật nhánh là <code class="st-nowrap">color-scheme</code>, không phải một bảng màu tối thứ hai: hai khối <code class="st-nowrap">[data-bs-theme=dark]</code> và <code class="st-nowrap">[data-bs-theme=light]</code> nằm <strong>ngoài mọi layer</strong> và chỉ đổi <code class="st-nowrap">--bs-shadow-strength</code> cùng <code class="st-nowrap">color-scheme</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hai khối, hai nhánh của cùng một token</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-12 md:col-6" data-bs-theme="light"&gt;&lt;div class="card"&gt;&lt;div class="card-body bg-body"&gt;
     &lt;p class="fw-bold mb-0"&gt;data-bs-theme="light"&lt;/p&gt;
@@ -483,9 +495,9 @@
   &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bên trái khoá sáng, bên phải khoá tối — không có lớp theme-dark nào trong dist</p></div>
 <p><strong><code>oklch()</code> và relative color syntax.</strong> <strong>262</strong> lời gọi <code>oklch(</code>, hex chỉ còn <strong>5</strong>, và <strong>54</strong> trong số đó ở dạng <code>oklch(from var(--bs-…) …)</code> — trạng thái hover/active được <strong>tính</strong> từ màu gốc thay vì khai sẵn. Đổi một biến là cả ba trạng thái đổi theo; nhưng trình duyệt không hiểu <code>oklch(from …)</code> mất <strong>luôn trạng thái</strong>, chứ không chỉ mất màu.</p>
-<p><strong>Logical property.</strong> <code>margin-inline</code> <strong>531</strong>, <code>padding-inline</code> <strong>258</strong>, <code>inset-inline</code> <strong>43</strong>; thuộc tính vật lý chỉ còn <code>left:</code> <strong>12</strong> và <code>right:</code> <strong>15</strong> chỗ. RTL gần như miễn phí: đổi <code>dir="rtl"</code> là lật, dist không kèm tệp stylesheet RTL nào.</p>
+<p><strong>Logical property.</strong> <code class="st-nowrap">margin-inline</code> <strong>531</strong>, <code class="st-nowrap">padding-inline</code> <strong>258</strong>, <code class="st-nowrap">inset-inline</code> <strong>43</strong>; thuộc tính vật lý chỉ còn <code>left:</code> <strong>12</strong> và <code>right:</code> <strong>15</strong> chỗ. RTL gần như miễn phí: đổi <code>dir="rtl"</code> là lật, dist không kèm tệp stylesheet RTL nào.</p>
 <div class="callout callout-can-bao">
-<p><strong>Cả tệp <code>bootstrap.css</code> chỉ có đúng 1 khối <code>@supports</code></strong> (cho <code>-webkit-touch-callout</code>). Không có đường lùi cho <code>oklch</code>, <code>color-mix</code>, <code>light-dark</code>, <code>:has()</code>, <code>@container</code>, <code>@starting-style</code> (16 khối), <code>interpolate-size</code> (2) hay <code>::details-content</code> (5): Bootstrap 6 coi chúng là baseline. Hãy đối chiếu danh sách tính năng này với <a href="browsers-devices.html">Trình duyệt và thiết bị được hỗ trợ</a> trước khi đưa bản alpha vào dự án có người dùng trình duyệt cũ; câu hỏi “ai mất hiệu ứng” thuộc về <a href="accessibility.html">Trợ năng</a>.</p>
+<p><strong>Cả tệp <code>bootstrap.css</code> chỉ có đúng 1 khối <code>@supports</code></strong> (cho <code class="st-nowrap">-webkit-touch-callout</code>). Không có đường lùi cho <code>oklch</code>, <code class="st-nowrap">color-mix</code>, <code class="st-nowrap">light-dark</code>, <code>:has()</code>, <code>@container</code>, <code class="st-nowrap">@starting-style</code> (16 khối), <code class="st-nowrap">interpolate-size</code> (2) hay <code class="st-nowrap">::details-content</code> (5): Bootstrap 6 coi chúng là baseline. Hãy đối chiếu danh sách tính năng này với <a href="browsers-devices.html">Trình duyệt và thiết bị được hỗ trợ</a> trước khi đưa bản alpha vào dự án có người dùng trình duyệt cũ; câu hỏi “ai mất hiệu ứng” thuộc về <a href="accessibility.html">Trợ năng</a>.</p>
 </div>
 <h2 id="vì-sao-bạn-thường-không-cần-scss">Vì sao bạn thường không cần SCSS</h2>
 <p>Ghép các phép đo ở trên: <strong>1.119</strong> token phủ bề mặt thị giác, <strong>2.582</strong> rule utility phủ các tổ hợp thuộc tính hay dùng, <strong>469</strong> lần <code>:where()</code> hạ đặc tính để bạn đè dễ. Một trang nạp <code>bootstrap.css</code> rồi thêm vài dòng <code>:root { --bs-… }</code> làm được phần lớn việc mà thế hệ trước phải mở tệp Sass.</p>
@@ -539,22 +551,22 @@
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ol type="1">
 <li><strong>Mở <code>node_modules/bootstrap/scss</code> rồi sửa.</strong> Tệp không tồn tại trong bản dựng; sửa xong tải lại trang, mọi thứ nguyên trạng. Đường đúng là đè token.</li>
-<li><strong>Đè token của component ở <code>:root</code>.</strong> <code>--bs-alert-padding-x</code> được gán trong khối <code>.alert</code>, nên khai báo ở <code>:root</code> thua; phải đè lên chính phần tử hoặc lớp cha trực tiếp.</li>
-<li><strong>Tin rằng <code>.theme-primary</code> chỉ đổi màu nút.</strong> Nó gán cả họ <code>--bs-theme-*</code>, và họ đó được đọc <strong>201</strong> lần — nút, card, badge, border trong phạm vi của nó đều lật theo.</li>
-<li><strong>Viết CSS của bạn ra ngoài mọi layer rồi thắc mắc vì sao utility vỡ.</strong> Khai báo unlayered thắng khai báo có layer, nên <code>.card { padding: … }</code> của bạn thắng luôn <code>.p-3</code>. Muốn tôn trọng trật tự của Bootstrap thì nhét CSS vào <code>@layer custom</code> — trừ 24 block unlayered mà <code>custom</code> không thắng được bằng luật layer.</li>
+<li><strong>Đè token của component ở <code>:root</code>.</strong> <code class="st-nowrap">--bs-alert-padding-x</code> được gán trong khối <code>.alert</code>, nên khai báo ở <code>:root</code> thua; phải đè lên chính phần tử hoặc lớp cha trực tiếp.</li>
+<li><strong>Tin rằng <code class="st-nowrap">.theme-primary</code> chỉ đổi màu nút.</strong> Nó gán cả họ <code class="st-nowrap">--bs-theme-*</code>, và họ đó được đọc <strong>201</strong> lần — nút, card, badge, border trong phạm vi của nó đều lật theo.</li>
+<li><strong>Viết CSS của bạn ra ngoài mọi layer rồi thắc mắc vì sao utility vỡ.</strong> Khai báo unlayered thắng khai báo có layer, nên <code>.card { padding: … }</code> của bạn thắng luôn <code class="st-nowrap">.p-3</code>. Muốn tôn trọng trật tự của Bootstrap thì nhét CSS vào <code>@layer custom</code> — trừ 24 block unlayered mà <code>custom</code> không thắng được bằng luật layer.</li>
 <li><strong>Grep <code>2xl:</code> trực tiếp trong CSS.</strong> Dist escape thành <code>\32 xl</code>; luôn giải mã escape trước khi kết luận một prefix vắng mặt.</li>
 </ol>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Đếm xem ba token <code>--bs-spacer</code>, <code>--bs-radius-7</code>, <code>--bs-fg-3</code> được <strong>đọc</strong> bao nhiêu lần (<code>grep -o 'var(--bs-radius-7)' $C | wc -l</code>), rồi đè từng cái ở <code>:root</code> và ghi lại những thành phần đổi theo.</li>
+<li>Đếm xem ba token <code class="st-nowrap">--bs-spacer</code>, <code class="st-nowrap">--bs-radius-7</code>, <code class="st-nowrap">--bs-fg-3</code> được <strong>đọc</strong> bao nhiêu lần (<code>grep -o 'var(--bs-radius-7)' $C | wc -l</code>), rồi đè từng cái ở <code>:root</code> và ghi lại những thành phần đổi theo.</li>
 <li>Dựng lại một khối gồm badge, nút và ô nhập <strong>chỉ bằng lớp có sẵn</strong>, không viết dòng CSS nào; sau đó đếm số dòng CSS bạn tiết kiệm được so với bản tự viết.</li>
-<li>Đặt một quy tắc <code>display: none</code> cho <code>.collapse-demo</code> ở hai nơi — trong <code>@layer custom</code> và ngoài mọi layer — mỗi bản kèm một utility <code>.d-block</code> trên cùng phần tử. Giải thích kết quả bằng con số 24 và câu khai báo <code>@layer</code>.</li>
+<li>Đặt một quy tắc <code>display: none</code> cho <code class="st-nowrap">.collapse-demo</code> ở hai nơi — trong <code>@layer custom</code> và ngoài mọi layer — mỗi bản kèm một utility <code class="st-nowrap">.d-block</code> trên cùng phần tử. Giải thích kết quả bằng con số 24 và câu khai báo <code>@layer</code>.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="install.html">Nạp và cài đặt Bootstrap 6</a> — bốn tệp CSS và bốn tệp JS bạn thật sự tiêu thụ.</li>
 <li><a href="css-variables.html">Tuỳ biến bằng CSS biến</a> — nơi 1.119 token trở thành giao diện bạn được phép sửa.</li>
-<li><a href="javascript.html">Nền tảng JavaScript</a> — vì sao <code>data-bs-*</code> là API hạng nhất, và CSS cũng đọc 11 thuộc tính trong số đó.</li>
+<li><a href="javascript.html">Nền tảng JavaScript</a> — vì sao <code class="st-nowrap">data-bs-*</code> là API hạng nhất, và CSS cũng đọc 11 thuộc tính trong số đó.</li>
 <li><a href="browsers-devices.html">Trình duyệt và thiết bị được hỗ trợ</a> — cái giá của việc không có khối <code>@supports</code> nào ngoài một.</li>
 <li><a href="../tuy-bien/sass.html">Tuỳ biến bằng Sass</a> — con đường tự build, kèm chi phí thật của nó.</li>
 </ul>

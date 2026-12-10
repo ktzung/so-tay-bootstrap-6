@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Sáu thay đổi phải biết trước khi sửa mã v5.</strong> (1) <code>.card-title</code> và <code>.card-text</code> không có rule nào trong dist — chỉ còn là móc CSS tự đặt. (2) <code>.card-link</code>, <code>.card-list</code>, <code>.card-img-left</code>, <code>.card-img-right</code> đã bị xoá. (3) <code>.card</code> không có <code>overflow: hidden</code>, nên ảnh lọt ra ngoài góc bo. (4) <code>.card-header</code> là <code>display: flex; flex-direction: column</code>. (5) <code>.card-group</code> dùng <code>@container (width &gt;= 576px)</code> chứ không còn <code>@media</code>. (6) <code>.theme-*</code> trên <code>.card</code> chỉ tô <strong>viền + header/footer</strong>, không tô nền body.</p>
+<p><strong>Sáu thay đổi phải biết trước khi sửa mã v5.</strong> (1) <code class="st-nowrap">.card-title</code> và <code class="st-nowrap">.card-text</code> không có rule nào trong dist — chỉ còn là móc CSS tự đặt. (2) <code class="st-nowrap">.card-link</code>, <code class="st-nowrap">.card-list</code>, <code class="st-nowrap">.card-img-left</code>, <code class="st-nowrap">.card-img-right</code> đã bị xoá. (3) <code>.card</code> không có <code>overflow: hidden</code>, nên ảnh lọt ra ngoài góc bo. (4) <code class="st-nowrap">.card-header</code> là <code>display: flex; flex-direction: column</code>. (5) <code class="st-nowrap">.card-group</code> dùng <code>@container (width &gt;= 576px)</code> chứ không còn <code>@media</code>. (6) <code class="st-nowrap">.theme-*</code> trên <code>.card</code> chỉ tô <strong>viền + header/footer</strong>, không tô nền body.</p>
 </div>
 <h2 id="giải-phẫu-và-token">Giải phẫu và token</h2>
 <p><code>.card</code> là flex column có viền, <code>min-width: 0</code>, <code>height: var(--bs-card-height)</code> (mặc định <code>auto</code>), và <strong>không có padding</strong>. Bốn khối con trực tiếp:</p>
@@ -298,28 +310,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.card-header</code></td>
+<td><code class="st-nowrap">.card-header</code></td>
 <td>thanh trên, tự bo 2 góc trên</td>
-<td><code>display:flex</code>, <code>flex-direction:column</code>, nền <code>--bs-bg-1</code></td>
+<td><code>display:flex</code>, <code class="st-nowrap">flex-direction:column</code>, nền <code class="st-nowrap">--bs-bg-1</code></td>
 </tr>
 <tr>
-<td><code>.card-body</code></td>
+<td><code class="st-nowrap">.card-body</code></td>
 <td>khối đệm chính</td>
 <td><code>flex:1 1 auto</code>, <code>gap: var(--bs-card-body-gap)</code></td>
 </tr>
 <tr>
-<td><code>.card-footer</code></td>
+<td><code class="st-nowrap">.card-footer</code></td>
 <td>thanh dưới, tự bo 2 góc dưới</td>
-<td>nền <code>--bs-bg-1</code>, <code>border-top</code></td>
+<td>nền <code class="st-nowrap">--bs-bg-1</code>, <code class="st-nowrap">border-top</code></td>
 </tr>
 <tr>
-<td><code>.card-row</code></td>
+<td><code class="st-nowrap">.card-row</code></td>
 <td>đổi trục sang ngang</td>
 <td><code>flex-direction: row</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Token cần nhớ: <code>--bs-card-spacer-y</code>/<code>-x</code> = <code>--bs-spacer-6</code> = <strong>1.25rem</strong>, cap padding = <code>0.5rem 1rem</code>, <code>--bs-card-border-radius</code> = <code>--bs-radius-7</code> = <strong>0.75rem</strong>, <code>--bs-card-inner-border-radius</code> = <code>0.75rem − 1px</code>, <code>--bs-card-bg</code> = <code>--bs-bg-body</code>, <code>--bs-card-body-gap</code> = <code>0.625rem</code>.</p>
+<p>Token cần nhớ: <code class="st-nowrap">--bs-card-spacer-y</code>/<code class="st-nowrap">-x</code> = <code class="st-nowrap">--bs-spacer-6</code> = <strong>1.25rem</strong>, cap padding = <code>0.5rem 1rem</code>, <code class="st-nowrap">--bs-card-border-radius</code> = <code class="st-nowrap">--bs-radius-7</code> = <strong>0.75rem</strong>, <code>--bs-card-inner-border-radius</code> = <code>0.75rem − 1px</code>, <code class="st-nowrap">--bs-card-bg</code> = <code class="st-nowrap">--bs-bg-body</code>, <code class="st-nowrap">--bs-card-body-gap</code> = <code>0.625rem</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Một card trọn vẹn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card" style="max-width: 24rem"&gt;
   &lt;div class="card-header"&gt;Tin nội bộ&lt;/div&gt;
   &lt;div class="card-body"&gt;
@@ -333,8 +345,8 @@
   &lt;/ul&gt;
   &lt;div class="card-footer fg-2"&gt;Cập nhật 3 phút trước&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Xoá .card-body: nội dung dính sát viền ngay</p></div>
-<h2 id="tiêu-đề-khi-.card-title-không-còn-rule">Tiêu đề khi <code>.card-title</code> không còn rule</h2>
-<p>docs 6.0 vẫn viết <code>class="card-title"</code>, và migration guide nói rõ: hai lớp này “remain available as project hooks but no longer add styles”. Grep dist ra <strong>0 rule</strong> cho <code>.card-title</code> và <code>.card-text</code>. Cách đặt tiêu đề trong v6 là heading thật cộng token cỡ chữ — chú ý <code>h5, .h5 { font-size: var(--bs-font-size-md) }</code> tức <strong>1rem, bằng cỡ body</strong>, nên muốn tiêu đề nổi phải lên <code>.h4</code> (<code>--bs-font-size-lg</code>) hoặc gắn <code>.text-xl</code> (1.5→1.75rem).</p>
+<h2 id="tiêu-đề-khi-.card-title-không-còn-rule">Tiêu đề khi <code class="st-nowrap">.card-title</code> không còn rule</h2>
+<p>docs 6.0 vẫn viết <code class="st-nowrap">class="card-title"</code>, và migration guide nói rõ: hai lớp này “remain available as project hooks but no longer add styles”. Grep dist ra <strong>0 rule</strong> cho <code class="st-nowrap">.card-title</code> và <code class="st-nowrap">.card-text</code>. Cách đặt tiêu đề trong v6 là heading thật cộng token cỡ chữ — chú ý <code>h5, .h5 { font-size: var(--bs-font-size-md) }</code> tức <strong>1rem, bằng cỡ body</strong>, nên muốn tiêu đề nổi phải lên <code>.h4</code> (<code class="st-nowrap">--bs-font-size-lg</code>) hoặc gắn <code class="st-nowrap">.text-xl</code> (1.5→1.75rem).</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một card, hai cách viết tiêu đề</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-4"&gt;
   &lt;div class="sm:col-6"&gt;&lt;div class="card h-100"&gt;&lt;div class="card-body"&gt;
     &lt;p class="h4 fw-semibold mb-0"&gt;Tiêu đề card&lt;/p&gt;
@@ -347,14 +359,14 @@
     &lt;p class="mb-0"&gt;Bản này không dính lớp v5 — an toàn khi nâng lên bản stable.&lt;/p&gt;
   &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Card phải không dùng tên lớp v5 nào</p></div>
-<p><code>.card-body</code> đặt <code>margin-block: 0</code> lên <strong>mọi</strong> con trực tiếp — đó là lý do <code>&lt;p&gt;</code> trong card không còn thụt đầu/cuối. Muốn hở thêm thì tăng gap, đừng thêm margin từng phần tử. <code>.card-subtitle</code> là lớp thật: <code>margin-top: calc(var(--bs-card-body-gap) * -0.5)</code> kéo phụ đề lại gần tiêu đề, còn <code>color</code> mặc định là <code>inherit</code> — muốn nhạt hơn phải thêm <code>.fg-2</code>/<code>.fg-3</code>.</p>
+<p><code class="st-nowrap">.card-body</code> đặt <code>margin-block: 0</code> lên <strong>mọi</strong> con trực tiếp — đó là lý do <code>&lt;p&gt;</code> trong card không còn thụt đầu/cuối. Muốn hở thêm thì tăng gap, đừng thêm margin từng phần tử. <code class="st-nowrap">.card-subtitle</code> là lớp thật: <code>margin-top: calc(var(--bs-card-body-gap) * -0.5)</code> kéo phụ đề lại gần tiêu đề, còn <code>color</code> mặc định là <code>inherit</code> — muốn nhạt hơn phải thêm <code class="st-nowrap">.fg-2</code>/<code class="st-nowrap">.fg-3</code>.</p>
 <div class="callout callout-loi">
-<p><strong>Đừng chép nguyên ví dụ Card của docs 6.0 vào dự án.</strong> Khối <code>&lt;h4 class="card-title"&gt;</code> + <code>&lt;p class="card-text"&gt;</code> vẫn hiển thị, nhưng mọi khoảng cách bạn thấy đến từ <code>.card-body</code>, không từ hai lớp kia. Ai từng dựa vào <code>.card-title</code> để canh cỡ chữ sẽ thấy “mất style” — thật ra style chưa tồn tại trong bản dựng này.</p>
+<p><strong>Đừng chép nguyên ví dụ Card của docs 6.0 vào dự án.</strong> Khối <code>&lt;h4 class="card-title"&gt;</code> + <code>&lt;p class="card-text"&gt;</code> vẫn hiển thị, nhưng mọi khoảng cách bạn thấy đến từ <code class="st-nowrap">.card-body</code>, không từ hai lớp kia. Ai từng dựa vào <code class="st-nowrap">.card-title</code> để canh cỡ chữ sẽ thấy “mất style” — thật ra style chưa tồn tại trong bản dựng này.</p>
 </div>
 <h2 id="ảnh-trong-card-méo-và-lọt-góc-bo">Ảnh trong card: méo và lọt góc bo</h2>
 <p>Ba lớp ảnh cap trong dist chỉ có <strong>một khai báo sizing duy nhất</strong>:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.card-img</span><span class="op">,</span> <span class="fu">.card-img-top</span><span class="op">,</span> <span class="fu">.card-img-bottom</span> { <span class="kw">width</span><span class="ch">:</span> <span class="dv">100</span><span class="dt">%</span><span class="op">;</span> }</span></code></pre></div>
-<p>Không <code>height</code>, không <code>object-fit</code>, không <code>overflow</code>. Hệ quả: tự nhồi <code>height</code> thì ảnh <strong>kéo méo</strong>; và vì <code>.card</code> chỉ khai báo <code>border-radius</code> chứ không cắt nội dung, ảnh mang lớp khác (<code>.w-100</code>) hoặc nằm trong thẻ bọc sẽ <strong>lộ góc vuông</strong> đè lên góc bo.</p>
+<p>Không <code>height</code>, không <code class="st-nowrap">object-fit</code>, không <code>overflow</code>. Hệ quả: tự nhồi <code>height</code> thì ảnh <strong>kéo méo</strong>; và vì <code>.card</code> chỉ khai báo <code class="st-nowrap">border-radius</code> chứ không cắt nội dung, ảnh mang lớp khác (<code class="st-nowrap">.w-100</code>) hoặc nằm trong thẻ bọc sẽ <strong>lộ góc vuông</strong> đè lên góc bo.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba cách đặt ảnh: méo / lọt góc / chuẩn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row row-cols-1 sm:row-cols-3 g-4"&gt;
   &lt;div class="col"&gt;&lt;div class="card"&gt;
     &lt;img class="card-img-top" src="../../assets/anh/bench-1.svg" alt="Ảnh bị ép chiều cao" style="height: 11rem"&gt;
@@ -369,12 +381,12 @@
     &lt;div class="card-body"&gt;&lt;p class="h5 mb-0"&gt;Đúng&lt;/p&gt;&lt;p class="small fg-2 mb-0"&gt;Tỷ lệ khoá, ảnh cắt khung, card cắt góc.&lt;/p&gt;&lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Card giữa lộ góc vuông; card phải dùng .overflow-hidden + .ratio-16x9 + .object-fit-cover</p></div>
-<p>Công thức đáng lưu snippet: <code>.card.overflow-hidden</code> cho phần bọc, <code>.card-img-top</code>/<code>-bottom</code> cho chính ảnh, <code>.ratio-16x9</code> (hoặc <code>-4x3</code>, <code>-1x1</code>, <code>-21x9</code>) để khoá tỷ lệ, <code>.object-fit-cover</code> để cắt thay vì giãn. V6 đổi cách dùng <code>.ratio</code>: selector <code>[class*=ratio-] { aspect-ratio: var(--bs-ratio) }</code> gắn thẳng lên <code>&lt;img&gt;</code> — <strong>không cần</strong> <code>&lt;div class="ratio"&gt;</code> bao ngoài như v5.</p>
+<p>Công thức đáng lưu snippet: <code class="st-nowrap">.card.overflow-hidden</code> cho phần bọc, <code class="st-nowrap">.card-img-top</code>/<code class="st-nowrap">-bottom</code> cho chính ảnh, <code class="st-nowrap">.ratio-16x9</code> (hoặc <code class="st-nowrap">-4x3</code>, <code class="st-nowrap">-1x1</code>, <code class="st-nowrap">-21x9</code>) để khoá tỷ lệ, <code class="st-nowrap">.object-fit-cover</code> để cắt thay vì giãn. V6 đổi cách dùng <code>.ratio</code>: selector <code>[class*=ratio-] { aspect-ratio: var(--bs-ratio) }</code> gắn thẳng lên <code>&lt;img&gt;</code> — <strong>không cần</strong> <code>&lt;div class="ratio"&gt;</code> bao ngoài như v5.</p>
 <div class="callout callout-meo">
-<p><code>.card-img</code> (không hậu tố) dành cho ảnh <strong>nằm trong body</strong>: <code>border-radius: var(--bs-radius-5)</code> cộng <code>outline</code> 1px màu viền card — ảnh có khung nhỏ, thụt vào trong khối đệm. Muốn ảnh kín mép thì dùng <code>-top</code>/<code>-bottom</code> và đặt là con trực tiếp của <code>.card</code>.</p>
+<p><code class="st-nowrap">.card-img</code> (không hậu tố) dành cho ảnh <strong>nằm trong body</strong>: <code>border-radius: var(--bs-radius-5)</code> cộng <code>outline</code> 1px màu viền card — ảnh có khung nhỏ, thụt vào trong khối đệm. Muốn ảnh kín mép thì dùng <code class="st-nowrap">-top</code>/<code class="st-nowrap">-bottom</code> và đặt là con trực tiếp của <code>.card</code>.</p>
 </div>
 <h2 id="header-footer-và-nav-cùng-hàng">Header, footer và nav cùng hàng</h2>
-<p><code>.card-header</code> đã là flex column nên nav đặt trong nó tự chiếm một hàng. Selector trong dist là <code>.nav.card-header-tabs</code> — phần tử phải mang <strong>cả hai</strong> lớp. Rule âm hoá padding header (<code>margin-inline: calc(-0.5 * var(--bs-card-cap-padding-x))</code>) và <code>.nav-link.active</code> lấy <code>background-color: var(--bs-card-bg)</code> — đó là cách tab “mọc” liền vào thân card.</p>
+<p><code class="st-nowrap">.card-header</code> đã là flex column nên nav đặt trong nó tự chiếm một hàng. Selector trong dist là <code class="st-nowrap">.nav.card-header-tabs</code> — phần tử phải mang <strong>cả hai</strong> lớp. Rule âm hoá padding header (<code>margin-inline: calc(-0.5 * var(--bs-card-cap-padding-x))</code>) và <code class="st-nowrap">.nav-link.active</code> lấy <code>background-color: var(--bs-card-bg)</code> — đó là cách tab “mọc” liền vào thân card.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tab thật trong card-header</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card" style="max-width: 30rem"&gt;
   &lt;div class="card-header"&gt;
     &lt;ul class="nav nav-tabs card-header-tabs"&gt;
@@ -393,9 +405,9 @@
   &lt;/div&gt;&lt;/div&gt;
   &lt;div class="card-footer fg-2"&gt;Đóng trước 17:00 thứ Năm&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm tab — plugin Tab của bundle v6 chạy ngay trong khung</p></div>
-<p>Với <code>.nav-pills</code> thì <strong>không</strong> thêm <code>.card-header-tabs</code>: pills đã có nền riêng, kéo âm margin của tab làm pills lệch trục.</p>
+<p>Với <code class="st-nowrap">.nav-pills</code> thì <strong>không</strong> thêm <code class="st-nowrap">.card-header-tabs</code>: pills đã có nền riêng, kéo âm margin của tab làm pills lệch trục.</p>
 <h2 id="card-ngang-và-overlay">Card ngang và overlay</h2>
-<p><code>.card-row</code> đổi trục <code>.card</code> sang <code>row</code>, đi kèm cặp lớp mới <code>.card-img-start</code>/<code>.card-img-end</code> — logical properties, tự đảo khi <code>dir="rtl"</code>. v5 đánh dấu theo cạnh vật lý; dist v6 <strong>không sinh</strong> <code>.card-img-left</code> lẫn <code>.card-img-right</code>. Hai điểm dễ vấp: divider của <code>.card-row</code> dùng <code>border-inline-start</code>, và <code>.card-img-start</code>/<code>-end</code> <strong>không có <code>width: 100%</code></strong> — bạn phải tự định bề rộng cho ảnh.</p>
+<p><code class="st-nowrap">.card-row</code> đổi trục <code>.card</code> sang <code>row</code>, đi kèm cặp lớp mới <code class="st-nowrap">.card-img-start</code>/<code class="st-nowrap">.card-img-end</code> — logical properties, tự đảo khi <code>dir="rtl"</code>. v5 đánh dấu theo cạnh vật lý; dist v6 <strong>không sinh</strong> <code class="st-nowrap">.card-img-left</code> lẫn <code class="st-nowrap">.card-img-right</code>. Hai điểm dễ vấp: divider của <code class="st-nowrap">.card-row</code> dùng <code class="st-nowrap">border-inline-start</code>, và <code class="st-nowrap">.card-img-start</code>/<code class="st-nowrap">-end</code> <strong>không có <code>width: 100%</code></strong> — bạn phải tự định bề rộng cho ảnh.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Card ngang: .card-row + .card-img-start/-end</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card card-row mb-4" style="max-width: 32rem"&gt;
   &lt;img class="card-img-start w-25 flex-shrink-0 object-fit-cover" src="../../assets/anh/cover.svg" alt="Ảnh bên trái văn bản"&gt;
   &lt;div class="card-body"&gt;&lt;p class="h5 mb-0"&gt;Ảnh ở đầu hàng&lt;/p&gt;&lt;p class="small fg-2 mb-0"&gt;`.card-img-start` bo hai góc cạnh đầu; thân card tự canh cao bằng ảnh.&lt;/p&gt;&lt;/div&gt;
@@ -404,7 +416,7 @@
   &lt;div class="card-body"&gt;&lt;p class="h5 mb-0"&gt;Ảnh ở cuối hàng&lt;/p&gt;&lt;p class="small fg-2 mb-0"&gt;Đổi thứ tự trong HTML và dùng `.card-img-end` — không cần `row-reverse`.&lt;/p&gt;&lt;/div&gt;
   &lt;img class="card-img-end w-25 flex-shrink-0 object-fit-cover" src="../../assets/anh/cover.svg" alt="Ảnh bên phải văn bản"&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ảnh không tự chiếm chỗ: cho nó .w-25 và .flex-shrink-0</p></div>
-<p>Overlay: <code>.card-img-overlay</code> là <code>position: absolute; inset: 0</code>, padding <code>var(--bs-card-spacer-y)</code>, bo góc theo inner radius. Nó <strong>không tạo chiều cao</strong> — chiều cao card do ảnh quyết định, nên nội dung dài hơn ảnh sẽ tràn ra ngoài.</p>
+<p>Overlay: <code class="st-nowrap">.card-img-overlay</code> là <code>position: absolute; inset: 0</code>, padding <code class="st-nowrap">var(--bs-card-spacer-y)</code>, bo góc theo inner radius. Nó <strong>không tạo chiều cao</strong> — chiều cao card do ảnh quyết định, nên nội dung dài hơn ảnh sẽ tràn ra ngoài.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Overlay: ảnh làm nền cho chữ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card theme-inverse overflow-hidden" style="max-width: 28rem"&gt;
   &lt;img class="card-img-top ratio-4x3 object-fit-cover" src="../../assets/anh/mat-cat-tuong-1200.svg" alt="Nền tím"&gt;
   &lt;div class="card-img-overlay d-flex flex-column justify-content-end"&gt;
@@ -429,17 +441,17 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.card.theme-*</code></td>
-<td>viền và nền header/footer = <code>var(--bs-theme-bg, …)</code>; nền body vẫn là <code>--bs-card-bg</code></td>
+<td><code class="st-nowrap">.card.theme-*</code></td>
+<td>viền và nền header/footer = <code>var(--bs-theme-bg, …)</code>; nền body vẫn là <code class="st-nowrap">--bs-card-bg</code></td>
 <td>card trạng thái, cần header nổi</td>
 </tr>
 <tr>
 <td><code>.card.card-subtle.theme-*</code></td>
-<td><code>border-color: var(--bs-theme-border)</code>; header/footer = <code>--bs-theme-bg-subtle</code>; chữ <code>--bs-theme-fg-emphasis</code></td>
+<td><code>border-color: var(--bs-theme-border)</code>; header/footer = <code class="st-nowrap">--bs-theme-bg-subtle</code>; chữ <code class="st-nowrap">--bs-theme-fg-emphasis</code></td>
 <td>thẻ thông tin nhẹ</td>
 </tr>
 <tr>
-<td><code>.card.card-translucent</code></td>
+<td><code class="st-nowrap">.card.card-translucent</code></td>
 <td><code>color-mix(in oklch, var(--bs-card-bg) 80%, transparent)</code> + <code>backdrop-filter: blur(5px) saturate(180%)</code>; header/footer mix 60%</td>
 <td>thẻ nổi trên ảnh/gradient</td>
 </tr>
@@ -461,7 +473,7 @@
     &lt;/div&gt;
   &lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Translucent chỉ thấy khác khi phía sau nó có nội dung</p></div>
-<p>Cả layout attached của <code>.card-group</code> nằm trong <strong>một khối duy nhất</strong>: <code>@container (width &gt;= 576px)</code>. Dist không có <code>@media</code> nào cho <code>.card-group</code>, nên nó nhìn bề rộng <strong>khối cha có <code>container-type</code></strong>, không nhìn cửa sổ. Không có query container thì <code>.card-group &gt; .card</code> chỉ mang <code>margin-bottom: var(--bs-card-group-margin)</code> — tức xếp chồng mãi.</p>
+<p>Cả layout attached của <code class="st-nowrap">.card-group</code> nằm trong <strong>một khối duy nhất</strong>: <code>@container (width &gt;= 576px)</code>. Dist không có <code>@media</code> nào cho <code class="st-nowrap">.card-group</code>, nên nó nhìn bề rộng <strong>khối cha có <code class="st-nowrap">container-type</code></strong>, không nhìn cửa sổ. Không có query container thì <code>.card-group &gt; .card</code> chỉ mang <code>margin-bottom: var(--bs-card-group-margin)</code> — tức xếp chồng mãi.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.card-group trong .contains-inline</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="contains-inline"&gt;
   &lt;div class="card-group"&gt;
     &lt;div class="card overflow-hidden"&gt;
@@ -477,12 +489,12 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô bề rộng trên thanh công cụ đổi được layout nhóm này — vì là container query</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Chỉ có một tầng <code>@container</code>.</strong> docs viết “starting at the <code>sm</code> breakpoint”; dist dịch thành đúng <code>width &gt;= 576px</code>, không có <code>md:</code>/<code>lg:</code>. Muốn 3 cột ở desktop thì đừng mong <code>.card-group</code> tự chia — dùng <code>.row</code> + <code>.row-cols-*</code>. Ô chọn bề rộng trong khung demo hạ <code>max-width</code> của khung xem nên đổi được <code>.card-group</code>, nhưng <strong>không</strong> đổi được <code>.sm:col-6</code> ở demo khác: lớp breakpoint bám cửa sổ.</p>
+<p><strong>Chỉ có một tầng <code>@container</code>.</strong> docs viết “starting at the <code>sm</code> breakpoint”; dist dịch thành đúng <code>width &gt;= 576px</code>, không có <code>md:</code>/<code>lg:</code>. Muốn 3 cột ở desktop thì đừng mong <code class="st-nowrap">.card-group</code> tự chia — dùng <code>.row</code> + <code class="st-nowrap">.row-cols-*</code>. Ô chọn bề rộng trong khung demo hạ <code class="st-nowrap">max-width</code> của khung xem nên đổi được <code class="st-nowrap">.card-group</code>, nhưng <strong>không</strong> đổi được <code class="st-nowrap">.sm:col-6</code> ở demo khác: lớp breakpoint bám cửa sổ.</p>
 </div>
 <h2 id="ba-lỗi-kinh-điển">Ba lỗi kinh điển</h2>
 <p><strong>1. Card đặt trần trong <code>.row</code>.</strong> Rule <code>.row &gt; * { box-sizing: border-box; flex-shrink: 0; width: 100%; max-width: 100% }</code> áp cho <strong>mọi</strong> con trực tiếp, kể cả <code>.card</code> — mỗi card chiếm nguyên hàng dù bạn không viết lớp cột nào.</p>
-<p><strong>2. Đếm khoảng hở bằng <code>.mb-3</code>.</strong> <code>.row</code> v6 dàn hàng bằng <code>gap: var(--bs-gutter-y) var(--bs-gutter-x)</code>, không còn margin âm. Muốn hở giữa card thì tăng <code>--bs-gutter-*</code> qua <code>.g-&lt;n&gt;</code>; <code>.mb-3</code> bây giờ là <strong>0.5rem</strong> (v5 là <code>1rem</code>), cộng dồn với gap thành khoảng cách lệch.</p>
-<p><strong>3. Card cao không đều trong hàng.</strong> <code>.col</code> cao theo nội dung, <code>.card</code> mặc định <code>height: auto</code>. Thêm <code>.h-100</code> lên <code>.card</code> — <code>.card-body</code> vốn <code>flex: 1 1 auto</code> nên footer tự bị đẩy xuống đáy. Muốn mặc định đều luôn, đặt Sass <code>$card-height: 100%</code>.</p>
+<p><strong>2. Đếm khoảng hở bằng <code class="st-nowrap">.mb-3</code>.</strong> <code>.row</code> v6 dàn hàng bằng <code>gap: var(--bs-gutter-y) var(--bs-gutter-x)</code>, không còn margin âm. Muốn hở giữa card thì tăng <code class="st-nowrap">--bs-gutter-*</code> qua <code class="st-nowrap">.g-&lt;n&gt;</code>; <code class="st-nowrap">.mb-3</code> bây giờ là <strong>0.5rem</strong> (v5 là <code>1rem</code>), cộng dồn với gap thành khoảng cách lệch.</p>
+<p><strong>3. Card cao không đều trong hàng.</strong> <code>.col</code> cao theo nội dung, <code>.card</code> mặc định <code>height: auto</code>. Thêm <code class="st-nowrap">.h-100</code> lên <code>.card</code> — <code class="st-nowrap">.card-body</code> vốn <code>flex: 1 1 auto</code> nên footer tự bị đẩy xuống đáy. Muốn mặc định đều luôn, đặt Sass <code>$card-height: 100%</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Sửa cả ba lỗi trong một khung</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row row-cols-1 sm:row-cols-3 g-4"&gt;
   &lt;div class="col"&gt;&lt;div class="card h-100"&gt;&lt;div class="card-body"&gt;
     &lt;p class="h5 mb-1"&gt;Card cao&lt;/p&gt;&lt;p class="small fg-2 mb-0"&gt;Nhiều chữ hơn để kéo chiều dài thân card.&lt;/p&gt;&lt;a href="#" class="btn-solid theme-primary mt-auto"&gt;Hành động&lt;/a&gt;
@@ -510,56 +522,56 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.card-title</code>, <code>.card-text</code> có style</td>
+<td><code class="st-nowrap">.card-title</code>, <code class="st-nowrap">.card-text</code> có style</td>
 <td>không có rule nào</td>
-<td>dùng <code>.h5</code>/<code>.text-xl</code> + <code>.fg-*</code>; giữ tên làm móc CSS</td>
+<td>dùng <code>.h5</code>/<code class="st-nowrap">.text-xl</code> + <code class="st-nowrap">.fg-*</code>; giữ tên làm móc CSS</td>
 </tr>
 <tr>
-<td><code>.card-link</code></td>
+<td><code class="st-nowrap">.card-link</code></td>
 <td>đã bỏ</td>
 <td>dùng <code>.card-body.flex-row.gap-4</code> chứa liên kết</td>
 </tr>
 <tr>
-<td><code>.card-list</code></td>
+<td><code class="st-nowrap">.card-list</code></td>
 <td>đã bỏ</td>
 <td>dùng <code>.list-group.list-group-flush</code></td>
 </tr>
 <tr>
-<td><code>.card-img-left</code> / <code>.card-img-right</code></td>
+<td><code class="st-nowrap">.card-img-left</code> / <code class="st-nowrap">.card-img-right</code></td>
 <td>không sinh</td>
-<td><code>.card-img-start</code> / <code>.card-img-end</code></td>
+<td><code class="st-nowrap">.card-img-start</code> / <code class="st-nowrap">.card-img-end</code></td>
 </tr>
 <tr>
 <td>card ngang phải tự viết flex</td>
-<td><code>.card-row</code></td>
+<td><code class="st-nowrap">.card-row</code></td>
 <td>lớp mới</td>
 </tr>
 <tr>
-<td><code>.card-group</code> theo <code>@media (min-width: 576px)</code></td>
+<td><code class="st-nowrap">.card-group</code> theo <code>@media (min-width: 576px)</code></td>
 <td><code>@container (width &gt;= 576px)</code></td>
-<td>cần <code>.contains-inline</code> ở khối cha</td>
+<td>cần <code class="st-nowrap">.contains-inline</code> ở khối cha</td>
 </tr>
 <tr>
 <td>tô màu bằng <code>.card .bg-primary</code></td>
-<td><code>.theme-*</code> + <code>.card-subtle</code></td>
-<td><code>.card-translucent</code> cũng là lớp mới</td>
+<td><code class="st-nowrap">.theme-*</code> + <code class="st-nowrap">.card-subtle</code></td>
+<td><code class="st-nowrap">.card-translucent</code> cũng là lớp mới</td>
 </tr>
 <tr>
 <td>không có token gap</td>
-<td><code>--bs-card-body-gap</code>, <code>--bs-card-box-shadow</code></td>
+<td><code class="st-nowrap">--bs-card-body-gap</code>, <code class="st-nowrap">--bs-card-box-shadow</code></td>
 <td>hai token mới, override được</td>
 </tr>
 </tbody>
 </table></div>
 <div class="callout callout-can-bao">
-<p>Card v6 <strong>không tự cắt nội dung</strong>. Ảnh không mang lớp <code>-top</code>/<code>-bottom</code>, hay <code>.table</code>/<code>.list-group</code> tràn ngang, sẽ lộ khung vuông đè lên góc bo. Luôn thêm <code>.overflow-hidden</code> (hoặc bo góc trực tiếp trên phần tử con) thay vì giả định card làm việc đó.</p>
+<p>Card v6 <strong>không tự cắt nội dung</strong>. Ảnh không mang lớp <code class="st-nowrap">-top</code>/<code class="st-nowrap">-bottom</code>, hay <code>.table</code>/<code class="st-nowrap">.list-group</code> tràn ngang, sẽ lộ khung vuông đè lên góc bo. Luôn thêm <code class="st-nowrap">.overflow-hidden</code> (hoặc bo góc trực tiếp trên phần tử con) thay vì giả định card làm việc đó.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../thanh-phan/list-group.html">List group trong card</a> — khi nào dùng <code>.list-group-flush</code>, khi nào để <code>.list-group</code> đứng một mình.</li>
-<li><a href="../thanh-phan/nav.html">Nav và tabs</a> — cơ chế <code>.nav-tabs</code>, <code>.nav-pills</code> mà <code>.card-header-tabs</code> dựa vào.</li>
-<li><a href="../bo-cuc/grid.html">Lưới (Grid)</a> — <code>.row &gt; *</code>, <code>gap</code> và <code>.row-cols-*</code> quyết định layout nhiều card.</li>
-<li><a href="../tien-ich/spacing.html">Spacing</a> — thang 13 bậc: vì sao <code>.g-3</code> và <code>.mb-3</code> giờ đều là 0.5rem.</li>
+<li><a href="../thanh-phan/list-group.html">List group trong card</a> — khi nào dùng <code class="st-nowrap">.list-group-flush</code>, khi nào để <code class="st-nowrap">.list-group</code> đứng một mình.</li>
+<li><a href="../thanh-phan/nav.html">Nav và tabs</a> — cơ chế <code class="st-nowrap">.nav-tabs</code>, <code class="st-nowrap">.nav-pills</code> mà <code class="st-nowrap">.card-header-tabs</code> dựa vào.</li>
+<li><a href="../bo-cuc/grid.html">Lưới (Grid)</a> — <code>.row &gt; *</code>, <code>gap</code> và <code class="st-nowrap">.row-cols-*</code> quyết định layout nhiều card.</li>
+<li><a href="../tien-ich/spacing.html">Spacing</a> — thang 13 bậc: vì sao <code class="st-nowrap">.g-3</code> và <code class="st-nowrap">.mb-3</code> giờ đều là 0.5rem.</li>
 <li><a href="../tro-giup/stretched-link.html">stretched-link</a> — biến cả card thành vùng bấm mà không bọc <code>&lt;a&gt;</code>.</li>
 </ul>
 

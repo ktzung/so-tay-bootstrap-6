@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Đổi ngay khi migration từ v5.</strong> Không còn <code>.table-primary</code> — tint bảng, hàng hay ô bằng <code>.theme-primary</code>, <code>.theme-danger</code>… đặt trên <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> hoặc <code>&lt;td&gt;</code>. <code>.table-responsive</code> giữ tên nhưng có thêm tầng <code>sm:</code> … <code>2xl:</code> (v5 là <code>.table-responsive-xl</code>) và hoạt động <strong>ngược chiều</strong>: cuộn ngang <em>dưới</em> tầng đó. Hai lớp mới: <code>.table-card</code> (viền bo góc như thẻ) và <code>.table-stacked</code> (hàng xếp chồng khi hẹp). <code>.table-striped</code>, <code>.table-hover</code>, <code>.table-sm</code>, <code>.table-borderless</code>, <code>.table-active</code>, <code>.caption-top</code> giữ nguyên như v5.</p>
+<p><strong>Đổi ngay khi migration từ v5.</strong> Không còn <code class="st-nowrap">.table-primary</code> — tint bảng, hàng hay ô bằng <code class="st-nowrap">.theme-primary</code>, <code class="st-nowrap">.theme-danger</code>… đặt trên <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> hoặc <code>&lt;td&gt;</code>. <code class="st-nowrap">.table-responsive</code> giữ tên nhưng có thêm tầng <code>sm:</code> … <code>2xl:</code> (v5 là <code class="st-nowrap">.table-responsive-xl</code>) và hoạt động <strong>ngược chiều</strong>: cuộn ngang <em>dưới</em> tầng đó. Hai lớp mới: <code class="st-nowrap">.table-card</code> (viền bo góc như thẻ) và <code class="st-nowrap">.table-stacked</code> (hàng xếp chồng khi hẹp). <code class="st-nowrap">.table-striped</code>, <code class="st-nowrap">.table-hover</code>, <code class="st-nowrap">.table-sm</code>, <code class="st-nowrap">.table-borderless</code>, <code class="st-nowrap">.table-active</code>, <code class="st-nowrap">.caption-top</code> giữ nguyên như v5.</p>
 </div>
 <h2 id="bảng-cơ-bản-caption-scope-và-wrapper">Bảng cơ bản: caption, scope và wrapper</h2>
 <p>Bootstrap nhắm ô bằng selector con trực tiếp <code>.table &gt; :not(caption) &gt; * &gt; *</code>, nên <strong>bảng lồng nhau không ăn theo kiểu của bảng cha</strong>. <code>&lt;caption&gt;</code> nên có dù nhìn thấy hay ẩn: công nghệ hỗ trợ (screen reader) dùng nó để biết bảng nói gì trước khi đọc dòng nào. Đặt <code>&lt;caption&gt;</code> làm hàng đầu tiên, <code>&lt;th scope="col"&gt;</code> cho mỗi cột, <code>&lt;th scope="row"&gt;</code> cho ô nhãn đầu dòng.</p>
@@ -296,9 +308,9 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Màn hẹp bảng cuộn ngang nhờ wrapper table-responsive</p></div>
-<p><code>.caption-top</code> đặt <code>caption-side: top</code> để caption nằm trên bảng — mặc định caption render dưới bảng, xa tiêu đề mục. Bảng mang sẵn <code>margin-bottom: var(--bs-spacer)</code>; nhét vào <code>.table-card</code> thì thêm <code>.mb-0</code>.</p>
-<h2 id="biến-thể-màu-.theme--thay-cho-.table-primary">Biến thể màu: <code>.theme-*</code> thay cho <code>.table-primary</code></h2>
-<p>Mỗi lớp <code>.theme-*</code> khai báo bộ biến <code>--bs-theme-bg-subtle</code>, <code>--bs-theme-fg</code>, <code>--bs-theme-border</code>; rule ô của <code>.table</code> đọc <code>background-color: var(--bs-theme-bg-subtle, var(--bs-table-bg))</code>, nên tint đặt ở bảng, hàng hay từng ô đều hợp, và tự thích ứng khi đảo <code>data-bs-theme="dark"</code>. Màu một mình không đủ nghĩa — luôn kèm chữ, đừng chỉ tint đỏ.</p>
+<p><code class="st-nowrap">.caption-top</code> đặt <code>caption-side: top</code> để caption nằm trên bảng — mặc định caption render dưới bảng, xa tiêu đề mục. Bảng mang sẵn <code>margin-bottom: var(--bs-spacer)</code>; nhét vào <code class="st-nowrap">.table-card</code> thì thêm <code class="st-nowrap">.mb-0</code>.</p>
+<h2 id="biến-thể-màu-.theme--thay-cho-.table-primary">Biến thể màu: <code class="st-nowrap">.theme-*</code> thay cho <code class="st-nowrap">.table-primary</code></h2>
+<p>Mỗi lớp <code class="st-nowrap">.theme-*</code> khai báo bộ biến <code class="st-nowrap">--bs-theme-bg-subtle</code>, <code class="st-nowrap">--bs-theme-fg</code>, <code class="st-nowrap">--bs-theme-border</code>; rule ô của <code>.table</code> đọc <code>background-color: var(--bs-theme-bg-subtle, var(--bs-table-bg))</code>, nên tint đặt ở bảng, hàng hay từng ô đều hợp, và tự thích ứng khi đảo <code class="st-nowrap">data-bs-theme="dark"</code>. Màu một mình không đủ nghĩa — luôn kèm chữ, đừng chỉ tint đỏ.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tint theo hàng và theo ô</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;table class="table"&gt;
   &lt;thead&gt;
     &lt;tr&gt;&lt;th scope="col"&gt;Họ và tên&lt;/th&gt;&lt;th scope="col"&gt;Giữa kỳ&lt;/th&gt;&lt;th scope="col"&gt;Cuối kỳ&lt;/th&gt;&lt;/tr&gt;
@@ -309,9 +321,9 @@
     &lt;tr&gt;&lt;th scope="row"&gt;Vũ Thị Lan&lt;/th&gt;&lt;td class="theme-warning"&gt;7,0&lt;/td&gt;&lt;td&gt;7,5&lt;/td&gt;&lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;</textarea></div></div></div><p class="st-demo__hint">theme-* đặt được trên table, tr, td hoặc th</p></div>
-<p><code>.table-active</code> là lớp riêng: nó tint nhẹ qua <code>--bs-table-active-bg-factor</code> (10%) thay vì nền màu đậm, hợp đánh dấu dòng đang chọn mà không phá palette.</p>
+<p><code class="st-nowrap">.table-active</code> là lớp riêng: nó tint nhẹ qua <code>--bs-table-active-bg-factor</code> (10%) thay vì nền màu đậm, hợp đánh dấu dòng đang chọn mà không phá palette.</p>
 <h2 id="sọc-hover-nhỏ-gọn-và-khung-thẻ">Sọc, hover, nhỏ gọn và khung thẻ</h2>
-<p><code>.table-striped</code> kẻ sọc trong <code>&lt;tbody&gt;</code>, <code>.table-striped-columns</code> kẻ theo cột, <code>.table-hover</code> sáng hàng dưới con trỏ. Cơ chế v6 đáng chú ý: sọc và hover không đổi <code>background-color</code> trực tiếp mà set <code>--bs-table-bg-type</code>/<code>--bs-table-bg-state</code>, giá trị là <code>color-mix(var(--bs-theme-fg) 5%, transparent)</code> — <strong>nền sọc trộn từ chính màu tint của ô</strong>, nên hàng <code>.theme-success</code> trong bảng sọc tự ra sọc xanh nhạt chứ không bị đè bẹp. Muốn chỉnh đậm nhạt không cần Sass, chỉ cần biến CSS nạp sau <code>bootstrap.css</code>:</p>
+<p><code class="st-nowrap">.table-striped</code> kẻ sọc trong <code>&lt;tbody&gt;</code>, <code class="st-nowrap">.table-striped-columns</code> kẻ theo cột, <code class="st-nowrap">.table-hover</code> sáng hàng dưới con trỏ. Cơ chế v6 đáng chú ý: sọc và hover không đổi <code class="st-nowrap">background-color</code> trực tiếp mà set <code class="st-nowrap">--bs-table-bg-type</code>/<code class="st-nowrap">--bs-table-bg-state</code>, giá trị là <code>color-mix(var(--bs-theme-fg) 5%, transparent)</code> — <strong>nền sọc trộn từ chính màu tint của ô</strong>, nên hàng <code class="st-nowrap">.theme-success</code> trong bảng sọc tự ra sọc xanh nhạt chứ không bị đè bẹp. Muốn chỉnh đậm nhạt không cần Sass, chỉ cần biến CSS nạp sau <code>bootstrap.css</code>:</p>
 <pre class="text"><code>.bang-diem {
   --bs-table-cell-padding-y: 0.75rem;  /* mặc định 0.5rem */
   --bs-table-border-color: var(--bs-border-color-translucent);
@@ -319,9 +331,9 @@
   --bs-table-hover-bg-factor: 12%;     /* mặc định 7,5% */
 }</code></pre>
 <div class="callout callout-meo">
-<p><code>.table-sm</code> <strong>không</strong> có công thức padding riêng: nó hạ <code>--bs-table-cell-padding-y</code>/<code>-x</code> trên mỗi ô xuống <code>.25rem</code>, nên bảng dày dữ liệu gọn lại tức thì. Còn <code>.table-group-divider</code> đặt trên <code>&lt;tbody&gt;</code> kẻ đường dày gấp đôi <code>--bs-table-border-width</code> ngăn giữa các nhóm header/body/footer; <code>.table-borderless</code> xóa mọi viền, <code>.table-bordered</code> kẻ đủ bốn cạnh ô.</p>
+<p><code class="st-nowrap">.table-sm</code> <strong>không</strong> có công thức padding riêng: nó hạ <code>--bs-table-cell-padding-y</code>/<code class="st-nowrap">-x</code> trên mỗi ô xuống <code>.25rem</code>, nên bảng dày dữ liệu gọn lại tức thì. Còn <code class="st-nowrap">.table-group-divider</code> đặt trên <code>&lt;tbody&gt;</code> kẻ đường dày gấp đôi <code class="st-nowrap">--bs-table-border-width</code> ngăn giữa các nhóm header/body/footer; <code class="st-nowrap">.table-borderless</code> xóa mọi viền, <code class="st-nowrap">.table-bordered</code> kẻ đủ bốn cạnh ô.</p>
 </div>
-<p>Muốn bo tròn viền như thẻ mà không nest <code>.card</code>, dùng <code>.table-card</code>: nó viền + <code>overflow: hidden</code> (nền ô bị cắt theo góc bo — <code>border-radius</code> đặt trần trên <code>.table</code> <strong>không cắt</strong> vì nền vẽ trên <code>td</code>) và bỏ viền đáy dòng cuối để không chồng viền wrapper.</p>
+<p>Muốn bo tròn viền như thẻ mà không nest <code>.card</code>, dùng <code class="st-nowrap">.table-card</code>: nó viền + <code>overflow: hidden</code> (nền ô bị cắt theo góc bo — <code class="st-nowrap">border-radius</code> đặt trần trên <code>.table</code> <strong>không cắt</strong> vì nền vẽ trên <code>td</code>) và bỏ viền đáy dòng cuối để không chồng viền wrapper.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.table-card — khung bo tròn không cần card</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="table-card"&gt;
   &lt;table class="table table-sm table-striped mb-0"&gt;
     &lt;thead&gt;
@@ -333,8 +345,8 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bọc table bằng div.table-card</p></div>
-<h2 id="bảng-rộng-trên-di-động-.table-responsive-và-.table-stacked">Bảng rộng trên di động: <code>.table-responsive</code> và <code>.table-stacked</code></h2>
-<p>Lỗi phổ biến nhất: quên wrapper, bảng nhiều cột <strong>tràn ngang cả trang</strong> ở 375 px vì bảng không co dưới bề rộng nội dung. Quấn <code>.table-responsive</code> để cuộn mọi điểm ngắt. Muốn chỉ cuộn <em>dưới</em> một điểm ngắt, dùng tầng — dist sinh <code>@media (width &lt; 768px)</code> gán <code>overflow-x: auto</code> cho <code>.md:table-responsive</code>, đủ cả năm tầng <code>sm:</code> … <code>2xl:</code>. Từ điểm ngắt đó trở lên bảng hành xử như bảng thường.</p>
+<h2 id="bảng-rộng-trên-di-động-.table-responsive-và-.table-stacked">Bảng rộng trên di động: <code class="st-nowrap">.table-responsive</code> và <code class="st-nowrap">.table-stacked</code></h2>
+<p>Lỗi phổ biến nhất: quên wrapper, bảng nhiều cột <strong>tràn ngang cả trang</strong> ở 375 px vì bảng không co dưới bề rộng nội dung. Quấn <code class="st-nowrap">.table-responsive</code> để cuộn mọi điểm ngắt. Muốn chỉ cuộn <em>dưới</em> một điểm ngắt, dùng tầng — dist sinh <code>@media (width &lt; 768px)</code> gán <code>overflow-x: auto</code> cho <code class="st-nowrap">.md:table-responsive</code>, đủ cả năm tầng <code>sm:</code> … <code>2xl:</code>. Từ điểm ngắt đó trở lên bảng hành xử như bảng thường.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bảng tám cột, cuộn theo tầng md</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="md:table-responsive"&gt;
   &lt;table class="table"&gt;
     &lt;thead&gt;
@@ -346,7 +358,7 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ — dưới 768 px cuộn ngang, trên là bảng thường</p></div>
-<p>Tầng responsive cấu hình theo <strong>cửa sổ</strong>; họ stacked phản ứng theo <strong>khối cha</strong>: <code>.table-stacked</code> biến mỗi hàng thành khối dọc — ô đầu thành tiêu đề đậm, ô sau hiện nhãn lấy từ <code>data-cell</code>, <code>&lt;thead&gt;</code> ẩn thị giác nhưng screen reader vẫn đọc. Dist bọc nó trong container query <code>width &lt; 768px</code>, nên <strong>bắt buộc</strong> có wrapper <code>.table-responsive</code> (nó đặt <code>container-type: inline-size</code>) làm container khai báo. <code>.table-stacked</code> trần thì xếp chồng mọi lúc.</p>
+<p>Tầng responsive cấu hình theo <strong>cửa sổ</strong>; họ stacked phản ứng theo <strong>khối cha</strong>: <code class="st-nowrap">.table-stacked</code> biến mỗi hàng thành khối dọc — ô đầu thành tiêu đề đậm, ô sau hiện nhãn lấy từ <code class="st-nowrap">data-cell</code>, <code>&lt;thead&gt;</code> ẩn thị giác nhưng screen reader vẫn đọc. Dist bọc nó trong container query <code>width &lt; 768px</code>, nên <strong>bắt buộc</strong> có wrapper <code class="st-nowrap">.table-responsive</code> (nó đặt <code>container-type: inline-size</code>) làm container khai báo. <code class="st-nowrap">.table-stacked</code> trần thì xếp chồng mọi lúc.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.md:table-stacked — xếp chồng khi hẹp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="table-responsive"&gt;
   &lt;table class="table md:table-stacked"&gt;
     &lt;thead&gt;
@@ -359,10 +371,10 @@
   &lt;/table&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn bề rộng nhỏ ở thanh công cụ của khung demo</p></div>
 <div class="callout callout-can-bao">
-<p>Docs 6.0 cảnh báo <code>.table-responsive</code> dùng <code>overflow-y: hidden</code>; dist alpha ghi <code>container-type: inline-size; overflow-x: auto</code>, nhưng hệ quả giữ nguyên: wrapper thành scroll container hai trục, mọi thứ nhô ra mép trên/dưới (menu, popover, tooltip) bị cắt. Bảng có dropdown trong ô: cân nhắc <code>.table-stacked</code> hoặc đưa menu ra khỏi wrapper.</p>
+<p>Docs 6.0 cảnh báo <code class="st-nowrap">.table-responsive</code> dùng <code>overflow-y: hidden</code>; dist alpha ghi <code>container-type: inline-size; overflow-x: auto</code>, nhưng hệ quả giữ nguyên: wrapper thành scroll container hai trục, mọi thứ nhô ra mép trên/dưới (menu, popover, tooltip) bị cắt. Bảng có dropdown trong ô: cân nhắc <code class="st-nowrap">.table-stacked</code> hoặc đưa menu ra khỏi wrapper.</p>
 </div>
 <h2 id="bảng-dài-sticky-header-cột-số-liệu-ô-có-nút">Bảng dài: sticky header, cột số liệu, ô có nút</h2>
-<p><code>&lt;th&gt;</code> mang <code>.sticky-top</code> (helper position <code>sticky</code>, <code>top: 0</code>) ghim tiêu đề khi cuộn. Bẫy: sticky bám theo <strong>scroll container gần nhất</strong> — nếu bảng nằm trong <code>.table-responsive</code> chỉ cuộn ngang, header không ghim theo cuộn trang; cách chắc chắn là cho wrapper tự cuộn dọc bằng <code>max-height</code>. Ô <code>&lt;thead&gt;</code> luôn <code>vertical-align: bottom</code>, ô <code>&lt;tbody&gt;</code> mặc định <code>top</code> (<code>--bs-table-cell-vertical-align</code>) — badge hoặc nút cao hơn dòng chữ sẽ kéo ô bên cạnh tụt xuống, sửa bằng <code>.align-middle</code> trên bảng hoặc trên hàng/ô.</p>
+<p><code>&lt;th&gt;</code> mang <code class="st-nowrap">.sticky-top</code> (helper position <code>sticky</code>, <code>top: 0</code>) ghim tiêu đề khi cuộn. Bẫy: sticky bám theo <strong>scroll container gần nhất</strong> — nếu bảng nằm trong <code class="st-nowrap">.table-responsive</code> chỉ cuộn ngang, header không ghim theo cuộn trang; cách chắc chắn là cho wrapper tự cuộn dọc bằng <code class="st-nowrap">max-height</code>. Ô <code>&lt;thead&gt;</code> luôn <code>vertical-align: bottom</code>, ô <code>&lt;tbody&gt;</code> mặc định <code>top</code> (<code>--bs-table-cell-vertical-align</code>) — badge hoặc nút cao hơn dòng chữ sẽ kéo ô bên cạnh tụt xuống, sửa bằng <code class="st-nowrap">.align-middle</code> trên bảng hoặc trên hàng/ô.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ghim header trong khung cuộn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="overflow-auto" style="max-height: 9rem;"&gt;
   &lt;table class="table"&gt;
     &lt;thead&gt;
@@ -376,7 +388,7 @@
     &lt;/tbody&gt;
   &lt;/table&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo thanh cuộn dọc — dòng tiêu đề được ghim tại chỗ</p></div>
-<p>Cột tiền và điểm phải thẳng hàng theo chữ số: phông proportion mặc định làm “1” hẹp hơn “8” nên cột số nhảy cọc cách. <code>.font-tabular-nums</code> đặt <code>font-variant-numeric: tabular-nums</code> — dist chỉ có đúng lớp này cho họ tabular, không có <code>.tnum</code> hay <code>.font-oldstyle-nums</code> như docs mô tả; kết hợp <code>text-end</code> cho cột tiền.</p>
+<p>Cột tiền và điểm phải thẳng hàng theo chữ số: phông proportion mặc định làm “1” hẹp hơn “8” nên cột số nhảy cọc cách. <code class="st-nowrap">.font-tabular-nums</code> đặt <code>font-variant-numeric: tabular-nums</code> — dist chỉ có đúng lớp này cho họ tabular, không có <code>.tnum</code> hay <code class="st-nowrap">.font-oldstyle-nums</code> như docs mô tả; kết hợp <code class="st-nowrap">text-end</code> cho cột tiền.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Số liệu thẳng hàng, ô badge không lệch</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;table class="table align-middle"&gt;
   &lt;thead&gt;
     &lt;tr&gt;&lt;th scope="col"&gt;Dịch vụ&lt;/th&gt;&lt;th scope="col" class="text-end font-tabular-nums"&gt;Đơn giá&lt;/th&gt;&lt;th scope="col" class="text-end font-tabular-nums"&gt;Thành tiền&lt;/th&gt;&lt;th scope="col"&gt;Trạng thái&lt;/th&gt;&lt;/tr&gt;
@@ -388,7 +400,7 @@
 &lt;/table&gt;</textarea></div></div></div><p class="st-demo__hint">font-tabular-nums trên cột số, align-middle chống lệch badge</p></div>
 <h2 id="accessibility-caption-hay-đoạn-văn-scope-headers">Accessibility: caption hay đoạn văn, scope, headers</h2>
 <ul>
-<li><strong><code>&lt;caption&gt;</code> thắng đoạn văn phía trên bảng</strong>: đoạn <code>&lt;p&gt;</code> chỉ là chữ rời, không gắn với bảng khi người dùng nhảy vào bảng; <code>&lt;caption&gt;</code> được liên kết lập trình và đọc ngay khi định vị bảng. Không muốn nhìn thấy thì thêm <code>.visually-hidden</code> — đừng bỏ caption.</li>
+<li><strong><code>&lt;caption&gt;</code> thắng đoạn văn phía trên bảng</strong>: đoạn <code>&lt;p&gt;</code> chỉ là chữ rời, không gắn với bảng khi người dùng nhảy vào bảng; <code>&lt;caption&gt;</code> được liên kết lập trình và đọc ngay khi định vị bảng. Không muốn nhìn thấy thì thêm <code class="st-nowrap">.visually-hidden</code> — đừng bỏ caption.</li>
 <li><strong><code>scope</code> là bắt buộc</strong>: ô heading phải khai báo nó đại diện cột hay hàng, nếu không công nghệ hỗ trợ đoán sai cặp nhãn–giá trị.</li>
 <li><strong>Bảng hai tầng heading</strong>: nối ô dữ liệu với các ô heading bằng <code>id</code>/<code>headers</code>; <code>headers</code> nhận nhiều id, cách nhau một dấu cách.</li>
 </ul>
@@ -417,32 +429,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.table-primary</code> … <code>.table-danger</code></td>
-<td><code>.theme-primary</code> … đặt trên <code>table</code>/<code>tr</code>/<code>td</code></td>
+<td><code class="st-nowrap">.table-primary</code> … <code class="st-nowrap">.table-danger</code></td>
+<td><code class="st-nowrap">.theme-primary</code> … đặt trên <code>table</code>/<code>tr</code>/<code>td</code></td>
 </tr>
 <tr>
-<td><code>.table-dark</code></td>
-<td><code>data-bs-theme="dark"</code> hoặc token ngữ nghĩa</td>
+<td><code class="st-nowrap">.table-dark</code></td>
+<td><code class="st-nowrap">data-bs-theme="dark"</code> hoặc token ngữ nghĩa</td>
 </tr>
 <tr>
-<td><code>.table-active</code>, <code>.table-striped</code>, <code>.table-striped-columns</code>, <code>.table-hover</code>, <code>.table-sm</code>, <code>.table-bordered</code>, <code>.table-borderless</code>, <code>.table-group-divider</code>, <code>.caption-top</code></td>
+<td><code class="st-nowrap">.table-active</code>, <code class="st-nowrap">.table-striped</code>, <code class="st-nowrap">.table-striped-columns</code>, <code class="st-nowrap">.table-hover</code>, <code class="st-nowrap">.table-sm</code>, <code class="st-nowrap">.table-bordered</code>, <code class="st-nowrap">.table-borderless</code>, <code class="st-nowrap">.table-group-divider</code>, <code class="st-nowrap">.caption-top</code></td>
 <td>giữ nguyên</td>
 </tr>
 <tr>
-<td><code>.table-responsive</code></td>
-<td><code>.table-responsive</code> — luôn cuộn, thêm <code>container-type</code></td>
+<td><code class="st-nowrap">.table-responsive</code></td>
+<td><code class="st-nowrap">.table-responsive</code> — luôn cuộn, thêm <code class="st-nowrap">container-type</code></td>
 </tr>
 <tr>
-<td><code>.table-responsive-sm</code> … <code>-xxl</code></td>
-<td><code>.sm:table-responsive</code> … <code>.2xl:table-responsive</code> — cuộn <strong>dưới</strong> tầng</td>
+<td><code class="st-nowrap">.table-responsive-sm</code> … <code class="st-nowrap">-xxl</code></td>
+<td><code class="st-nowrap">.sm:table-responsive</code> … <code class="st-nowrap">.2xl:table-responsive</code> — cuộn <strong>dưới</strong> tầng</td>
 </tr>
 <tr>
 <td>không có</td>
-<td><code>.table-card</code>, <code>.table-stacked</code>, <code>.md:table-stacked</code></td>
+<td><code class="st-nowrap">.table-card</code>, <code class="st-nowrap">.table-stacked</code>, <code class="st-nowrap">.md:table-stacked</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Về in ấn: <strong>alpha không sinh họ <code>print:</code></strong> (nghiệm dist: 0 lớp, không có khối <code>@media print</code> nào) — đừng demo <code>.print:d-none</code>. Bảng dài cắt trang phải tự viết CSS:</p>
+<p>Về in ấn: <strong>alpha không sinh họ <code>print:</code></strong> (nghiệm dist: 0 lớp, không có khối <code>@media print</code> nào) — đừng demo <code class="st-nowrap">.print:d-none</code>. Bảng dài cắt trang phải tự viết CSS:</p>
 <pre class="text"><code>@media print {
   .table-responsive { overflow: visible; }
   thead { display: table-header-group; } /* lặp tiêu đề cột mỗi trang */

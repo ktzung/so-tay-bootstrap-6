@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p>Bốn chỗ phải sửa khi nâng carousel từ v5: <code>data-bs-ride="carousel"</code> → <strong><code>data-bs-autoplay="true"</code></strong>; <code>.carousel-control-prev/-next</code> → <strong>nút <code>.btn-icon</code> + <code>data-bs-slide</code> + <code>.carousel-icon-prev/-next</code></strong>; <code>.carousel-caption</code> → <strong>bị gỡ</strong>, tự xếp chữ trong <code>.carousel-item</code>; muốn nút đè lên ảnh như v5 phải thêm <strong>cả hai</strong> <code>.carousel-overlay</code> và <code>.carousel-overlay-controls</code>. <code>.carousel-stacked</code> mất vì layout xếp chồng đã là mặc định.</p>
+<p>Bốn chỗ phải sửa khi nâng carousel từ v5: <code class="st-nowrap">data-bs-ride="carousel"</code> → <strong><code class="st-nowrap">data-bs-autoplay="true"</code></strong>; <code>.carousel-control-prev/-next</code> → <strong>nút <code class="st-nowrap">.btn-icon</code> + <code class="st-nowrap">data-bs-slide</code> + <code>.carousel-icon-prev/-next</code></strong>; <code class="st-nowrap">.carousel-caption</code> → <strong>bị gỡ</strong>, tự xếp chữ trong <code class="st-nowrap">.carousel-item</code>; muốn nút đè lên ảnh như v5 phải thêm <strong>cả hai</strong> <code class="st-nowrap">.carousel-overlay</code> và <code>.carousel-overlay-controls</code>. <code class="st-nowrap">.carousel-stacked</code> mất vì layout xếp chồng đã là mặc định.</p>
 </div>
 <h2 id="mười-lăm-lớp-thật-trong-dist">Mười lăm lớp thật trong dist</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Carousel cơ bản, nút điều khiển đặt trên khung</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div id="c1" class="carousel"&gt;
@@ -314,54 +326,54 @@
 <td><code>display:flex</code> cột, <code>gap:var(--bs-carousel-gap)</code> — phần tử đặt trước/sau ảnh nằm trong dòng chảy</td>
 </tr>
 <tr>
-<td><code>.carousel-inner</code></td>
-<td>hộp cuộn: <code>overflow-x:auto</code>, <code>scroll-snap-type:x mandatory</code>, thanh cuộn ẩn</td>
+<td><code class="st-nowrap">.carousel-inner</code></td>
+<td>hộp cuộn: <code class="st-nowrap">overflow-x:auto</code>, <code>scroll-snap-type:x mandatory</code>, thanh cuộn ẩn</td>
 </tr>
 <tr>
-<td><code>.carousel-item</code></td>
-<td>một slide, <code>flex:0 0 calc((100% - (items-1)×gap)/items)</code>, <code>scroll-snap-align:start</code></td>
+<td><code class="st-nowrap">.carousel-item</code></td>
+<td>một slide, <code>flex:0 0 calc((100% - (items-1)×gap)/items)</code>, <code class="st-nowrap">scroll-snap-align:start</code></td>
 </tr>
 <tr>
-<td><code>.carousel-fade</code></td>
-<td><code>.carousel-inner</code> đổi sang <code>grid</code>, slide xếp chồng, hiện bằng <code>opacity</code></td>
+<td><code class="st-nowrap">.carousel-fade</code></td>
+<td><code class="st-nowrap">.carousel-inner</code> đổi sang <code>grid</code>, slide xếp chồng, hiện bằng <code>opacity</code></td>
 </tr>
 <tr>
-<td><code>.carousel-auto</code></td>
-<td><code>flex-basis:auto</code> — mỗi slide tự bề rộng, vẫn là một điểm dừng</td>
+<td><code class="st-nowrap">.carousel-auto</code></td>
+<td><code class="st-nowrap">flex-basis:auto</code> — mỗi slide tự bề rộng, vẫn là một điểm dừng</td>
 </tr>
 <tr>
-<td><code>.carousel-center</code></td>
-<td><code>scroll-snap-align:center</code> cho slide đang chọn</td>
+<td><code class="st-nowrap">.carousel-center</code></td>
+<td><code class="st-nowrap">scroll-snap-align:center</code> cho slide đang chọn</td>
 </tr>
 <tr>
-<td><code>.carousel-indicators</code></td>
+<td><code class="st-nowrap">.carousel-indicators</code></td>
 <td>dãy nút chỉ báo, <code>display:flex; justify-content:center</code></td>
 </tr>
 <tr>
-<td><code>.carousel-overlay</code></td>
-<td>đảo màu chỉ báo sang <code>light-dark()</code> và mở khoá điều khiển đè</td>
+<td><code class="st-nowrap">.carousel-overlay</code></td>
+<td>đảo màu chỉ báo sang <code class="st-nowrap">light-dark()</code> và mở khoá điều khiển đè</td>
 </tr>
 <tr>
 <td><code>.carousel-overlay-controls</code></td>
-<td><code>position:absolute; inset-block-end:1rem</code> — vô dụng nếu thiếu <code>.carousel-overlay</code></td>
+<td><code>position:absolute; inset-block-end:1rem</code> — vô dụng nếu thiếu <code class="st-nowrap">.carousel-overlay</code></td>
 </tr>
 <tr>
-<td><code>.carousel-icon-prev</code> / <code>-next</code> / <code>-play</code> / <code>-pause</code></td>
-<td>glyph <code>mask-image</code> + <code>background-color:currentcolor</code>, lật theo <code>[dir=rtl]</code></td>
+<td><code class="st-nowrap">.carousel-icon-prev</code> / <code class="st-nowrap">-next</code> / <code class="st-nowrap">-play</code> / <code class="st-nowrap">-pause</code></td>
+<td>glyph <code class="st-nowrap">mask-image</code> + <code>background-color:currentcolor</code>, lật theo <code>[dir=rtl]</code></td>
 </tr>
 <tr>
 <td><code>.carousel-control-play-pause</code></td>
-<td>nút dừng/tiếp tục autoplay; JS đổi icon và <code>aria-label</code></td>
+<td>nút dừng/tiếp tục autoplay; JS đổi icon và <code class="st-nowrap">aria-label</code></td>
 </tr>
 <tr>
-<td><code>.carousel-playing</code></td>
+<td><code class="st-nowrap">.carousel-playing</code></td>
 <td>JS thêm khi đang tự chạy, gỡ khi <code>pause()</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Lớp thứ mười sáu hay gặp là <code>.carousel-item-clone</code> — không có trong CSS, do JS tạo tạm cho chế độ loop rồi xoá xong khi cuộn.</p>
+<p>Lớp thứ mười sáu hay gặp là <code class="st-nowrap">.carousel-item-clone</code> — không có trong CSS, do JS tạo tạm cho chế độ loop rồi xoá xong khi cuộn.</p>
 <div class="callout callout-loi">
-<p><strong><code>slide</code> trong <code>class="carousel slide"</code> của v5 đã thành chữ vô nghĩa</strong>: dist v6 không có rule <code>.slide</code> nào (<code>grep -o '\.slide[a-z0-9-]*' bootstrap.css</code> ra rỗng). Ví dụ chính thức v6 vẫn ghi kèm cho quen tay. Cùng nhóm bị gỡ: <code>.carousel-item-start/-end/-next/-prev</code>, <code>.carousel.pointer-event</code>, <code>.carousel-control-prev/-next</code>, <code>.carousel-caption</code>, <code>.carousel-stacked</code>, <code>.carousel-dark</code>.</p>
+<p><strong><code>slide</code> trong <code>class="carousel slide"</code> của v5 đã thành chữ vô nghĩa</strong>: dist v6 không có rule <code>.slide</code> nào (<code>grep -o '\.slide[a-z0-9-]*' bootstrap.css</code> ra rỗng). Ví dụ chính thức v6 vẫn ghi kèm cho quen tay. Cùng nhóm bị gỡ: <code>.carousel-item-start/-end/-next/-prev</code>, <code class="st-nowrap">.carousel.pointer-event</code>, <code>.carousel-control-prev/-next</code>, <code class="st-nowrap">.carousel-caption</code>, <code class="st-nowrap">.carousel-stacked</code>, <code class="st-nowrap">.carousel-dark</code>.</p>
 </div>
 <h2 id="điều-khiển-và-chỉ-báo">Điều khiển và chỉ báo</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Overlay cổ điển — hai lớp phải đi cặp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div id="c2" class="carousel carousel-overlay" data-bs-theme="dark"&gt;
@@ -380,7 +392,7 @@
     &lt;button class="btn-icon btn-sm btn-subtle theme-secondary" type="button" data-bs-target="#c2" data-bs-slide="next"&gt;&lt;span class="carousel-icon-next" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="visually-hidden"&gt;Sau&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm chỉ báo để nhảy tới slide; bỏ .carousel-overlay thì cụm nút tụt xuống dưới ảnh</p></div>
-<p>Chỉ báo đánh số bằng <code>data-bs-slide-to</code> (0-based) và <strong>buộc có <code>data-bs-target</code></strong>: rule tạo kiểu là <code>.carousel-indicators [data-bs-target]</code> chứ không phải <code>... button</code>. Đã đo trên headless: nút có thuộc tính đạt 30×12 px khi hoạt động, nút thiếu chỉ 16×12 px và không dãn. JS chỉ đụng vào <code>.active</code> cùng <code>aria-current="true"</code> của nút — <strong>không tự sinh <code>aria-label</code></strong>, bạn viết tay.</p>
+<p>Chỉ báo đánh số bằng <code class="st-nowrap">data-bs-slide-to</code> (0-based) và <strong>buộc có <code class="st-nowrap">data-bs-target</code></strong>: rule tạo kiểu là <code>.carousel-indicators [data-bs-target]</code> chứ không phải <code>... button</code>. Đã đo trên headless: nút có thuộc tính đạt 30×12 px khi hoạt động, nút thiếu chỉ 16×12 px và không dãn. JS chỉ đụng vào <code>.active</code> cùng <code class="st-nowrap">aria-current="true"</code> của nút — <strong>không tự sinh <code class="st-nowrap">aria-label</code></strong>, bạn viết tay.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Indicator dạng ảnh thu nhỏ (v6 không có lớp sẵn)</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div id="c3" class="carousel" style="max-width:420px"&gt;
   &lt;div class="carousel-inner rounded-3"&gt;
     &lt;div class="carousel-item active"&gt;&lt;img src="../../assets/anh/cover.svg" class="d-block w-100" alt="Ảnh bìa"&gt;&lt;/div&gt;
@@ -391,10 +403,10 @@
     &lt;button type="button" data-bs-target="#c3" data-bs-slide-to="1" aria-label="Ghế đá" style="width:4rem;border-radius:.5rem;overflow:hidden"&gt;&lt;img src="../../assets/anh/bench-1.svg" class="d-block w-100 object-fit-cover" style="height:100%" alt=""&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm ô ảnh để đổi slide — vẫn là nút thật nên bàn phím dùng được</p></div>
-<p><code>border-radius</code> của nút lấy thẳng theo <code>--bs-carousel-indicator-width</code>, còn nút <code>.active</code> mặc định rộng gấp 2.5 lần token đó — làm thumbnail phải đè cả hai bằng <code>style</code> inline như đoạn mã trên. Đã đo: hai ô ảnh đều 64×40 px. <code>aria-roledescription="carousel"</code> trên <code>.carousel</code> và <code>role="group" aria-roledescription="slide" aria-label="1 của 3"</code> trên mỗi item là markup mẫu của v5; cả dist lẫn trang docs v6 đều không còn chuỗi <code>roledescription</code> (grep = 0), nên nếu muốn trình đọc màn hình gọi đúng tên vai trò thì bạn tự viết — v6 không thêm hộ.</p>
-<h2 id="autoplay-data-bs-ride-đã-chết">Autoplay: <code>data-bs-ride</code> đã chết</h2>
+<p><code class="st-nowrap">border-radius</code> của nút lấy thẳng theo <code>--bs-carousel-indicator-width</code>, còn nút <code>.active</code> mặc định rộng gấp 2.5 lần token đó — làm thumbnail phải đè cả hai bằng <code>style</code> inline như đoạn mã trên. Đã đo: hai ô ảnh đều 64×40 px. <code>aria-roledescription="carousel"</code> trên <code>.carousel</code> và <code>role="group" aria-roledescription="slide" aria-label="1 của 3"</code> trên mỗi item là markup mẫu của v5; cả dist lẫn trang docs v6 đều không còn chuỗi <code>roledescription</code> (grep = 0), nên nếu muốn trình đọc màn hình gọi đúng tên vai trò thì bạn tự viết — v6 không thêm hộ.</p>
+<h2 id="autoplay-data-bs-ride-đã-chết">Autoplay: <code class="st-nowrap">data-bs-ride</code> đã chết</h2>
 <p>Bundle không còn chuỗi <code>ride</code>. Dòng 753 của <code>bootstrap.bundle.js</code> là <code>SELECTOR_DATA_AUTOPLAY = "[data-bs-autoplay=\"true\"]"</code>, và data-API duyệt selector đó khi <code>window</code> bắn <code>load</code>. Migration guide xác nhận: <code>ride</code> đổi thành <code>autoplay</code> kiểu boolean, cả giá trị <code>"carousel"</code> lẫn <code>ride="true"</code> đều bị gỡ.</p>
-<p>Nhưng đừng kết luận <code>data-bs-pause</code> hay <code>data-bs-ends</code> mất chỉ vì grep literal không ra: carousel đọc cấu hình qua <code>Manipulator.getDataAttributes()</code>, hàm ánh xạ <strong>mọi</strong> <code>data-bs-*</code> trên phần tử gốc thành tuỳ chọn chữ thường. Đã nghiệm: carousel mang <code>data-bs-interval="700" data-bs-pause="false" data-bs-keyboard="false"</code> cho <code>config = {autoplay:true, ends:"loop", interval:700, keyboard:false, pause:false}</code>, và rê chuột vào không dừng được.</p>
+<p>Nhưng đừng kết luận <code class="st-nowrap">data-bs-pause</code> hay <code class="st-nowrap">data-bs-ends</code> mất chỉ vì grep literal không ra: carousel đọc cấu hình qua <code>Manipulator.getDataAttributes()</code>, hàm ánh xạ <strong>mọi</strong> <code class="st-nowrap">data-bs-*</code> trên phần tử gốc thành tuỳ chọn chữ thường. Đã nghiệm: carousel mang <code>data-bs-interval="700" data-bs-pause="false" data-bs-keyboard="false"</code> cho <code>config = {autoplay:true, ends:"loop", interval:700, keyboard:false, pause:false}</code>, và rê chuột vào không dừng được.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -410,22 +422,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>data-bs-autoplay="true"</code></td>
+<td><code class="st-nowrap">data-bs-autoplay="true"</code></td>
 <td><code>false</code></td>
-<td>tự chạy khi tải trang; thay <code>data-bs-ride="carousel"</code></td>
+<td>tự chạy khi tải trang; thay <code class="st-nowrap">data-bs-ride="carousel"</code></td>
 </tr>
 <tr>
-<td><code>data-bs-interval="2000"</code></td>
+<td><code class="st-nowrap">data-bs-interval="2000"</code></td>
 <td><code>5000</code></td>
-<td>ms giữa hai slide — đặt trên <code>.carousel</code> để làm mặc định, đặt trên <code>.carousel-item</code> để override slide đó</td>
+<td>ms giữa hai slide — đặt trên <code>.carousel</code> để làm mặc định, đặt trên <code class="st-nowrap">.carousel-item</code> để override slide đó</td>
 </tr>
 <tr>
-<td><code>data-bs-pause="hover"</code> / <code>false</code></td>
+<td><code class="st-nowrap">data-bs-pause="hover"</code> / <code>false</code></td>
 <td><code>"hover"</code></td>
 <td>dừng khi rê chuột vào, chạy lại khi rời</td>
 </tr>
 <tr>
-<td><code>data-bs-keyboard="false"</code></td>
+<td><code class="st-nowrap">data-bs-keyboard="false"</code></td>
 <td><code>true</code></td>
 <td>tắt phím mũi tên trái/phải</td>
 </tr>
@@ -435,14 +447,14 @@
 <td><code>stop</code> gán <code>disabled</code> cho nút prev ở đầu / next ở cuối (<code>&lt;a&gt;</code> không nhận thuộc tính này)</td>
 </tr>
 <tr>
-<td><code>data-bs-slide="prev\|next"</code>, <code>data-bs-slide-to="N"</code></td>
+<td><code>data-bs-slide="prev\|next"</code>, <code class="st-nowrap">data-bs-slide-to="N"</code></td>
 <td>—</td>
-<td>điều hướng, kèm <code>data-bs-target="#id"</code></td>
+<td>điều hướng, kèm <code class="st-nowrap">data-bs-target="#id"</code></td>
 </tr>
 <tr>
-<td><code>data-bs-play-label</code> / <code>data-bs-pause-label</code></td>
+<td><code class="st-nowrap">data-bs-play-label</code> / <code class="st-nowrap">data-bs-pause-label</code></td>
 <td>—</td>
-<td><code>aria-label</code> của nút play/pause ở hai trạng thái</td>
+<td><code class="st-nowrap">aria-label</code> của nút play/pause ở hai trạng thái</td>
 </tr>
 </tbody>
 </table></div>
@@ -461,9 +473,9 @@
     &lt;button class="btn-icon btn-sm carousel-control-play-pause" type="button" data-bs-target="#c4" aria-label="Dừng" data-bs-pause-label="Dừng" data-bs-play-label="Chạy"&gt;&lt;span class="carousel-icon-pause" aria-hidden="true"&gt;&lt;/span&gt;&lt;span class="carousel-icon-play" aria-hidden="true"&gt;&lt;/span&gt;&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Tự chạy ngay khi tải trang; bấm nút nào cũng dừng vĩnh viễn — bấm nút play/pause để chạy lại</p></div>
-<p>Chu trình lớp của một lượt chạy: <code>cycle()</code> thêm <code>.carousel-playing</code> và ghi interval hiện hành vào <code>--bs-carousel-interval</code> (chính biến này chạy nốt <code>::after</code> đếm ngược trên chỉ báo <code>.active</code>); bấm bất kỳ nút điều hướng nào gọi <code>_pauseFromInteraction()</code> → gỡ <code>.carousel-playing</code>, thêm <code>.paused</code> vào nút play/pause, đổi <code>aria-label</code> theo <code>data-bs-play-label</code>. Slide nhận <code>.active</code>, nút chỉ báo tương ứng nhận <code>.active</code> + <code>aria-current</code>, nút cũ mất cả hai.</p>
+<p>Chu trình lớp của một lượt chạy: <code>cycle()</code> thêm <code class="st-nowrap">.carousel-playing</code> và ghi interval hiện hành vào <code class="st-nowrap">--bs-carousel-interval</code> (chính biến này chạy nốt <code>::after</code> đếm ngược trên chỉ báo <code>.active</code>); bấm bất kỳ nút điều hướng nào gọi <code>_pauseFromInteraction()</code> → gỡ <code class="st-nowrap">.carousel-playing</code>, thêm <code>.paused</code> vào nút play/pause, đổi <code class="st-nowrap">aria-label</code> theo <code class="st-nowrap">data-bs-play-label</code>. Slide nhận <code>.active</code>, nút chỉ báo tương ứng nhận <code>.active</code> + <code class="st-nowrap">aria-current</code>, nút cũ mất cả hai.</p>
 <div class="callout callout-can-bao">
-<p>Autoplay vô thời hạn là lỗi tiếp cận: WCAG 2.2.2 <em>Pause, Stop, Hide</em> cần một nút dừng <strong>nhìn thấy</strong>, nên <code>pause:"hover"</code> một mình không đủ — đó là lý do <code>.carousel-control-play-pause</code> xuất hiện. Đã đo headless với <code>prefers-reduced-motion: reduce</code>: carousel v6 <strong>vẫn tự chạy</strong>, reduced motion chỉ tắt <code>scroll-behavior:smooth</code>, làm tức thì cú nhảy loop và hiệu ứng fade. Muốn tôn trọng tuỳ chọn đó, tự gọi <code>pause()</code> hoặc không đặt <code>data-bs-autoplay</code>.</p>
+<p>Autoplay vô thời hạn là lỗi tiếp cận: WCAG 2.2.2 <em>Pause, Stop, Hide</em> cần một nút dừng <strong>nhìn thấy</strong>, nên <code>pause:"hover"</code> một mình không đủ — đó là lý do <code>.carousel-control-play-pause</code> xuất hiện. Đã đo headless với <code>prefers-reduced-motion: reduce</code>: carousel v6 <strong>vẫn tự chạy</strong>, reduced motion chỉ tắt <code class="st-nowrap">scroll-behavior:smooth</code>, làm tức thì cú nhảy loop và hiệu ứng fade. Muốn tôn trọng tuỳ chọn đó, tự gọi <code>pause()</code> hoặc không đặt <code class="st-nowrap">data-bs-autoplay</code>.</p>
 </div>
 <h2 id="số-slide-hiển-thị-và-bề-rộng-tự-do">Số slide hiển thị và bề rộng tự do</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">--bs-carousel-items: 3 kèm gap</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div id="c5" class="carousel" data-bs-ends="wrap" style="--bs-carousel-items:3;--bs-carousel-items-gap:1rem"&gt;
@@ -490,19 +502,19 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-carousel-items</code></td>
+<td><code class="st-nowrap">--bs-carousel-items</code></td>
 <td><code>1</code></td>
 <td>số slide nguyên nhìn thấy cùng lúc</td>
 </tr>
 <tr>
-<td><code>--bs-carousel-items-gap</code></td>
+<td><code class="st-nowrap">--bs-carousel-items-gap</code></td>
 <td><code>0px</code></td>
-<td>khe giữa hai slide (khác <code>--bs-carousel-gap</code> = khe giữa các hàng của <code>.carousel</code>)</td>
+<td>khe giữa hai slide (khác <code class="st-nowrap">--bs-carousel-gap</code> = khe giữa các hàng của <code>.carousel</code>)</td>
 </tr>
 <tr>
-<td><code>--bs-carousel-items-peek</code></td>
+<td><code class="st-nowrap">--bs-carousel-items-peek</code></td>
 <td><code>0px</code></td>
-<td>lộ bao nhiêu của slide bên cạnh → <code>padding-inline</code> + <code>scroll-padding-inline</code></td>
+<td>lộ bao nhiêu của slide bên cạnh → <code class="st-nowrap">padding-inline</code> + <code class="st-nowrap">scroll-padding-inline</code></td>
 </tr>
 <tr>
 <td><code>--bs-carousel-control-icon-width</code></td>
@@ -525,7 +537,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo ngang trong khung — slide 160 px và 320 px vẫn là hai điểm dừng riêng</p></div>
 <h2 id="ảnh-khung-375-px-và-crossfade">Ảnh, khung 375 px, và crossfade</h2>
-<p><code>.carousel-item</code> <strong>không chuẩn hoá kích thước nội dung</strong> (docs nói rõ). Ba ảnh <code>w-100</code> trong khung 375 px cho chiều cao 211, 211 và 281 px vì mỗi tệp có tỉ lệ riêng — khung bật nhảy mỗi lần đổi slide. <code>overflow-x:auto</code> trên <code>.carousel-inner</code> giữ cho trang không bị ảnh đẩy tràn ngang, nhưng đổi lại khung trượt có chiều cao thất thường. <code>[class*=ratio-]</code> đặt <code>aspect-ratio: var(--bs-ratio)</code>, kết hợp <code>.object-fit-cover</code> thì cả ba ảnh đo được 211 px (xem <a href="../noi-dung/images.html">Hình ảnh</a>).</p>
+<p><code class="st-nowrap">.carousel-item</code> <strong>không chuẩn hoá kích thước nội dung</strong> (docs nói rõ). Ba ảnh <code class="st-nowrap">w-100</code> trong khung 375 px cho chiều cao 211, 211 và 281 px vì mỗi tệp có tỉ lệ riêng — khung bật nhảy mỗi lần đổi slide. <code class="st-nowrap">overflow-x:auto</code> trên <code class="st-nowrap">.carousel-inner</code> giữ cho trang không bị ảnh đẩy tràn ngang, nhưng đổi lại khung trượt có chiều cao thất thường. <code class="st-nowrap">[class*=ratio-]</code> đặt <code>aspect-ratio: var(--bs-ratio)</code>, kết hợp <code class="st-nowrap">.object-fit-cover</code> thì cả ba ảnh đo được 211 px (xem <a href="../noi-dung/images.html">Hình ảnh</a>).</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Một khung 16:9 cho ba ảnh khác tỉ lệ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div id="c7" class="carousel overflow-hidden rounded-5"&gt;
   &lt;div class="carousel-inner"&gt;
     &lt;div class="carousel-item active"&gt;&lt;img src="../../assets/anh/mat-cat-tuong-2400.svg" class="d-block w-100 ratio-16x9 object-fit-cover" alt="Mèo tỉ lệ 16:9"&gt;&lt;/div&gt;
@@ -533,7 +545,7 @@
     &lt;div class="carousel-item"&gt;&lt;img src="../../assets/anh/cover.svg" class="d-block w-100 ratio-16x9 object-fit-cover" alt="Ảnh bìa 16:9"&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn 375 px ở ô bề rộng trên thanh công cụ: khung giữ nguyên chiều cao, ảnh bị cắt chứ không giãn</p></div>
-<p><code>.carousel-fade</code> là <strong>transition <code>opacity</code> thật, không phải <code>@starting-style</code></strong>: <code>.carousel-inner</code> thành <code>grid</code>, mọi <code>.carousel-item</code> nằm ở ô <code>1/1</code> với <code>visibility:hidden; opacity:0</code>, slide <code>.active</code> nhận <code>opacity:1</code>. Đã đo: hai slide đều <code>display:block</code>, slide ẩn có <code>opacity:0</code> + <code>visibility:hidden</code>; nếu nội dung xuyên thấu thì thêm <code>.bg-body</code> cho <code>.carousel-item</code>.</p>
+<p><code class="st-nowrap">.carousel-fade</code> là <strong>transition <code>opacity</code> thật, không phải <code class="st-nowrap">@starting-style</code></strong>: <code class="st-nowrap">.carousel-inner</code> thành <code>grid</code>, mọi <code class="st-nowrap">.carousel-item</code> nằm ở ô <code class="st-nowrap">1/1</code> với <code>visibility:hidden; opacity:0</code>, slide <code>.active</code> nhận <code>opacity:1</code>. Đã đo: hai slide đều <code>display:block</code>, slide ẩn có <code>opacity:0</code> + <code>visibility:hidden</code>; nếu nội dung xuyên thấu thì thêm <code class="st-nowrap">.bg-body</code> cho <code class="st-nowrap">.carousel-item</code>.</p>
 <h2 id="api-javascript">API JavaScript</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> el <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&quot;#c1&quot;</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> carousel <span class="op">=</span> <span class="kw">new</span> bootstrap<span class="op">.</span><span class="fu">Carousel</span>(el<span class="op">,</span> { <span class="dt">autoplay</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">interval</span><span class="op">:</span> <span class="dv">2000</span><span class="op">,</span> <span class="dt">ends</span><span class="op">:</span> <span class="st">&quot;wrap&quot;</span><span class="op">,</span> <span class="dt">pause</span><span class="op">:</span> <span class="st">&quot;hover&quot;</span> })</span>
@@ -546,7 +558,7 @@
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>carousel<span class="op">.</span><span class="fu">dispose</span>() <span class="co">// gỡ observer, huỷ requestAnimationFrame, xoá bản sao loop, trả scroll-snap-type</span></span></code></pre></div>
 <p>Hai sự kiện <code>slide.bs.carousel</code> (ngay khi gọi) và <code>slid.bs.carousel</code> (khi slide dừng hẳn) bắn trên chính <code>.carousel</code>, mang theo <code>direction</code> (<code>"left"</code> khi tiến về chỉ số lớn hơn), <code>relatedTarget</code>, <code>from</code>, <code>to</code>. Carousel nhiều slide có thể phát vài <code>slid</code> trung gian cho một cú <code>to()</code> xa, vì <code>.active</code> đồng bộ theo <code>IntersectionObserver</code>.</p>
 <div class="callout callout-kinh-nghiem">
-<p>Đánh dấu <strong>một</strong> <code>.carousel-item</code> bằng <code>.active</code> ngay trong HTML. Không có instance thì không ai thêm lớp này: đã nghiệm một carousel chưa từng bấm vẫn ở trạng thái hai slide không lớp nào. Với <code>.carousel-fade</code>, thiếu <code>.active</code> nghĩa là không slide nào được hiện.</p>
+<p>Đánh dấu <strong>một</strong> <code class="st-nowrap">.carousel-item</code> bằng <code>.active</code> ngay trong HTML. Không có instance thì không ai thêm lớp này: đã nghiệm một carousel chưa từng bấm vẫn ở trạng thái hai slide không lớp nào. Với <code class="st-nowrap">.carousel-fade</code>, thiếu <code>.active</code> nghĩa là không slide nào được hiện.</p>
 </div>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -562,46 +574,46 @@
 </thead>
 <tbody>
 <tr>
-<td><code>data-bs-ride="carousel"</code> / <code>ride="true"</code></td>
-<td><code>data-bs-autoplay="true"</code> (boolean)</td>
+<td><code class="st-nowrap">data-bs-ride="carousel"</code> / <code>ride="true"</code></td>
+<td><code class="st-nowrap">data-bs-autoplay="true"</code> (boolean)</td>
 </tr>
 <tr>
-<td><code>data-bs-interval</code>, <code>data-bs-pause</code>, <code>data-bs-keyboard</code></td>
-<td>giữ nguyên, thêm <code>data-bs-ends</code></td>
+<td><code class="st-nowrap">data-bs-interval</code>, <code class="st-nowrap">data-bs-pause</code>, <code class="st-nowrap">data-bs-keyboard</code></td>
+<td>giữ nguyên, thêm <code class="st-nowrap">data-bs-ends</code></td>
 </tr>
 <tr>
 <td><code>.carousel-control-prev/-next</code></td>
-<td><code>.btn-icon</code> + <code>data-bs-slide="prev\|next"</code> + <code>.carousel-icon-prev/-next</code></td>
+<td><code class="st-nowrap">.btn-icon</code> + <code>data-bs-slide="prev\|next"</code> + <code>.carousel-icon-prev/-next</code></td>
 </tr>
 <tr>
-<td><code>.carousel-dark</code></td>
-<td><code>data-bs-theme="dark"</code></td>
+<td><code class="st-nowrap">.carousel-dark</code></td>
+<td><code class="st-nowrap">data-bs-theme="dark"</code></td>
 </tr>
 <tr>
-<td><code>.carousel-caption</code></td>
-<td>gỡ — tự bố cục trong <code>.carousel-item</code></td>
+<td><code class="st-nowrap">.carousel-caption</code></td>
+<td>gỡ — tự bố cục trong <code class="st-nowrap">.carousel-item</code></td>
 </tr>
 <tr>
-<td><code>.carousel-stacked</code></td>
-<td>gỡ — mặc định là xếp chồng; muốn đè nút thì thêm <code>.carousel-overlay</code></td>
+<td><code class="st-nowrap">.carousel-stacked</code></td>
+<td>gỡ — mặc định là xếp chồng; muốn đè nút thì thêm <code class="st-nowrap">.carousel-overlay</code></td>
 </tr>
 <tr>
-<td><code>.carousel-item-start/-end/-next/-prev</code>, <code>.pointer-event</code></td>
-<td>gỡ — JS chỉ dùng <code>.active</code>, <code>.carousel-playing</code>, <code>.carousel-item-clone</code></td>
+<td><code>.carousel-item-start/-end/-next/-prev</code>, <code class="st-nowrap">.pointer-event</code></td>
+<td>gỡ — JS chỉ dùng <code>.active</code>, <code class="st-nowrap">.carousel-playing</code>, <code class="st-nowrap">.carousel-item-clone</code></td>
 </tr>
 <tr>
 <td>máy trượt <code>translateX</code> + tuỳ chọn <code>touch</code></td>
-<td><code>scroll-snap</code> gốc của trình duyệt, tuỳ chọn <code>touch</code> biến mất</td>
+<td><code class="st-nowrap">scroll-snap</code> gốc của trình duyệt, tuỳ chọn <code>touch</code> biến mất</td>
 </tr>
 <tr>
-<td>token <code>--bs-carousel-control-color/-opacity/-icon-filter</code>, <code>--bs-carousel-caption-*</code></td>
+<td>token <code>--bs-carousel-control-color/-opacity/-icon-filter</code>, <code class="st-nowrap">--bs-carousel-caption-*</code></td>
 <td>gỡ; icon theo <code>currentColor</code>, cỡ theo <code>--bs-carousel-control-icon-width</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../noi-dung/images.html">Hình ảnh</a> — <code>aspect-ratio</code>, họ <code>.ratio-*</code>, <code>.object-fit-cover</code> cho khung slide.</li>
+<li><a href="../noi-dung/images.html">Hình ảnh</a> — <code class="st-nowrap">aspect-ratio</code>, họ <code class="st-nowrap">.ratio-*</code>, <code class="st-nowrap">.object-fit-cover</code> cho khung slide.</li>
 <li><a href="../thanh-phan/placeholder.html">Placeholder</a> — ô chờ khi ảnh chưa về.</li>
 <li><a href="../thanh-phan/nav.html">Nav</a> — cụm điều hướng dựng sẵn cạnh carousel.</li>
 <li><a href="../bat-dau/accessibility.html">Accessibility</a> — WCAG 2.2.2 và thành phần có autoplay.</li>

@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Đổi so với v5:</strong> <code>.hover-lift</code> là trợ giúp mới hoàn toàn — v5 không có lớp tương đương. Docs 6.0 mô tả kèm con trỏ <code>pointer</code>, nhưng bản alpha <strong>không sinh bất kỳ lớp <code>.cursor-*</code> nào</strong> (nghiệm <code>grep -o '\.cursor-[a-z]*' bootstrap.css</code> → rỗng). Muốn con trỏ bàn tay, tự viết <code>cursor: pointer</code> hoặc dùng phần tử/thuộc tính vốn có con trỏ bàn tay.</p>
+<p><strong>Đổi so với v5:</strong> <code class="st-nowrap">.hover-lift</code> là trợ giúp mới hoàn toàn — v5 không có lớp tương đương. Docs 6.0 mô tả kèm con trỏ <code>pointer</code>, nhưng bản alpha <strong>không sinh bất kỳ lớp <code class="st-nowrap">.cursor-*</code> nào</strong> (nghiệm <code>grep -o '\.cursor-[a-z]*' bootstrap.css</code> → rỗng). Muốn con trỏ bàn tay, tự viết <code>cursor: pointer</code> hoặc dùng phần tử/thuộc tính vốn có con trỏ bàn tay.</p>
 </div>
 <h2 id="rule-thật-trong-dist-nói-gì">Rule thật trong dist nói gì</h2>
 <p>Nghiệm trực tiếp trên <code>assets/bootstrap/css/bootstrap.css</code> (6.0.0-alpha.2):</p>
@@ -300,17 +312,17 @@
 }</code></pre>
 <p>Năm điều rút ra từ chính mã dựng sẵn, không phải từ docs:</p>
 <ul>
-<li><strong>Ba trạng thái kích hoạt</strong>: <code>:hover</code>, <code>:focus-visible</code> (bàn phím), <code>.show</code> (dropdown/menu đang mở). Chú ý là <code>:focus-visible</code> chứ không phải <code>:focus</code> — bấm chuột vào nút không làm nó “dính” ở tư thế nhấc, chỉ tab bằng bàn phím mới nhấc.</li>
-<li><strong>Chỉ hai thuộc tính chuyển động</strong>: <code>transform</code> và <code>box-shadow</code>. Nhờ vậy helper ghép được với mọi phần tử — <code>card</code>, <code>button</code>, <code>li</code>, <code>a</code> — mà không đụng padding hay border.</li>
+<li><strong>Ba trạng thái kích hoạt</strong>: <code>:hover</code>, <code class="st-nowrap">:focus-visible</code> (bàn phím), <code>.show</code> (dropdown/menu đang mở). Chú ý là <code class="st-nowrap">:focus-visible</code> chứ không phải <code>:focus</code> — bấm chuột vào nút không làm nó “dính” ở tư thế nhấc, chỉ tab bằng bàn phím mới nhấc.</li>
+<li><strong>Chỉ hai thuộc tính chuyển động</strong>: <code>transform</code> và <code class="st-nowrap">box-shadow</code>. Nhờ vậy helper ghép được với mọi phần tử — <code>card</code>, <code>button</code>, <code>li</code>, <code>a</code> — mà không đụng padding hay border.</li>
 <li><strong>Nằm trong <code>@layer helpers</code></strong>: CSS thường của bạn (không khai báo layer) tự thắng ghi đè mà không cần <code>!important</code>.</li>
-<li><strong>Bề rộng dịch chuyển</strong>: <code>translateY(-0.25rem)</code> — chỉ 4 px, tinh tế chứ không giật.</li>
-<li>Docs ví dụ bằng <code>.card-title</code>/<code>.card-text</code>, nhưng dist alpha.2 <strong>không sinh</strong> hai lớp đó — cứ dùng heading và <code>&lt;p&gt;</code> thường trong <code>.card-body</code>.</li>
+<li><strong>Bề rộng dịch chuyển</strong>: <code class="st-nowrap">translateY(-0.25rem)</code> — chỉ 4 px, tinh tế chứ không giật.</li>
+<li>Docs ví dụ bằng <code class="st-nowrap">.card-title</code>/<code class="st-nowrap">.card-text</code>, nhưng dist alpha.2 <strong>không sinh</strong> hai lớp đó — cứ dùng heading và <code>&lt;p&gt;</code> thường trong <code class="st-nowrap">.card-body</code>.</li>
 </ul>
-<h2 id="bóng-đổ-dùng-biến-nào---bs-box-shadow--không-phải---bs-shadow-">Bóng đổ dùng biến nào: <code>--bs-box-shadow-*</code>, không phải <code>--bs-shadow-*</code></h2>
+<h2 id="bóng-đổ-dùng-biến-nào---bs-box-shadow--không-phải---bs-shadow-">Bóng đổ dùng biến nào: <code class="st-nowrap">--bs-box-shadow-*</code>, không phải <code class="st-nowrap">--bs-shadow-*</code></h2>
 <p>Đây là chỗ thói quen v5 và tên gọi dễ đánh lừa. Nghiệm dist:</p>
 <ul>
-<li><code>--bs-hover-lift-box-shadow</code> mặc định trỏ tới <strong><code>var(--bs-box-shadow-lg)</code></strong> — họ token bóng đổ của v6 là <code>--bs-box-shadow</code> / <code>-xs</code> / <code>-sm</code> / <code>-lg</code> / <code>-xl</code> / <code>-inset</code>.</li>
-<li>Họ <code>--bs-shadow-*</code> <strong>có tồn tại</strong> nhưng chỉ gồm hai biến nguyên liệu: <code>--bs-shadow-color: #000</code> và <code>--bs-shadow-strength: 1</code>. Chúng nằm <em>bên trong</em> công thức <code>oklch()</code> của từng <code>--bs-box-shadow-*</code>, nên đổi <code>--bs-shadow-strength</code> làm <strong>mọi</strong> bóng đổ trên trang đậm lên — quá rộng cho một chiếc card. Muốn đổi bóng riêng cho hiệu ứng nhấc, ghi đè <code>--bs-hover-lift-box-shadow</code>.</li>
+<li><code>--bs-hover-lift-box-shadow</code> mặc định trỏ tới <strong><code class="st-nowrap">var(--bs-box-shadow-lg)</code></strong> — họ token bóng đổ của v6 là <code class="st-nowrap">--bs-box-shadow</code> / <code class="st-nowrap">-xs</code> / <code class="st-nowrap">-sm</code> / <code class="st-nowrap">-lg</code> / <code class="st-nowrap">-xl</code> / <code class="st-nowrap">-inset</code>.</li>
+<li>Họ <code class="st-nowrap">--bs-shadow-*</code> <strong>có tồn tại</strong> nhưng chỉ gồm hai biến nguyên liệu: <code>--bs-shadow-color: #000</code> và <code>--bs-shadow-strength: 1</code>. Chúng nằm <em>bên trong</em> công thức <code>oklch()</code> của từng <code class="st-nowrap">--bs-box-shadow-*</code>, nên đổi <code class="st-nowrap">--bs-shadow-strength</code> làm <strong>mọi</strong> bóng đổ trên trang đậm lên — quá rộng cho một chiếc card. Muốn đổi bóng riêng cho hiệu ứng nhấc, ghi đè <code>--bs-hover-lift-box-shadow</code>.</li>
 </ul>
 <h2 id="dùng-cho-gì-demo-cơ-bản-lưới-card-bấm-được">Dùng cho gì — Demo cơ bản: lưới card bấm được</h2>
 <p>Helper sinh ra cho <strong>bề mặt có thể bấm</strong>: card dẫn tới bài viết, ô tile, link lớn. Phần tử phải thật sự tương tác được thì cái “nhấc lên” mới là phản hồi, không phải trang trí.</p>
@@ -380,13 +392,13 @@
 <h2 id="bẫy-1-transform-tạo-stacking-context">Bẫy 1 — transform tạo stacking context</h2>
 <p>Khi đang nhấc, phần tử nhận <code>transform</code> khác <code>none</code> — lập tức trở thành <strong>stacking context mới</strong>. Hệ quả thật, gặp thường xuyên trong lưới card:</p>
 <ul>
-<li><code>z-index</code> của phần tử <strong>con</strong> (menu dropdown, badge nổi, tooltip cục bộ) chỉ còn có nghĩa <em>bên trong</em> card — nó có thể chìm dưới card sibling bên cạnh dù bạn bấm số to.</li>
+<li><code class="st-nowrap">z-index</code> của phần tử <strong>con</strong> (menu dropdown, badge nổi, tooltip cục bộ) chỉ còn có nghĩa <em>bên trong</em> card — nó có thể chìm dưới card sibling bên cạnh dù bạn bấm số to.</li>
 <li>Vòng focus của con vẽ theo card cha; hai card sát nhau dễ “ăn” vòng focus của nhau.</li>
 <li>Ở trạng thái nghỉ không có <code>transform</code> nên không có stacking context — lỗi chỉ xuất hiện đúng lúc hover, khó soi bằng DevTools tĩnh.</li>
 </ul>
-<p>Cách chữa: thêm <code>position: relative</code> + <code>z-index</code> cho <strong>chính phần tử đang nhấc</strong> (CSS của bạn nằm ngoài layer nên thắng dễ dàng), hoặc nhấc phần tử con thay vì cả card.</p>
+<p>Cách chữa: thêm <code>position: relative</code> + <code class="st-nowrap">z-index</code> cho <strong>chính phần tử đang nhấc</strong> (CSS của bạn nằm ngoài layer nên thắng dễ dàng), hoặc nhấc phần tử con thay vì cả card.</p>
 <h2 id="bẫy-2-thiết-bị-cảm-ứng-và-reduced-motion">Bẫy 2 — thiết bị cảm ứng và reduced-motion</h2>
-<p>Nghiệm dist: <strong>không có</strong> khối <code>@media (hover: hover)</code> nào bảo vệ <code>.hover-lift</code> (đếm <code>grep -c '@media (hover'</code> trên toàn bộ bootstrap.css ra <strong>0</strong>). Trên màn cảm ứng, <code>:hover</code> sau cú chạm thường “dính” tới khi chạm chỗ khác — card cứ nhấc vô nghĩa. Nếu giao diện của bạn chạy nhiều trên điện thoại, tự bọc thêm guard:</p>
+<p>Nghiệm dist: <strong>không có</strong> khối <code>@media (hover: hover)</code> nào bảo vệ <code class="st-nowrap">.hover-lift</code> (đếm <code>grep -c '@media (hover'</code> trên toàn bộ bootstrap.css ra <strong>0</strong>). Trên màn cảm ứng, <code>:hover</code> sau cú chạm thường “dính” tới khi chạm chỗ khác — card cứ nhấc vô nghĩa. Nếu giao diện của bạn chạy nhiều trên điện thoại, tự bọc thêm guard:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">hover</span><span class="ch">:</span> none<span class="fu">)</span> {</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.hover-lift</span><span class="in">:hover</span> { <span class="kw">transform</span><span class="ch">:</span> <span class="dv">none</span><span class="op">;</span> <span class="kw">box-shadow</span><span class="ch">:</span> <span class="dv">none</span><span class="op">;</span> }</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
@@ -397,14 +409,14 @@
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Nguyên tắc chọn chỗ dùng:</strong> chỉ gắn <code>.hover-lift</code> cho thứ <em>bấm được</em> (thẻ link, nút, tile). Đừng gắn cho khối văn bản dài hay đoạn <code>prose</code>: dòng chữ nhảy lên 4 px làm mất chỗ đang đọc, và người dùng bàn phím tab qua đoạn văn sẽ thấy mọi thứ rung lên vô ích.</p>
+<p><strong>Nguyên tắc chọn chỗ dùng:</strong> chỉ gắn <code class="st-nowrap">.hover-lift</code> cho thứ <em>bấm được</em> (thẻ link, nút, tile). Đừng gắn cho khối văn bản dài hay đoạn <code>prose</code>: dòng chữ nhảy lên 4 px làm mất chỗ đang đọc, và người dùng bàn phím tab qua đoạn văn sẽ thấy mọi thứ rung lên vô ích.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../tien-ich/effects.html">../tien-ich/effects.html</a> — bóng đổ, opacity, motion: các token đứng sau helper.</li>
 <li><a href="../bo-cuc/z-index.html">../bo-cuc/z-index.html</a> — stacking context và thang z, nơi bẫy transform được giải thích đầy đủ.</li>
 <li><a href="../tro-giup/focus-ring.html">../tro-giup/focus-ring.html</a> — vòng focus của card nhấc lên bị cắt/mờ xử lý thế nào.</li>
-<li><a href="../tro-giup/stretched-link.html">../tro-giup/stretched-link.html</a> — biến cả card thành vùng bấm, cặp bài trùng với <code>.hover-lift</code>.</li>
+<li><a href="../tro-giup/stretched-link.html">../tro-giup/stretched-link.html</a> — biến cả card thành vùng bấm, cặp bài trùng với <code class="st-nowrap">.hover-lift</code>.</li>
 <li><a href="../tro-giup/position.html">../tro-giup/position.html</a> — <code>relative</code> + inset để chữa lỗi chồng nhau của phần tử con.</li>
 </ul>
 

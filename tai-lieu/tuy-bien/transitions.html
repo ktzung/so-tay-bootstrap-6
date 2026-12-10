@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -326,10 +338,10 @@
 </tr>
 </tbody>
 </table></div>
-<p>Không tồn tại <code>--bs-transition-modal-*</code>, <code>--bs-transition-duration</code>, <code>--bs-ease-*</code>. Đừng đi tìm chúng.</p>
+<p>Không tồn tại <code class="st-nowrap">--bs-transition-modal-*</code>, <code class="st-nowrap">--bs-transition-duration</code>, <code class="st-nowrap">--bs-ease-*</code>. Đừng đi tìm chúng.</p>
 </div>
 <h2 id="ba-họ-hiệu-ứng">Ba họ hiệu ứng</h2>
-<p>Ba họ này phủ gần hết chuyển động của framework: <strong>fade</strong> (mờ dần), <strong>collapse</strong> (thu/giãn), và <strong>vào-đầu- bằng-<code>@starting-style</code></strong> (cách các overlay, tab, menu xuất hiện mà không cần JS đánh dấu trạng thái). Toàn bộ stylesheet có 51 dòng khai báo <code>transition:</code> — phần lớn thuộc về hover/focus của thành phần, chỉ nhóm dưới đây là “trật tự chung” của framework.</p>
+<p>Ba họ này phủ gần hết chuyển động của framework: <strong>fade</strong> (mờ dần), <strong>collapse</strong> (thu/giãn), và <strong>vào-đầu- bằng-<code class="st-nowrap">@starting-style</code></strong> (cách các overlay, tab, menu xuất hiện mà không cần JS đánh dấu trạng thái). Toàn bộ stylesheet có 51 dòng khai báo <code>transition:</code> — phần lớn thuộc về hover/focus của thành phần, chỉ nhóm dưới đây là “trật tự chung” của framework.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -355,14 +367,14 @@
 <tr>
 <td><strong>collapse</strong></td>
 <td><code>.collapse { token + overflow-y: clip }</code>, <code>.collapse:not(.show) { display: none; block-size: 0 }</code>, <code>@media no-preference { .collapse { interpolate-size: allow-keywords } }</code>, rồi <code>@layer components { .collapse:not(.collapse-instant) { transition-property/duration/timing + transition-behavior: allow-discrete } }</code></td>
-<td><code>--bs-transition-collapse-property</code>, <code>-collapse-duration</code>, <code>-collapse-timing</code></td>
-<td>Thiếu <code>interpolate-size</code>: trình duyệt không nội suy được giữa <code>0</code> và <code>auto</code> → khối nhảy cẫng, không chạy.</td>
+<td><code>--bs-transition-collapse-property</code>, <code class="st-nowrap">-collapse-duration</code>, <code class="st-nowrap">-collapse-timing</code></td>
+<td>Thiếu <code class="st-nowrap">interpolate-size</code>: trình duyệt không nội suy được giữa <code>0</code> và <code>auto</code> → khối nhảy cẫng, không chạy.</td>
 </tr>
 <tr>
 <td><strong>vào đầu / overlay</strong></td>
-<td><strong>16</strong> block <code>@starting-style</code>, <strong>4</strong> chỗ <code>transition-behavior: allow-discrete</code> (dòng 6767, 7993, 10805, 11046), <strong>2</strong> chỗ <code>interpolate-size</code> (<code>.accordion-item</code> dòng 6755, <code>.collapse</code> dòng 11012)</td>
+<td><strong>16</strong> block <code class="st-nowrap">@starting-style</code>, <strong>4</strong> chỗ <code>transition-behavior: allow-discrete</code> (dòng 6767, 7993, 10805, 11046), <strong>2</strong> chỗ <code class="st-nowrap">interpolate-size</code> (<code class="st-nowrap">.accordion-item</code> dòng 6755, <code>.collapse</code> dòng 11012)</td>
 <td><code>--bs-transition-timing-overlay</code> → được <code>.dialog</code>, <code>.drawer</code>, <code>.menu</code>, datepicker sao chép vào <code>--bs-&lt;component&gt;-transition-timing</code></td>
-<td>Không có <code>@starting-style</code>: lần render đầu không có “trạng thái cũ” để nội suy → hiệu ứng vào đầu câm, dù lần sau vẫn chạy.</td>
+<td>Không có <code class="st-nowrap">@starting-style</code>: lần render đầu không có “trạng thái cũ” để nội suy → hiệu ứng vào đầu câm, dù lần sau vẫn chạy.</td>
 </tr>
 </tbody>
 </table></div>
@@ -384,14 +396,14 @@
 &lt;div class="collapse collapse-instant mt-3" id="kd3"&gt;
   &lt;div class="p-3 border rounded bg-body"&gt;Có &lt;code&gt;.collapse-instant&lt;/code&gt;: rule &lt;code&gt;transition-*&lt;/code&gt; bị loại trừ ngay từ selector.&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bản dist đổi token property sang inline-size, display khi có .collapse-horizontal.</p></div>
-<p>Họ <code>-instant</code> là bộ van tắt hiệu ứng có chủ đích của v6. Đếm <code>grep -o '\.[a-z-]*-instant' assets/bootstrap/css/bootstrap.css | sort | uniq -c</code> ra <strong>tám</strong> lớp: <code>.drawer-instant</code> (61), <code>.dialog-instant</code> (15), <code>.collapse-instant</code> (3), <code>.toast-instant</code> (3), <code>.tab-pane-instant</code> (2), <code>.tooltip-instant</code> (2), <code>.popover-instant</code> (2), <code>.alert-instant</code> (1). Mỗi selector transition đều ở dạng <code>:not(.…-instant)</code> — cách tắt sạch sẽ nhất, không cần <code>!important</code>.</p>
+<p>Họ <code class="st-nowrap">-instant</code> là bộ van tắt hiệu ứng có chủ đích của v6. Đếm <code>grep -o '\.[a-z-]*-instant' assets/bootstrap/css/bootstrap.css | sort | uniq -c</code> ra <strong>tám</strong> lớp: <code class="st-nowrap">.drawer-instant</code> (61), <code class="st-nowrap">.dialog-instant</code> (15), <code class="st-nowrap">.collapse-instant</code> (3), <code class="st-nowrap">.toast-instant</code> (3), <code class="st-nowrap">.tab-pane-instant</code> (2), <code class="st-nowrap">.tooltip-instant</code> (2), <code class="st-nowrap">.popover-instant</code> (2), <code class="st-nowrap">.alert-instant</code> (1). Mỗi selector transition đều ở dạng <code class="st-nowrap">:not(.…-instant)</code> — cách tắt sạch sẽ nhất, không cần <code>!important</code>.</p>
 <h2 id="tự-viết-hiệu-ứng-tôn-trọng-trật-tự-của-bootstrap">Tự viết hiệu ứng tôn trọng trật tự của Bootstrap</h2>
 <p>Dist mở 7 layer: <code>@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;</code>. Chỗ trống dành cho bạn là <code>custom</code> — xếp dưới <code>helpers</code>/<code>utilities</code> nhưng trên toàn bộ <code>components</code>. Quy tắc cascade phải nhớ: <strong>CSS không có layer thắng mọi CSS có layer</strong>.</p>
-<p>Và đây là chi tiết do chính dist tạo ra: các rule <code>.fade</code>/<code>.collapse</code> trạng thái (dòng 10990–11046) nằm <strong>ngoài</strong> mọi <code>@layer</code>; chỉ khối khai báo <code>transition-*</code> của collapse thuộc <code>@layer components</code>. Những điều nghiệm được bằng <code>getComputedStyle</code> trên Chromium headless, trang <code>file://</code> nạp <code>bootstrap.css</code> rồi nạp <code>&lt;style&gt;</code> của bạn:</p>
+<p>Và đây là chi tiết do chính dist tạo ra: các rule <code>.fade</code>/<code>.collapse</code> trạng thái (dòng 10990–11046) nằm <strong>ngoài</strong> mọi <code>@layer</code>; chỉ khối khai báo <code class="st-nowrap">transition-*</code> của collapse thuộc <code>@layer components</code>. Những điều nghiệm được bằng <code>getComputedStyle</code> trên Chromium headless, trang <code class="st-nowrap">file://</code> nạp <code>bootstrap.css</code> rồi nạp <code>&lt;style&gt;</code> của bạn:</p>
 <ul>
 <li>Viết <code>@layer custom { .fade { --bs-transition-fade-duration: 1s } }</code> → <strong>không ăn</strong>: <code>transitionDuration</code> vẫn là <code>0.15s</code>. Layer của bạn xếp dưới khối unlayered của thư viện.</li>
 <li>Viết <code>.fade { --bs-transition-fade-duration: .6s }</code> <strong>không ghi layer</strong> → ăn ngay, đọc được <code>0.6s</code>. Bạn thắng theo cả hai nghĩa: unlayered, và đến sau về thứ tự.</li>
-<li>Với collapse cũng vậy: đè ngoài layer cho <code>0.8s</code> dù rule <code>transition-duration</code> nằm trong <code>@layer components</code> — token được giải giá trị <strong>tại chỗ dùng</strong>, không phải tại chỗ khai báo.</li>
+<li>Với collapse cũng vậy: đè ngoài layer cho <code>0.8s</code> dù rule <code class="st-nowrap">transition-duration</code> nằm trong <code>@layer components</code> — token được giải giá trị <strong>tại chỗ dùng</strong>, không phải tại chỗ khai báo.</li>
 <li>Muốn đổi cho <strong>một vùng</strong> thay vì cả trang: vẫn ghi ngoài layer nhưng cụ thể hơn (<code>.section-hero .fade { … }</code>), hoặc đặt inline <code>style="--bs-transition-fade-duration: .6s"</code>.</li>
 </ul>
 <p>Bảng số đo <code>getComputedStyle</code> (cột 3 là giá trị thật sau khi áp <code>&lt;style&gt;</code> ở cột 2):</p>
@@ -406,8 +418,8 @@
 <tr>
 <th>Phần tử</th>
 <th>Cách tác động</th>
-<th><code>transition-duration</code></th>
-<th><code>transition-property</code></th>
+<th><code class="st-nowrap">transition-duration</code></th>
+<th><code class="st-nowrap">transition-property</code></th>
 </tr>
 </thead>
 <tbody>
@@ -455,7 +467,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Dòng cuối còn kéo theo <code>interpolate-size</code>: từ <code>allow-keywords</code> tụt về <code>numeric-only</code>, và <code>transition-behavior</code> về <code>normal</code>. Trạng thái thì vẫn áp dụng đúng — <code>.fade</code> thiếu <code>.show</code> đo được <code>opacity: 0</code> ở cả hai chế độ; v6 chỉ tắt chuyển động, không tắt kết quả.</p>
+<p>Dòng cuối còn kéo theo <code class="st-nowrap">interpolate-size</code>: từ <code class="st-nowrap">allow-keywords</code> tụt về <code class="st-nowrap">numeric-only</code>, và <code class="st-nowrap">transition-behavior</code> về <code>normal</code>. Trạng thái thì vẫn áp dụng đúng — <code>.fade</code> thiếu <code>.show</code> đo được <code>opacity: 0</code> ở cả hai chế độ; v6 chỉ tắt chuyển động, không tắt kết quả.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Hiệu ứng MỚI của bạn: đặt trong @layer custom là đúng trật tự */</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">@layer</span> custom {</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">[</span><span class="ss">data-reveal</span><span class="ex">]</span> {</span>
@@ -479,7 +491,7 @@
 <p>Muốn hiệu ứng của bạn “hòa nhập” với overlay của Bootstrap, dùng đúng easing của hãng: <code>--bs-transition-timing-overlay: cubic-bezier(0.22, 1, 0.36, 1)</code> — token này khai báo ở <code>:root</code> (nên đè ở <code>:root</code> là ăn, khác năm token kia) và được <code>.dialog</code>, <code>.drawer</code>, <code>.menu</code>, datepicker chép vào biến timing riêng của chúng.</p>
 </div>
 <h2 id="giảm-chuyển-động">Giảm chuyển động</h2>
-<p><code>prefers-reduced-motion</code> xuất hiện <strong>65</strong> lần trong dist. Chúng chạy theo hai chiều. Chiều <em>bật</em>: toàn bộ transition của fade/collapse bị bọc trong <code>@media (prefers-reduced-motion: no-preference)</code>, nên máy chọn “Reduce motion” đơn giản là không có transition — <code>getComputedStyle</code> trả <code>transition-duration: 0s</code>, <code>transition-property: all</code>. Chiều <em>tắt</em>: các block <code>@media (prefers-reduced-motion: reduce)</code> xoá animation đang chạy, ví dụ <code>.placeholder-pulse .placeholder</code> và <code>.placeholder-glow .placeholder</code> (<code>animation: none</code>), <code>.placeholder-wave</code> (bỏ luôn <code>mask-image</code>), <code>.progress-bar-animated</code> (<code>animation: none</code>), <code>.animation-shake</code>/<code>.animation-pop</code>, và <code>.spinner-border</code>/<code>.spinner-grow</code> thì hạ <code>--bs-spinner-animation-speed</code> xuống <code>1.5s</code> thay vì tắt hẳn.</p>
+<p><code class="st-nowrap">prefers-reduced-motion</code> xuất hiện <strong>65</strong> lần trong dist. Chúng chạy theo hai chiều. Chiều <em>bật</em>: toàn bộ transition của fade/collapse bị bọc trong <code>@media (prefers-reduced-motion: no-preference)</code>, nên máy chọn “Reduce motion” đơn giản là không có transition — <code>getComputedStyle</code> trả <code>transition-duration: 0s</code>, <code>transition-property: all</code>. Chiều <em>tắt</em>: các block <code>@media (prefers-reduced-motion: reduce)</code> xoá animation đang chạy, ví dụ <code>.placeholder-pulse .placeholder</code> và <code>.placeholder-glow .placeholder</code> (<code>animation: none</code>), <code class="st-nowrap">.placeholder-wave</code> (bỏ luôn <code class="st-nowrap">mask-image</code>), <code class="st-nowrap">.progress-bar-animated</code> (<code>animation: none</code>), <code class="st-nowrap">.animation-shake</code>/<code class="st-nowrap">.animation-pop</code>, và <code class="st-nowrap">.spinner-border</code>/<code class="st-nowrap">.spinner-grow</code> thì hạ <code>--bs-spinner-animation-speed</code> xuống <code>1.5s</code> thay vì tắt hẳn.</p>
 <div class="callout callout-loi">
 <p><strong>Bẫy thật: 65 block đó chỉ lo thân Bootstrap.</strong> Thư viện tự bảo vệ chính nó, không nhân danh bạn. Mọi <code>transition:</code>/<code>animation:</code> bạn viết thêm vẫn chạy vô tư trên máy người dùng đã chọn “Reduce motion” — không có cơ chế kế thừa nào ở tầng cascade. Phải tự bọc guard.</p>
 </div>
@@ -552,16 +564,16 @@
 <tbody>
 <tr>
 <td><code>transition: opacity .15s linear</code> viết cứng trong <code>.fade</code></td>
-<td>Cùng giá trị nhưng rút về token: <code>--bs-transition-fade-duration</code>, <code>-fade-timing</code>, và bọc trong <code>@media … no-preference</code></td>
+<td>Cùng giá trị nhưng rút về token: <code>--bs-transition-fade-duration</code>, <code class="st-nowrap">-fade-timing</code>, và bọc trong <code>@media … no-preference</code></td>
 <td>dòng 10990–10998</td>
 </tr>
 <tr>
 <td>JS thêm lớp <code>.collapsing</code>, đo <code>scrollHeight</code>, ép reflow</td>
-<td><code>.collapsing</code> <strong>0</strong> lần; CSS tự nội suy nhờ <code>interpolate-size: allow-keywords</code> (2 lần) + <code>@starting-style</code> (16 lần)</td>
+<td><code>.collapsing</code> <strong>0</strong> lần; CSS tự nội suy nhờ <code>interpolate-size: allow-keywords</code> (2 lần) + <code class="st-nowrap">@starting-style</code> (16 lần)</td>
 <td><code>grep -c 'collapsing'</code> = 0</td>
 </tr>
 <tr>
-<td><code>transition-property</code> chỉ chạy được giữa hai giá trị thông số</td>
+<td><code class="st-nowrap">transition-property</code> chỉ chạy được giữa hai giá trị thông số</td>
 <td><code>transition-behavior: allow-discrete</code> (4 lần) cho phép chạy trên <code>display</code>, <code>visibility</code></td>
 <td>dòng 6767, 7993, 10805, 11046</td>
 </tr>
@@ -595,21 +607,21 @@
 <li><strong><code>.fade</code> mà thiếu <code>.show</code>.</strong> Rule duy nhất làm mờ là <code>.fade:not(.show) { opacity: 0 }</code>. Bạn thấy “khối nội dung biến mất không lý do” thực chất là quên bật <code>.show</code>.</li>
 <li><strong>Đè token ở <code>:root</code> cho fade/collapse.</strong> Năm token fade/collapse được gán <em>ngay trên phần tử</em> (<code>.fade { … }</code>, <code>.collapse { … }</code>), nên khai báo ở <code>:root</code> thua. Chỉ <code>--bs-transition-timing-overlay</code> là nằm ở <code>:root</code> và đè được tại chỗ đó.</li>
 <li><strong>Bọc override trong <code>@layer custom</code> rồi tưởng không chạy.</strong> Unlayered thắng mọi layer; rule <code>.fade</code> của dist chính là unlayered. Muốn thắng, ghi ngoài layer hoặc tăng độ cụ thể.</li>
-<li><strong>Dùng <code>transition: none !important</code> toàn trang.</strong> Triệt luôn cả hiệu ứng của thành phần khác và làm <code>transitionend</code> không bắn, khiến logic hoàn tất của plugin treo. Hãy dùng van <code>.collapse-instant</code> / <code>.tab-pane-instant</code> hoặc tôn trọng <code>prefers-reduced-motion</code>.</li>
+<li><strong>Dùng <code>transition: none !important</code> toàn trang.</strong> Triệt luôn cả hiệu ứng của thành phần khác và làm <code>transitionend</code> không bắn, khiến logic hoàn tất của plugin treo. Hãy dùng van <code class="st-nowrap">.collapse-instant</code> / <code class="st-nowrap">.tab-pane-instant</code> hoặc tôn trọng <code class="st-nowrap">prefers-reduced-motion</code>.</li>
 <li><strong>Nghe <code>"shown"</code> trần.</strong> 0 sự kiện — xem bảng tên ở trên.</li>
 <li><strong>Kỳ vọng collapse ngang đổi chiều bằng CSS viết tay.</strong> Dist làm việc đó bằng cách đổi <code>--bs-transition-collapse-property</code> sang <code>inline-size, display</code> trên <code>.collapse.collapse-horizontal</code>; tự chế <code>width</code> thì va vào <code>overflow-x: clip</code> của lớp này.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
 <li>Mở DevTools, chọn một <code>.collapse</code> đang hiện, đọc <code>getComputedStyle(el).transitionDuration</code>, <code>transitionProperty</code>, <code>transitionTimingFunction</code>. Đối chiếu ba giá trị với bảng token ở đầu trang.</li>
-<li>Thêm một hiệu ứng <code>data-reveal</code> như trong trang, rồi bật “Reduce motion” ở hệ điều hành và kiểm tra nó có thật sự tắt không. Thiếu guard coi như hỏng bài.</li>
+<li>Thêm một hiệu ứng <code class="st-nowrap">data-reveal</code> như trong trang, rồi bật “Reduce motion” ở hệ điều hành và kiểm tra nó có thật sự tắt không. Thiếu guard coi như hỏng bài.</li>
 <li>Viết đoạn JS in ra thứ tự và thời điểm (timestamp) của <code>show.bs.collapse</code>, <code>shown.bs.collapse</code> và <code>transitionend</code> trên cùng một phần tử. Khoảng cách giữa hai mốc chính là duration bạn đang đo ở bài 1.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../tien-ich/effects.html">Hiệu ứng: opacity, shadow, motion</a> — họ <code>.animation-*</code>, <code>.placeholder-*</code> mà trang này không lặp lại.</li>
-<li><a href="../thanh-phan/collapse.html">Collapse</a> — tutorial đầy đủ về data API, <code>data-bs-target</code> nhiều selector, ARIA mà plugin tự sửa.</li>
-<li><a href="../thanh-phan/tab.html">Tab</a> — nơi <code>@starting-style</code> tạo hiệu ứng vào đầu cho <code>.tab-pane</code>.</li>
+<li><a href="../tien-ich/effects.html">Hiệu ứng: opacity, shadow, motion</a> — họ <code class="st-nowrap">.animation-*</code>, <code class="st-nowrap">.placeholder-*</code> mà trang này không lặp lại.</li>
+<li><a href="../thanh-phan/collapse.html">Collapse</a> — tutorial đầy đủ về data API, <code class="st-nowrap">data-bs-target</code> nhiều selector, ARIA mà plugin tự sửa.</li>
+<li><a href="../thanh-phan/tab.html">Tab</a> — nơi <code class="st-nowrap">@starting-style</code> tạo hiệu ứng vào đầu cho <code class="st-nowrap">.tab-pane</code>.</li>
 <li><a href="../tuy-bien/theme.html">Hệ thống theme và token</a> — cách đặt token unlayered để không đấu với thư viện.</li>
 </ul>
 

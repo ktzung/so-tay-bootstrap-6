@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p>Bốn điểm phải biết ngay: (1) <code>.page-link</code> là <code>display:flex</code> tự canh giữa, không còn là khối <code>display:block</code>; (2) <code>.pagination-sm</code> / <code>.pagination-lg</code> vẫn tồn tại và chỉ ghi đè token, nên đổi kích thước form controls cũng đổi luôn pagination; (3) thêm <code>.theme-&lt;màu&gt;</code> lên <code>.pagination</code> để tô cả hover/focus/active — v5 không làm được; (4) <strong>không có</strong> <code>--bs-pagination-gap</code> và <strong>không có</strong> icon kèm theo.</p>
+<p>Bốn điểm phải biết ngay: (1) <code class="st-nowrap">.page-link</code> là <code>display:flex</code> tự canh giữa, không còn là khối <code>display:block</code>; (2) <code class="st-nowrap">.pagination-sm</code> / <code class="st-nowrap">.pagination-lg</code> vẫn tồn tại và chỉ ghi đè token, nên đổi kích thước form controls cũng đổi luôn pagination; (3) thêm <code>.theme-&lt;màu&gt;</code> lên <code>.pagination</code> để tô cả hover/focus/active — v5 không làm được; (4) <strong>không có</strong> <code class="st-nowrap">--bs-pagination-gap</code> và <strong>không có</strong> icon kèm theo.</p>
 </div>
 <h2 id="cấu-trúc-nav-ul-li">Cấu trúc: nav, ul, li</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Khung cơ bản</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav aria-label="Trang kết quả tìm kiếm"&gt;
@@ -290,15 +302,15 @@
     &lt;li class="page-item"&gt;&lt;a class="page-link" href="?page=4"&gt;4&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Bốn trang, liên kết là href thật</p></div>
-<p>Danh sách liên kết <em>là</em> một danh sách, nên <code>ul/li</code> là markup đúng nghĩa: công nghệ hỗ trợ đọc được số liên kết rồi mới đọc từng trang, thay vì nghe một chuỗi link vô nghĩa trôi trong trang. <code>&lt;nav&gt;</code> bao ngoài biến khối đó thành <strong>vùng định hướng (navigation landmark)</strong> — người dùng bàn phím và trình đọc màn hình nhảy tới nó được. Đặt <code>aria-label</code> cho <code>&lt;nav&gt;</code> bằng chữ mô tả việc (“Trang kết quả tìm kiếm”, “Danh sách bài viết”): một trang thường có vài khối <code>nav</code>, nhãn rỗng khiến chúng không phân biệt được.</p>
+<p>Danh sách liên kết <em>là</em> một danh sách, nên <code class="st-nowrap">ul/li</code> là markup đúng nghĩa: công nghệ hỗ trợ đọc được số liên kết rồi mới đọc từng trang, thay vì nghe một chuỗi link vô nghĩa trôi trong trang. <code>&lt;nav&gt;</code> bao ngoài biến khối đó thành <strong>vùng định hướng (navigation landmark)</strong> — người dùng bàn phím và trình đọc màn hình nhảy tới nó được. Đặt <code class="st-nowrap">aria-label</code> cho <code>&lt;nav&gt;</code> bằng chữ mô tả việc (“Trang kết quả tìm kiếm”, “Danh sách bài viết”): một trang thường có vài khối <code>nav</code>, nhãn rỗng khiến chúng không phân biệt được.</p>
 <p>Rule thật của dist, đọc để hiểu vì sao không được tự ý bọc thêm tầng:</p>
 <pre class="text"><code>.pagination      display:flex; padding-inline-start:0; list-style-type:&quot;&quot;
 .page-link       display:flex; align-items:center; justify-content:center; min-height theo --bs-pagination-min-height
 .page-item:not(:first-child) .page-link  margin-inline-start: -1 × border-width
 .page-item:first-child .page-link        border-start-start-radius + border-end-start-radius</code></pre>
-<p><code>.pagination</code> là flex <strong>không</strong> xuống dòng: 12 số trang trên màn 375px sẽ tràn chứ không cuộn lại. <code>.page-link</code> dính nhau bằng margin âm để hai viền thành một đường — muốn tách ô, xem mục Kích thước.</p>
+<p><code>.pagination</code> là flex <strong>không</strong> xuống dòng: 12 số trang trên màn 375px sẽ tràn chứ không cuộn lại. <code class="st-nowrap">.page-link</code> dính nhau bằng margin âm để hai viền thành một đường — muốn tách ô, xem mục Kích thước.</p>
 <h2 id="trạng-thái-kích-thước-và-khoảng-cách">Trạng thái, kích thước và khoảng cách</h2>
-<p><code>.active</code> và <code>.disabled</code> là <strong>lớp trạng thái do bạn (hoặc JS) gán</strong>, không phải tiện ích tự sinh: dist định nghĩa <code>.active &gt; .page-link</code> và <code>.page-link.active</code>, tương tự cho <code>.disabled</code>. Vì cặp đầu dùng <code>&gt;</code> nên <code>.page-link</code> phải là <strong>con trực tiếp</strong> của <code>.page-item</code>; nếu bạn chèn thêm một <code>div</code> bên trong, hãy chuyển <code>.active</code> sang chính <code>.page-link</code>.</p>
+<p><code>.active</code> và <code>.disabled</code> là <strong>lớp trạng thái do bạn (hoặc JS) gán</strong>, không phải tiện ích tự sinh: dist định nghĩa <code>.active &gt; .page-link</code> và <code class="st-nowrap">.page-link.active</code>, tương tự cho <code>.disabled</code>. Vì cặp đầu dùng <code>&gt;</code> nên <code class="st-nowrap">.page-link</code> phải là <strong>con trực tiếp</strong> của <code class="st-nowrap">.page-item</code>; nếu bạn chèn thêm một <code>div</code> bên trong, hãy chuyển <code>.active</code> sang chính <code class="st-nowrap">.page-link</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Trang đang ở và trang bị khoá</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav aria-label="Trang danh sách bài viết"&gt;
   &lt;ul class="pagination"&gt;
     &lt;li class="page-item disabled"&gt;&lt;span class="page-link" aria-label="Trang trước"&gt;Trước&lt;/span&gt;&lt;/li&gt;
@@ -310,7 +322,7 @@
   &lt;/ul&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Trang 2 đang xem, Trang trước bị khoá ở trang đầu</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><code>.disabled</code> chỉ đặt <code>pointer-events:none</code> — thuộc tính này chặn chuột, <strong>không chặn bàn phím</strong>. Tab vẫn nhảy vào được một <code>&lt;a href&gt;</code> đang bị khoá. Cách chắc ăn nhất là đổi <code>&lt;a&gt;</code> thành <code>&lt;span&gt;</code> như demo trên (vẫn giữ nguyên kiểu); nếu buộc phải giữ <code>&lt;a&gt;</code>, thêm <code>tabindex="-1"</code> và tự chặn sự kiện bằng JS của bạn.</p>
+<p><code>.disabled</code> chỉ đặt <code class="st-nowrap">pointer-events:none</code> — thuộc tính này chặn chuột, <strong>không chặn bàn phím</strong>. Tab vẫn nhảy vào được một <code>&lt;a href&gt;</code> đang bị khoá. Cách chắc ăn nhất là đổi <code>&lt;a&gt;</code> thành <code>&lt;span&gt;</code> như demo trên (vẫn giữ nguyên kiểu); nếu buộc phải giữ <code>&lt;a&gt;</code>, thêm <code class="st-nowrap">tabindex="-1"</code> và tự chặn sự kiện bằng JS của bạn.</p>
 </div>
 <p>Ba cỡ nghiệm tên thật trong dist, và chúng chỉ là bảng ghi đè token:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">pagination-sm / mặc định / pagination-lg</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
@@ -318,7 +330,7 @@
   &lt;nav aria-label="Pagination cỡ mặc định"&gt;&lt;ul class="pagination"&gt;&lt;li class="page-item"&gt;&lt;a class="page-link" href="?page=1"&gt;1&lt;/a&gt;&lt;/li&gt;&lt;li class="page-item active"&gt;&lt;a class="page-link" href="?page=2" aria-current="page"&gt;2&lt;/a&gt;&lt;/li&gt;&lt;li class="page-item"&gt;&lt;a class="page-link" href="?page=3"&gt;3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
   &lt;nav aria-label="Pagination cỡ lớn"&gt;&lt;ul class="pagination pagination-lg"&gt;&lt;li class="page-item"&gt;&lt;a class="page-link" href="?page=1"&gt;1&lt;/a&gt;&lt;/li&gt;&lt;li class="page-item active"&gt;&lt;a class="page-link" href="?page=2" aria-current="page"&gt;2&lt;/a&gt;&lt;/li&gt;&lt;li class="page-item"&gt;&lt;a class="page-link" href="?page=3"&gt;3&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/nav&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">min-height lần lượt 2rem, 2.375rem, 2.75rem (font gốc 16px)</p></div>
-<p><code>.pagination-sm</code> gán lại năm biến từ <code>--bs-btn-input-sm-*</code>, <code>.pagination-lg</code> từ <code>--bs-btn-input-lg-*</code>, còn cỡ mặc định lấy <code>--bs-btn-input-*</code>. Nghĩa thực tế: muốn toàn bộ nút, input và pagination cùng lớn lên, chỉ cần đổi họ token <code>--bs-btn-input-*</code> một lần ở <code>:root</code>. Khoảng cách giữa các ô thì <strong>không</strong> có token riêng — muốn hở, thêm lớp <code>.gap-&lt;n&gt;</code>; lỗ hổng nhìn thấy được bằng <code>gap</code> trừ đúng <code>--bs-pagination-border-width</code> (margin âm vẫn còn hiệu lực).</p>
+<p><code class="st-nowrap">.pagination-sm</code> gán lại năm biến từ <code class="st-nowrap">--bs-btn-input-sm-*</code>, <code class="st-nowrap">.pagination-lg</code> từ <code class="st-nowrap">--bs-btn-input-lg-*</code>, còn cỡ mặc định lấy <code class="st-nowrap">--bs-btn-input-*</code>. Nghĩa thực tế: muốn toàn bộ nút, input và pagination cùng lớn lên, chỉ cần đổi họ token <code class="st-nowrap">--bs-btn-input-*</code> một lần ở <code>:root</code>. Khoảng cách giữa các ô thì <strong>không</strong> có token riêng — muốn hở, thêm lớp <code class="st-nowrap">.gap-&lt;n&gt;</code>; lỗ hổng nhìn thấy được bằng <code>gap</code> trừ đúng <code>--bs-pagination-border-width</code> (margin âm vẫn còn hiệu lực).</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Ghi đè tại chỗ cho một khối pagination, không đụng phần còn lại</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.brand-pager</span> {</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-pagination-min-height</span><span class="ch">:</span> <span class="dv">2.75</span><span class="dt">rem</span><span class="op">;</span></span>
@@ -327,9 +339,9 @@
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-pagination-active-bg</span><span class="ch">:</span> <span class="fu">oklch(</span><span class="dv">0.55</span> <span class="dv">0.12</span> <span class="dv">265</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-pagination-active-border-color</span><span class="ch">:</span> <span class="fu">oklch(</span><span class="dv">0.55</span> <span class="dv">0.12</span> <span class="dv">265</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Biến đổi được, đo từ <code>:root</code> của dist: <code>--bs-pagination-{color,bg,border-width,border-color,border-radius,font-size,min-height,padding-x,padding-y}</code>, mỗi nhóm trạng thái có ba biến <code>{color,bg,border-color}</code> cho <code>hover</code>, <code>active</code>, <code>disabled</code>.</p>
+<p>Biến đổi được, đo từ <code>:root</code> của dist: <code>--bs-pagination-{color,bg,border-width,border-color,border-radius,font-size,min-height,padding-x,padding-y}</code>, mỗi nhóm trạng thái có ba biến <code class="st-nowrap">{color,bg,border-color}</code> cho <code>hover</code>, <code>active</code>, <code>disabled</code>.</p>
 <h2 id="mũi-tên-svg-nội-tuyến-hay-thực-thể">Mũi tên: SVG nội tuyến hay thực thể</h2>
-<p>v6 không kèm thư viện icon, nên hai lựa chọn sau đây là đủ dùng và không tốn request. Bắt buộc: phần tử đồ hoạ mang <code>aria-hidden="true"</code>, còn nhãn cho trình đọc màn hình đặt ở liên kết.</p>
+<p>v6 không kèm thư viện icon, nên hai lựa chọn sau đây là đủ dùng và không tốn request. Bắt buộc: phần tử đồ hoạ mang <code class="st-nowrap">aria-hidden="true"</code>, còn nhãn cho trình đọc màn hình đặt ở liên kết.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Trước / Sau bằng SVG và bằng thực thể</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav aria-label="Trang trước và trang sau"&gt;
   &lt;ul class="pagination"&gt;
     &lt;li class="page-item disabled"&gt;&lt;span class="page-link"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"&gt;&lt;path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/&gt;&lt;/svg&gt;&lt;span class="visually-hidden"&gt;Trang trước&lt;/span&gt;&lt;/span&gt;&lt;/li&gt;
@@ -345,10 +357,10 @@
     &lt;li class="page-item"&gt;&lt;a class="page-link" href="?page=3" aria-label="Trang sau"&gt;&amp;rsaquo;&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Hàng trên: SVG + chữ visually-hidden. Hàng dưới: thực thể góc nhọn</p></div>
-<p>Chú ý chỗ khác biệt: <code>aria-label</code> đặt trên <code>&lt;a&gt;</code> thì tin cậy, đặt trên <code>&lt;span&gt;</code> thì nhiều trình đọc bỏ qua — nên ô “Trước” bị khoá ở hàng đầu dùng <code>&lt;span class="visually-hidden"&gt;</code> thay cho thuộc tính.</p>
-<p>Vì <code>.page-link</code> là flex canh giữa nên glyph tự nằm gọn, không cần chỉnh <code>line-height</code>. Nhưng phủ sóng glyph thì không chắc: <code>‹ › « »</code> có thể bị thiếu trong font tiếng Việt bạn subset hoá, và dấu móc của <code>&amp;laquo;</code> rộng gần gấp đôi một chữ số — hàng số bị lẹm. SVG nội tuyến không phụ thuộc font. Nếu thay mũi tên bằng chữ Việt, dùng <code>"Trước"</code> / <code>"Sau"</code> và thêm <code>.text-nowrap</code>: <code>"Trang trước"</code> dài gấp ba chữ số, trên màn hẹp nó xuống dòng và phá nhịp hàng.</p>
+<p>Chú ý chỗ khác biệt: <code class="st-nowrap">aria-label</code> đặt trên <code>&lt;a&gt;</code> thì tin cậy, đặt trên <code>&lt;span&gt;</code> thì nhiều trình đọc bỏ qua — nên ô “Trước” bị khoá ở hàng đầu dùng <code>&lt;span class="visually-hidden"&gt;</code> thay cho thuộc tính.</p>
+<p>Vì <code class="st-nowrap">.page-link</code> là flex canh giữa nên glyph tự nằm gọn, không cần chỉnh <code class="st-nowrap">line-height</code>. Nhưng phủ sóng glyph thì không chắc: <code>‹ › « »</code> có thể bị thiếu trong font tiếng Việt bạn subset hoá, và dấu móc của <code>&amp;laquo;</code> rộng gần gấp đôi một chữ số — hàng số bị lẹm. SVG nội tuyến không phụ thuộc font. Nếu thay mũi tên bằng chữ Việt, dùng <code>"Trước"</code> / <code>"Sau"</code> và thêm <code class="st-nowrap">.text-nowrap</code>: <code>"Trang trước"</code> dài gấp ba chữ số, trên màn hẹp nó xuống dòng và phá nhịp hàng.</p>
 <h2 id="danh-sách-dài-trên-màn-hẹp">Danh sách dài trên màn hẹp</h2>
-<p>Rút gọn theo cửa sổ trang: luôn giữ trang đầu và trang cuối, chèn <code>…</code> ở chỗ bị cắt. Dấu <code>…</code> là chữ trang trí — đánh dấu <code>aria-hidden="true"</code> để trình đọc màn hình không đếm nó thành một trang.</p>
+<p>Rút gọn theo cửa sổ trang: luôn giữ trang đầu và trang cuối, chèn <code>…</code> ở chỗ bị cắt. Dấu <code>…</code> là chữ trang trí — đánh dấu <code class="st-nowrap">aria-hidden="true"</code> để trình đọc màn hình không đếm nó thành một trang.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">12 trang gọn trong 375px</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="border rounded p-2" style="max-width:375px"&gt;
   &lt;nav aria-label="Danh sách trang"&gt;
     &lt;ul class="pagination flex-wrap gap-1"&gt;
@@ -364,7 +376,7 @@
     &lt;/ul&gt;
   &lt;/nav&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn ô bề rộng không đổi được pagination — nó theo cửa sổ; khối bao ngoài đã hạ max-width</p></div>
-<p><code>.flex-wrap</code> cho phép dồn hàng khi hết chỗ; <code>.gap-1</code> giữ hai hàng không dính viền nhau. Trên desktop, căn giữa hoặc căn phải bằng utilities flex như bình thường.</p>
+<p><code class="st-nowrap">.flex-wrap</code> cho phép dồn hàng khi hết chỗ; <code class="st-nowrap">.gap-1</code> giữ hai hàng không dính viền nhau. Trên desktop, căn giữa hoặc căn phải bằng utilities flex như bình thường.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Căn giữa và tô màu theme</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav aria-label="Trang danh khoá học"&gt;
   &lt;ul class="pagination justify-content-center theme-success"&gt;
     &lt;li class="page-item"&gt;&lt;a class="page-link" href="?page=1"&gt;1&lt;/a&gt;&lt;/li&gt;
@@ -373,7 +385,7 @@
     &lt;li class="page-item"&gt;&lt;a class="page-link" href="?page=4"&gt;4&lt;/a&gt;&lt;/li&gt;
   &lt;/ul&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">.theme-success trên ul đổi luôn màu hover, focus và trang đang ở</p></div>
-<p>Được, vì rule dist đọc <code>var(--bs-theme-bg, …)</code> cho active và <code>--bs-theme-bg-subtle</code> cho hover; <code>justify-content-center</code> chạy vì <code>.pagination</code> vốn là flex.</p>
+<p>Được, vì rule dist đọc <code>var(--bs-theme-bg, …)</code> cho active và <code class="st-nowrap">--bs-theme-bg-subtle</code> cho hover; <code class="st-nowrap">justify-content-center</code> chạy vì <code>.pagination</code> vốn là flex.</p>
 <h2 id="render-từ-dữ-liệu">Render từ dữ liệu</h2>
 <p>Đoạn này chép nguyên sang dự án được — hàm thuần, không phụ thuộc Bootstrap JS.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// total: tổng bản ghi, per: bản ghi/trang, current: trang đang xem</span></span>
@@ -412,10 +424,10 @@
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&quot;#pager&quot;</span>)<span class="op">.</span><span class="fu">insertAdjacentHTML</span>(<span class="st">&quot;beforeend&quot;</span><span class="op">,</span> <span class="fu">taoPagination</span>({ <span class="dt">total</span><span class="op">:</span> <span class="dv">137</span><span class="op">,</span> <span class="dt">per</span><span class="op">:</span> <span class="dv">12</span><span class="op">,</span> <span class="dt">current</span><span class="op">:</span> <span class="dv">7</span> }))<span class="op">;</span></span></code></pre></div>
 <p>Lời gọi trên sinh đúng bộ số 1 … 6 7 8 … 12 như demo 375px. <code>current</code> lấy từ <code>?page=</code> (<code>new URLSearchParams(location.search).get("page")</code>), đừng để JS tự suy ra trang hiện tại từ trạng thái bộ nhớ — reload là mất.</p>
 <div class="callout callout-can-bao">
-<p>Về SEO và trợ năng, hai việc phải làm cùng lúc. <code>aria-current="page"</code> là thứ duy nhất nói cho trình đọc màn hình biết “đây là trang tôi đang xem”; <code>.active</code> chỉ đổi màu, một mình nó vô hình với công nghệ hỗ trợ. Còn với máy tìm kiếm: mỗi trang phải là một <code>href</code> tới URL thật (<code>?page=2</code>), đừng bấm-được-nhưng-không-co-<code>href</code> — liên kết không có <code>href</code> không phải liên kết, không theo được và không lập chỉ mục được.</p>
+<p>Về SEO và trợ năng, hai việc phải làm cùng lúc. <code class="st-nowrap">aria-current="page"</code> là thứ duy nhất nói cho trình đọc màn hình biết “đây là trang tôi đang xem”; <code>.active</code> chỉ đổi màu, một mình nó vô hình với công nghệ hỗ trợ. Còn với máy tìm kiếm: mỗi trang phải là một <code>href</code> tới URL thật (<code>?page=2</code>), đừng bấm-được-nhưng-không-co-<code>href</code> — liên kết không có <code>href</code> không phải liên kết, không theo được và không lập chỉ mục được.</p>
 </div>
 <h2 id="khi-nào-đừng-dùng-số-trang">Khi nào đừng dùng số trang</h2>
-<p>Hai trăm số trang không phải vấn đề CSS, mà là vấn đề sản phẩm: người dùng không bấm tới trang 173, còn <code>OFFSET</code> sâu thì làm chậm cả truy vấn lẫn máy dò đường dẫn. Nếu danh sách chỉ để lướt liên tục, nút <strong>“Load thêm”</strong> một <code>.btn</code> và nối dữ liệu vào là đủ; nếu danh sách dài có chiều cao cố định và người dùng cần nhảy tới vị trí bất kỳ, dùng lịch cuộn ảo (virtual scroll) và giữ lại hai nút “trang trước / trang sau” định hướng theo con trỏ. Với tìm kiếm, giữ số trang nhưng giới hạn cửa sổ như hàm trên, và để bộ đếm trang tính phía server theo <code>total/per</code>.</p>
+<p>Hai trăm số trang không phải vấn đề CSS, mà là vấn đề sản phẩm: người dùng không bấm tới trang 173, còn <code>OFFSET</code> sâu thì làm chậm cả truy vấn lẫn máy dò đường dẫn. Nếu danh sách chỉ để lướt liên tục, nút <strong>“Load thêm”</strong> một <code>.btn</code> và nối dữ liệu vào là đủ; nếu danh sách dài có chiều cao cố định và người dùng cần nhảy tới vị trí bất kỳ, dùng lịch cuộn ảo (virtual scroll) và giữ lại hai nút “trang trước / trang sau” định hướng theo con trỏ. Với tìm kiếm, giữ số trang nhưng giới hạn cửa sổ như hàm trên, và để bộ đếm trang tính phía server theo <code class="st-nowrap">total/per</code>.</p>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -432,7 +444,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.pagination</code>, <code>.page-item</code>, <code>.page-link</code></td>
+<td><code>.pagination</code>, <code class="st-nowrap">.page-item</code>, <code class="st-nowrap">.page-link</code></td>
 <td>giữ nguyên tên</td>
 <td>Không phải đổi khi nâng cấp.</td>
 </tr>
@@ -442,14 +454,14 @@
 <td>Glyph và SVG tự canh giữa.</td>
 </tr>
 <tr>
-<td>Kích thước từ <code>$pagination-padding-y-lg</code> riêng</td>
-<td><code>.pagination-lg</code> ghi đè <code>--bs-pagination-*</code> từ <code>--bs-btn-input-lg-*</code></td>
-<td>Đổi họ <code>btn-input</code> là đổi cả form lẫn pagination.</td>
+<td>Kích thước từ <code class="st-nowrap">$pagination-padding-y-lg</code> riêng</td>
+<td><code class="st-nowrap">.pagination-lg</code> ghi đè <code class="st-nowrap">--bs-pagination-*</code> từ <code class="st-nowrap">--bs-btn-input-lg-*</code></td>
+<td>Đổi họ <code class="st-nowrap">btn-input</code> là đổi cả form lẫn pagination.</td>
 </tr>
 <tr>
-<td>Vòng focus kiểu <code>box-shadow</code></td>
+<td>Vòng focus kiểu <code class="st-nowrap">box-shadow</code></td>
 <td><code>outline</code> + <code>outline-offset: var(--bs-focus-ring-offset)</code></td>
-<td>Lấy màu theo <code>--bs-theme-focus-ring</code>.</td>
+<td>Lấy màu theo <code class="st-nowrap">--bs-theme-focus-ring</code>.</td>
 </tr>
 <tr>
 <td>Không tô màu theo theme</td>
@@ -458,12 +470,12 @@
 </tr>
 <tr>
 <td>CSS vật lý, cần bản RTL riêng</td>
-<td><code>margin-inline-start</code>, <code>border-start-start-radius</code>, <code>padding-inline-start</code></td>
+<td><code class="st-nowrap">margin-inline-start</code>, <code>border-start-start-radius</code>, <code class="st-nowrap">padding-inline-start</code></td>
 <td>Một tệp CSS chạy cả hai chiều.</td>
 </tr>
 <tr>
-<td><code>list-style:none</code></td>
-<td><code>list-style-type:""</code></td>
+<td><code class="st-nowrap">list-style:none</code></td>
+<td><code class="st-nowrap">list-style-type:""</code></td>
 <td>Cùng tác dụng, chữ ngắn hơn.</td>
 </tr>
 <tr>
@@ -474,7 +486,7 @@
 </tbody>
 </table></div>
 <div class="callout callout-meo">
-<p>Muốn các ô rời nhau kiểu “viên thuốc” thay vì khối dính: <code>.pagination</code> thiếu hẳn token <code>--bs-pagination-gap</code>, nên hãy viết tay <code>gap</code> và <strong>xóa</strong> margin âm của dist — <code>.pagination.gap-1 .page-link { margin-inline-start: 0 }</code>, rồi bo tròn cả bốn góc bằng <code>--bs-pagination-border-radius</code>. Ba dòng CSS, không cần Sass.</p>
+<p>Muốn các ô rời nhau kiểu “viên thuốc” thay vì khối dính: <code>.pagination</code> thiếu hẳn token <code class="st-nowrap">--bs-pagination-gap</code>, nên hãy viết tay <code>gap</code> và <strong>xóa</strong> margin âm của dist — <code>.pagination.gap-1 .page-link { margin-inline-start: 0 }</code>, rồi bo tròn cả bốn góc bằng <code>--bs-pagination-border-radius</code>. Ba dòng CSS, không cần Sass.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>

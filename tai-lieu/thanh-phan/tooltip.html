@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,10 +291,10 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn thứ đổi so với v5.</strong> (1) Popper.js thay bằng <strong>Floating UI</strong>, tuỳ chọn <code>popperConfig</code> đổi tên <code>floatingConfig</code>. (2) Plugin <strong>không còn gắn <code>.fade</code></strong> — tooltip tự khai báo transition, <code>animation: false</code> sinh <code>.tooltip-instant</code>. (3) Con trỏ dời từ nút lên <strong>thân tip thì tip vẫn mở</strong>, và <kbd>Esc</kbd> đóng được — nhắm thẳng WCAG 1.4.13. (4) <code>container: false</code> của v6 nghĩa là <strong><code>document.body</code></strong>, còn v5 chèn tip ngay cạnh phần tử kích hoạt.</p>
+<p><strong>Bốn thứ đổi so với v5.</strong> (1) Popper.js thay bằng <strong>Floating UI</strong>, tuỳ chọn <code>popperConfig</code> đổi tên <code>floatingConfig</code>. (2) Plugin <strong>không còn gắn <code>.fade</code></strong> — tooltip tự khai báo transition, <code>animation: false</code> sinh <code class="st-nowrap">.tooltip-instant</code>. (3) Con trỏ dời từ nút lên <strong>thân tip thì tip vẫn mở</strong>, và <kbd>Esc</kbd> đóng được — nhắm thẳng WCAG 1.4.13. (4) <code>container: false</code> của v6 nghĩa là <strong><code>document.body</code></strong>, còn v5 chèn tip ngay cạnh phần tử kích hoạt.</p>
 </div>
 <h2 id="bốn-lớp-token-và-chuyển-động">Bốn lớp, token và chuyển động</h2>
-<p>Dist chỉ khai báo <strong>bốn</strong> lớp thuộc họ <code>tooltip</code>: <code>.tooltip</code>, <code>.tooltip-arrow</code>, <code>.tooltip-inner</code>, <code>.tooltip-instant</code>. Bạn không viết tay lớp nào — plugin sinh ra.</p>
+<p>Dist chỉ khai báo <strong>bốn</strong> lớp thuộc họ <code>tooltip</code>: <code>.tooltip</code>, <code class="st-nowrap">.tooltip-arrow</code>, <code class="st-nowrap">.tooltip-inner</code>, <code class="st-nowrap">.tooltip-instant</code>. Bạn không viết tay lớp nào — plugin sinh ra.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tooltip mặc định</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary"
         data-bs-toggle="tooltip" data-bs-title="Mẹo: Ctrl+S để lưu"&gt;
   Rê chuột hoặc tab vào đây
@@ -308,32 +320,32 @@
 <tbody>
 <tr>
 <td><code>.tooltip</code></td>
-<td><code>--bs-tooltip-zindex</code> → <code>--bs-z-tooltip</code></td>
+<td><code class="st-nowrap">--bs-tooltip-zindex</code> → <code class="st-nowrap">--bs-z-tooltip</code></td>
 <td><code>1060</code></td>
 </tr>
 <tr>
 <td><code>.tooltip</code></td>
-<td><code>--bs-tooltip-font-size</code>, <code>--bs-tooltip-opacity</code></td>
-<td><code>--bs-font-size-sm</code> (0.875rem), <code>0.95</code></td>
+<td><code class="st-nowrap">--bs-tooltip-font-size</code>, <code class="st-nowrap">--bs-tooltip-opacity</code></td>
+<td><code class="st-nowrap">--bs-font-size-sm</code> (0.875rem), <code>0.95</code></td>
 </tr>
 <tr>
-<td><code>.tooltip-inner</code></td>
-<td><code>--bs-tooltip-bg</code>, <code>--bs-tooltip-color</code></td>
-<td><code>var(--bs-fg-body)</code>, <code>var(--bs-bg-body)</code></td>
+<td><code class="st-nowrap">.tooltip-inner</code></td>
+<td><code class="st-nowrap">--bs-tooltip-bg</code>, <code class="st-nowrap">--bs-tooltip-color</code></td>
+<td><code class="st-nowrap">var(--bs-fg-body)</code>, <code class="st-nowrap">var(--bs-bg-body)</code></td>
 </tr>
 <tr>
-<td><code>.tooltip-inner</code></td>
-<td><code>--bs-tooltip-max-width</code>, <code>--bs-tooltip-padding-x</code>, <code>--bs-tooltip-border-radius</code></td>
-<td><code>200px</code>, <code>--bs-spacer-3</code> (0.5rem), <code>--bs-radius-5</code> (0.5rem)</td>
+<td><code class="st-nowrap">.tooltip-inner</code></td>
+<td><code class="st-nowrap">--bs-tooltip-max-width</code>, <code class="st-nowrap">--bs-tooltip-padding-x</code>, <code>--bs-tooltip-border-radius</code></td>
+<td><code>200px</code>, <code class="st-nowrap">--bs-spacer-3</code> (0.5rem), <code class="st-nowrap">--bs-radius-5</code> (0.5rem)</td>
 </tr>
 <tr>
-<td><code>.tooltip-arrow</code></td>
-<td><code>--bs-tooltip-arrow-width</code>, <code>--bs-tooltip-arrow-height</code></td>
+<td><code class="st-nowrap">.tooltip-arrow</code></td>
+<td><code class="st-nowrap">--bs-tooltip-arrow-width</code>, <code>--bs-tooltip-arrow-height</code></td>
 <td><code>0.8rem</code> × <code>0.4rem</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Chú ý cặp màu <strong>đảo ngược</strong>: <code>--bs-tooltip-bg: var(--bs-fg-body)</code> và <code>--bs-tooltip-color: var(--bs-bg-body)</code>. Nền sáng → chữ gần đen thành nền tối chữ trắng; bật <code>data-bs-theme="dark"</code> thì đảo lại. Không cần viết lớp <code>.tooltip-dark</code> nào cả.</p>
+<p>Chú ý cặp màu <strong>đảo ngược</strong>: <code>--bs-tooltip-bg: var(--bs-fg-body)</code> và <code>--bs-tooltip-color: var(--bs-bg-body)</code>. Nền sáng → chữ gần đen thành nền tối chữ trắng; bật <code class="st-nowrap">data-bs-theme="dark"</code> thì đảo lại. Không cần viết lớp <code class="st-nowrap">.tooltip-dark</code> nào cả.</p>
 <p><code>.tooltip</code> có sẵn <code>opacity: 0</code>; <code>.tooltip.show { opacity: var(--bs-tooltip-opacity) }</code> đẩy lên <code>0.95</code>. Phần mờ dần nằm trong hai rule:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="fu">(</span><span class="kw">prefers-reduced-motion</span><span class="ch">:</span> <span class="dv">no-preference</span><span class="fu">)</span> {</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.tooltip</span><span class="in">:not(</span><span class="fu">.tooltip-instant</span><span class="in">)</span> {</span>
@@ -343,22 +355,22 @@
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="im">@starting-style</span> { <span class="fu">.tooltip</span><span class="in">:not(</span><span class="fu">.tooltip-instant</span><span class="in">)</span><span class="fu">.show</span> { <span class="kw">opacity</span><span class="ch">:</span> <span class="dv">0</span> } }</span></code></pre></div>
-<p>Đó là <code>@starting-style</code>, không phải class: trình duyệt coi trạng thái <em>trước khi chèn</em> phần tử là <code>opacity: 0</code> rồi suy chuyển sang <code>0.95</code>. Vì tip vừa được tạo đã mang <code>.show</code>, cơ chế cũ “gắn <code>.fade</code> rồi xin <code>requestAnimationFrame</code>” của v5 không còn cần. <code>.tooltip-instant</code> loại cả hai rule — hết transition chứ không chỉ hết <code>@starting-style</code>.</p>
+<p>Đó là <code class="st-nowrap">@starting-style</code>, không phải class: trình duyệt coi trạng thái <em>trước khi chèn</em> phần tử là <code>opacity: 0</code> rồi suy chuyển sang <code>0.95</code>. Vì tip vừa được tạo đã mang <code>.show</code>, cơ chế cũ “gắn <code>.fade</code> rồi xin <code>requestAnimationFrame</code>” của v5 không còn cần. <code class="st-nowrap">.tooltip-instant</code> loại cả hai rule — hết transition chứ không chỉ hết <code class="st-nowrap">@starting-style</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tắt fade bằng data-bs-animation</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-secondary me-2"
         data-bs-toggle="tooltip" data-bs-title="Có fade 0.15s"&gt;Mặc định&lt;/button&gt;
 &lt;button type="button" class="btn-solid theme-secondary"
         data-bs-toggle="tooltip" data-bs-animation="false" data-bs-title="Không fade"&gt;
   animation = false
 &lt;/button&gt;</textarea></div></div></div><p class="st-demo__hint">Cả hai nút đều rê chuột; nút dưới hiện tức thì, không mờ dần</p></div>
-<p><code>data-bs-animation="false"</code> khiến bundle thêm <code>.tooltip-instant</code> vào tip. Plugin không còn dò class để quyết định chờ transition: <code>_isAnimated()</code> đọc <code>getTransitionDurationFromElement(tip) &gt; 0</code>, nên <code>.transition-none</code>, <code>prefers-reduced-motion</code> hay tắt transition trong Sass đều cho cùng kết quả — <code>show()</code>/<code>hide()</code> resolve ngay.</p>
-<p>Đổi màu cho một nhóm tooltip: ghi đè token trên lớp riêng rồi đưa lớp đó vào <code>data-bs-custom-class</code>. Bundle cộng lớp này vào <strong>chính phần tử <code>.tooltip</code></strong>, tức đúng chỗ <code>.tooltip</code> đã khai báo <code>--bs-tooltip-bg</code> — nên cách này ăn, còn gán token lên nút triggers thì không.</p>
+<p><code>data-bs-animation="false"</code> khiến bundle thêm <code class="st-nowrap">.tooltip-instant</code> vào tip. Plugin không còn dò class để quyết định chờ transition: <code>_isAnimated()</code> đọc <code>getTransitionDurationFromElement(tip) &gt; 0</code>, nên <code class="st-nowrap">.transition-none</code>, <code class="st-nowrap">prefers-reduced-motion</code> hay tắt transition trong Sass đều cho cùng kết quả — <code>show()</code>/<code>hide()</code> resolve ngay.</p>
+<p>Đổi màu cho một nhóm tooltip: ghi đè token trên lớp riêng rồi đưa lớp đó vào <code class="st-nowrap">data-bs-custom-class</code>. Bundle cộng lớp này vào <strong>chính phần tử <code>.tooltip</code></strong>, tức đúng chỗ <code>.tooltip</code> đã khai báo <code class="st-nowrap">--bs-tooltip-bg</code> — nên cách này ăn, còn gán token lên nút triggers thì không.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.st-tip-xanh</span> { <span class="va">--bs-tooltip-bg</span><span class="ch">:</span> <span class="fu">oklch(</span><span class="dv">0.55</span> <span class="dv">0.13</span> <span class="dv">165</span><span class="fu">)</span><span class="op">;</span> <span class="va">--bs-tooltip-color</span><span class="ch">:</span> <span class="cn">#fff</span><span class="op">;</span> }</span></code></pre></div>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tooltip tùy biến qua custom class</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;style&gt;.st-tip-xanh{--bs-tooltip-bg:oklch(.55 .13 165);--bs-tooltip-color:#fff}&lt;/style&gt;
 &lt;button type="button" class="btn-solid theme-secondary"
         data-bs-toggle="tooltip" data-bs-custom-class="st-tip-xanh"
         data-bs-title="Được tô màu riêng"&gt;Tooltip tùy biến&lt;/button&gt;</textarea></div></div></div><p class="st-demo__hint">Rê chuột hoặc tab: nền xanh lá do ghi đè --bs-tooltip-bg</p></div>
-<h2 id="data-bs-title-hay-title"><code>data-bs-title</code> hay <code>title</code></h2>
-<p><code>Manipulator.getDataAttributes()</code> đọc <strong>mọi</strong> thuộc tính <code>data-bs-*</code> và đổi tên sang dạng camelCase — <code>data-bs-custom-class</code> thành <code>customClass</code>, <code>data-bs-fallback-placements</code> thành <code>fallbackPlacements</code>. <code>original-title</code> là một trong 27 key xuất hiện <strong>thành văn bản literal</strong> trong bundle (<code>grep -o 'data-bs-[a-z-]*' bootstrap.bundle.js | sort -u | wc -l</code> ra 28, trừ một lần <code>data-bs-</code> rỗng). Luồng xử lý trong <code>_fixTitle()</code>: lấy <code>title</code> gốc, nếu phần tử không có <code>aria-label</code> <strong>và</strong> không có chữ nhìn thấy thì chép <code>title</code> sang <code>aria-label</code>, sau đó dời <code>title</code> vào <code>data-bs-original-title</code> và <strong>gỡ <code>title</code> đi</strong>. <code>_getTitle()</code> ưu tiên <code>data-bs-title</code> (đã merge vào <code>config.title</code>), chỉ lùi về <code>data-bs-original-title</code> khi không có. Đã đo trên chính demo dưới đây: trước khi hover nút thứ hai mang <code>title="Từ title gốc"</code>; ngay sau khi tip hiện thì <code>title</code> = <code>null</code> và <code>data-bs-original-title</code> = <code>"Từ title gốc"</code>.</p>
+<h2 id="data-bs-title-hay-title"><code class="st-nowrap">data-bs-title</code> hay <code>title</code></h2>
+<p><code>Manipulator.getDataAttributes()</code> đọc <strong>mọi</strong> thuộc tính <code class="st-nowrap">data-bs-*</code> và đổi tên sang dạng camelCase — <code class="st-nowrap">data-bs-custom-class</code> thành <code>customClass</code>, <code>data-bs-fallback-placements</code> thành <code>fallbackPlacements</code>. <code class="st-nowrap">original-title</code> là một trong 27 key xuất hiện <strong>thành văn bản literal</strong> trong bundle (<code>grep -o 'data-bs-[a-z-]*' bootstrap.bundle.js | sort -u | wc -l</code> ra 28, trừ một lần <code class="st-nowrap">data-bs-</code> rỗng). Luồng xử lý trong <code>_fixTitle()</code>: lấy <code>title</code> gốc, nếu phần tử không có <code class="st-nowrap">aria-label</code> <strong>và</strong> không có chữ nhìn thấy thì chép <code>title</code> sang <code class="st-nowrap">aria-label</code>, sau đó dời <code>title</code> vào <code class="st-nowrap">data-bs-original-title</code> và <strong>gỡ <code>title</code> đi</strong>. <code>_getTitle()</code> ưu tiên <code class="st-nowrap">data-bs-title</code> (đã merge vào <code>config.title</code>), chỉ lùi về <code class="st-nowrap">data-bs-original-title</code> khi không có. Đã đo trên chính demo dưới đây: trước khi hover nút thứ hai mang <code>title="Từ title gốc"</code>; ngay sau khi tip hiện thì <code>title</code> = <code>null</code> và <code class="st-nowrap">data-bs-original-title</code> = <code>"Từ title gốc"</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba nguồn nội dung</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-secondary me-2"
         data-bs-toggle="tooltip" data-bs-title="Từ data-bs-title"&gt;data-bs-title&lt;/button&gt;
 &lt;button type="button" class="btn-solid theme-secondary me-2"
@@ -366,12 +378,12 @@
 &lt;button type="button" class="btn-icon theme-secondary" data-bs-toggle="tooltip" title="Xóa ghi chú"&gt;
   &lt;svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"&gt;&lt;path fill="currentColor" d="M5 1h6l1 2h3v2H1V3h3zM2 6h12l-1 9H3z"/&gt;&lt;/svg&gt;
 &lt;/button&gt;</textarea></div></div></div><p class="st-demo__hint">Rê chuột hoặc tab vào từng nút để so sánh</p></div>
-<p>Markup của v5 <strong>chạy nguyên vẹn ở v6</strong> — đừng đi thay <code>title</code> lấy <code>data-bs-title</code> hàng loạt. Nhưng <code>data-bs-title</code> vẫn là cách đúng, vì nếu JS chưa kịp nạp thì <code>title</code> hiện tooltip trần của trình duyệt, còn <code>data-bs-title</code> thì không. Nút chỉ có icon (nút thứ ba) là trường hợp <code>title</code> được giữ lại thành <code>aria-label</code> — đó là thứ người đọc màn hình nghe, không phải tooltip.</p>
+<p>Markup của v5 <strong>chạy nguyên vẹn ở v6</strong> — đừng đi thay <code>title</code> lấy <code class="st-nowrap">data-bs-title</code> hàng loạt. Nhưng <code class="st-nowrap">data-bs-title</code> vẫn là cách đúng, vì nếu JS chưa kịp nạp thì <code>title</code> hiện tooltip trần của trình duyệt, còn <code class="st-nowrap">data-bs-title</code> thì không. Nút chỉ có icon (nút thứ ba) là trường hợp <code>title</code> được giữ lại thành <code class="st-nowrap">aria-label</code> — đó là thứ người đọc màn hình nghe, không phải tooltip.</p>
 <div class="callout callout-loi">
-<p>Gọi <code>dispose()</code> sẽ <strong>trả <code>title</code> về</strong> phần tử (<code>data-bs-original-title</code> → <code>title</code>). Một SPA gỡ rồi dựng lại nút nhiều lần mà dispose không đúng chỗ sẽ thấy tooltip biến mất hẳn: <code>data-bs-original-title</code> đã bị dời đi còn <code>data-bs-title</code> thì chưa từng có.</p>
+<p>Gọi <code>dispose()</code> sẽ <strong>trả <code>title</code> về</strong> phần tử (<code class="st-nowrap">data-bs-original-title</code> → <code>title</code>). Một SPA gỡ rồi dựng lại nút nhiều lần mà dispose không đúng chỗ sẽ thấy tooltip biến mất hẳn: <code class="st-nowrap">data-bs-original-title</code> đã bị dời đi còn <code class="st-nowrap">data-bs-title</code> thì chưa từng có.</p>
 </div>
 <h2 id="vị-trí-và-trigger">Vị trí và trigger</h2>
-<p><code>data-bs-placement</code> nhận <code>top</code> (mặc định), <code>right</code>, <code>bottom</code>, <code>left</code>, kèm tổ hợp cạnh <code>top-end</code>, <code>bottom-start</code>… và từ v6 thêm <strong>prefix điểm ngắt</strong>: <code>top md:right lg:bottom</code>.</p>
+<p><code class="st-nowrap">data-bs-placement</code> nhận <code>top</code> (mặc định), <code>right</code>, <code>bottom</code>, <code>left</code>, kèm tổ hợp cạnh <code class="st-nowrap">top-end</code>, <code class="st-nowrap">bottom-start</code>… và từ v6 thêm <strong>prefix điểm ngắt</strong>: <code>top md:right lg:bottom</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn hướng và vị trí theo điểm ngắt</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-2 py-4"&gt;
   &lt;div class="col-6"&gt;&lt;button type="button" class="btn-solid theme-secondary" data-bs-toggle="tooltip"
         data-bs-placement="top" data-bs-fallback-placements='[]' data-bs-title="Bên trên"&gt;top&lt;/button&gt;&lt;/div&gt;
@@ -391,7 +403,7 @@
 <p>Bốn nút này ghi <code>data-bs-fallback-placements='[]'</code> <strong>một cách cố ý</strong>. Mặc định giá trị là <code>['top','right','bottom','left']</code>, và middleware <code>flip</code> của Floating UI sẽ đổi hướng khi hướng bạn xin chật chỗ. Trong khung demo hẹp, nút <code>left</code> không còn chỗ bên trái nên bị đẩy lên <code>top</code> — đúng như đã đo: bỏ thuộc tính này đi thì <code>left</code> trả về <code>top</code> ở mọi bề rộng. Mảng rỗng tắt <code>flip</code>, ép đúng hướng.</p>
 <p>Hai nút cuối dùng prefix điểm ngắt — tính năng mới của v6. Plugin tạo một <code>matchMedia</code> listener cho mỗi prefix rồi cập nhật lại vị trí khi ngưỡng bị vượt; listener bám <strong>bề rộng cửa sổ</strong>, không bám khối cha, nên ô chọn bề rộng trên thanh công cụ của khung demo không đổi được nó. Đã đo: cùng markup cho <code>bottom</code> ở 1440 px, <code>right</code> ở 900 px, <code>top</code> ở 600 px.</p>
 <div class="callout callout-ghi-chu">
-<p>Đừng viết <code>data-bs-placement="start"</code> hay <code>"end"</code>. <code>AttachmentMap</code> trong bundle chỉ có bốn khóa <code>AUTO TOP RIGHT BOTTOM LEFT</code>; chuỗi nằm ngoài bảng đó được trao thẳng cho Floating UI và phân giải về <code>top</code>. Đã đo bốn giá trị <code>start</code>, <code>end</code>, <code>auto</code>, <code>bogus</code> — cả bốn đều cho <code>data-bs-placement="top"</code>. Dist vẫn khai báo sẵn họ rule <code>.bs-tooltip-auto[data-bs-placement^=start]</code>/<code>^=end</code>, nên trông như chúng dùng được, nhưng alpha.2 không sinh ra giá trị đó. Muốn đảo theo chiều viết thì cứ dùng <code>left</code>/<code>right</code> — <code>AttachmentMap</code> đã tự đảo khi <code>dir="rtl"</code>.</p>
+<p>Đừng viết <code>data-bs-placement="start"</code> hay <code>"end"</code>. <code>AttachmentMap</code> trong bundle chỉ có bốn khóa <code>AUTO TOP RIGHT BOTTOM LEFT</code>; chuỗi nằm ngoài bảng đó được trao thẳng cho Floating UI và phân giải về <code>top</code>. Đã đo bốn giá trị <code>start</code>, <code>end</code>, <code>auto</code>, <code>bogus</code> — cả bốn đều cho <code class="st-nowrap">data-bs-placement="top"</code>. Dist vẫn khai báo sẵn họ rule <code>.bs-tooltip-auto[data-bs-placement^=start]</code>/<code>^=end</code>, nên trông như chúng dùng được, nhưng alpha.2 không sinh ra giá trị đó. Muốn đảo theo chiều viết thì cứ dùng <code>left</code>/<code>right</code> — <code>AttachmentMap</code> đã tự đảo khi <code>dir="rtl"</code>.</p>
 </div>
 <p>Trigger mặc định là <code>'hover focus'</code> — <strong>hai</strong> sự kiện, không phải một. Danh sách hợp lệ đúng bốn giá trị: <code>hover</code>, <code>focus</code>, <code>click</code>, <code>manual</code>; <code>manual</code> không được đi kèm giá trị khác. Không có giá trị <code>touch</code>.</p>
 <div class="st-table-wrap"><table>
@@ -404,19 +416,19 @@
 <tr>
 <th>Tuỳ chọn</th>
 <th>Mặc định</th>
-<th>Qua <code>data-bs-*</code> được không</th>
+<th>Qua <code class="st-nowrap">data-bs-*</code> được không</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>trigger</code></td>
 <td><code>'hover focus'</code></td>
-<td><code>data-bs-trigger</code></td>
+<td><code class="st-nowrap">data-bs-trigger</code></td>
 </tr>
 <tr>
 <td><code>placement</code></td>
 <td><code>'top'</code></td>
-<td><code>data-bs-placement</code>, có prefix điểm ngắt</td>
+<td><code class="st-nowrap">data-bs-placement</code>, có prefix điểm ngắt</td>
 </tr>
 <tr>
 <td><code>fallbackPlacements</code></td>
@@ -426,22 +438,22 @@
 <tr>
 <td><code>customClass</code></td>
 <td><code>''</code></td>
-<td><code>data-bs-custom-class</code></td>
+<td><code class="st-nowrap">data-bs-custom-class</code></td>
 </tr>
 <tr>
 <td><code>html</code></td>
 <td><code>false</code></td>
-<td><code>data-bs-html</code></td>
+<td><code class="st-nowrap">data-bs-html</code></td>
 </tr>
 <tr>
 <td><code>offset</code></td>
 <td><code>[0, 6]</code></td>
-<td><code>data-bs-offset="10,20"</code></td>
+<td><code class="st-nowrap">data-bs-offset="10,20"</code></td>
 </tr>
 <tr>
 <td><code>delay</code></td>
 <td><code>0</code></td>
-<td><code>data-bs-delay="600"</code></td>
+<td><code class="st-nowrap">data-bs-delay="600"</code></td>
 </tr>
 <tr>
 <td><code>sanitize</code> · <code>allowList</code> · <code>sanitizeFn</code></td>
@@ -450,18 +462,18 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>sanitize</code> vẫn áp cho tooltip: đặt <code>data-bs-html="true"</code> thì chuỗi đi qua <code>sanitizeHtml()</code> với <code>DefaultAllowlist</code> trước khi gán <code>innerHTML</code>. Đã kiểm: <code>onclick=</code> và <code>onerror=</code> bị cắt, <code>&lt;em&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;a href&gt;</code> sống.</p>
+<p><code>sanitize</code> vẫn áp cho tooltip: đặt <code class="st-nowrap">data-bs-html="true"</code> thì chuỗi đi qua <code>sanitizeHtml()</code> với <code>DefaultAllowlist</code> trước khi gán <code>innerHTML</code>. Đã kiểm: <code>onclick=</code> và <code>onerror=</code> bị cắt, <code>&lt;em&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;a href&gt;</code> sống.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">HTML trong tooltip</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-secondary me-2" data-bs-toggle="tooltip"
         data-bs-title="&lt;b&gt;Đậm&lt;/b&gt; và &lt;i&gt;nghiêng&lt;/i&gt; không cần data-bs-html"&gt;Không html&lt;/button&gt;
 &lt;button type="button" class="btn-solid theme-primary" data-bs-toggle="tooltip" data-bs-html="true"
         data-bs-title="Đọc &lt;a href='../huong-dan/migration.html'&gt;hướng dẫn nâng cấp&lt;/a&gt;"&gt;Có html&lt;/button&gt;</textarea></div></div></div><p class="st-demo__hint">Rê chuột vào nút dưới: liên kết bấm được, con trỏ giữ tip mở</p></div>
-<p>Nút đầu cố ý <strong>không</strong> đặt <code>data-bs-html</code>: đã đo, <code>innerHTML</code> của <code>.tooltip-inner</code> nhận nguyên chuỗi đã escape (<code>&amp;lt;b&amp;gt;Đậm&amp;lt;/b&amp;gt;…</code>) nên người dùng thấy cả dấu ngoặc góc, đúng hành vi an toàn mặc định. Nút thứ hai giữ nguyên <code>&lt;a href&gt;</code> — di chuột vào tip thì link bấm được và tip không ẩn.</p>
+<p>Nút đầu cố ý <strong>không</strong> đặt <code class="st-nowrap">data-bs-html</code>: đã đo, <code>innerHTML</code> của <code class="st-nowrap">.tooltip-inner</code> nhận nguyên chuỗi đã escape (<code>&amp;lt;b&amp;gt;Đậm&amp;lt;/b&amp;gt;…</code>) nên người dùng thấy cả dấu ngoặc góc, đúng hành vi an toàn mặc định. Nút thứ hai giữ nguyên <code>&lt;a href&gt;</code> — di chuột vào tip thì link bấm được và tip không ẩn.</p>
 <h2 id="cảm-ứng-và-phần-tử-disabled">Cảm ứng và phần tử disabled</h2>
 <p><code>hover</code> là trigger mặc định, và trên điện thoại không có hover bền: chạm một lần có thể làm tip hiện, nhưng không có “rời chuột” để ẩn, nên nó treo. Đã đo trên viewport 420 px bật <code>hasTouch</code>: chạm nút ở demo 1 làm tip hiện và nó <strong>vẫn mở nguyên sau khi chạm ra ngoài</strong>; cùng nút đó với <code>trigger="click"</code> thì đóng ngay khi chạm lại. Hai đường ra: chuyển sang <code>trigger="click"</code>, hoặc bỏ tooltip và hiện nhãn thật.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Trigger cho máy cảm ứng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary" data-bs-toggle="tooltip"
         data-bs-trigger="click" data-bs-placement="bottom"
         data-bs-title="Bấm để mở — hợp trên điện thoại"&gt;data-bs-trigger="click"&lt;/button&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm (không cần rê) để mở; bấm lần nữa, bấm ra ngoài hoặc Esc để đóng</p></div>
-<p>Tooltip trên phần tử <code>disabled</code> <strong>không bao giờ hiện</strong>: trình duyệt không bắn <code>mouseenter</code>/<code>focus</code> cho điều khiển bị tắt nên plugin không có cơ hội khởi tạo. Cách sửa hợp lệ là bọc trong <code>&lt;span tabindex="0"&gt;</code>, hoặc dùng <code>aria-disabled="true"</code> thay cho <code>disabled</code> khi bạn tự chặn hành vi bằng JS.</p>
+<p>Tooltip trên phần tử <code>disabled</code> <strong>không bao giờ hiện</strong>: trình duyệt không bắn <code>mouseenter</code>/<code>focus</code> cho điều khiển bị tắt nên plugin không có cơ hội khởi tạo. Cách sửa hợp lệ là bọc trong <code>&lt;span tabindex="0"&gt;</code>, hoặc dùng <code class="st-nowrap">aria-disabled="true"</code> thay cho <code>disabled</code> khi bạn tự chặn hành vi bằng JS.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hai cách sửa cho nút disabled</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;span class="d-inline-block me-2" tabindex="0" data-bs-toggle="tooltip"
       data-bs-title="Bạn chưa chọn tệp"&gt;
   &lt;button type="button" class="btn-solid theme-secondary" disabled&gt;Gửi (bọc span)&lt;/button&gt;
@@ -473,10 +485,10 @@
 <p>Tip gắn vào <code>&lt;body&gt;</code>. Nếu bạn gỡ phần tử kích hoạt khỏi DOM khi tip đang mở — dựng lại lưới, đổi route — <code>.tooltip.show</code> ở lại <code>body</code> vĩnh viễn. Phải <code>bootstrap.Tooltip.getInstance(el)?.hide()</code> <strong>trước</strong> khi gỡ. Trong <code>&lt;dialog open&gt;</code>, bundle tự đổi container sang chính dialog để tip không lọt ra dưới top layer.</p>
 </div>
 <h2 id="vì-sao-tooltip-không-được-chứa-thông-tin-thiết-yếu">Vì sao tooltip không được chứa thông tin thiết yếu</h2>
-<p>Plugin ghi <code>aria-describedby</code> lên phần tử kích hoạt <strong>lúc tip hiện</strong>, và gỡ ra <strong>lúc tip ẩn</strong> — người dùng bàn phím chỉ đi qua <code>focusin</code> thì được đọc, còn người dùng màn hình duyệt tĩnh không bao giờ thấy chuỗi đó. Nội dung chỉ hiện khi rê chuột, theo định nghĩa, là nội dung dễ mất: chạm trên điện thoại thì không có hover, thu phóng 200% thì tooltip đè mất chữ bên cạnh, người dùng bàn phím thì chẳng bao giờ focus vào <code>&lt;span&gt;</code> bạn gắn tip.</p>
-<p><strong>Bốn trường hợp dùng đúng:</strong> (1) giải thích ngắn cho <strong>nút chỉ có icon</strong> — tooltip bổ sung, không phải nhãn duy nhất nếu đã có <code>aria-label</code>; (2) ghi chú tuỳ chọn không quyết định kết quả (ý nghĩa một công tắc); (3) lặp lại nhãn bị cắt bằng <code>.text-truncate</code>; (4) mách phím tắt.</p>
+<p>Plugin ghi <code class="st-nowrap">aria-describedby</code> lên phần tử kích hoạt <strong>lúc tip hiện</strong>, và gỡ ra <strong>lúc tip ẩn</strong> — người dùng bàn phím chỉ đi qua <code>focusin</code> thì được đọc, còn người dùng màn hình duyệt tĩnh không bao giờ thấy chuỗi đó. Nội dung chỉ hiện khi rê chuột, theo định nghĩa, là nội dung dễ mất: chạm trên điện thoại thì không có hover, thu phóng 200% thì tooltip đè mất chữ bên cạnh, người dùng bàn phím thì chẳng bao giờ focus vào <code>&lt;span&gt;</code> bạn gắn tip.</p>
+<p><strong>Bốn trường hợp dùng đúng:</strong> (1) giải thích ngắn cho <strong>nút chỉ có icon</strong> — tooltip bổ sung, không phải nhãn duy nhất nếu đã có <code class="st-nowrap">aria-label</code>; (2) ghi chú tuỳ chọn không quyết định kết quả (ý nghĩa một công tắc); (3) lặp lại nhãn bị cắt bằng <code class="st-nowrap">.text-truncate</code>; (4) mách phím tắt.</p>
 <p><strong>Ba lạm dụng thường gặp:</strong> (1) giải thích một <strong>thuật ngữ</strong> hay định nghĩa phải đọc — thứ đó thuộc về thân trang hoặc chú thích; (2) đặt <strong>toàn văn</strong> của ô bị cắt vào tooltip mà không còn bản nào cho máy đọc; (3) cảnh báo lỗi xác thực hay thông tin giá tiền chỉ hiện khi rê — người bàn phím và người dùng màn hình mất luôn.</p>
-<h2 id="tooltip-popover-hay-.visually-hidden">Tooltip, popover hay <code>.visually-hidden</code></h2>
+<h2 id="tooltip-popover-hay-.visually-hidden">Tooltip, popover hay <code class="st-nowrap">.visually-hidden</code></h2>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -493,13 +505,13 @@
 <tbody>
 <tr>
 <td>Một dòng mách ngắn, mắt thường, cho nút icon</td>
-<td>Tooltip <code>data-bs-title</code></td>
+<td>Tooltip <code class="st-nowrap">data-bs-title</code></td>
 <td>Nhẹ, không có tiêu đề, tự mờ 0.95</td>
 </tr>
 <tr>
 <td>Nội dung nhiều dòng, có tiêu đề, người dùng phải đọc/ bấm</td>
 <td><a href="../thanh-phan/popover.html">Popover</a></td>
-<td>Mặc định <code>trigger: "click"</code>, <code>placement: "right"</code>, có <code>.popover-header</code>/<code>.popover-body</code></td>
+<td>Mặc định <code>trigger: "click"</code>, <code>placement: "right"</code>, có <code class="st-nowrap">.popover-header</code>/<code class="st-nowrap">.popover-body</code></td>
 </tr>
 <tr>
 <td>Nhãn/hướng dẫn mà máy đọc <strong>luôn</strong> phải nói ra</td>
@@ -508,12 +520,12 @@
 </tr>
 <tr>
 <td>Văn bản dài cho mọi người</td>
-<td>Cột chú thích, <code>.form-text</code>, <code>dialog</code></td>
+<td>Cột chú thích, <code class="st-nowrap">.form-text</code>, <code>dialog</code></td>
 <td>Tooltip bị <code>--bs-tooltip-max-width: 200px</code> chặn</td>
 </tr>
 </tbody>
 </table></div>
-<p>Đừng đặt tooltip lên <strong>chính văn bản đã hiển thị</strong>: máy đọc nhận cả hai bản qua <code>aria-describedby</code> và đọc trùng. Tooltip dành cho thứ mắt thường chưa thấy.</p>
+<p>Đừng đặt tooltip lên <strong>chính văn bản đã hiển thị</strong>: máy đọc nhận cả hai bản qua <code class="st-nowrap">aria-describedby</code> và đọc trùng. Tooltip dành cho thứ mắt thường chưa thấy.</p>
 <h2 id="bảng-nâng-cấp-v5-v6">Bảng nâng cấp v5 → v6</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -529,11 +541,11 @@
 <tbody>
 <tr>
 <td><code>popperConfig</code> (Popper.js)</td>
-<td><code>floatingConfig</code> (<code>@floating-ui/dom</code>)</td>
+<td><code>floatingConfig</code> (<code class="st-nowrap">@floating-ui/dom</code>)</td>
 </tr>
 <tr>
 <td><code>animation: true</code> → class <code>.fade</code></td>
-<td>Không <code>.fade</code>; <code>animation: false</code> → <code>.tooltip-instant</code></td>
+<td>Không <code>.fade</code>; <code>animation: false</code> → <code class="st-nowrap">.tooltip-instant</code></td>
 </tr>
 <tr>
 <td>Tip ẩn ngay khi pointer rời trigger</td>
@@ -552,16 +564,16 @@
 <td>Thêm <code>top md:right lg:bottom</code></td>
 </tr>
 <tr>
-<td><code>$tooltip-arrow-color</code></td>
-<td>Đã gỡ; mũi tên lấy <code>--bs-tooltip-bg</code></td>
+<td><code class="st-nowrap">$tooltip-arrow-color</code></td>
+<td>Đã gỡ; mũi tên lấy <code class="st-nowrap">--bs-tooltip-bg</code></td>
 </tr>
 <tr>
 <td><code>&lt;div class="tooltip fade"&gt;</code> tự viết</td>
-<td>Plugin sinh <code>bs-tooltip-auto</code> và tự ghi <code>data-bs-placement</code></td>
+<td>Plugin sinh <code class="st-nowrap">bs-tooltip-auto</code> và tự ghi <code class="st-nowrap">data-bs-placement</code></td>
 </tr>
 <tr>
-<td><code>data-bs-original-title</code> do Popper đọc</td>
-<td>Cùng cơ chế dời <code>title</code>, nhưng <code>_isAnimated()</code> đo <code>transition-duration</code> thật</td>
+<td><code class="st-nowrap">data-bs-original-title</code> do Popper đọc</td>
+<td>Cùng cơ chế dời <code>title</code>, nhưng <code>_isAnimated()</code> đo <code class="st-nowrap">transition-duration</code> thật</td>
 </tr>
 </tbody>
 </table></div>

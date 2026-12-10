@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -282,8 +294,8 @@
 <p><strong>Ba thứ phải đổi trong mã v5 của bạn.</strong></p>
 <ul>
 <li>Glyph giờ là <code>mask-image: var(--bs-btn-close-icon)</code> phủ trên <code>background-color: currentcolor</code>. Đổi màu là đổi <code>color</code> — <strong>không</strong> phải viết lại data-URI như v5.</li>
-<li><code>.btn-close-white</code> <strong>không còn</strong> (đếm trong dist: 0). Nút tự sáng lên trong chế độ tối vì <code>--bs-btn-close-color</code> trỏ tới <code>var(--bs-fg-body)</code>, mà token đó là <code>light-dark(...)</code>.</li>
-<li><code>.alert-dismissible</code> <strong>bị gỡ</strong>. <code>.alert</code> đã là <code>display: flex</code>, nên đặt <code>.btn-close</code> thẳng vào alert là nó tự tìm được chỗ.</li>
+<li><code class="st-nowrap">.btn-close-white</code> <strong>không còn</strong> (đếm trong dist: 0). Nút tự sáng lên trong chế độ tối vì <code class="st-nowrap">--bs-btn-close-color</code> trỏ tới <code class="st-nowrap">var(--bs-fg-body)</code>, mà token đó là <code class="st-nowrap">light-dark(...)</code>.</li>
+<li><code class="st-nowrap">.alert-dismissible</code> <strong>bị gỡ</strong>. <code>.alert</code> đã là <code>display: flex</code>, nên đặt <code class="st-nowrap">.btn-close</code> thẳng vào alert là nó tự tìm được chỗ.</li>
 </ul>
 </div>
 <h2 id="glyph-vẽ-bằng-mask-không-bằng-background-image">Glyph vẽ bằng mask, không bằng background-image</h2>
@@ -294,7 +306,7 @@
             opacity: var(--bs-btn-close-opacity);
             mask-image: var(--bs-btn-close-icon);  mask-repeat: no-repeat;
             mask-position: center;  mask-size: contain;</code></pre>
-<p>Bảy token <code>--bs-btn-close-*</code> — đo bằng <code>grep -o -- '--bs-btn-close-[a-z-]*' bootstrap.css | sort -u</code>:</p>
+<p>Bảy token <code class="st-nowrap">--bs-btn-close-*</code> — đo bằng <code>grep -o -- '--bs-btn-close-[a-z-]*' bootstrap.css | sort -u</code>:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -310,22 +322,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-btn-close-size</code></td>
+<td><code class="st-nowrap">--bs-btn-close-size</code></td>
 <td><code>1.25rem</code> = 20 px</td>
-<td><code>min-width</code>/<code>min-height</code> của khối glyph</td>
+<td><code class="st-nowrap">min-width</code>/<code class="st-nowrap">min-height</code> của khối glyph</td>
 </tr>
 <tr>
-<td><code>--bs-btn-close-color</code></td>
-<td><code>var(--bs-fg-body)</code></td>
+<td><code class="st-nowrap">--bs-btn-close-color</code></td>
+<td><code class="st-nowrap">var(--bs-fg-body)</code></td>
 <td>màu sơn, đi qua <code>background-color: currentcolor</code></td>
 </tr>
 <tr>
-<td><code>--bs-btn-close-icon</code></td>
+<td><code class="st-nowrap">--bs-btn-close-icon</code></td>
 <td>data-URI SVG <code>viewBox="0 0 16 16"</code></td>
 <td>đường dẫn mask</td>
 </tr>
 <tr>
-<td><code>--bs-btn-close-opacity</code></td>
+<td><code class="st-nowrap">--bs-btn-close-opacity</code></td>
 <td><code>0.5</code></td>
 <td>trạng thái thường</td>
 </tr>
@@ -337,7 +349,7 @@
 <tr>
 <td><code>--bs-btn-close-focus-opacity</code></td>
 <td><code>0.85</code></td>
-<td><code>:focus-visible</code>, kèm <code>outline: var(--bs-focus-ring)</code></td>
+<td><code class="st-nowrap">:focus-visible</code>, kèm <code>outline: var(--bs-focus-ring)</code></td>
 </tr>
 <tr>
 <td><code>--bs-btn-close-disabled-opacity</code></td>
@@ -346,16 +358,16 @@
 </tr>
 </tbody>
 </table></div>
-<p>Điểm khác mà ảnh chụp không nói hết: data-URI v6 là <strong>một ô vuông bo góc có chữ × được khoan thủng</strong>, không phải nét × trần như v5. Path SVG đi vòng ô vuông theo một chiều và vòng × theo chiều ngược, nên quy tắc nonzero trừ lẫn ra — vùng × có độ phủ 0 trong mask. Kết quả: nút là một “chip” mờ màu <code>currentcolor</code>, còn × là lỗ trong suốt lộ nền đằng sau. Muốn × nổi trên nền tối thì tăng tương phản bằng <code>--bs-btn-close-color</code>, đừng đổ nền cho nút.</p>
+<p>Điểm khác mà ảnh chụp không nói hết: data-URI v6 là <strong>một ô vuông bo góc có chữ × được khoan thủng</strong>, không phải nét × trần như v5. Path SVG đi vòng ô vuông theo một chiều và vòng × theo chiều ngược, nên quy tắc nonzero trừ lẫn ra — vùng × có độ phủ 0 trong mask. Kết quả: nút là một “chip” mờ màu <code>currentcolor</code>, còn × là lỗ trong suốt lộ nền đằng sau. Muốn × nổi trên nền tối thì tăng tương phản bằng <code class="st-nowrap">--bs-btn-close-color</code>, đừng đổ nền cho nút.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hai trạng thái của cùng một nút</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex align-items-center gap-4"&gt;
   &lt;button type="button" class="btn-close" aria-label="Đóng"&gt;&lt;/button&gt;
   &lt;button type="button" class="btn-close" aria-label="Đóng" disabled&gt;&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Rê chuột rồi Tab tới nút để thấy opacity đổi: 0.5 -&gt; 0.75 -&gt; 0.85; nút phải là disabled (0.25)</p></div>
-<h2 id="đổi-màu-token-.fg--chế-độ-tối-glyph-tự-chế">Đổi màu: token, <code>.fg-*</code>, chế độ tối, glyph tự chế</h2>
+<h2 id="đổi-màu-token-.fg--chế-độ-tối-glyph-tự-chế">Đổi màu: token, <code class="st-nowrap">.fg-*</code>, chế độ tối, glyph tự chế</h2>
 <p>Vì sơn lấy từ <code>color</code>, có ba cách hợp lệ, xếp theo độ ưu tiên:</p>
 <ol type="1">
-<li><strong><code>.fg-*</code> đặt trên chính nút.</strong> Layer <code>utilities</code> đến sau layer <code>components</code> trong dist nên <code>.btn-close.fg-primary</code> thắng <code>color: var(--bs-btn-close-color)</code>.</li>
-<li><strong><code>data-bs-theme="dark"</code> trên nút hoặc trên khối cha.</strong> <code>--bs-btn-close-color</code> mặc định là <code>var(--bs-fg-body)</code> = <code>light-dark(var(--bs-gray-900), var(--bs-gray-050))</code>, nên nó lật theo <code>color-scheme</code> mà không cần lớp nào. Đây là lý do <code>.btn-close-white</code> bị gỡ.</li>
+<li><strong><code class="st-nowrap">.fg-*</code> đặt trên chính nút.</strong> Layer <code>utilities</code> đến sau layer <code>components</code> trong dist nên <code class="st-nowrap">.btn-close.fg-primary</code> thắng <code>color: var(--bs-btn-close-color)</code>.</li>
+<li><strong><code class="st-nowrap">data-bs-theme="dark"</code> trên nút hoặc trên khối cha.</strong> <code class="st-nowrap">--bs-btn-close-color</code> mặc định là <code class="st-nowrap">var(--bs-fg-body)</code> = <code>light-dark(var(--bs-gray-900), var(--bs-gray-050))</code>, nên nó lật theo <code class="st-nowrap">color-scheme</code> mà không cần lớp nào. Đây là lý do <code class="st-nowrap">.btn-close-white</code> bị gỡ.</li>
 <li><strong><code>--bs-btn-close-color: currentcolor</code></strong> khi bạn muốn × ăn theo màu chữ của khối chứa — docs 6.0 gợi ý đúng cách này cho thành phần tự chế.</li>
 </ol>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn cách lấy màu, cùng một nút</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex align-items-center gap-3"&gt;
@@ -370,12 +382,12 @@
 <div class="callout callout-loi">
 <p><strong>Hai cách đổi màu trông hợp lý nhưng không ăn.</strong></p>
 <ul>
-<li><code>.fg-danger</code> bọc <strong>ngoài</strong> nút: <code>.btn-close</code> không đọc <code>color</code> thừa kế, nó đọc <code>--bs-btn-close-color</code> đã được khoá vào <code>var(--bs-fg-body)</code>. Đo thực tế: nút vẫn ra <code>oklch(0.216 …)</code> như mặc định. Phải đặt <code>.fg-*</code> <strong>lên chính nút</strong>, hoặc mở khoá bằng <code>--bs-btn-close-color: currentcolor</code>.</li>
-<li><code>:root { --bs-btn-close-size: 2rem }</code>: bảy token trên được khai báo <strong>ngay trong rule <code>.btn-close</code></strong>, nên chúng thắng mọi giá trị thừa kế — kể cả <code>:root</code> lẫn một <code>&lt;span&gt;</code> bọc ngoài. Muốn đổi toàn cục thì nhắm thẳng <code>.btn-close { --bs-btn-close-size: 2rem }</code> (đo ra 32 px thật), muốn dùng <code>currentcolor</code> thì khai báo trên chính nút, hoặc sửa <code>$btn-close-*</code> khi biên dịch Sass.</li>
+<li><code class="st-nowrap">.fg-danger</code> bọc <strong>ngoài</strong> nút: <code class="st-nowrap">.btn-close</code> không đọc <code>color</code> thừa kế, nó đọc <code class="st-nowrap">--bs-btn-close-color</code> đã được khoá vào <code class="st-nowrap">var(--bs-fg-body)</code>. Đo thực tế: nút vẫn ra <code>oklch(0.216 …)</code> như mặc định. Phải đặt <code class="st-nowrap">.fg-*</code> <strong>lên chính nút</strong>, hoặc mở khoá bằng <code>--bs-btn-close-color: currentcolor</code>.</li>
+<li><code>:root { --bs-btn-close-size: 2rem }</code>: bảy token trên được khai báo <strong>ngay trong rule <code class="st-nowrap">.btn-close</code></strong>, nên chúng thắng mọi giá trị thừa kế — kể cả <code>:root</code> lẫn một <code>&lt;span&gt;</code> bọc ngoài. Muốn đổi toàn cục thì nhắm thẳng <code>.btn-close { --bs-btn-close-size: 2rem }</code> (đo ra 32 px thật), muốn dùng <code>currentcolor</code> thì khai báo trên chính nút, hoặc sửa <code class="st-nowrap">$btn-close-*</code> khi biên dịch Sass.</li>
 </ul>
 </div>
-<h2 id="typebutton-và-aria-label-không-phải-tuỳ-chọn"><code>type="button"</code> và <code>aria-label</code> không phải tuỳ chọn</h2>
-<p>Nút × rỗng nội dung, nên hai thuộc tính sau là một phần của API chứ không phải phép lịch sự. <code>aria-label</code>: không có nó, trình đọc màn hình chỉ nói “nút” (button) — người dùng không biết đóng cái gì. Tiếng Việt thì <code>aria-label="Đóng"</code>; đừng để nguyên <code>"Close"</code> trong sản phẩm tiếng Việt. - <code>type="button"</code>: giá trị mặc định của <code>&lt;button&gt;</code> là <code>submit</code>. Đặt nút × trong <code>&lt;form&gt;</code> mà thiếu <code>type</code> nghĩa là mỗi lần người dùng bấm “đóng”, bạn <strong>gửi form</strong>. Đo trên Chromium với bundle v6: một <code>.btn-close</code> không <code>type</code> trong <code>&lt;form&gt;</code> kích hoạt sự kiện <code>submit</code> thật.</p>
+<h2 id="typebutton-và-aria-label-không-phải-tuỳ-chọn"><code>type="button"</code> và <code class="st-nowrap">aria-label</code> không phải tuỳ chọn</h2>
+<p>Nút × rỗng nội dung, nên hai thuộc tính sau là một phần của API chứ không phải phép lịch sự. <code class="st-nowrap">aria-label</code>: không có nó, trình đọc màn hình chỉ nói “nút” (button) — người dùng không biết đóng cái gì. Tiếng Việt thì <code class="st-nowrap">aria-label="Đóng"</code>; đừng để nguyên <code>"Close"</code> trong sản phẩm tiếng Việt. - <code>type="button"</code>: giá trị mặc định của <code>&lt;button&gt;</code> là <code>submit</code>. Đặt nút × trong <code>&lt;form&gt;</code> mà thiếu <code>type</code> nghĩa là mỗi lần người dùng bấm “đóng”, bạn <strong>gửi form</strong>. Đo trên Chromium với bundle v6: một <code class="st-nowrap">.btn-close</code> không <code>type</code> trong <code>&lt;form&gt;</code> kích hoạt sự kiện <code>submit</code> thật.</p>
 <div class="st-demo" data-st-demo data-mode="code"><div class="st-demo__bar"><span class="st-demo__label">Bản sai hay gặp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form class="d-flex align-items-center gap-2"&gt;
   &lt;input class="form-control" type="text" value="bản vẽ A-12" aria-label="Tên bản vẽ"&gt;
   &lt;button class="btn-close"&gt;&lt;/button&gt;
@@ -386,7 +398,7 @@
   &lt;button type="button" class="btn-close" aria-label="Đóng"&gt;&lt;/button&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm thoải mái: type=button nên form không bị gửi</p></div>
 <h2 id="đặt-nút-vào-từng-thành-phần">Đặt nút × vào từng thành phần</h2>
-<p>Bundle v6 chỉ gắn bộ gõ dismiss cho <strong>bốn</strong> thành phần: <code>enableDismissTrigger(Alert, "close")</code>, <code>(Dialog)</code>, <code>(Drawer)</code>, <code>(Toast)</code>. Vậy <code>data-bs-dismiss</code> chỉ nhận <code>alert</code>, <code>dialog</code>, <code>drawer</code>, <code>toast</code>. Không có <code>data-bs-dismiss="menu"</code>.</p>
+<p>Bundle v6 chỉ gắn bộ gõ dismiss cho <strong>bốn</strong> thành phần: <code>enableDismissTrigger(Alert, "close")</code>, <code>(Dialog)</code>, <code>(Drawer)</code>, <code>(Toast)</code>. Vậy <code class="st-nowrap">data-bs-dismiss</code> chỉ nhận <code>alert</code>, <code>dialog</code>, <code>drawer</code>, <code>toast</code>. Không có <code class="st-nowrap">data-bs-dismiss="menu"</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Alert và toast: × lấy màu chữ của thành phần</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="alert theme-warning" role="alert"&gt;
   &lt;div&gt;Phiên làm việc còn 2 phút.&lt;/div&gt;
   &lt;button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Đóng"&gt;&lt;/button&gt;
@@ -438,32 +450,32 @@
 <tr>
 <td><code>.alert</code></td>
 <td><code>.alert .btn-close { color: inherit }</code>; alert là flex, <code>align-items: start</code>, <code>gap: var(--bs-alert-gap)</code></td>
-<td>Đặt thẳng vào, thêm <code>.ms-auto</code> nếu muốn sát mép phải. Muốn × giữa chiều cao thì <code>.align-self-center</code></td>
+<td>Đặt thẳng vào, thêm <code class="st-nowrap">.ms-auto</code> nếu muốn sát mép phải. Muốn × giữa chiều cao thì <code class="st-nowrap">.align-self-center</code></td>
 </tr>
 <tr>
-<td><code>.toast-header</code></td>
+<td><code class="st-nowrap">.toast-header</code></td>
 <td><code>color: inherit</code>, <code>margin-inline-start: calc(.5 * --bs-toast-padding-x)</code>, <code>margin-inline-end: calc(-.25 * --bs-toast-padding-x)</code></td>
 <td>Không thêm gì; margin âm là chủ ý để × áp sát góc</td>
 </tr>
 <tr>
-<td><code>.dialog-header</code></td>
+<td><code class="st-nowrap">.dialog-header</code></td>
 <td><code>margin-inline-start: auto</code></td>
-<td>Không thêm <code>.ms-auto</code> — sẽ vô nghĩa</td>
+<td>Không thêm <code class="st-nowrap">.ms-auto</code> — sẽ vô nghĩa</td>
 </tr>
 <tr>
-<td><code>.drawer-header</code></td>
+<td><code class="st-nowrap">.drawer-header</code></td>
 <td><code>margin-block: calc(-.5 * --bs-drawer-padding-y)</code>, <code>margin-inline-start: auto</code></td>
 <td>Không chỉnh gì, × đã cao bằng thanh header</td>
 </tr>
 <tr>
-<td><code>.menu-header</code></td>
+<td><code class="st-nowrap">.menu-header</code></td>
 <td>không có rule riêng</td>
-<td>Tự căn bằng <code>d-flex</code> + <code>.ms-auto</code>. Menu không có dismiss trigger: bấm × chỉ đóng menu nhờ <code>autoClose: true</code> mặc định; đặt <code>data-bs-auto-close="false"</code> thì menu ở lại</td>
+<td>Tự căn bằng <code class="st-nowrap">d-flex</code> + <code class="st-nowrap">.ms-auto</code>. Menu không có dismiss trigger: bấm × chỉ đóng menu nhờ <code>autoClose: true</code> mặc định; đặt <code>data-bs-auto-close="false"</code> thì menu ở lại</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="vùng-chạm-từ-20-px-lên-44-px">Vùng chạm: từ 20 px lên 44 px</h2>
-<p><code>--bs-btn-close-size</code> mặc định 20 px và <code>padding: 0</code>, nên cả nút chỉ 20×20 — dưới cả ngưỡng 24×24 px của WCAG 2.2 (mức AA). Tin tốt: <code>box-sizing: content-box</code>, nên padding <strong>cộng thêm</strong> vào 20 px chứ không ăn vào trong.</p>
+<p><code class="st-nowrap">--bs-btn-close-size</code> mặc định 20 px và <code>padding: 0</code>, nên cả nút chỉ 20×20 — dưới cả ngưỡng 24×24 px của WCAG 2.2 (mức AA). Tin tốt: <code>box-sizing: content-box</code>, nên padding <strong>cộng thêm</strong> vào 20 px chứ không ăn vào trong.</p>
 <div class="st-table-wrap"><table>
 <thead>
 <tr>
@@ -479,12 +491,12 @@
 <td>20×20 px</td>
 </tr>
 <tr>
-<td><code>.p-2</code></td>
+<td><code class="st-nowrap">.p-2</code></td>
 <td>6 px</td>
 <td>32×32 px</td>
 </tr>
 <tr>
-<td><code>.p-4</code></td>
+<td><code class="st-nowrap">.p-4</code></td>
 <td>12 px</td>
 <td><strong>44×44 px</strong></td>
 </tr>
@@ -503,10 +515,10 @@
   &lt;button type="button" class="btn-close col-auto align-self-center" aria-label="Đóng"&gt;&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Hàng giữa: nút trần bị .row &gt; * kéo rộng hết hàng. Bản sửa thêm .col-auto nên nó trở về ô 20 px</p></div>
 <div class="callout callout-meo">
-<p>Ba cách nới vùng chạm, xếp theo ít tác phụ: <strong><code>.p-4</code></strong> (nút 44 px, glyph vẫn 20 px, hợp lệ vì content-box); <strong><code>.btn-icon</code></strong> (38×38 px, <code>aspect-ratio: 1</code>, đã gần chuẩn — nhưng glyph phải là SVG của bạn); <strong><code>--bs-btn-close-size: 2rem</code></strong> (glyph to lên thật, phù hợp màn hình cảm ứng lớn). Tránh wrapper <code>&lt;span class="p-2"&gt;</code> bọc nút: vùng paint đổi nhưng chính nút vẫn 20 px, nên đầu ngón bấm lệch là trượt.</p>
+<p>Ba cách nới vùng chạm, xếp theo ít tác phụ: <strong><code class="st-nowrap">.p-4</code></strong> (nút 44 px, glyph vẫn 20 px, hợp lệ vì content-box); <strong><code class="st-nowrap">.btn-icon</code></strong> (38×38 px, <code>aspect-ratio: 1</code>, đã gần chuẩn — nhưng glyph phải là SVG của bạn); <strong><code>--bs-btn-close-size: 2rem</code></strong> (glyph to lên thật, phù hợp màn hình cảm ứng lớn). Tránh wrapper <code>&lt;span class="p-2"&gt;</code> bọc nút: vùng paint đổi nhưng chính nút vẫn 20 px, nên đầu ngón bấm lệch là trượt.</p>
 </div>
 <h2 id="disabled-chặn-cả-giao-diện-lẫn-hành-vi"><code>disabled</code> chặn cả giao diện lẫn hành vi</h2>
-<p><code>.btn-close:disabled, .btn-close.disabled { pointer-events: none; user-select: none; opacity: .25 }</code> — lớp này dựng sẵn cho cả thuộc tính <code>disabled</code> lẫn lớp <code>.disabled</code>. Phía JS, <code>enableDismissTrigger()</code> gọi <code>isDisabled(this)</code> và <code>return</code> ngay, mà <code>isDisabled()</code> kiểm tra cả <code>classList.contains("disabled")</code> lẫn <code>element.disabled</code>. Kiểm chứng: bấm nút × có <code>data-bs-dismiss="alert"</code> và <code>disabled</code> thì alert ở nguyên trong DOM. Vì có hai lớp chắn, <strong>đừng</strong> tự viết <code>pointer-events: none</code> rồi mong dismiss vẫn chạy — và cũng đừng thay <code>disabled</code> bằng <code>opacity-50</code>: opacity một mình không chặn được gì, người dùng vẫn bấm và form vẫn bị ảnh hưởng nếu thiếu <code>type="button"</code>.</p>
+<p><code>.btn-close:disabled, .btn-close.disabled { pointer-events: none; user-select: none; opacity: .25 }</code> — lớp này dựng sẵn cho cả thuộc tính <code>disabled</code> lẫn lớp <code>.disabled</code>. Phía JS, <code>enableDismissTrigger()</code> gọi <code>isDisabled(this)</code> và <code>return</code> ngay, mà <code>isDisabled()</code> kiểm tra cả <code>classList.contains("disabled")</code> lẫn <code>element.disabled</code>. Kiểm chứng: bấm nút × có <code class="st-nowrap">data-bs-dismiss="alert"</code> và <code>disabled</code> thì alert ở nguyên trong DOM. Vì có hai lớp chắn, <strong>đừng</strong> tự viết <code>pointer-events: none</code> rồi mong dismiss vẫn chạy — và cũng đừng thay <code>disabled</code> bằng <code class="st-nowrap">opacity-50</code>: opacity một mình không chặn được gì, người dùng vẫn bấm và form vẫn bị ảnh hưởng nếu thiếu <code>type="button"</code>.</p>
 <h2 id="bảng-v5-v6">Bảng v5 → v6</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -526,22 +538,22 @@
 </tr>
 <tr>
 <td>Đổi màu = viết lại URI hoặc dùng <code>filter: invert(1)</code></td>
-<td>Đổi <code>color</code> / <code>--bs-btn-close-color</code></td>
+<td>Đổi <code>color</code> / <code class="st-nowrap">--bs-btn-close-color</code></td>
 </tr>
 <tr>
-<td><code>.btn-close-white</code></td>
-<td><strong>đã gỡ</strong> — <code>data-bs-theme="dark"</code> hoặc chế độ tối tự lật màu</td>
+<td><code class="st-nowrap">.btn-close-white</code></td>
+<td><strong>đã gỡ</strong> — <code class="st-nowrap">data-bs-theme="dark"</code> hoặc chế độ tối tự lật màu</td>
 </tr>
 <tr>
-<td><code>$btn-close-white-filter</code></td>
+<td><code class="st-nowrap">$btn-close-white-filter</code></td>
 <td><strong>đã gỡ</strong></td>
 </tr>
 <tr>
-<td><code>.alert-dismissible</code> (thêm <code>padding-right: 4rem</code>)</td>
+<td><code class="st-nowrap">.alert-dismissible</code> (thêm <code>padding-right: 4rem</code>)</td>
 <td><strong>đã gỡ</strong> — <code>.alert</code> là flex, × nằm trong dòng chảy</td>
 </tr>
 <tr>
-<td><code>padding: .25rem</code> trong <code>.btn-close</code></td>
+<td><code>padding: .25rem</code> trong <code class="st-nowrap">.btn-close</code></td>
 <td><code>padding: 0</code>, <code>box-sizing: content-box</code>, <code>min-width/min-height: 1.25rem</code></td>
 </tr>
 <tr>
@@ -549,19 +561,19 @@
 <td>Glyph là chip bo góc, × khoan thủng</td>
 </tr>
 <tr>
-<td><code>--btn-close-*-opacity</code> 4 token</td>
-<td>7 token <code>--bs-btn-close-*</code> (thêm <code>size</code>, <code>color</code>, <code>icon</code>)</td>
+<td><code class="st-nowrap">--btn-close-*-opacity</code> 4 token</td>
+<td>7 token <code class="st-nowrap">--bs-btn-close-*</code> (thêm <code>size</code>, <code>color</code>, <code>icon</code>)</td>
 </tr>
 <tr>
-<td><code>data-dismiss="modal"</code></td>
-<td><code>data-bs-dismiss="dialog"</code>, hoặc <code>command="close"</code> cho <code>&lt;dialog&gt;</code> gốc</td>
+<td><code class="st-nowrap">data-dismiss="modal"</code></td>
+<td><code class="st-nowrap">data-bs-dismiss="dialog"</code>, hoặc <code>command="close"</code> cho <code>&lt;dialog&gt;</code> gốc</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../thanh-phan/alert.html">Alert</a> — alert dismissible sau khi <code>.alert-dismissible</code> bị gỡ.</li>
-<li><a href="../thanh-phan/dialog.html">Dialog</a> và <a href="../thanh-phan/drawer.html">Drawer</a> — hai thành phần <code>&lt;dialog&gt;</code> gốc mà <code>.btn-close</code> đóng hộ.</li>
+<li><a href="../thanh-phan/alert.html">Alert</a> — alert dismissible sau khi <code class="st-nowrap">.alert-dismissible</code> bị gỡ.</li>
+<li><a href="../thanh-phan/dialog.html">Dialog</a> và <a href="../thanh-phan/drawer.html">Drawer</a> — hai thành phần <code>&lt;dialog&gt;</code> gốc mà <code class="st-nowrap">.btn-close</code> đóng hộ.</li>
 <li><a href="../tien-ich/interactions.html">Tương tác</a> — vùng chạm, <code>disabled</code>, focus ring.</li>
 <li><a href="../huong-dan/migration.html">Nâng cấp từ v5 lên v6</a> và <a href="../bat-dau/accessibility.html">Trợ năng</a> — mục close button, đặt tên cho nút không có chữ.</li>
 </ul>

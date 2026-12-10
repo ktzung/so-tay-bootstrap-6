@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <h2 id="docs-cho-máy-đọc-llms.txt-và-llms-full.txt">Docs cho máy đọc: llms.txt và llms-full.txt</h2>
-<p>Bootstrap phát hành toàn bộ docs ở dạng máy đọc được theo chuẩn <a  href="https://llmstxt.org/" target="_blank" rel="noopener">llms.txt</a>. Đây là đường nhanh nhất để đưa sự thật v6 vào ngữ cảnh của mô hình, thay vì mặc nó nhớ v5. Docs mô tả: <code>llms.txt</code> là mục lục chọn lọc của mọi trang docs kèm liên kết và mô tả; <code>llms-full.txt</code> là toàn văn docs nối vào một tệp duy nhất để nạp trực tiếp.</p>
+<p>Bootstrap phát hành toàn bộ docs ở dạng máy đọc được theo chuẩn <a  href="https://llmstxt.org/" target="_blank" rel="noopener">llms.txt</a>. Đây là đường nhanh nhất để đưa sự thật v6 vào ngữ cảnh của mô hình, thay vì mặc nó nhớ v5. Docs mô tả: <code>llms.txt</code> là mục lục chọn lọc của mọi trang docs kèm liên kết và mô tả; <code class="st-nowrap">llms-full.txt</code> là toàn văn docs nối vào một tệp duy nhất để nạp trực tiếp.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -303,7 +315,7 @@
 <td>200</td>
 </tr>
 <tr>
-<td><code>llms-full.txt</code></td>
+<td><code class="st-nowrap">llms-full.txt</code></td>
 <td>Toàn văn các trang docs nối vào một tệp duy nhất</td>
 <td><code>https://getbootstrap.com/llms-full.txt</code></td>
 <td>200</td>
@@ -322,7 +334,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Vị trí của hai tệp là <strong>gốc</strong> <code>getbootstrap.com</code>, không nằm dưới <code>/docs/&lt;version&gt;/</code>. Tự kiểm trong mười giây:</p>
+<p>Vị trí của hai tệp là <strong>gốc</strong> <code>getbootstrap.com</code>, không nằm dưới <code class="st-nowrap">/docs/&lt;version&gt;/</code>. Tự kiểm trong mười giây:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">&#39;%{http_code}\n&#39;</span> <span class="at">-L</span> https://getbootstrap.com/llms.txt</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 200</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">&#39;%{http_code}\n&#39;</span> <span class="at">-L</span> https://getbootstrap.com/llms-full.txt</span>
@@ -331,13 +343,13 @@
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 404</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">&#39;%{http_code}\n&#39;</span> <span class="at">-L</span> https://getbootstrap.com/docs/5.3/llms.txt</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 404</span></span></code></pre></div>
-<p>Hai hệ quả thực chiến: bảo agent “đọc bootstrap.com/docs/6.0/llms.txt” là nó nhận về 404 rồi chữa cháy bằng vốn cũ; và mọi liên kết bên trong <code>llms.txt</code> trỏ vào <code>/docs/6.0/</code> — nghĩa là thứ bạn nạp cho mô hình là tài liệu của bản alpha, không phải bản ổn định.</p>
-<p>Sổ tay giữ bản mirror trong repo để chạy offline: <code>nguon/bs6-llms.txt</code> (173 dòng, 141 URL trang docs 6.0 duy nhất, khoảng 26 KB) và <code>nguon/bs6-llms-full.txt</code> (27.940 dòng, khoảng 1,3 MB). Số này do lệnh đo, lệnh ghi nguyên văn ở mục Nghiệm lại cuối trang.</p>
+<p>Hai hệ quả thực chiến: bảo agent “đọc bootstrap.com/docs/6.0/llms.txt” là nó nhận về 404 rồi chữa cháy bằng vốn cũ; và mọi liên kết bên trong <code>llms.txt</code> trỏ vào <code class="st-nowrap">/docs/6.0/</code> — nghĩa là thứ bạn nạp cho mô hình là tài liệu của bản alpha, không phải bản ổn định.</p>
+<p>Sổ tay giữ bản mirror trong repo để chạy offline: <code class="st-nowrap">nguon/bs6-llms.txt</code> (173 dòng, 141 URL trang docs 6.0 duy nhất, khoảng 26 KB) và <code class="st-nowrap">nguon/bs6-llms-full.txt</code> (27.940 dòng, khoảng 1,3 MB). Số này do lệnh đo, lệnh ghi nguyên văn ở mục Nghiệm lại cuối trang.</p>
 <div class="callout callout-ghi-chu">
-<p><strong>Nguồn của từng con số trên trang này.</strong> Loại thứ nhất — kiểm được bằng lệnh: mọi số liệu đo trên bản dist trong <code>assets/bootstrap/</code> và trên hai tệp mirror; chạy lại lệnh ở cuối trang sẽ ra đúng số. Loại thứ hai — lấy từ docs chính thức (mirror <code>nguon/getting-started--ai.md</code>): vai trò của <code>llms.txt</code> và <code>llms-full.txt</code>, cơ chế cài skills, câu khuyên review thay đổi của agent. Loại thứ ba — chưa kiểm: sổ tay này không gọi bất kỳ LLM nào và không có API key, nên cột “hay gặp” trong bảng dưới là các pattern v5 điển hình mà docs migration và người dùng nêu lặp lại, được đối chiếu bằng grep trên dist chứ không phải kết quả hỏi một mô hình cụ thể; lệnh <code>npx skills add</code> cũng chưa chạy trên máy này, dòng đó dẫn theo docs.</p>
+<p><strong>Nguồn của từng con số trên trang này.</strong> Loại thứ nhất — kiểm được bằng lệnh: mọi số liệu đo trên bản dist trong <code class="st-nowrap">assets/bootstrap/</code> và trên hai tệp mirror; chạy lại lệnh ở cuối trang sẽ ra đúng số. Loại thứ hai — lấy từ docs chính thức (mirror <code>nguon/getting-started--ai.md</code>): vai trò của <code>llms.txt</code> và <code class="st-nowrap">llms-full.txt</code>, cơ chế cài skills, câu khuyên review thay đổi của agent. Loại thứ ba — chưa kiểm: sổ tay này không gọi bất kỳ LLM nào và không có API key, nên cột “hay gặp” trong bảng dưới là các pattern v5 điển hình mà docs migration và người dùng nêu lặp lại, được đối chiếu bằng grep trên dist chứ không phải kết quả hỏi một mô hình cụ thể; lệnh <code>npx skills add</code> cũng chưa chạy trên máy này, dòng đó dẫn theo docs.</p>
 </div>
 <h2 id="bằng-chứng-markup-một-khối-v6-đúng-chuẩn">Bằng chứng markup: một khối v6 đúng chuẩn</h2>
-<p>Trước khi đọc bảng sai-đúng, hãy nhìn khối dưới đây. Nó dùng đúng những gì dist 6.0.0-alpha.2 khai báo: màu nút qua cặp <code>btn-solid</code> + <code>theme-*</code>, breakpoint viết với dấu hai chấm, và không một lớp v5 nào lọt vào. Hãy bảo mô hình của bạn làm cùng việc rồi đem ra đối chiếu.</p>
+<p>Trước khi đọc bảng sai-đúng, hãy nhìn khối dưới đây. Nó dùng đúng những gì dist 6.0.0-alpha.2 khai báo: màu nút qua cặp <code class="st-nowrap">btn-solid</code> + <code class="st-nowrap">theme-*</code>, breakpoint viết với dấu hai chấm, và không một lớp v5 nào lọt vào. Hãy bảo mô hình của bạn làm cùng việc rồi đem ra đối chiếu.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Markup v6 chuẩn làm thước đo</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="container"&gt;
   &lt;div class="row g-3"&gt;
     &lt;div class="col-12 md:col-6"&gt;
@@ -350,7 +362,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Nếu câu trả lời của AI chứa btn-primary, modal, dropdown hoặc form-check thì đó là v5: các tên này đo được 0 trong bootstrap.css.</p></div>
 <h2 id="ai-hay-sai-ở-đâu-bảng-đối-chiếu-với-dist">AI hay sai ở đâu: bảng đối chiếu với dist</h2>
-<p>Bản dist vendored là <code>6.0.0-alpha.2</code> (xác nhận bằng <code>grep -o 'VERSION = "[^"]*"' assets/bootstrap/js/bootstrap.bundle.js</code>). Cột lệnh viết ở dạng dán chạy được ngay, kết quả tính theo số dòng grep trả về; các lệnh đếm số lần xuất hiện đầy đủ nằm ở mục Nghiệm lại.</p>
+<p>Bản dist vendored là <code class="st-nowrap">6.0.0-alpha.2</code> (xác nhận bằng <code>grep -o 'VERSION = "[^"]*"' assets/bootstrap/js/bootstrap.bundle.js</code>). Cột lệnh viết ở dạng dán chạy được ngay, kết quả tính theo số dòng grep trả về; các lệnh đếm số lần xuất hiện đầy đủ nằm ở mục Nghiệm lại.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -368,19 +380,19 @@
 </thead>
 <tbody>
 <tr>
-<td>“Nạp thêm <code>@popperjs/core</code>, truyền <code>popperConfig</code> cho tooltip”</td>
+<td>“Nạp thêm <code class="st-nowrap">@popperjs/core</code>, truyền <code>popperConfig</code> cho tooltip”</td>
 <td>v6 bỏ hẳn Popper, Floating UI thế chỗ</td>
 <td><code>grep -c 'createPopper' assets/bootstrap/js/bootstrap.bundle.js; grep -c 'popperConfig' assets/bootstrap/js/bootstrap.bundle.js</code></td>
 <td><code>0</code> và <code>0</code>; tùy chọn định vị trong v6 tên là <code>floatingConfig</code></td>
 </tr>
 <tr>
-<td>“Nút primary là <code>.btn-primary</code>”</td>
-<td>v6 dùng <code>.btn-solid</code> + <code>.theme-*</code></td>
+<td>“Nút primary là <code class="st-nowrap">.btn-primary</code>”</td>
+<td>v6 dùng <code class="st-nowrap">.btn-solid</code> + <code class="st-nowrap">.theme-*</code></td>
 <td><code>grep -c '\.btn-primary' assets/bootstrap/css/bootstrap.css; grep -c '\.btn-solid' assets/bootstrap/css/bootstrap.css</code></td>
-<td><code>0</code> dòng và <code>12</code> dòng; bộ đếm đầy đủ cho <code>btn-solid</code> 20 lần, <code>theme-*</code> 13 tên (mục Nghiệm lại)</td>
+<td><code>0</code> dòng và <code>12</code> dòng; bộ đếm đầy đủ cho <code class="st-nowrap">btn-solid</code> 20 lần, <code class="st-nowrap">theme-*</code> 13 tên (mục Nghiệm lại)</td>
 </tr>
 <tr>
-<td>“Dùng <code>.bg-light</code>, <code>.text-dark</code>, <code>--bs-bg-opacity</code>”</td>
+<td>“Dùng <code class="st-nowrap">.bg-light</code>, <code class="st-nowrap">.text-dark</code>, <code class="st-nowrap">--bs-bg-opacity</code>”</td>
 <td>cặp màu light/dark đã bị bỏ</td>
 <td><code>grep -c '\.bg-light' assets/bootstrap/css/bootstrap.css; grep -c -- '--bs-bg-opacity' assets/bootstrap/css/bootstrap.css</code></td>
 <td><code>0</code> và <code>0</code></td>
@@ -392,7 +404,7 @@
 <td><code>0</code></td>
 </tr>
 <tr>
-<td>“Dropdown với <code>.dropdown-menu</code>”</td>
+<td>“Dropdown với <code class="st-nowrap">.dropdown-menu</code>”</td>
 <td>Menu thay thế thành phần dropdown</td>
 <td><code>grep -c '\.dropdown' assets/bootstrap/css/bootstrap.css</code></td>
 <td><code>0</code></td>
@@ -404,7 +416,7 @@
 <td><code>0</code></td>
 </tr>
 <tr>
-<td>“Checkbox qua <code>.form-check-input</code>”</td>
+<td>“Checkbox qua <code class="st-nowrap">.form-check-input</code>”</td>
 <td>họ lớp form-check không còn trong CSS</td>
 <td><code>grep -c '\.form-check' assets/bootstrap/css/bootstrap.css</code></td>
 <td><code>0</code></td>
@@ -441,12 +453,12 @@
 </tr>
 </tbody>
 </table></div>
-<p>Ngoài ra <code>data-bs-toggle</code> chỉ nhận đúng 12 giá trị — button, collapse, combobox, datepicker, dialog, drawer, menu, nav-overflow, popover, tab, toggler, tooltip — đo bằng lệnh ở cuối trang. Mọi câu trả lời chứa <code>data-bs-toggle="dropdown"</code> là v5.</p>
+<p>Ngoài ra <code class="st-nowrap">data-bs-toggle</code> chỉ nhận đúng 12 giá trị — button, collapse, combobox, datepicker, dialog, drawer, menu, nav-overflow, popover, tab, toggler, tooltip — đo bằng lệnh ở cuối trang. Mọi câu trả lời chứa <code>data-bs-toggle="dropdown"</code> là v5.</p>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Quy trình nạp docs cho agent:</strong> đưa <code>llms.txt</code> trước để nó có bản đồ, rồi chỉ mở đúng trang liên quan (lấy URL từ chính mục lục ấy) khi có câu hỏi cụ thể. Đừng nạp thẳng <code>llms-full.txt</code> 27.940 dòng vào ngữ cảnh — vừa loãng vừa không ngăn được mô hình trả lời theo quán tính cũ. Trong lớp học, tôi cho sinh viên chạy bảng trên bằng grep trước, đọc giải thích sau: con số tự nói nhanh hơn lời thầy.</p>
+<p><strong>Quy trình nạp docs cho agent:</strong> đưa <code>llms.txt</code> trước để nó có bản đồ, rồi chỉ mở đúng trang liên quan (lấy URL từ chính mục lục ấy) khi có câu hỏi cụ thể. Đừng nạp thẳng <code class="st-nowrap">llms-full.txt</code> 27.940 dòng vào ngữ cảnh — vừa loãng vừa không ngăn được mô hình trả lời theo quán tính cũ. Trong lớp học, tôi cho sinh viên chạy bảng trên bằng grep trước, đọc giải thích sau: con số tự nói nhanh hơn lời thầy.</p>
 </div>
 <h2 id="agent-skills-playbook-chính-thức-cho-coding-agent">Agent skills: playbook chính thức cho coding agent</h2>
-<p>Theo docs, Bootstrap đặt sẵn agent skills trong thư mục <code>skills/</code> của repo. Mỗi skill là một playbook từng bước cho đúng một việc — từ migrate dự án, dựng build mới, đến viết component và tuỳ biến hệ màu — và trường <code>description</code> trong <code>SKILL.md</code> cho agent biết khi nào skill áp dụng. Cài một lần toàn bộ:</p>
+<p>Theo docs, Bootstrap đặt sẵn agent skills trong thư mục <code class="st-nowrap">skills/</code> của repo. Mỗi skill là một playbook từng bước cho đúng một việc — từ migrate dự án, dựng build mới, đến viết component và tuỳ biến hệ màu — và trường <code>description</code> trong <code>SKILL.md</code> cho agent biết khi nào skill áp dụng. Cài một lần toàn bộ:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> skills add twbs/bootstrap</span></code></pre></div>
 <p>Docs mô tả (theo docs): Skills CLI chép từng tệp <code>SKILL.md</code> từ repo vào agent của bạn. Sáu skill sau có mặt trong <a  href="https://github.com/twbs/bootstrap/tree/main/skills" target="_blank" rel="noopener">twbs/bootstrap/skills</a> — trang mẹ và cả sáu trang con đều đo mã 200 hôm nay:</p>
 <div class="st-table-wrap"><table>
@@ -464,22 +476,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>bootstrap-vite</code></td>
+<td><code class="st-nowrap">bootstrap-vite</code></td>
 <td><code>github.com/twbs/bootstrap/tree/main/skills/bootstrap-vite</code></td>
 <td>setup Vite</td>
 </tr>
 <tr>
-<td><code>bootstrap-webpack</code></td>
+<td><code class="st-nowrap">bootstrap-webpack</code></td>
 <td><code>github.com/twbs/bootstrap/tree/main/skills/bootstrap-webpack</code></td>
 <td>setup Webpack</td>
 </tr>
 <tr>
-<td><code>bootstrap-npm</code></td>
+<td><code class="st-nowrap">bootstrap-npm</code></td>
 <td><code>github.com/twbs/bootstrap/tree/main/skills/bootstrap-npm</code></td>
 <td>dự án mẫu chỉ dùng npm</td>
 </tr>
 <tr>
-<td><code>bootstrap-parcel</code></td>
+<td><code class="st-nowrap">bootstrap-parcel</code></td>
 <td><code>github.com/twbs/bootstrap/tree/main/skills/bootstrap-parcel</code></td>
 <td>setup Parcel</td>
 </tr>
@@ -495,7 +507,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Có thể bỏ qua CLI mà trỏ thẳng agent vào tệp <code>SKILL.md</code> tương ứng rồi mô tả việc cần làm — docs nói rõ cách dùng này, và các trang guides của v6 cũng gắn kèm lời mời trỏ agent tới skill (ví dụ <code>bootstrap-npm</code> trong trang npm, <code>bootstrap-webpack</code> trong trang Webpack). Còn <a  href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> (đo: 200) chỉ liệt kê package <strong>sau khi</strong> có người chạy lệnh cài ở trên; theo docs, không có form nộp.</p>
+<p>Có thể bỏ qua CLI mà trỏ thẳng agent vào tệp <code>SKILL.md</code> tương ứng rồi mô tả việc cần làm — docs nói rõ cách dùng này, và các trang guides của v6 cũng gắn kèm lời mời trỏ agent tới skill (ví dụ <code class="st-nowrap">bootstrap-npm</code> trong trang npm, <code class="st-nowrap">bootstrap-webpack</code> trong trang Webpack). Còn <a  href="https://skills.sh" target="_blank" rel="noopener">skills.sh</a> (đo: 200) chỉ liệt kê package <strong>sau khi</strong> có người chạy lệnh cài ở trên; theo docs, không có form nộp.</p>
 <div class="callout callout-can-bao">
 <p>Docs chính thức, nguyên văn: <em>“Always review an agent’s changes against the matching documentation.”</em> Nghĩa là: diff do agent tạo không phải chân lý chỉ vì nó đọc docs. Repo skills bám nhánh <code>main</code> trong khi dự án của bạn có thể đang ghim một bản alpha khác — hằng số phiên bản, tên lớp, tên tùy chọn có thể lệch nhau giữa hai thời điểm. Điểm neo duy nhất tin được là bản dist của chính bạn, kiểm bằng grep.</p>
 </div>
@@ -529,7 +541,7 @@ DIFF: [dán diff vào đây]</code></pre>
 <li>Bắt mô hình <strong>trích đúng tên lớp có trong <code>bootstrap.css</code></strong> của bạn, không chấp nhận tên “trông quen”. Prompt thứ nhất và thứ hai ở trên ép đúng điều này.</li>
 <li>Bắt mọi câu trả lời <strong>kèm lệnh kiểm</strong>; câu trả lời không kèm lệnh coi như chưa kiểm.</li>
 <li>Đối chiếu thay đổi của agent với docs — chính câu <em>“Always review an agent’s changes against the matching documentation”</em> đã dẫn ở trên.</li>
-<li>Ghim phiên bản: ghi hẳn <code>6.0.0-alpha.2</code> vào prompt và kiểm <code>VERSION</code> trong bundle trước khi tin bất kỳ danh sách API nào; nâng dist thì đo lại từ đầu.</li>
+<li>Ghim phiên bản: ghi hẳn <code class="st-nowrap">6.0.0-alpha.2</code> vào prompt và kiểm <code>VERSION</code> trong bundle trước khi tin bất kỳ danh sách API nào; nâng dist thì đo lại từ đầu.</li>
 </ul>
 <div class="callout callout-meo">
 <p><strong>Sổ tay này có sẵn cổng lớp — hãy bắt agent của bạn dùng nó.</strong> <code>python3 build/kiem_lop.py noi-dung/&lt;nhom&gt;/&lt;trang&gt;.md</code> in ra mọi lớp xuất hiện trong thuộc tính <code>class</code> của các khối code mà <strong>không tồn tại</strong> trong <code>bootstrap.css</code> hay bundle (kho của sổ tay: chạy <code>python3 build/kiem_lop.py</code> không tham số để xem số lớp hiện có). Sau khi agent sửa một trang, chạy cổng này trước khi merge: rẻ, nhanh, và không phải tin cảm giác của bạn.</p>
@@ -586,11 +598,11 @@ DIFF: [dán diff vào đây]</code></pre>
 <span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a><span class="co"># 404</span></span></code></pre></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ol type="1">
-<li><strong>Cho agent đọc <code>docs/6.0/llms.txt</code></strong> — tệp không tồn tại ở đó (404), agent im lặng chuyển sang vốn cũ. Dùng đúng gốc <code>getbootstrap.com/llms.txt</code>.</li>
-<li><strong>Nạp cả <code>llms-full.txt</code> một lần</strong> — 27.940 dòng loãng ngữ cảnh mà mô hình vẫn có thể trả lời theo quán tính v5 với những việc nó “tưởng thuộc lòng”.</li>
+<li><strong>Cho agent đọc <code class="st-nowrap">docs/6.0/llms.txt</code></strong> — tệp không tồn tại ở đó (404), agent im lặng chuyển sang vốn cũ. Dùng đúng gốc <code>getbootstrap.com/llms.txt</code>.</li>
+<li><strong>Nạp cả <code class="st-nowrap">llms-full.txt</code> một lần</strong> — 27.940 dòng loãng ngữ cảnh mà mô hình vẫn có thể trả lời theo quán tính v5 với những việc nó “tưởng thuộc lòng”.</li>
 <li><strong>Cài skills một lần rồi quên</strong> — skills trong repo bám <code>main</code>, còn bản alpha đổi API liên tục; khi kết quả lạ, đọc lại chính tệp <code>SKILL.md</code> mà agent đang theo.</li>
 <li><strong>Tin tên lớp vì trông hợp lý</strong> — tiêu chí duy nhất là grep ra kết quả lớn hơn 0 trong <code>bootstrap.css</code> của chính bạn, hoặc để <code>kiem_lop.py</code> trả lời.</li>
-<li><strong>Nhầm phiên bản khi đối chiếu số liệu</strong> — mọi con số trang này gắn với <code>6.0.0-alpha.2</code>; nâng dist thì phải đo lại, đừng chép kết quả cũ.</li>
+<li><strong>Nhầm phiên bản khi đối chiếu số liệu</strong> — mọi con số trang này gắn với <code class="st-nowrap">6.0.0-alpha.2</code>; nâng dist thì phải đo lại, đừng chép kết quả cũ.</li>
 </ol>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">

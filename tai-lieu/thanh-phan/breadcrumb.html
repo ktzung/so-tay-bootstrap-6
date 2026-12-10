@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,10 +291,10 @@
 </div>
       <article class="st-article">
 <div class="callout callout-loi">
-<p>Ba thói quen v5 chết im lặng ở v6. Một: <code>.breadcrumb-item.active</code> — dist không có rule này, chỉ có <code>.breadcrumb-link.active</code>. Hai: token <code>--bs-breadcrumb-divider: "/"</code> đã bị xoá, thứ còn lại là <code>--bs-breadcrumb-divider-icon</code> kiểu URL SVG. Ba: <code>.breadcrumb</code> giờ đặt <code>margin-bottom: 0</code>, muốn hở phía dưới phải thêm <code>.mb-2</code> hay <code>.py-2</code>.</p>
+<p>Ba thói quen v5 chết im lặng ở v6. Một: <code class="st-nowrap">.breadcrumb-item.active</code> — dist không có rule này, chỉ có <code class="st-nowrap">.breadcrumb-link.active</code>. Hai: token <code>--bs-breadcrumb-divider: "/"</code> đã bị xoá, thứ còn lại là <code>--bs-breadcrumb-divider-icon</code> kiểu URL SVG. Ba: <code>.breadcrumb</code> giờ đặt <code>margin-bottom: 0</code>, muốn hở phía dưới phải thêm <code class="st-nowrap">.mb-2</code> hay <code class="st-nowrap">.py-2</code>.</p>
 </div>
 <h2 id="markup-chuẩn">Markup chuẩn</h2>
-<p><code>&lt;nav&gt;</code> mang <code>aria-label="breadcrumb"</code>, bên trong là <code>&lt;ol class="breadcrumb"&gt;</code>; mỗi chặng là <code>&lt;li class="breadcrumb-item"&gt;</code>, chen giữa là <code>&lt;li class="breadcrumb-divider"&gt;</code>.</p>
+<p><code>&lt;nav&gt;</code> mang <code class="st-nowrap">aria-label="breadcrumb"</code>, bên trong là <code>&lt;ol class="breadcrumb"&gt;</code>; mỗi chặng là <code>&lt;li class="breadcrumb-item"&gt;</code>, chen giữa là <code>&lt;li class="breadcrumb-divider"&gt;</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Breadcrumb mặc định</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav aria-label="breadcrumb"&gt;
   &lt;ol class="breadcrumb"&gt;
     &lt;li class="breadcrumb-item"&gt;&lt;a class="breadcrumb-link" href="#"&gt;Trang chủ&lt;/a&gt;&lt;/li&gt;
@@ -292,15 +304,15 @@
     &lt;li class="breadcrumb-item" aria-current="page"&gt;&lt;span class="breadcrumb-link active"&gt;Breadcrumb&lt;/span&gt;&lt;/li&gt;
   &lt;/ol&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Di chuột vào từng chặng — nền đổi thật</p></div>
-<p><strong>Mục hiện tại cần <code>aria-current="page"</code>, không chỉ <code>.active</code>.</strong> <code>.active</code> là lớp CSS thuần thị giác: dist chỉ định nghĩa nó khi ghép với lớp thành phần (<code>.breadcrumb-link.active</code>, <code>.chip.active</code>, <code>.btn.active</code>), chưa bao giờ đứng một mình. Máy đọc màn hình không nghe thấy màu chữ đậm hơn — nó chỉ thông báo “current page” khi có <code>aria-current</code>. Chiều ngược lại cũng đúng: <code>aria-current</code> không tự đổi màu, nên bộ đôi là bắt buộc.</p>
-<p><strong>Chặng cuối dùng <code>&lt;span&gt;</code>, không dùng <code>&lt;a&gt;</code>.</strong> ARIA bảo không nên liên kết tới chính trang đang đứng. <code>.breadcrumb-link</code> không khoá loại thẻ, gắn vào <code>&lt;span&gt;</code> vẫn giữ nguyên padding, <code>min-height: 2.25rem</code> và bo góc.</p>
+<p><strong>Mục hiện tại cần <code class="st-nowrap">aria-current="page"</code>, không chỉ <code>.active</code>.</strong> <code>.active</code> là lớp CSS thuần thị giác: dist chỉ định nghĩa nó khi ghép với lớp thành phần (<code class="st-nowrap">.breadcrumb-link.active</code>, <code>.chip.active</code>, <code>.btn.active</code>), chưa bao giờ đứng một mình. Máy đọc màn hình không nghe thấy màu chữ đậm hơn — nó chỉ thông báo “current page” khi có <code class="st-nowrap">aria-current</code>. Chiều ngược lại cũng đúng: <code class="st-nowrap">aria-current</code> không tự đổi màu, nên bộ đôi là bắt buộc.</p>
+<p><strong>Chặng cuối dùng <code>&lt;span&gt;</code>, không dùng <code>&lt;a&gt;</code>.</strong> ARIA bảo không nên liên kết tới chính trang đang đứng. <code class="st-nowrap">.breadcrumb-link</code> không khoá loại thẻ, gắn vào <code>&lt;span&gt;</code> vẫn giữ nguyên padding, <code>min-height: 2.25rem</code> và bo góc.</p>
 <h2 id="dấu-phân-cách-sinh-ra-bằng-gì">Dấu phân cách sinh ra bằng gì</h2>
 <p>Docs 6.0 mô tả divider là phần tử thật và dist làm đúng như vậy — nhưng <strong>không còn chuỗi <code>content</code> nào</strong>. Rule nguyên văn trong <code>bootstrap.css</code>:</p>
 <pre class="text"><code>.breadcrumb-divider { margin-inline: var(--bs-breadcrumb-divider-margin-x); color: var(--bs-fg-4); }
 .breadcrumb-divider:empty::before { content: &quot;&quot;; display: block; background-color: currentcolor;
   width: var(--bs-breadcrumb-divider-width); height: var(--bs-breadcrumb-divider-height);
   mask-image: var(--bs-breadcrumb-divider-icon); mask-repeat: no-repeat; mask-position: center; mask-size: contain; }</code></pre>
-<p><code>::before</code> vẫn tồn tại nhưng chỉ khớp khi divider <strong>rỗng</strong>, và nó vẽ khối chữ V bằng <code>mask-image</code> chứ không đặt ký tự. Màu tới từ <code>background-color: currentcolor</code>, nên chevron ăn theo <code>--bs-breadcrumb-divider-color</code> và tự đúng trong chế độ tối — điều bản <code>content: "/"</code> của v5 không làm được. Muốn đổi ký tự: nhét nội dung vào divider, <code>:empty</code> không khớp nữa và mask biến mất.</p>
+<p><code>::before</code> vẫn tồn tại nhưng chỉ khớp khi divider <strong>rỗng</strong>, và nó vẽ khối chữ V bằng <code class="st-nowrap">mask-image</code> chứ không đặt ký tự. Màu tới từ <code>background-color: currentcolor</code>, nên chevron ăn theo <code>--bs-breadcrumb-divider-color</code> và tự đúng trong chế độ tối — điều bản <code>content: "/"</code> của v5 không làm được. Muốn đổi ký tự: nhét nội dung vào divider, <code>:empty</code> không khớp nữa và mask biến mất.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Divider: dấu / và SVG</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav aria-label="breadcrumb"&gt;
   &lt;ol class="breadcrumb"&gt;
     &lt;li class="breadcrumb-item"&gt;&lt;a class="breadcrumb-link" href="#"&gt;Trang chủ&lt;/a&gt;&lt;/li&gt;
@@ -317,12 +329,12 @@
     &lt;li class="breadcrumb-item" aria-current="page"&gt;&lt;span class="breadcrumb-link active"&gt;Thư viện&lt;/span&gt;&lt;/li&gt;
   &lt;/ol&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Hai hàng — cùng markup, khác nội dung divider</p></div>
-<p>Ký tự <code>›</code> (U+203A) hoạt động y như <code>/</code>; bàn phím Telex không gõ được nó nên ghi <code>&amp;rsaquo;</code>. Muốn chỉ hở khoảng trắng mà không có hình gì, nhét <code>&amp;nbsp;</code> vào divider — <code>:empty</code> vẫn không khớp nên mask biến mất.</p>
+<p>Ký tự <code>›</code> (U+203A) hoạt động y như <code class="st-nowrap">/</code>; bàn phím Telex không gõ được nó nên ghi <code>&amp;rsaquo;</code>. Muốn chỉ hở khoảng trắng mà không có hình gì, nhét <code>&amp;nbsp;</code> vào divider — <code>:empty</code> vẫn không khớp nên mask biến mất.</p>
 <div class="callout callout-kinh-nghiem">
-<p>Giao diện tiếng Việt: chọn divider theo ngữ cảnh, đừng theo thói quen. <strong><code>/</code></strong> hẹp, là ASCII nên không bao giờ thiếu glyph, hợp khi chuỗi tả đường dẫn tài nguyên (<code>Hồ sơ / Đơn hàng / 1024</code>). <strong><code>›</code></strong> nhẹ hơn và gợi đúng hướng phân cấp, hợp trang nội dung, danh mục bài viết. Cả hai đều bị máy đọc gọi tên ký tự (“slash”, “dấu lớn hơn”), nên nếu ưu tiên tiếp cận, dùng chevron mặc định — nó là mask, không có node văn bản, trình đọc bỏ qua.</p>
+<p>Giao diện tiếng Việt: chọn divider theo ngữ cảnh, đừng theo thói quen. <strong><code class="st-nowrap">/</code></strong> hẹp, là ASCII nên không bao giờ thiếu glyph, hợp khi chuỗi tả đường dẫn tài nguyên (<code>Hồ sơ / Đơn hàng / 1024</code>). <strong><code>›</code></strong> nhẹ hơn và gợi đúng hướng phân cấp, hợp trang nội dung, danh mục bài viết. Cả hai đều bị máy đọc gọi tên ký tự (“slash”, “dấu lớn hơn”), nên nếu ưu tiên tiếp cận, dùng chevron mặc định — nó là mask, không có node văn bản, trình đọc bỏ qua.</p>
 </div>
 <h2 id="breadcrumb-và-rtl">Breadcrumb và RTL</h2>
-<p>Đọc rule ở trên trả lời được ngay: dist đặt khoảng hở của divider bằng <strong><code>margin-inline</code></strong>, không phải <code>margin-left</code>/<code>margin-right</code> cố định. Đây là logical property, nên với <code>&lt;html dir="rtl"&gt;</code> khoảng cách tự sang phía bên kia mà không cần tệp CSS RTL riêng; <code>.breadcrumb</code> lại là <code>display: flex</code> nên thứ tự chặng cũng đảo đúng theo <code>direction</code>.</p>
+<p>Đọc rule ở trên trả lời được ngay: dist đặt khoảng hở của divider bằng <strong><code class="st-nowrap">margin-inline</code></strong>, không phải <code class="st-nowrap">margin-left</code>/<code class="st-nowrap">margin-right</code> cố định. Đây là logical property, nên với <code>&lt;html dir="rtl"&gt;</code> khoảng cách tự sang phía bên kia mà không cần tệp CSS RTL riêng; <code>.breadcrumb</code> lại là <code>display: flex</code> nên thứ tự chặng cũng đảo đúng theo <code>direction</code>.</p>
 <p>Cái dist <strong>không</strong> xử lý là chính glyph. Không có rule <code>[dir=rtl] .breadcrumb</code> nào trong <code>bootstrap.css</code>, còn SVG mặc định vẽ <code>d="M2 2l4 6-4 6"</code> — mũi tên luôn chỉ sang phải, ngược chiều đọc trong giao diện Ả Rập. Sửa gọn bằng cách đổi token, rồi xem thêm <a href="../tuy-bien/rtl.html">RTL</a>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="ss">data-bs-dir</span><span class="op">=</span><span class="st">&quot;rtl&quot;</span><span class="ex">]</span> <span class="fu">.breadcrumb</span> { <span class="va">--bs-breadcrumb-divider-icon</span><span class="ch">:</span> <span class="fu">url(</span><span class="st">&quot;data:image/svg+xml,%3csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 8 16&#39;%3e%3cpath fill=&#39;none&#39; stroke=&#39;black&#39; stroke-linecap=&#39;round&#39; stroke-linejoin=&#39;round&#39; stroke-width=&#39;1.5&#39; d=&#39;M6 2L2 8l4 6&#39;/%3e%3c/svg%3e&quot;</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
 <h2 id="chuỗi-dài-cắt-chặng-giữa">Chuỗi dài: cắt chặng giữa</h2>
@@ -336,7 +348,7 @@
     &lt;li class="breadcrumb-item" aria-current="page"&gt;&lt;span class="breadcrumb-link active"&gt;Chi tiết&lt;/span&gt;&lt;/li&gt;
   &lt;/ol&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ trình duyệt — chặng giữa co giãn theo</p></div>
-<p><code>.text-truncate</code> là <code>overflow: hidden</code> + <code>text-overflow: ellipsis</code> + <code>white-space: nowrap</code>, nhưng nó nằm trên <code>&lt;a&gt;</code> — thẻ <code>&lt;li&gt;</code> cha vẫn cần được phép co. Mục flex có <code>min-width: auto</code> theo đặc tả, tức không nhỏ hơn nội dung; <code>.min-w-0</code> phá khoá đó. <code>.breadcrumb-item</code> đã là <code>display: flex</code> sẵn nên không cần <code>.d-flex</code>. Lý do đầy đủ ở <a href="../tro-giup/text-truncation.html">Text truncation</a>.</p>
+<p><code class="st-nowrap">.text-truncate</code> là <code>overflow: hidden</code> + <code>text-overflow: ellipsis</code> + <code>white-space: nowrap</code>, nhưng nó nằm trên <code>&lt;a&gt;</code> — thẻ <code>&lt;li&gt;</code> cha vẫn cần được phép co. Mục flex có <code>min-width: auto</code> theo đặc tả, tức không nhỏ hơn nội dung; <code class="st-nowrap">.min-w-0</code> phá khoá đó. <code class="st-nowrap">.breadcrumb-item</code> đã là <code>display: flex</code> sẵn nên không cần <code class="st-nowrap">.d-flex</code>. Lý do đầy đủ ở <a href="../tro-giup/text-truncation.html">Text truncation</a>.</p>
 <h2 id="nằm-dưới-thanh-điều-hướng">Nằm dưới thanh điều hướng</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Navbar + breadcrumb cùng container</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav class="navbar border-bottom bg-body"&gt;
   &lt;div class="container"&gt;
@@ -353,7 +365,7 @@
     &lt;/ol&gt;
   &lt;/nav&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Thu hẹp cửa sổ để xem hai khối cùng dồn lề</p></div>
-<p><code>.navbar</code> đã là flex với <code>justify-content: space-between</code>, và dist đặt thêm rule <code>.navbar &gt; .container</code> để con trực tiếp cũng thành flex — brand và cụm link tự dàn hai đầu. Dùng lại <code>.breadcrumb-link</code> cho link navbar là mẹo hợp lệ: nó cho sẵn padding ngang, <code>min-height</code> và nền hover, giúp hai hàng dính nhau về thị giác mà không viết lớp mới. Nếu navbar dùng <code>.container</code> mà breadcrumb đặt ngoài, hai bên sẽ lệch trên màn rộng.</p>
+<p><code>.navbar</code> đã là flex với <code>justify-content: space-between</code>, và dist đặt thêm rule <code>.navbar &gt; .container</code> để con trực tiếp cũng thành flex — brand và cụm link tự dàn hai đầu. Dùng lại <code class="st-nowrap">.breadcrumb-link</code> cho link navbar là mẹo hợp lệ: nó cho sẵn padding ngang, <code class="st-nowrap">min-height</code> và nền hover, giúp hai hàng dính nhau về thị giác mà không viết lớp mới. Nếu navbar dùng <code>.container</code> mà breadcrumb đặt ngoài, hai bên sẽ lệch trên màn rộng.</p>
 <h2 id="render-từ-dữ-liệu">Render từ dữ liệu</h2>
 <p>Chuỗi đường dẫn thường tới từ router; chặng nào không có đích (<code>href: null</code>) thì coi là chặng hiện tại.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> trail <span class="op">=</span> [</span>
@@ -368,7 +380,7 @@
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>      <span class="vs">`&lt;li class=&quot;breadcrumb-divider&quot; aria-hidden=&quot;true&quot;&gt;&lt;/li&gt;`</span>)<span class="op">;</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="vs">`&lt;nav aria-label=&quot;breadcrumb&quot;&gt;&lt;ol class=&quot;breadcrumb&quot;&gt;</span><span class="sc">${</span>rows<span class="op">.</span><span class="fu">join</span>(<span class="st">&quot;&quot;</span>)<span class="sc">}</span><span class="vs">&lt;/ol&gt;&lt;/nav&gt;`</span><span class="op">;</span></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p><code>aria-hidden="true"</code> trên divider nên nằm trong template chứ đừng trông chờ CSS. Docs 6.0 viết divider “tự động bị ẩn với công nghệ hỗ trợ”, nhưng dist alpha.2 không có rule nào làm việc đó — phần tử rỗng thì vô hại, còn divider mang chữ <code>/</code> sẽ bị đọc thành “slash”.</p>
+<p><code class="st-nowrap">aria-hidden="true"</code> trên divider nên nằm trong template chứ đừng trông chờ CSS. Docs 6.0 viết divider “tự động bị ẩn với công nghệ hỗ trợ”, nhưng dist alpha.2 không có rule nào làm việc đó — phần tử rỗng thì vô hại, còn divider mang chữ <code class="st-nowrap">/</code> sẽ bị đọc thành “slash”.</p>
 <h2 id="dữ-liệu-có-cấu-trúc-cho-công-cụ-tìm-kiếm">Dữ liệu có cấu trúc cho công cụ tìm kiếm</h2>
 <p><code>BreadcrumbList</code> là kiểu Schema.org được Google hỗ trợ; khai báo song song với markup, không thay thế nó. <code>position</code> đếm từ 1, chặng cuối có <code>name</code> nhưng không có <code>item</code> — khớp đúng logic <code>href: null</code> ở trên, và hai khối phải luôn cùng nội dung.</p>
 <pre class="text"><code>&lt;script type=&quot;application/ld+json&quot;&gt;
@@ -381,7 +393,7 @@
 }
 &lt;/script&gt;</code></pre>
 <h2 id="token-thật-và-bảng-di-trú">Token thật và bảng di trú</h2>
-<p><code>grep -oE -- '--bs-breadcrumb-[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> ra đúng 17 tên — bảng dưới liệt kê cả 17. Mặc định khai báo ngay trong <code>.breadcrumb</code>, trừ hai biến <code>padding-x</code>/<code>padding-y</code> chỉ xuất hiện dạng <code>var(..., 0)</code> nên bỏ ngỏ.</p>
+<p><code>grep -oE -- '--bs-breadcrumb-[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> ra đúng 17 tên — bảng dưới liệt kê cả 17. Mặc định khai báo ngay trong <code>.breadcrumb</code>, trừ hai biến <code class="st-nowrap">padding-x</code>/<code class="st-nowrap">padding-y</code> chỉ xuất hiện dạng <code>var(..., 0)</code> nên bỏ ngỏ.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -397,12 +409,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-breadcrumb-font-size</code> / <code>-bg</code> / <code>-border-radius</code></td>
-<td><code>inherit</code>, <code>transparent</code>, <code>var(--bs-radius-5)</code></td>
+<td><code>--bs-breadcrumb-font-size</code> / <code class="st-nowrap">-bg</code> / <code class="st-nowrap">-border-radius</code></td>
+<td><code>inherit</code>, <code>transparent</code>, <code class="st-nowrap">var(--bs-radius-5)</code></td>
 <td>Cỡ chữ, nền, bo góc <code>&lt;ol&gt;</code></td>
 </tr>
 <tr>
-<td><code>--bs-breadcrumb-padding-x</code> / <code>-padding-y</code></td>
+<td><code>--bs-breadcrumb-padding-x</code> / <code class="st-nowrap">-padding-y</code></td>
 <td>bỏ ngỏ, fallback <code>0</code></td>
 <td>Đệm ngoài của <code>&lt;ol&gt;</code></td>
 </tr>
@@ -412,8 +424,8 @@
 <td>Hình divider rỗng</td>
 </tr>
 <tr>
-<td><code>--bs-breadcrumb-divider-width</code> / <code>-height</code> / <code>-color</code></td>
-<td><code>0.375rem</code> / <code>0.75rem</code> / <code>var(--bs-fg-4)</code></td>
+<td><code>--bs-breadcrumb-divider-width</code> / <code class="st-nowrap">-height</code> / <code class="st-nowrap">-color</code></td>
+<td><code>0.375rem</code> / <code>0.75rem</code> / <code class="st-nowrap">var(--bs-fg-4)</code></td>
 <td>Kích thước và màu chevron</td>
 </tr>
 <tr>
@@ -422,18 +434,18 @@
 <td>Hở hai bên divider</td>
 </tr>
 <tr>
-<td><code>--bs-breadcrumb-link-padding-x</code> / <code>-y</code></td>
+<td><code>--bs-breadcrumb-link-padding-x</code> / <code class="st-nowrap">-y</code></td>
 <td><code>0.75rem</code> / <code>0.25rem</code></td>
 <td>Đệm trong của chặng</td>
 </tr>
 <tr>
-<td><code>--bs-breadcrumb-link-color</code> / <code>-hover-color</code> / <code>-active-color</code> / <code>-hover-bg</code></td>
-<td><code>fg-3</code> / <code>fg-2</code> / <code>fg-1</code> / <code>var(--bs-bg-1)</code></td>
+<td><code>--bs-breadcrumb-link-color</code> / <code class="st-nowrap">-hover-color</code> / <code class="st-nowrap">-active-color</code> / <code class="st-nowrap">-hover-bg</code></td>
+<td><code class="st-nowrap">fg-3</code> / <code class="st-nowrap">fg-2</code> / <code class="st-nowrap">fg-1</code> / <code class="st-nowrap">var(--bs-bg-1)</code></td>
 <td>Ba mức chữ và nền hover</td>
 </tr>
 <tr>
 <td><code>--bs-breadcrumb-link-border-radius</code></td>
-<td><code>var(--bs-radius-7)</code></td>
+<td><code class="st-nowrap">var(--bs-radius-7)</code></td>
 <td>Bo góc nền hover</td>
 </tr>
 </tbody>
@@ -478,14 +490,14 @@
 <td>Chuyển <code>.active</code> từ <code>&lt;li&gt;</code> sang <code>&lt;a&gt;</code>/<code>&lt;span&gt;</code></td>
 </tr>
 <tr>
-<td><code>padding-left</code> trên mục kế tiếp</td>
-<td><code>margin-inline</code> trên divider</td>
+<td><code class="st-nowrap">padding-left</code> trên mục kế tiếp</td>
+<td><code class="st-nowrap">margin-inline</code> trên divider</td>
 <td>Đã hợp RTL tự động</td>
 </tr>
 <tr>
 <td><code>margin-bottom: 1rem</code></td>
 <td><code>margin-bottom: 0</code></td>
-<td>Thêm <code>.mb-2</code> ngoài <code>&lt;nav&gt;</code></td>
+<td>Thêm <code class="st-nowrap">.mb-2</code> ngoài <code>&lt;nav&gt;</code></td>
 </tr>
 <tr>
 <td>chiều cao theo dòng chữ</td>
@@ -498,7 +510,7 @@
 <ul>
 <li><a href="../thanh-phan/navbar.html">Navbar</a> — đặt breadcrumb dưới thanh điều hướng, cùng <code>.container</code>.</li>
 <li><a href="../tuy-bien/rtl.html">RTL</a> — logical property và những glyph dist không tự đảo.</li>
-<li><a href="../tro-giup/text-truncation.html">Text truncation</a> — <code>.text-truncate</code> cùng <code>.min-w-0</code> trong flex.</li>
+<li><a href="../tro-giup/text-truncation.html">Text truncation</a> — <code class="st-nowrap">.text-truncate</code> cùng <code class="st-nowrap">.min-w-0</code> trong flex.</li>
 <li><a href="../thanh-phan/pagination.html">Pagination</a> — điều hướng ngang cùng kiểu marker.</li>
 </ul>
 

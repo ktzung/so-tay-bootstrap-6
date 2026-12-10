@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -278,7 +290,7 @@
   </ul>
 </div>
       <article class="st-article">
-<div class="callout-quan-trong">
+<div class="callout callout-quan-trong">
 <p><strong>Thứ tự merge, đo trên <code>selectionMode</code> của datepicker.</strong> Sau mỗi tầng ta đọc <code>bootstrap.Datepicker.getInstance(el)._config.selectionMode</code>:</p>
 <div class="st-table-wrap"><table>
 <thead>
@@ -311,14 +323,14 @@
 </tr>
 </tbody>
 </table></div>
-<p>Ba tầng sau đều <strong>nối vào</strong> object config theo đúng thứ tự trong <code>Config._mergeConfigObj</code>: <code>...Default</code>, rồi blob JSON, rồi <code>Manipulator.getDataAttributes(el)</code>, rồi object bạn truyền. Vì thế tham số hàm tạo luôn thắng markup, và một thuộc tính riêng luôn thắng blob JSON. Có một ngoại lệ đáng chú ý: tooltip và popover <strong>không đọc <code>data-bs-config</code></strong> — xem mục 3.</p>
+<p>Ba tầng sau đều <strong>nối vào</strong> object config theo đúng thứ tự trong <code>Config._mergeConfigObj</code>: <code>...Default</code>, rồi blob JSON, rồi <code>Manipulator.getDataAttributes(el)</code>, rồi object bạn truyền. Vì thế tham số hàm tạo luôn thắng markup, và một thuộc tính riêng luôn thắng blob JSON. Có một ngoại lệ đáng chú ý: tooltip và popover <strong>không đọc <code class="st-nowrap">data-bs-config</code></strong> — xem mục 3.</p>
 </div>
 <h2 id="token-css">1. Token CSS</h2>
-<p>Mặt cấu hình lớn nhất mà không cần một dòng JS nào. Trong <code>bootstrap.css</code> có <strong>1,119 token <code>--bs-*</code> khác nhau được khai báo</strong> (đếm theo định nghĩa <code>--bs-…:</code>); nếu tính mọi lần nhắc tới tên biến, gồm cả chỗ dùng lại qua <code>var(--bs-…)</code>, con số là <strong>1,165</strong>; tổng số lần gán là <strong>1,954</strong>. Đổi vài dòng CSS là đổi diện mạo của cả một component:</p>
+<p>Mặt cấu hình lớn nhất mà không cần một dòng JS nào. Trong <code>bootstrap.css</code> có <strong>1,119 token <code class="st-nowrap">--bs-*</code> khác nhau được khai báo</strong> (đếm theo định nghĩa <code class="st-nowrap">--bs-…:</code>); nếu tính mọi lần nhắc tới tên biến, gồm cả chỗ dùng lại qua <code class="st-nowrap">var(--bs-…)</code>, con số là <strong>1,165</strong>; tổng số lần gán là <strong>1,954</strong>. Đổi vài dòng CSS là đổi diện mạo của cả một component:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.card</span> { <span class="va">--bs-card-bg</span><span class="ch">:</span> <span class="cn">#fffdf5</span><span class="op">;</span> <span class="va">--bs-card-border-radius</span><span class="ch">:</span> <span class="dv">.25</span><span class="dt">rem</span><span class="op">;</span> }</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.btn</span> { <span class="va">--bs-btn-bg</span><span class="ch">:</span> <span class="cn">#0b6e4f</span><span class="op">;</span> }</span></code></pre></div>
 <p>Token CSS đứng <strong>ngoài</strong> cơ chế merge ở trên: nó không đi qua <code>_config</code> và không bị tham số hàm tạo ghi đè. Đó là kênh <em>restyle</em>, xem chi tiết ở <a href="components.html">Tái định dạng component</a>.</p>
-<h2 id="thuộc-tính-dữ-liệu-data-bs-">2. Thuộc tính dữ liệu <code>data-bs-*</code></h2>
+<h2 id="thuộc-tính-dữ-liệu-data-bs-">2. Thuộc tính dữ liệu <code class="st-nowrap">data-bs-*</code></h2>
 <p>Mỗi component khai báo những khoá nó hiểu trong object <code>Default</code> tĩnh. Bảng dưới liệt kê khoá đo trực tiếp từ <code>Object.keys(bootstrap.&lt;Class&gt;.Default)</code> của bản 6.0.0-alpha.2:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -395,18 +407,18 @@
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> attributes<span class="op">;</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Chuỗi ánh xạ: <code>data-bs-selection-mode</code> → <code>element.dataset.bsSelectionMode</code> → bỏ <code>bs</code> → <code>"SelectionMode"</code> → hạ chữ đầu → <code>selectionMode</code>. Vì đoạn code này chỉ làm việc với dạng camelCase nên grep dạng gạch nối trong bundle trả về <strong>0 kết quả</strong> (<code>grep -c 'selection-mode' assets/bootstrap/js/bootstrap.bundle.js</code> → <code>0</code>). Đừng kết luận thuộc tính không tồn tại chỉ vì grep không thấy nó.</p>
+<p>Chuỗi ánh xạ: <code class="st-nowrap">data-bs-selection-mode</code> → <code>element.dataset.bsSelectionMode</code> → bỏ <code>bs</code> → <code>"SelectionMode"</code> → hạ chữ đầu → <code>selectionMode</code>. Vì đoạn code này chỉ làm việc với dạng camelCase nên grep dạng gạch nối trong bundle trả về <strong>0 kết quả</strong> (<code>grep -c 'selection-mode' assets/bootstrap/js/bootstrap.bundle.js</code> → <code>0</code>). Đừng kết luận thuộc tính không tồn tại chỉ vì grep không thấy nó.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">data-bs-selection-mode trên ô nhập</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field" style="max-width: 18rem"&gt;
   &lt;label class="form-label" for="dp-attr"&gt;Chọn khoảng&lt;/label&gt;
   &lt;input type="text" class="form-control" id="dp-attr" autocomplete="off" placeholder="Ngày bắt đầu – ngày kết thúc" data-bs-toggle="datepicker" data-bs-locale="vi" data-bs-selection-mode="range"&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào ô nhập — lịch mở và cho phép kéo chọn một khoảng ngày, không cần một dòng JS nào.</p></div>
-<h2 id="khoá-json-data-bs-config">3. Khoá JSON <code>data-bs-config</code></h2>
+<h2 id="khoá-json-data-bs-config">3. Khoá JSON <code class="st-nowrap">data-bs-config</code></h2>
 <p>Một thuộc tính riêng chỉ mang được giá trị vô hướng; muốn truyền object hay mảng thì dùng blob JSON. Blob được đọc bằng <code>Manipulator.getDataAttribute(el, "config")</code> và được trải <strong>trước</strong> các thuộc tính riêng — nên thuộc tính riêng luôn thắng nó:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">data-bs-config với hai khoá cùng lúc</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field" style="max-width: 18rem"&gt;
   &lt;label class="form-label" for="dp-cfg"&gt;Ca trực&lt;/label&gt;
   &lt;input type="text" class="form-control" id="dp-cfg" autocomplete="off" placeholder="Chọn nhiều ngày" data-bs-toggle="datepicker" data-bs-locale="vi" data-bs-config='{"selectionMode":"multiple","displayMonthsCount":2}'&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào ô nhập: lịch hiện hai tháng và cho chọn nhiều ngày rời, tất cả chỉ từ một thuộc tính.</p></div>
-<p>Mọi giá trị đi qua <code>data-bs-*</code> đều được nắn kiểu bằng <code>normalizeData</code>:</p>
+<p>Mọi giá trị đi qua <code class="st-nowrap">data-bs-*</code> đều được nắn kiểu bằng <code>normalizeData</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">normalizeData</span>(value) {</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (value <span class="op">===</span> <span class="st">&quot;true&quot;</span>) <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (value <span class="op">===</span> <span class="st">&quot;false&quot;</span>) <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
@@ -415,7 +427,7 @@
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="kw">typeof</span> value <span class="op">!==</span> <span class="st">&quot;string&quot;</span>) <span class="cf">return</span> value<span class="op">;</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">try</span> { <span class="cf">return</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(<span class="pp">decodeURIComponent</span>(value))<span class="op">;</span> } <span class="cf">catch</span> { <span class="cf">return</span> value<span class="op">;</span> }</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Bảng sau đo bằng cách đặt <code>data-bs-delay</code> trên nút tooltip rồi đọc <code>_config.delay</code> — kiểu suy ra được chính thông báo lỗi tiết lộ:</p>
+<p>Bảng sau đo bằng cách đặt <code class="st-nowrap">data-bs-delay</code> trên nút tooltip rồi đọc <code>_config.delay</code> — kiểu suy ra được chính thông báo lỗi tiết lộ:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -431,22 +443,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>data-bs-delay="800"</code></td>
+<td><code class="st-nowrap">data-bs-delay="800"</code></td>
 <td>number</td>
 <td>chấp nhận → <code>{"show":800,"hide":800}</code></td>
 </tr>
 <tr>
-<td><code>data-bs-delay="12.5"</code></td>
+<td><code class="st-nowrap">data-bs-delay="12.5"</code></td>
 <td>number</td>
 <td>chấp nhận → <code>{"show":12.5,"hide":12.5}</code></td>
 </tr>
 <tr>
-<td><code>data-bs-delay="true"</code></td>
+<td><code class="st-nowrap">data-bs-delay="true"</code></td>
 <td>boolean</td>
 <td><code>TypeError</code></td>
 </tr>
 <tr>
-<td><code>data-bs-delay=""</code> hoặc <code>"null"</code></td>
+<td><code class="st-nowrap">data-bs-delay=""</code> hoặc <code>"null"</code></td>
 <td>null</td>
 <td><code>TypeError</code></td>
 </tr>
@@ -456,20 +468,20 @@
 <td><code>TypeError</code></td>
 </tr>
 <tr>
-<td><code>data-bs-delay="abc"</code></td>
+<td><code class="st-nowrap">data-bs-delay="abc"</code></td>
 <td>chuỗi</td>
 <td><code>TypeError</code></td>
 </tr>
 </tbody>
 </table></div>
 <p>Hai chế độ lỗi khác hẳn nhau:</p>
-<div class="callout-loi">
+<div class="callout callout-loi">
 <p><strong>Khoá lạ bị bỏ qua âm thầm.</strong> <code>data-bs-totally-unknown="1"</code> vẫn lọt vào <code>_config</code> (bước ánh xạ không lọc theo <code>Default</code>), nhưng không dòng code nào đọc nên không gây tác dụng gì; <code>_typeCheckConfig</code> chỉ duyệt các khoá có trong <code>DefaultType</code> nên cũng không kêu. Bộ lọc duy nhất áp lên data attributes của tooltip là <code>DISALLOWED_ATTRIBUTES</code>: <code>sanitize</code>, <code>allowList</code>, <code>sanitizeFn</code> bị xoá.</p>
 </div>
-<div class="callout-can-bao">
-<p><strong>Khoá đúng tên nhưng sai kiểu thì ném <code>TypeError</code> thật</strong>, nguyên văn từ <code>_typeCheckConfig</code>: <code>TOOLTIP: Option "animation" provided type "string" but expected type "boolean".</code> (đo với <code>data-bs-animation="yes"</code>). Cùng khoá, khác component thì khác luật: <code>data-bs-offset="abc"</code> được tooltip chấp nhận vì <code>DefaultType.offset</code> của nó là <code>"(array|string|function)"</code>.</p>
+<div class="callout callout-can-bao">
+<p><strong>Khoá đúng tên nhưng sai kiểu thì ném <code>TypeError</code> thật</strong>, nguyên văn từ <code>_typeCheckConfig</code>: <code>TOOLTIP: Option "animation" provided type "string" but expected type "boolean".</code> (đo với <code class="st-nowrap">data-bs-animation="yes"</code>). Cùng khoá, khác component thì khác luật: <code class="st-nowrap">data-bs-offset="abc"</code> được tooltip chấp nhận vì <code>DefaultType.offset</code> của nó là <code>"(array|string|function)"</code>.</p>
 </div>
-<p><strong>Ngoại lệ: tooltip và popover không đọc <code>data-bs-config</code>.</strong> Hai class này tự viết lại <code>_getConfig</code> và gọi <code>this._mergeConfigObj(config)</code> <strong>thiếu tham số <code>element</code></strong>, nên <code>jsonConfig</code> luôn là <code>{}</code>. Đo thật: nút mang <code>data-bs-config='{"title":"from-json"}'</code> cho <code>_config.title === ""</code>. Blob chỉ được xác nhận hoạt động ở Collapse, Toast, Dialog, Drawer, Menu, Carousel, ScrollSpy, Combobox, OtpInput, Strength, Alert.</p>
+<p><strong>Ngoại lệ: tooltip và popover không đọc <code class="st-nowrap">data-bs-config</code>.</strong> Hai class này tự viết lại <code>_getConfig</code> và gọi <code>this._mergeConfigObj(config)</code> <strong>thiếu tham số <code>element</code></strong>, nên <code>jsonConfig</code> luôn là <code>{}</code>. Đo thật: nút mang <code>data-bs-config='{"title":"from-json"}'</code> cho <code>_config.title === ""</code>. Blob chỉ được xác nhận hoạt động ở Collapse, Toast, Dialog, Drawer, Menu, Carousel, ScrollSpy, Combobox, OtpInput, Strength, Alert.</p>
 <h2 id="tham-số-hàm-tạo">4. Tham số hàm tạo</h2>
 <div class="sourceCode" id="cb4"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> tip <span class="op">=</span> <span class="kw">new</span> bootstrap<span class="op">.</span><span class="fu">Tooltip</span>(trigger<span class="op">,</span> { <span class="dt">delay</span><span class="op">:</span> { <span class="dt">show</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span> <span class="dt">hide</span><span class="op">:</span> <span class="dv">100</span> } })<span class="op">;</span></span></code></pre></div>
 <p>Một lưu ý để không mất thì giờ tìm: bản 6.0.0-alpha.2 <strong>không có</strong> hàm <code>getConfig()</code> công khai (<code>typeof bootstrap.Tooltip.prototype.getConfig</code> là <code>"undefined"</code>), config đã merge chỉ nằm trong field <code>_config</code> của instance — mọi phép đo trên trang này đọc <code>_config</code>.</p>
@@ -477,14 +489,14 @@
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">getInstance so với getOrCreateInstance</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn btn-solid" id="tip-el" data-bs-toggle="tooltip" data-bs-title="Từ markup"&gt;Phần tử chỉ có markup&lt;/button&gt;
 &lt;button type="button" class="btn btn-outline" onclick="var e=document.getElementById('tip-el');document.getElementById('r-a').textContent=String(bootstrap.Tooltip.getInstance(e));bootstrap.Tooltip.getOrCreateInstance(e,{delay:500});document.getElementById('r-b').textContent=JSON.stringify(bootstrap.Tooltip.getInstance(e)._config.delay)"&gt;Tạo và đọc delay&lt;/button&gt;
 &lt;div class="small"&gt;&lt;code&gt;getInstance()&lt;/code&gt; → &lt;span id="r-a"&gt;chưa đọc&lt;/span&gt; · &lt;code&gt;_config.delay&lt;/code&gt; → &lt;span id="r-b"&gt;chưa đọc&lt;/span&gt;&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm nút thứ hai: trên phần tử chỉ có markup, getInstance trả null; getOrCreateInstance dựng instance để đọc config.</p></div>
-<p>Đo trên chính khung demo: trước khi chạm, <code>getInstance</code> trả <code>null</code>. Một cú <strong>click</strong> vẫn không tạo instance, nhưng một cú <strong>hover</strong> thì có — <code>initTooltip</code> được nghe <code>focusin</code> và <code>mouseenter</code> trên <code>[data-bs-toggle="tooltip"]</code> và gọi <code>Tooltip.getOrCreateInstance(target)</code>. Probe thật: sau <code>el.hover()</code>, <code>getInstance(el)</code> trả instance với <code>_config.title === "Từ markup"</code> và <code>.tooltip</code> xuất hiện trong DOM. Vậy tooltip <em>không</em> cần bạn viết JS để hiện; điều bạn không làm được là đọc config của nó <em>trước</em> tương tác đầu tiên. (<code>data-bs-original-title</code> lúc này vẫn <code>null</code> — thuộc tính đó do <code>_fixTitle()</code> tạo, và chỉ khi bạn dùng <code>title</code> trần thay vì <code>data-bs-title</code>.)</p>
-<div class="callout-kinh-nghiem">
+<p>Đo trên chính khung demo: trước khi chạm, <code>getInstance</code> trả <code>null</code>. Một cú <strong>click</strong> vẫn không tạo instance, nhưng một cú <strong>hover</strong> thì có — <code>initTooltip</code> được nghe <code>focusin</code> và <code>mouseenter</code> trên <code>[data-bs-toggle="tooltip"]</code> và gọi <code>Tooltip.getOrCreateInstance(target)</code>. Probe thật: sau <code>el.hover()</code>, <code>getInstance(el)</code> trả instance với <code>_config.title === "Từ markup"</code> và <code>.tooltip</code> xuất hiện trong DOM. Vậy tooltip <em>không</em> cần bạn viết JS để hiện; điều bạn không làm được là đọc config của nó <em>trước</em> tương tác đầu tiên. (<code class="st-nowrap">data-bs-original-title</code> lúc này vẫn <code>null</code> — thuộc tính đó do <code>_fixTitle()</code> tạo, và chỉ khi bạn dùng <code>title</code> trần thay vì <code class="st-nowrap">data-bs-title</code>.)</p>
+<div class="callout callout-kinh-nghiem">
 <p>Gọi <code>new Tooltip(el, …)</code> trên phần tử đã có instance sẽ <strong>dispose instance cũ</strong> rồi ghi đè: constructor của <code>BaseComponent</code> lấy instance cũ và gọi <code>existingInstance.dispose()</code>. <code>dispose()</code> gán <code>null</code> cho mọi property của chính nó — đo được <code>inst._config === null</code> sau dispose. Muốn đổi config thì huỷ rồi tạo lại một cách tường minh:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>bootstrap<span class="op">.</span><span class="at">Tooltip</span><span class="op">.</span><span class="fu">getInstance</span>(el)<span class="op">?.</span><span class="fu">dispose</span>()<span class="op">;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> tip <span class="op">=</span> <span class="kw">new</span> bootstrap<span class="op">.</span><span class="fu">Tooltip</span>(el<span class="op">,</span> { <span class="dt">title</span><span class="op">:</span> <span class="st">&quot;Mới&quot;</span> })<span class="op">;</span></span></code></pre></div>
 </div>
 <h2 id="global-defaults-không-tồn-tại">5. Global defaults — không tồn tại</h2>
-<div class="callout-ghi-chu">
+<div class="callout callout-ghi-chu">
 <p>Không có <code>bootstrap.defaults</code> hay <code>bootstrap.setDefaults</code>. Dòng export duy nhất của bundle liệt kê đúng <strong>19 class</strong> (<code>Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu, NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip</code>), không có mục <code>defaults</code>; <code>grep -c 'setDefaults'</code> → <code>0</code>; <code>window.bootstrap.VERSION</code> là <code>undefined</code> — số version chỉ nằm ở getter tĩnh của từng class (<code>bootstrap.Tooltip.VERSION === "6.0.0-alpha.2"</code>). Muốn đổi mặc định toàn dự án, tự bọc một factory:</p>
 </div>
 <div class="sourceCode" id="cb6"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> tooltip <span class="op">=</span> (el<span class="op">,</span> options) <span class="kw">=&gt;</span></span>
@@ -516,7 +528,7 @@
 <td>3</td>
 </tr>
 <tr>
-<td><code>data-bs-config</code> + <code>data-bs-selection-mode="range"</code></td>
+<td><code class="st-nowrap">data-bs-config</code> + <code>data-bs-selection-mode="range"</code></td>
 <td><code>"range"</code></td>
 <td>2</td>
 </tr>
@@ -543,15 +555,15 @@
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;export { [^}]*}&#39;</span> assets/bootstrap/js/bootstrap.bundle.js <span class="kw">|</span> <span class="fu">tr</span> <span class="st">&#39;,&#39;</span> <span class="st">&#39;\n&#39;</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Đặt config cho tooltip trong <code>data-bs-config</code> mà không ăn.</strong> Đúng như mục 3: tooltip và popover bỏ qua blob JSON. Chuyển sang <code>data-bs-delay</code>, <code>data-bs-title</code> hoặc truyền thẳng cho hàm tạo.</li>
-<li><strong>Grep <code>selection-mode</code> trong bundle, thấy 0, rồi kết luận thuộc tính không tồn tại.</strong> Bundle chỉ biết <code>selectionMode</code>; grep theo tên camelCase.</li>
+<li><strong>Đặt config cho tooltip trong <code class="st-nowrap">data-bs-config</code> mà không ăn.</strong> Đúng như mục 3: tooltip và popover bỏ qua blob JSON. Chuyển sang <code class="st-nowrap">data-bs-delay</code>, <code class="st-nowrap">data-bs-title</code> hoặc truyền thẳng cho hàm tạo.</li>
+<li><strong>Grep <code class="st-nowrap">selection-mode</code> trong bundle, thấy 0, rồi kết luận thuộc tính không tồn tại.</strong> Bundle chỉ biết <code>selectionMode</code>; grep theo tên camelCase.</li>
 <li><strong><code>TypeError</code> ngay khi khởi tạo.</strong> Một giá trị markup sai kiểu (<code>"yes"</code>, <code>""</code>, <code>"[500,100]"</code>). Thông báo nêu đúng tên khoá và kiểu mong đợi — đọc nó nhanh hơn đoán.</li>
 <li><strong>Sửa <code>bootstrap.Tooltip.Default.delay</code> để đổi mặc định toàn dự án.</strong> Object đó dùng chung cho mọi instance; muốn mặc định riêng, bọc một factory như đoạn ở mục 5.</li>
 <li><strong>Đo config bằng <code>getConfig()</code>.</strong> Không có hàm đó ở bản alpha này — đọc <code>_config</code>.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Trên cùng một nút tooltip, đặt <code>title</code> qua <code>data-bs-config</code>, rồi qua <code>data-bs-title</code>, rồi qua tham số hàm tạo; in <code>_config.title</code> sau mỗi bước và giải thích tại sao tầng JSON luôn cho <code>""</code>.</li>
+<li>Trên cùng một nút tooltip, đặt <code>title</code> qua <code class="st-nowrap">data-bs-config</code>, rồi qua <code class="st-nowrap">data-bs-title</code>, rồi qua tham số hàm tạo; in <code>_config.title</code> sau mỗi bước và giải thích tại sao tầng JSON luôn cho <code>""</code>.</li>
 <li>Đặt <code>data-bs-animation="false"</code> rồi đọc <code>_config.animation</code>: giá trị là boolean hay chuỗi? Từ đó suy ra cách <code>normalizeData</code> đối xử với <code>"0"</code> và <code>"no"</code>.</li>
 <li>Viết factory <code>dialog(el, opts)</code> sao cho mọi dialog trong dự án mặc định <code>backdrop: false</code> nhưng caller vẫn ghi đè được từng cái — không sửa bundle.</li>
 </ol>

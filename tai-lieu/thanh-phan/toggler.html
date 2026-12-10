@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -284,11 +296,11 @@
 <li>v5 <strong>không có</strong> plugin này — mọi nút bật/tắt kiểu này trước đây đều phải viết JS tay.</li>
 <li>Toggler đổi đúng <strong>MỘT</strong> thuộc tính trên <strong>MỘT (hoặc nhiều) phần tử đích</strong>, không có hiệu ứng, không có transition.</li>
 <li>Dist không có lớp CSS nào tên <code>.toggler</code>: <code>grep -o '\.toggler[a-z0-9-]*' bootstrap.css</code> → <strong>0 kết quả</strong>. Đừng đi tìm lớp để tùy biến.</li>
-<li><code>.navbar-toggler</code> <strong>không liên quan</strong> tới plugin này — nó chỉ là patch token cho Button, xem <a href="../thanh-phan/navbar.html">Navbar</a>.</li>
+<li><code class="st-nowrap">.navbar-toggler</code> <strong>không liên quan</strong> tới plugin này — nó chỉ là patch token cho Button, xem <a href="../thanh-phan/navbar.html">Navbar</a>.</li>
 </ul>
 </div>
 <h2 id="toggler-làm-gì-và-không-làm-gì">Toggler làm gì — và không làm gì</h2>
-<p>Toàn bộ hành vi của plugin gói trong năm dòng của <code>js/src/toggler.ts</code> (đã rút gọn cho dễ đọc):</p>
+<p>Toàn bộ hành vi của plugin gói trong năm dòng của <code class="st-nowrap">js/src/toggler.ts</code> (đã rút gọn cho dễ đọc):</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (EVENT_HANDLER_PATTERN<span class="op">.</span><span class="fu">test</span>(attribute) <span class="op">||</span> DISALLOWED_ATTRIBUTES<span class="op">.</span><span class="fu">has</span>(attribute<span class="op">.</span><span class="fu">toLowerCase</span>())) <span class="cf">return</span><span class="op">;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (value <span class="op">===</span> <span class="kw">null</span> <span class="op">||</span> value <span class="op">===</span> <span class="kw">void</span> <span class="dv">0</span>) <span class="cf">return</span><span class="op">;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (attribute <span class="op">===</span> <span class="st">&quot;class&quot;</span>) { <span class="kw">this</span><span class="op">.</span><span class="at">_element</span><span class="op">.</span><span class="at">classList</span><span class="op">.</span><span class="fu">toggle</span>(value)<span class="op">;</span> <span class="cf">return</span><span class="op">;</span> }</span>
@@ -305,9 +317,9 @@
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">eventActionOnPlugin</span>(Toggler<span class="op">,</span> EVENT_CLICK<span class="op">,</span> SELECTOR_DATA_TOGGLE<span class="op">,</span> <span class="st">&quot;toggle&quot;</span>)<span class="op">;</span></span></code></pre></div>
 <p><code>eventActionOnPlugin</code> nối thêm <code>:not(.disabled):not(:disabled)</code>, nên nút bị vô hiệu hoá thì không toggle. Nếu trigger là <code>&lt;a&gt;</code> hoặc <code>&lt;area&gt;</code>, nó <code>preventDefault()</code> — gắn Toggler lên link sẽ làm link mất tác dụng điều hướng.</p>
 <h3 id="vì-sao-hamburger-không-phải-toggler">Vì sao hamburger không phải Toggler</h3>
-<p>Tên trùng gây nhầm, và dist trả lời dứt khoát. Rule <code>.navbar-toggler</code> chỉ có hai khai báo token:</p>
+<p>Tên trùng gây nhầm, và dist trả lời dứt khoát. Rule <code class="st-nowrap">.navbar-toggler</code> chỉ có hai khai báo token:</p>
 <pre class="text"><code>.navbar-toggler { --bs-btn-bg: transparent; --bs-btn-hover-bg: var(--bs-bg-2); }</code></pre>
-<p>Nó không vẽ gì cả — không border, không padding, không icon — nên bắt buộc đi kèm một lớp nút: markup chuẩn của trang <a href="../thanh-phan/navbar.html">Navbar</a> là <code>class="btn-icon navbar-toggler"</code>. Còn <code>data-bs-toggle="toggler"</code> trên nút hamburger thì <strong>không mở được menu</strong>: Toggler không biết tới drawer, không thêm lớp <code>.show</code>, không gọi <code>Drawer.show()</code>, và không ghi <code>aria-expanded</code>. Thứ hamburger cần là <code>data-bs-toggle="drawer"</code> + <code>data-bs-target="#id-dialog"</code> với phần tử đích là <code>&lt;dialog class="drawer"&gt;</code>. Ngược lại, plugin Toggler không đụng tới bất kỳ lớp <code>navbar-*</code> nào: trong bundle, họ lớp <code>navbar-</code> duy nhất được tham chiếu là <code>.navbar-nav</code> (Menu dùng để tắt hover-menu trên máy cảm ứng).</p>
+<p>Nó không vẽ gì cả — không border, không padding, không icon — nên bắt buộc đi kèm một lớp nút: markup chuẩn của trang <a href="../thanh-phan/navbar.html">Navbar</a> là <code>class="btn-icon navbar-toggler"</code>. Còn <code class="st-nowrap">data-bs-toggle="toggler"</code> trên nút hamburger thì <strong>không mở được menu</strong>: Toggler không biết tới drawer, không thêm lớp <code>.show</code>, không gọi <code>Drawer.show()</code>, và không ghi <code class="st-nowrap">aria-expanded</code>. Thứ hamburger cần là <code class="st-nowrap">data-bs-toggle="drawer"</code> + <code>data-bs-target="#id-dialog"</code> với phần tử đích là <code>&lt;dialog class="drawer"&gt;</code>. Ngược lại, plugin Toggler không đụng tới bất kỳ lớp <code class="st-nowrap">navbar-*</code> nào: trong bundle, họ lớp <code class="st-nowrap">navbar-</code> duy nhất được tham chiếu là <code class="st-nowrap">.navbar-nav</code> (Menu dùng để tắt hover-menu trên máy cảm ứng).</p>
 <h2 id="bộ-thuộc-tính-bundle-thật-sự-đọc">Bộ thuộc tính bundle thật sự đọc</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -324,38 +336,38 @@
 </thead>
 <tbody>
 <tr>
-<td><code>data-bs-toggle="toggler"</code></td>
+<td><code class="st-nowrap">data-bs-toggle="toggler"</code></td>
 <td>có</td>
-<td>Gắn plugin lên <strong>phần tử trigger</strong>. Giá trị này nằm trong đúng 12 giá trị hợp lệ của <code>data-bs-toggle</code>.</td>
+<td>Gắn plugin lên <strong>phần tử trigger</strong>. Giá trị này nằm trong đúng 12 giá trị hợp lệ của <code class="st-nowrap">data-bs-toggle</code>.</td>
 </tr>
 <tr>
-<td><code>data-bs-target</code></td>
+<td><code class="st-nowrap">data-bs-target</code></td>
 <td>không</td>
 <td>Selector CSS (bất kỳ, không chỉ <code>#id</code>) trỏ tới phần tử <strong>bị đổi</strong>. Bỏ trống → chính trigger bị đổi.</td>
 </tr>
 <tr>
-<td><code>data-bs-attribute</code></td>
+<td><code class="st-nowrap">data-bs-attribute</code></td>
 <td>không</td>
 <td>Tên attribute cần đổi. Mặc định <code>"class"</code>.</td>
 </tr>
 <tr>
-<td><code>data-bs-value</code></td>
+<td><code class="st-nowrap">data-bs-value</code></td>
 <td>có</td>
 <td>Giá trị “bật”. Thiếu → <code>_execute()</code> return ngay, click không xảy ra gì.</td>
 </tr>
 <tr>
-<td><code>data-bs-config</code></td>
+<td><code class="st-nowrap">data-bs-config</code></td>
 <td>không</td>
 <td>JSON gộp vào options, ví dụ <code>{"attribute":"aria-expanded","value":"true"}</code>.</td>
 </tr>
 </tbody>
 </table></div>
-<p>Hai điểm hay bị gán nhầm. <strong>Thứ nhất</strong>, <code>data-bs-attribute</code>/<code>data-bs-value</code> phải nằm trên <strong>phần tử đích</strong>, vì instance được tạo trên đích (<code>Plugin.getOrCreateInstance(element)</code> với <code>element</code> lấy từ <code>data-bs-target</code>), nên config đọc từ <code>dataset</code> của đích chứ không của trigger. <strong>Thứ hai</strong>, <code>data-bs-toggle-element</code> <strong>thuộc Datepicker</strong>, không thuộc Toggler: xâu duy nhất chứa nó trong bundle nằm trong khối đăng ký selector của Datepicker. Cùng tên <code>data-bs-value</code> nhưng thuộc plugin khác là <code>.menu-item[data-bs-value]</code> của <strong>Combobox</strong>.</p>
+<p>Hai điểm hay bị gán nhầm. <strong>Thứ nhất</strong>, <code class="st-nowrap">data-bs-attribute</code>/<code class="st-nowrap">data-bs-value</code> phải nằm trên <strong>phần tử đích</strong>, vì instance được tạo trên đích (<code>Plugin.getOrCreateInstance(element)</code> với <code>element</code> lấy từ <code class="st-nowrap">data-bs-target</code>), nên config đọc từ <code>dataset</code> của đích chứ không của trigger. <strong>Thứ hai</strong>, <code class="st-nowrap">data-bs-toggle-element</code> <strong>thuộc Datepicker</strong>, không thuộc Toggler: xâu duy nhất chứa nó trong bundle nằm trong khối đăng ký selector của Datepicker. Cùng tên <code class="st-nowrap">data-bs-value</code> nhưng thuộc plugin khác là <code>.menu-item[data-bs-value]</code> của <strong>Combobox</strong>.</p>
 <h2 id="đổi-class">Đổi class</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tối giản: đổi class trên chính nó</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="w-100 p-3 rounded border" data-bs-toggle="toggler" data-bs-value="fg-danger"&gt;
   Bấm để bật/tắt &lt;code&gt;fg-danger&lt;/code&gt; trên chính phần tử này.
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào khối hai lần — không cần data-bs-attribute vì mặc định là class</p></div>
-<p>Vì bản chất là <code>classList.toggle(value)</code>, nếu phần tử <strong>đã mang</strong> sẵn class đó thì click đầu tiên <strong>gỡ</strong> chứ không thêm — khác với cảm giác “toggler luôn bật trước”. Đây là cách docs làm ví dụ “Remove existing”: thêm <code>bg-subtle-info</code> vào <code>class</code> rồi vẫn khai <code>data-bs-value="bg-subtle-info"</code>.</p>
+<p>Vì bản chất là <code>classList.toggle(value)</code>, nếu phần tử <strong>đã mang</strong> sẵn class đó thì click đầu tiên <strong>gỡ</strong> chứ không thêm — khác với cảm giác “toggler luôn bật trước”. Đây là cách docs làm ví dụ “Remove existing”: thêm <code class="st-nowrap">bg-subtle-info</code> vào <code>class</code> rồi vẫn khai <code>data-bs-value="bg-subtle-info"</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nút điều khiển phần tử khác</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="toggler" data-bs-target="#box1"&gt;Đổi màu khối&lt;/button&gt;
 &lt;div id="box1" class="w-100 mt-3 p-3 rounded border" data-bs-attribute="class" data-bs-value="bg-2"&gt;
   Khối này nhận class &lt;code&gt;bg-2&lt;/code&gt; từ nút bên trên.
@@ -375,20 +387,20 @@
   &lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="toggler" data-bs-target="#pw" aria-controls="pw" aria-label="Hiện hoặc ẩn mật khẩu"&gt;Hiện/Ẩn&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm Hiện/Ẩn; value phải là password chứ không phải text, xem giải thích dưới</p></div>
 <div class="callout callout-loi">
-<p><strong>Bẫy một chiều:</strong> đặt <code>data-bs-value="text"</code> cho ô mật khẩu thì click đầu đổi <code>type</code> thành <code>text</code> (hiện ra), click thứ hai <strong>xoá attribute</strong> <code>type</code> — và <code>&lt;input&gt;</code> không có <code>type</code> mặc định là <code>text</code>, nên mật khẩu <strong>không bao giờ ẩn lại</strong>. Phải đảo giá trị: giữ <code>type="password"</code> trong markup và <code>data-bs-value="password"</code>, để trạng thái “tắt” là <em>không có attribute</em>.</p>
+<p><strong>Bẫy một chiều:</strong> đặt <code class="st-nowrap">data-bs-value="text"</code> cho ô mật khẩu thì click đầu đổi <code>type</code> thành <code>text</code> (hiện ra), click thứ hai <strong>xoá attribute</strong> <code>type</code> — và <code>&lt;input&gt;</code> không có <code>type</code> mặc định là <code>text</code>, nên mật khẩu <strong>không bao giờ ẩn lại</strong>. Phải đảo giá trị: giữ <code>type="password"</code> trong markup và <code class="st-nowrap">data-bs-value="password"</code>, để trạng thái “tắt” là <em>không có attribute</em>.</p>
 </div>
-<p>Đổi màu sáng/tối cho một khối cũng chỉ là toggler với <code>data-bs-theme</code>, token mà dist đọc để đảo biến màu (xem <a href="../tuy-bien/color-modes.html">Chế độ sáng / tối</a>):</p>
+<p>Đổi màu sáng/tối cho một khối cũng chỉ là toggler với <code class="st-nowrap">data-bs-theme</code>, token mà dist đọc để đảo biến màu (xem <a href="../tuy-bien/color-modes.html">Chế độ sáng / tối</a>):</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bật dark cho một khối</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div id="kho" class="p-4 rounded border" data-bs-theme="light" data-bs-attribute="data-bs-theme" data-bs-value="dark"&gt;
   &lt;h5 class="mb-2"&gt;Đơn #1024&lt;/h5&gt;
   &lt;p class="mb-3 fg-secondary"&gt;Toàn bộ token màu bên trong khối đảo theo &lt;code&gt;data-bs-theme&lt;/code&gt;.&lt;/p&gt;
   &lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="toggler" data-bs-target="#kho"&gt;Đổi sang tối&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Lần 1 đặt data-bs-theme=dark, lần 2 xoá attribute</p></div>
-<p>Trạng thái “tắt” ở đây là <em>không có</em> <code>data-bs-theme</code>, tức khối thừa kế chế độ của trang — không phải chắc chắn là <code>light</code>. Muốn ba trạng thái tự động/sáng/tối thì dùng listener ở mục 7.</p>
+<p>Trạng thái “tắt” ở đây là <em>không có</em> <code class="st-nowrap">data-bs-theme</code>, tức khối thừa kế chế độ của trang — không phải chắc chắn là <code>light</code>. Muốn ba trạng thái tự động/sáng/tối thì dùng listener ở mục 7.</p>
 <p>Toggler <strong>từ chối</strong> những attribute có thể chạy script hoặc nạp URL — danh sách nguyên văn trong bundle:</p>
 <pre class="text"><code>action  background  data  formaction  href  id  poster  src  srcdoc  srcset  style  xlink:href</code></pre>
-<p>Cộng thêm mọi attribute khớp <code>/^on/i</code> (<code>onclick</code>, <code>onmouseover</code>, …). Regex áp lên <strong>tên</strong> attribute cần đổi, không lên giá trị. Nhắm phải một tên trong danh sách trên thì plugin im lặng làm thinh — không cảnh báo, không lỗi console; chỉ có <code>_execute()</code> return sớm. Muốn đổi style inline, hãy toggle một class rồi tự viết CSS cho class đó.</p>
+<p>Cộng thêm mọi attribute khớp <code class="st-nowrap">/^on/i</code> (<code>onclick</code>, <code>onmouseover</code>, …). Regex áp lên <strong>tên</strong> attribute cần đổi, không lên giá trị. Nhắm phải một tên trong danh sách trên thì plugin im lặng làm thinh — không cảnh báo, không lỗi console; chỉ có <code>_execute()</code> return sớm. Muốn đổi style inline, hãy toggle một class rồi tự viết CSS cho class đó.</p>
 <div class="callout callout-ghi-chu">
-<p><code>data-bs-attribute</code> phải là chuỗi <strong>không rỗng</strong>. Rỗng thì <code>normalizeData("")</code> trả <code>null</code>, <code>DefaultType</code> khai <code>attribute: "string"</code> nên <code>_typeCheckConfig</code> ném <code>TypeError: TOGGLER: Option "attribute" provided type "null" but expected type "string".</code> Ngay cả khi lọt, <code>_execute</code> cũng return vì <code>value</code> null.</p>
+<p><code class="st-nowrap">data-bs-attribute</code> phải là chuỗi <strong>không rỗng</strong>. Rỗng thì <code>normalizeData("")</code> trả <code>null</code>, <code>DefaultType</code> khai <code>attribute: "string"</code> nên <code>_typeCheckConfig</code> ném <code>TypeError: TOGGLER: Option "attribute" provided type "null" but expected type "string".</code> Ngay cả khi lọt, <code>_execute</code> cũng return vì <code>value</code> null.</p>
 </div>
 <h2 id="ba-thứ-hay-lẫn-toggler-collapse-button-toggle">Ba thứ hay lẫn: Toggler, Collapse, Button toggle</h2>
 <div class="st-table-wrap"><table>
@@ -403,7 +415,7 @@
 <th></th>
 <th><strong>Toggler</strong></th>
 <th><strong>Collapse</strong></th>
-<th><strong><code>data-bs-toggle="button"</code></strong></th>
+<th><strong><code class="st-nowrap">data-bs-toggle="button"</code></strong></th>
 </tr>
 </thead>
 <tbody>
@@ -422,14 +434,14 @@
 <tr>
 <td>Ai ghi ARIA</td>
 <td><strong>bạn</strong></td>
-<td>plugin ghi <code>aria-expanded</code> trên trigger (<code>aria-controls</code> vẫn do bạn khai)</td>
-<td>plugin ghi <code>aria-pressed</code></td>
+<td>plugin ghi <code class="st-nowrap">aria-expanded</code> trên trigger (<code class="st-nowrap">aria-controls</code> vẫn do bạn khai)</td>
+<td>plugin ghi <code class="st-nowrap">aria-pressed</code></td>
 </tr>
 <tr>
 <td>Lớp CSS trong dist</td>
 <td><strong>0</strong></td>
-<td><code>.collapse</code>, <code>.collapse-horizontal</code>, <code>.collapse-instant</code></td>
-<td>họ <code>.btn-*</code></td>
+<td><code>.collapse</code>, <code class="st-nowrap">.collapse-horizontal</code>, <code class="st-nowrap">.collapse-instant</code></td>
+<td>họ <code class="st-nowrap">.btn-*</code></td>
 </tr>
 <tr>
 <td>Có animation</td>
@@ -439,28 +451,28 @@
 </tr>
 <tr>
 <td>Chỉ định đích</td>
-<td><code>data-bs-target</code> bất kỳ selector</td>
+<td><code class="st-nowrap">data-bs-target</code> bất kỳ selector</td>
 <td>luôn cần đích</td>
 <td>không có đích, tự đổi chính nút</td>
 </tr>
 <tr>
 <td>Dùng khi</td>
-<td>đổi trạng thái “vô hình” (<code>type</code>, <code>data-bs-*</code>, <code>hidden</code>)</td>
+<td>đổi trạng thái “vô hình” (<code>type</code>, <code class="st-nowrap">data-bs-*</code>, <code>hidden</code>)</td>
 <td>mở/đóng khối nội dung</td>
 <td>nút bật/tắt dạng toggle</td>
 </tr>
 </tbody>
 </table></div>
-<p>Điểm chốt: nếu thứ bạn cần là “nội dung chiếm chỗ rồi rút chỗ”, hãy dùng <a href="../thanh-phan/collapse.html">Collapse</a> — Toggler không có transition và không quản lý ARIA. Nếu cần nhãn “đang bật” trên nút, dùng Button toggle (<code>aria-pressed</code> do plugin đồng bộ, kể cả việc điền sẵn khi tải trang).</p>
+<p>Điểm chốt: nếu thứ bạn cần là “nội dung chiếm chỗ rồi rút chỗ”, hãy dùng <a href="../thanh-phan/collapse.html">Collapse</a> — Toggler không có transition và không quản lý ARIA. Nếu cần nhãn “đang bật” trên nút, dùng Button toggle (<code class="st-nowrap">aria-pressed</code> do plugin đồng bộ, kể cả việc điền sẵn khi tải trang).</p>
 <h2 id="trợ-năng-ai-ghi-aria-expanded">Trợ năng: ai ghi aria-expanded</h2>
-<p>Không phải Toggler. Đếm theo vùng plugin trong bundle, chuỗi <code>aria-expanded</code> chỉ xuất hiện trong sáu khối <code>collapse</code> (1 lần), <code>menu</code> (6), <code>combobox</code> (6), <code>datepicker</code> (6), <code>nav-overflow</code> (3), <code>tab</code> (1) — <strong>không một lần</strong> trong <code>js/src/toggler.ts</code>. Muốn nút disclosure tự đổi trạng thái ARIA, bạn phải tự ghi, và ghi lên <strong>trigger</strong> chứ không lên panel. Thêm nữa, mỗi phần tử chỉ mang <strong>một</strong> instance Toggler (constructor gọi <code>existingInstance.dispose()</code> khi tạo trùng), nên không thể gắn hai attribute cho cùng một nút bằng một instance.</p>
-<p>Mẹo đi đường vòng: dùng selector dấu phẩy, vì <code>getSelector()</code> giữ nguyên chuỗi sau <code>parseSelector</code> và <code>eventActionOnPlugin</code> tạo instance cho <strong>từng</strong> phần tử khớp — mỗi phần tử lại đọc <code>data-bs-attribute</code>/<code>data-bs-value</code> của chính nó.</p>
+<p>Không phải Toggler. Đếm theo vùng plugin trong bundle, chuỗi <code class="st-nowrap">aria-expanded</code> chỉ xuất hiện trong sáu khối <code>collapse</code> (1 lần), <code>menu</code> (6), <code>combobox</code> (6), <code>datepicker</code> (6), <code class="st-nowrap">nav-overflow</code> (3), <code>tab</code> (1) — <strong>không một lần</strong> trong <code class="st-nowrap">js/src/toggler.ts</code>. Muốn nút disclosure tự đổi trạng thái ARIA, bạn phải tự ghi, và ghi lên <strong>trigger</strong> chứ không lên panel. Thêm nữa, mỗi phần tử chỉ mang <strong>một</strong> instance Toggler (constructor gọi <code>existingInstance.dispose()</code> khi tạo trùng), nên không thể gắn hai attribute cho cùng một nút bằng một instance.</p>
+<p>Mẹo đi đường vòng: dùng selector dấu phẩy, vì <code>getSelector()</code> giữ nguyên chuỗi sau <code>parseSelector</code> và <code>eventActionOnPlugin</code> tạo instance cho <strong>từng</strong> phần tử khớp — mỗi phần tử lại đọc <code class="st-nowrap">data-bs-attribute</code>/<code class="st-nowrap">data-bs-value</code> của chính nó.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Một nút đổi hai thứ: class của panel + aria-expanded của chính nó</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button id="btnA" class="btn-solid theme-primary" type="button" data-bs-toggle="toggler" data-bs-target="#btnA, #panelA" data-bs-attribute="aria-expanded" data-bs-value="true" aria-controls="panelA"&gt;Chi tiết đơn hàng&lt;/button&gt;
 &lt;div id="panelA" class="mt-3 p-3 rounded border bg-2 d-none" data-bs-attribute="class" data-bs-value="d-none"&gt;Địa chỉ, món ăn, ghi chú giao hàng.&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để mở rồi đóng; kiểm aria-expanded bằng DevTools</p></div>
-<p>Hai trạng thái của demo trên là <code>aria-expanded="true"</code> ↔︎ <strong>không có attribute</strong> — không phải <code>"true"</code> ↔︎ <code>"false"</code>, vì <code>_execute()</code> gọi <code>removeAttribute()</code> khi khớp giá trị. Với nút disclosure, “không có <code>aria-expanded</code>” nghĩa là <em>không phải nút mở/đóng</em>, nên đây chỉ là lối đi ngắn cho UI nội bộ; muốn chu trình <code>true</code>/<code>false</code> chuẩn như Collapse, dùng Collapse hoặc viết listener.</p>
+<p>Hai trạng thái của demo trên là <code class="st-nowrap">aria-expanded="true"</code> ↔︎ <strong>không có attribute</strong> — không phải <code>"true"</code> ↔︎ <code>"false"</code>, vì <code>_execute()</code> gọi <code>removeAttribute()</code> khi khớp giá trị. Với nút disclosure, “không có <code class="st-nowrap">aria-expanded</code>” nghĩa là <em>không phải nút mở/đóng</em>, nên đây chỉ là lối đi ngắn cho UI nội bộ; muốn chu trình <code>true</code>/<code>false</code> chuẩn như Collapse, dùng Collapse hoặc viết listener.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thuộc tính bị từ chối: bấm thử, không xảy ra gì</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;a href="#" class="btn-solid theme-primary" data-bs-toggle="toggler" data-bs-attribute="href" data-bs-value="https://example.com"&gt;Link có data-bs-attribute="href"&lt;/a&gt;</textarea></div></div></div><p class="st-demo__hint">Chứng minh danh sách DISALLOWED_ATTRIBUTES</p></div>
 <div class="callout callout-kinh-nghiem">
-<p>Nhãn của nút đổi trạng thái phải <strong>không đổi nghĩa</strong>: “Hiện/Ẩn mật khẩu”, không phải chữ “Hiện” rồi sang “Ẩn”. Lý do: với <code>aria-expanded</code>/<code>aria-pressed</code>, trình đọc màn hình đã tự đọc trạng thái, nên phần nhãn là <em>tên hành động</em>; đổi luôn cả chữ vừa nhân đôi thông tin vừa làm mất anchor để người dùng nhìn theo. Nếu buộc phải đổi chữ, đổi trong listener <code>toggled.bs.toggler</code> — đừng đổi trong <code>toggle.bs.toggler</code> vì sự kiện đó có thể bị <code>preventDefault()</code>.</p>
+<p>Nhãn của nút đổi trạng thái phải <strong>không đổi nghĩa</strong>: “Hiện/Ẩn mật khẩu”, không phải chữ “Hiện” rồi sang “Ẩn”. Lý do: với <code class="st-nowrap">aria-expanded</code>/<code class="st-nowrap">aria-pressed</code>, trình đọc màn hình đã tự đọc trạng thái, nên phần nhãn là <em>tên hành động</em>; đổi luôn cả chữ vừa nhân đôi thông tin vừa làm mất anchor để người dùng nhìn theo. Nếu buộc phải đổi chữ, đổi trong listener <code>toggled.bs.toggler</code> — đừng đổi trong <code>toggle.bs.toggler</code> vì sự kiện đó có thể bị <code>preventDefault()</code>.</p>
 </div>
 <h2 id="api-javascript-và-v5-viết-tay-thế-nào">API JavaScript và v5 viết tay thế nào</h2>
 <p><code>window.bootstrap.Toggler</code> có thật (bundle export đủ 19 plugin). Nhưng docs tự nói: đừng dùng bằng JS, mục đích của nó là <em>để bạn khỏi viết JS</em>.</p>
@@ -510,16 +522,16 @@
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  input<span class="op">.</span><span class="at">type</span> <span class="op">=</span> open <span class="op">?</span> <span class="st">&quot;text&quot;</span> <span class="op">:</span> <span class="st">&quot;password&quot;</span><span class="op">;</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  btn<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">&quot;aria-pressed&quot;</span><span class="op">,</span> <span class="bu">String</span>(open))<span class="op">;</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
-<p>Tương đương v6 bằng data attribute: thêm <code>data-bs-attribute="type" data-bs-value="password"</code> vào <code>&lt;input type="password"&gt;</code> rồi <code>data-bs-toggle="toggler" data-bs-target="#pw"</code> vào nút — trừ <code>aria-pressed</code> mà Toggler không tự ghi. Đổi lại, bạn mất khả năng đổi chữ trên nhãn.</p>
+<p>Tương đương v6 bằng data attribute: thêm <code>data-bs-attribute="type" data-bs-value="password"</code> vào <code>&lt;input type="password"&gt;</code> rồi <code>data-bs-toggle="toggler" data-bs-target="#pw"</code> vào nút — trừ <code class="st-nowrap">aria-pressed</code> mà Toggler không tự ghi. Đổi lại, bạn mất khả năng đổi chữ trên nhãn.</p>
 <div class="callout callout-meo">
-<p><code>normalizeData</code> chạy trước khi config tới tay bạn: <code>data-bs-value="true"</code> thành boolean <code>true</code>, <code>"12"</code> thành number <code>12</code>, <code>""</code> và <code>"null"</code> thành <code>null</code>. Chuỗi hoá sau đó nên <code>String(true)</code> vẫn ghi <code>attr="true"</code> — không mất gì. Cái bẫy nằm ở chỗ <strong><code>data-bs-value=""</code> hoá <code>null</code> và <code>_execute()</code> return sớm</strong>: một ô giá trị rỗng làm cả nút im lặng liệt, chứ không toggle sang “rỗng”. Muốn đặt giá trị mà data attribute không biểu đạt được, dùng <code>data-bs-config='{"value":""}'</code> — lưu ý thứ tự merge là <code>Default → data-bs-config → data-bs-* → tham số JS</code>, nên một <code>data-bs-value</code> cùng tên vẫn <strong>đè</strong> JSON.</p>
+<p><code>normalizeData</code> chạy trước khi config tới tay bạn: <code class="st-nowrap">data-bs-value="true"</code> thành boolean <code>true</code>, <code>"12"</code> thành number <code>12</code>, <code>""</code> và <code>"null"</code> thành <code>null</code>. Chuỗi hoá sau đó nên <code>String(true)</code> vẫn ghi <code>attr="true"</code> — không mất gì. Cái bẫy nằm ở chỗ <strong><code class="st-nowrap">data-bs-value=""</code> hoá <code>null</code> và <code>_execute()</code> return sớm</strong>: một ô giá trị rỗng làm cả nút im lặng liệt, chứ không toggle sang “rỗng”. Muốn đặt giá trị mà data attribute không biểu đạt được, dùng <code>data-bs-config='{"value":""}'</code> — lưu ý thứ tự merge là <code>Default → data-bs-config → data-bs-* → tham số JS</code>, nên một <code class="st-nowrap">data-bs-value</code> cùng tên vẫn <strong>đè</strong> JSON.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../thanh-phan/collapse.html">Collapse</a> — mở/đóng khối nội dung có animation và ARIA.</li>
-<li><a href="../thanh-phan/navbar.html">Navbar</a> — <code>.navbar-toggler</code> và vì sao hamburger dùng <code>data-bs-toggle="drawer"</code>.</li>
-<li><a href="../thanh-phan/button.html">Button</a> — <code>data-bs-toggle="button"</code> và <code>aria-pressed</code>.</li>
-<li><a href="../tuy-bien/color-modes.html">Chế độ sáng / tối</a> — <code>data-bs-theme</code>, thứ mà Toggler hay được dùng để đổi.</li>
+<li><a href="../thanh-phan/navbar.html">Navbar</a> — <code class="st-nowrap">.navbar-toggler</code> và vì sao hamburger dùng <code class="st-nowrap">data-bs-toggle="drawer"</code>.</li>
+<li><a href="../thanh-phan/button.html">Button</a> — <code class="st-nowrap">data-bs-toggle="button"</code> và <code class="st-nowrap">aria-pressed</code>.</li>
+<li><a href="../tuy-bien/color-modes.html">Chế độ sáng / tối</a> — <code class="st-nowrap">data-bs-theme</code>, thứ mà Toggler hay được dùng để đổi.</li>
 <li><a href="../bat-dau/javascript.html">JavaScript của Bootstrap 6</a> — cách nạp bundle và namespace <code>window.bootstrap</code>.</li>
 </ul>
 

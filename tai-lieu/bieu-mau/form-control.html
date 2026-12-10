@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,14 +291,14 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba thứ phải sửa ngay trong form cũ.</strong> (1) <code>.form-select</code> đã bị xoá hẳn — <code>grep -c form-select assets/bootstrap/css/bootstrap.css</code> ra <strong>0</strong>; select dùng <code>select.form-control</code>. (2) Token của ô nhập tên là <code>--bs-control-*</code>, <strong>không phải</strong> <code>--bs-form-control-*</code> — gọi sai prefix là grep ra 0 rồi tưởng dist thiếu. (3) <code>is-invalid</code> <strong>không</strong> đụng <code>border-color</code>; nó đổi <code>--bs-control-border-color</code>, nên một dòng CSS tự viết <code>border-color</code> trên <code>.form-control</code> sẽ dập tắt báo lỗi của bạn.</p>
+<p><strong>Ba thứ phải sửa ngay trong form cũ.</strong> (1) <code class="st-nowrap">.form-select</code> đã bị xoá hẳn — <code>grep -c form-select assets/bootstrap/css/bootstrap.css</code> ra <strong>0</strong>; select dùng <code class="st-nowrap">select.form-control</code>. (2) Token của ô nhập tên là <code class="st-nowrap">--bs-control-*</code>, <strong>không phải</strong> <code class="st-nowrap">--bs-form-control-*</code> — gọi sai prefix là grep ra 0 rồi tưởng dist thiếu. (3) <code class="st-nowrap">is-invalid</code> <strong>không</strong> đụng <code class="st-nowrap">border-color</code>; nó đổi <code>--bs-control-border-color</code>, nên một dòng CSS tự viết <code class="st-nowrap">border-color</code> trên <code class="st-nowrap">.form-control</code> sẽ dập tắt báo lỗi của bạn.</p>
 </div>
-<h2 id="sáu-lớp-của-họ-.form-control">Sáu lớp của họ <code>.form-control</code></h2>
+<h2 id="sáu-lớp-của-họ-.form-control">Sáu lớp của họ <code class="st-nowrap">.form-control</code></h2>
 <p>Đếm nguyên văn trong dist:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="st">&#39;\.form-control[a-z-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># .form-control .form-control-caret .form-control-color</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># .form-control-lg .form-control-plaintext .form-control-sm</span></span></code></pre></div>
-<p>Không có biến thể nào khác, không có prefix breakpoint. Bản thân <code>.form-control</code> là <code>display: flex</code> — chi tiết này giải thích vì sao nó bôi được lên cả <code>&lt;div&gt;</code> mà không vỡ bố cục.</p>
+<p>Không có biến thể nào khác, không có prefix breakpoint. Bản thân <code class="st-nowrap">.form-control</code> là <code>display: flex</code> — chi tiết này giải thích vì sao nó bôi được lên cả <code>&lt;div&gt;</code> mà không vỡ bố cục.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -300,23 +312,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.form-control</code></td>
+<td><code class="st-nowrap">.form-control</code></td>
 <td>nền cho mọi ô nhập văn bản, textarea, select, file</td>
 </tr>
 <tr>
-<td><code>.form-control-sm</code> / <code>.form-control-lg</code></td>
-<td>đổi 6 token: <code>min-height</code>, <code>padding-y</code>, <code>padding-x</code>, <code>font-size</code>, <code>line-height</code>, <code>border-radius</code></td>
+<td><code class="st-nowrap">.form-control-sm</code> / <code class="st-nowrap">.form-control-lg</code></td>
+<td>đổi 6 token: <code class="st-nowrap">min-height</code>, <code class="st-nowrap">padding-y</code>, <code class="st-nowrap">padding-x</code>, <code class="st-nowrap">font-size</code>, <code class="st-nowrap">line-height</code>, <code class="st-nowrap">border-radius</code></td>
 </tr>
 <tr>
-<td><code>.form-control-color</code></td>
-<td>ô <code>type="color"</code>: bề rộng = <code>--bs-control-min-height</code>, đệm = <code>--bs-control-padding-y</code></td>
+<td><code class="st-nowrap">.form-control-color</code></td>
+<td>ô <code>type="color"</code>: bề rộng = <code class="st-nowrap">--bs-control-min-height</code>, đệm = <code class="st-nowrap">--bs-control-padding-y</code></td>
 </tr>
 <tr>
-<td><code>.form-control-plaintext</code></td>
+<td><code class="st-nowrap">.form-control-plaintext</code></td>
 <td>ô <code>readonly</code> hiển thị như chữ thường</td>
 </tr>
 <tr>
-<td><code>.form-control-caret</code></td>
+<td><code class="st-nowrap">.form-control-caret</code></td>
 <td>gắn caret kiểu select cho phần tử <strong>không phải</strong> <code>&lt;select&gt;</code></td>
 </tr>
 </tbody>
@@ -327,14 +339,14 @@
   &lt;input id="fc-kb-lg" class="form-control form-control-lg" placeholder=".form-control-lg — 44 px"&gt;
   &lt;textarea id="fc-kb-ta" class="form-control" rows="3" placeholder="textarea cùng họ token, cao theo rows"&gt;&lt;/textarea&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ: chiều cao không đổi, họ này không nằm trong @media width nào</p></div>
-<p>Số đo <code>getComputedStyle</code> trên ô mặc định: <code>min-height</code> <strong>38 px</strong> (<code>2.375rem</code>), padding <strong>6 px / 12 px</strong>, chữ <strong>16 px / dòng 24 px</strong>, viền <strong>1 px</strong>, bo góc <strong>8 px</strong>, <code>box-shadow</code> inset, <code>appearance: none</code>. Bản sm ra 32 px / 4-10 px / 14 px, bản lg ra 44 px / 8-16 px và bo góc <strong>12 px</strong>.</p>
+<p>Số đo <code>getComputedStyle</code> trên ô mặc định: <code class="st-nowrap">min-height</code> <strong>38 px</strong> (<code>2.375rem</code>), padding <strong>6 px / 12 px</strong>, chữ <strong>16 px / dòng 24 px</strong>, viền <strong>1 px</strong>, bo góc <strong>8 px</strong>, <code class="st-nowrap">box-shadow</code> inset, <code>appearance: none</code>. Bản sm ra 32 px / 4-10 px / 14 px, bản lg ra 44 px / 8-16 px và bo góc <strong>12 px</strong>.</p>
 <div class="callout callout-ghi-chu">
-<p><strong>Docs nói cỡ lớn đổi cỡ chữ — alpha.2 thì không.</strong> Docs mục <em>Sizes</em> ghi các lớp cỡ chỉnh “height, padding, font-size, line-height, and border-radius”. Đo thật: <code>.form-control-lg</code> vẫn 16 px / 24 px, vì nó đọc <code>--bs-btn-input-lg-font-size</code> mà token ấy trỏ <code>--bs-font-size-md</code> = <code>1rem</code>. Chỉ <code>.form-control-sm</code> thật sự hạ chữ xuống 14 px. Theo dist.</p>
+<p><strong>Docs nói cỡ lớn đổi cỡ chữ — alpha.2 thì không.</strong> Docs mục <em>Sizes</em> ghi các lớp cỡ chỉnh “height, padding, font-size, line-height, and border-radius”. Đo thật: <code class="st-nowrap">.form-control-lg</code> vẫn 16 px / 24 px, vì nó đọc <code>--bs-btn-input-lg-font-size</code> mà token ấy trỏ <code class="st-nowrap">--bs-font-size-md</code> = <code>1rem</code>. Chỉ <code class="st-nowrap">.form-control-sm</code> thật sự hạ chữ xuống 14 px. Theo dist.</p>
 </div>
-<h2 id="hai-mươi-chín-token---bs-control-">Hai mươi chín token <code>--bs-control-*</code></h2>
+<h2 id="hai-mươi-chín-token---bs-control-">Hai mươi chín token <code class="st-nowrap">--bs-control-*</code></h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="at">--</span> <span class="st">&#39;--bs-control-[a-z-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 29</span></span></code></pre></div>
-<p>Trong 29 tên thì <strong>24</strong> được gán ngay trong rule <code>.form-control</code>, <strong>8</strong> gán ở khối <code>:root, :host</code> — và chúng <strong>không phải</strong> hai tập trùng nhau: <code>--bs-control-checked-bg</code>, <code>-checked-border-color</code>, <code>-active-bg</code>, <code>-active-border-color</code>, <code>-disabled-opacity</code> chỉ nuôi họ <code>.check</code> / <code>.radio</code> / <code>.switch</code> / chip, ô nhập không đọc cái nào. Danh sách đủ 29 hậu tố (ghép trước mỗi tên là <code>--bs-control-</code>):</p>
+<p>Trong 29 tên thì <strong>24</strong> được gán ngay trong rule <code class="st-nowrap">.form-control</code>, <strong>8</strong> gán ở khối <code>:root, :host</code> — và chúng <strong>không phải</strong> hai tập trùng nhau: <code class="st-nowrap">--bs-control-checked-bg</code>, <code class="st-nowrap">-checked-border-color</code>, <code class="st-nowrap">-active-bg</code>, <code class="st-nowrap">-active-border-color</code>, <code class="st-nowrap">-disabled-opacity</code> chỉ nuôi họ <code>.check</code> / <code>.radio</code> / <code>.switch</code> / chip, ô nhập không đọc cái nào. Danh sách đủ 29 hậu tố (ghép trước mỗi tên là <code class="st-nowrap">--bs-control-</code>):</p>
 <pre class="text"><code>action-bg        action-hover-bg   active-bg        active-border-color
 bg               border-color      border-radius    border-width
 box-shadow       checked-bg        checked-border-color  disabled-bg
@@ -343,7 +355,7 @@ font-size        line-height       min-height       padding-x
 padding-y        placeholder-color select-bg        select-bg-dark
 select-bg-position  select-bg-size  transition-duration  transition-property
 transition-timing</code></pre>
-<p>Vì <code>.form-control</code> tự gán token lên chính nó, ba đường ghi đè sau đây cho kết quả khác nhau (đã nghiệm hết trong Chromium):</p>
+<p>Vì <code class="st-nowrap">.form-control</code> tự gán token lên chính nó, ba đường ghi đè sau đây cho kết quả khác nhau (đã nghiệm hết trong Chromium):</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* ĂN  — token đặt trên đúng phần tử */</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.my-input</span> { <span class="va">--bs-control-border-radius</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span> }</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">/* ĂN  — CSS của bạn nằm ngoài @layer nên thắng mọi layer của dist */</span></span>
@@ -358,9 +370,9 @@ transition-timing</code></pre>
     &lt;input id="fc-tk-2" class="form-control" value="trên div cha — không ăn"&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô dưới đặt token trên div bao ngoài nên vẫn vuông bo góc 8 px như mặc định</p></div>
-<h2 id="select-hết-thời-.form-select">select: hết thời <code>.form-select</code></h2>
-<p>Caret không còn là mask riêng của một lớp: <code>select.form-control</code> và <code>.form-control-caret</code> dùng chung một rule, gắn bằng <code>background-image</code> + <code>padding-inline-end: calc(var(--bs-control-padding-x) * 3)</code>. Đo ra <strong>36 px</strong> đệm bên trong, ảnh SVG chevron 16×12 px đặt <code>right 0.75rem center</code>.</p>
-<p><code>[multiple]</code> và <code>[size]:not([size="1"])</code> gỡ caret (<code>background-image: none</code>) và trả đệm về <code>--bs-control-padding-x</code>. Chế độ tối đọc <code>--bs-control-select-bg-dark</code> qua <code>[data-bs-theme=dark] select.form-control</code> — nét chevron đổi từ <code>%2300000080</code> sang <code>%23ffffff80</code>.</p>
+<h2 id="select-hết-thời-.form-select">select: hết thời <code class="st-nowrap">.form-select</code></h2>
+<p>Caret không còn là mask riêng của một lớp: <code class="st-nowrap">select.form-control</code> và <code class="st-nowrap">.form-control-caret</code> dùng chung một rule, gắn bằng <code class="st-nowrap">background-image</code> + <code>padding-inline-end: calc(var(--bs-control-padding-x) * 3)</code>. Đo ra <strong>36 px</strong> đệm bên trong, ảnh SVG chevron 16×12 px đặt <code>right 0.75rem center</code>.</p>
+<p><code>[multiple]</code> và <code>[size]:not([size="1"])</code> gỡ caret (<code>background-image: none</code>) và trả đệm về <code class="st-nowrap">--bs-control-padding-x</code>. Chế độ tối đọc <code>--bs-control-select-bg-dark</code> qua <code>[data-bs-theme=dark] select.form-control</code> — nét chevron đổi từ <code>%2300000080</code> sang <code>%23ffffff80</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn trạng thái của select</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;select id="fc-sel" class="form-control" aria-label="Thành phố"&gt;
     &lt;option&gt;Hà Nội&lt;/option&gt;&lt;option&gt;Đà Nẵng&lt;/option&gt;&lt;option&gt;Cần Thơ&lt;/option&gt;
@@ -376,15 +388,15 @@ transition-timing</code></pre>
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">So ô 1 và ô 2: nhiều mục thì caret biến mất. Ô cuối là div, không phải select</p></div>
 <div class="callout callout-can-bao">
-<p><strong>Caret dính ở RTL.</strong> Rule dùng <code>padding-inline-end</code> (logic) nhưng <code>background-position</code> lại là <code>right 0.75rem center</code> (vật lý). Đo trên <code>&lt;div dir="rtl"&gt;</code>: đệm 36 px nhảy sang <strong>trái</strong>, caret vẫn nằm <strong>phải</strong> — chữ đè lên caret. v6 chưa kèm sẵn <code>bootstrap.rtl.css</code> trong dist. Nếu làm giao diện Ả Rập, tự ghi đè <code>background-position: left var(--bs-control-padding-x) center</code>.</p>
+<p><strong>Caret dính ở RTL.</strong> Rule dùng <code class="st-nowrap">padding-inline-end</code> (logic) nhưng <code class="st-nowrap">background-position</code> lại là <code>right 0.75rem center</code> (vật lý). Đo trên <code>&lt;div dir="rtl"&gt;</code>: đệm 36 px nhảy sang <strong>trái</strong>, caret vẫn nằm <strong>phải</strong> — chữ đè lên caret. v6 chưa kèm sẵn <code>bootstrap.rtl.css</code> trong dist. Nếu làm giao diện Ả Rập, tự ghi đè <code>background-position: left var(--bs-control-padding-x) center</code>.</p>
 </div>
 <h2 id="file-màu-ngày-plaintext-ghost">File, màu, ngày, plaintext, ghost</h2>
 <ul>
-<li><strong>File</strong>: <code>.form-control[type=file]</code> đặt <code>overflow: hidden</code> và <code>cursor: pointer</code> khi không <code>disabled</code>/<code>readonly</code>. Nút chọn tệp vẽ bằng pseudo <code>::file-selector-button</code>: cao <code>calc(--bs-control-min-height − 2×--bs-border-width)</code> = <strong>36 px</strong>, nền <code>--bs-control-action-bg</code>, viền phải <code>--bs-control-border-width</code>, <code>border-radius: 0</code>, <code>pointer-events: none</code>. Bấm vào nút hay vào cả ô đều mở hộp thoại — đó là lý do <code>pointer-events</code> tắt.</li>
-<li><strong>Màu</strong>: <code>.form-control-color</code> phải đi <strong>cùng</strong> <code>.form-control</code>. Bề rộng lấy <code>--bs-control-min-height</code> nên nó tự vuông theo cỡ: đo ra 32 / 38 / 44 px.</li>
-<li><strong>Ngày–giờ</strong>: không có lớp riêng. <code>appearance: none</code> trên <code>.form-control</code> đã dẹp chỉ báo native, phần chữ bên trong chỉnh bằng <code>::-webkit-datetime-edit</code>.</li>
-<li><strong>Plaintext</strong>: <code>.form-control-plaintext</code> là <code>display: block</code>, nền trong suốt, viền trong suốt và <code>padding: --bs-control-padding-y 0</code>. Nó <strong>không</strong> áp <code>min-height</code> (đo ra <code>0 px</code>) và <code>:focus</code> tắt outline.</li>
-<li><strong>Ghost</strong>: <code>.form-ghost</code> (4 rule trong <code>@layer forms</code>) đặt <code>padding: 0; border: 0; background: transparent; appearance: none; font: inherit</code>, <code>:focus { outline: 0 }</code>. Nó <strong>không đọc token <code>--bs-control-*</code> nào</strong> — đo <code>getPropertyValue</code> trả chuỗi rỗng. Đây chính là nền input của chip trong <code>.combobox-control</code> và của <code>.form-adorn</code>.</li>
+<li><strong>File</strong>: <code class="st-nowrap">.form-control[type=file]</code> đặt <code>overflow: hidden</code> và <code>cursor: pointer</code> khi không <code>disabled</code>/<code>readonly</code>. Nút chọn tệp vẽ bằng pseudo <code class="st-nowrap">::file-selector-button</code>: cao <code>calc(--bs-control-min-height − 2×--bs-border-width)</code> = <strong>36 px</strong>, nền <code class="st-nowrap">--bs-control-action-bg</code>, viền phải <code>--bs-control-border-width</code>, <code>border-radius: 0</code>, <code>pointer-events: none</code>. Bấm vào nút hay vào cả ô đều mở hộp thoại — đó là lý do <code class="st-nowrap">pointer-events</code> tắt.</li>
+<li><strong>Màu</strong>: <code class="st-nowrap">.form-control-color</code> phải đi <strong>cùng</strong> <code class="st-nowrap">.form-control</code>. Bề rộng lấy <code class="st-nowrap">--bs-control-min-height</code> nên nó tự vuông theo cỡ: đo ra 32 / 38 / 44 px.</li>
+<li><strong>Ngày–giờ</strong>: không có lớp riêng. <code>appearance: none</code> trên <code class="st-nowrap">.form-control</code> đã dẹp chỉ báo native, phần chữ bên trong chỉnh bằng <code class="st-nowrap">::-webkit-datetime-edit</code>.</li>
+<li><strong>Plaintext</strong>: <code class="st-nowrap">.form-control-plaintext</code> là <code>display: block</code>, nền trong suốt, viền trong suốt và <code>padding: --bs-control-padding-y 0</code>. Nó <strong>không</strong> áp <code class="st-nowrap">min-height</code> (đo ra <code>0 px</code>) và <code>:focus</code> tắt outline.</li>
+<li><strong>Ghost</strong>: <code class="st-nowrap">.form-ghost</code> (4 rule trong <code>@layer forms</code>) đặt <code>padding: 0; border: 0; background: transparent; appearance: none; font: inherit</code>, <code>:focus { outline: 0 }</code>. Nó <strong>không đọc token <code class="st-nowrap">--bs-control-*</code> nào</strong> — đo <code>getPropertyValue</code> trả chuỗi rỗng. Đây chính là nền input của chip trong <code class="st-nowrap">.combobox-control</code> và của <code class="st-nowrap">.form-adorn</code>.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">File, màu ba cỡ, ngày</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;input id="fc-file" class="form-control" type="file"&gt;
@@ -405,11 +417,11 @@ transition-timing</code></pre>
     &lt;input id="fc-ghost" class="form-ghost" type="search" placeholder="Tìm trong tài liệu" aria-label="Tìm"&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Gõ vào ô tìm kiếm: không viền, không vòng focus — phần bao ngoài phải tự vẽ</p></div>
-<h2 id="vòng-focus-thụt-vào--1-px-và-focus-within">Vòng focus: thụt vào -1 px và <code>:focus-within</code></h2>
+<h2 id="vòng-focus-thụt-vào--1-px-và-focus-within">Vòng focus: thụt vào -1 px và <code class="st-nowrap">:focus-within</code></h2>
 <p>Selector thật trong dist là cặp <code>.form-control:focus-visible, .form-control:focus-within</code>, bên trong đặt <code>--bs-focus-ring-offset: -1px</code> rồi <code>outline: var(--bs-focus-ring)</code> (<code>--bs-focus-ring-width: 3px</code>). Hai hệ quả đo được:</p>
 <ul>
-<li>Vòng focus <strong>ăn cả chuột</strong>, không chỉ bàn phím: bấm chuột vào ô, <code>getComputedStyle</code> vẫn trả <code>outline-style: solid; outline-width: 3px; outline-offset: -1px</code>. v5 dùng <code>:focus</code> thường, v6 thêm <code>:focus-within</code> để ô tổ hợp (adorn, combobox) sáng theo.</li>
-<li>Offset <strong>âm</strong>, ngược chiều <code>.btn</code>: <code>:root</code> khai <code>--bs-focus-ring-offset: 1px</code> cho <code>.focus-ring</code> và các nút, còn <code>.form-control</code> ghi đè thành <code>-1px</code> nên vòng nằm trong mép ô và không bị <code>.row</code> hay overflow cắt mất.</li>
+<li>Vòng focus <strong>ăn cả chuột</strong>, không chỉ bàn phím: bấm chuột vào ô, <code>getComputedStyle</code> vẫn trả <code>outline-style: solid; outline-width: 3px; outline-offset: -1px</code>. v5 dùng <code>:focus</code> thường, v6 thêm <code class="st-nowrap">:focus-within</code> để ô tổ hợp (adorn, combobox) sáng theo.</li>
+<li>Offset <strong>âm</strong>, ngược chiều <code>.btn</code>: <code>:root</code> khai <code>--bs-focus-ring-offset: 1px</code> cho <code class="st-nowrap">.focus-ring</code> và các nút, còn <code class="st-nowrap">.form-control</code> ghi đè thành <code class="st-nowrap">-1px</code> nên vòng nằm trong mép ô và không bị <code>.row</code> hay overflow cắt mất.</li>
 </ul>
 <h2 id="validation-đổi-token-không-đổi-viền">Validation: đổi token, không đổi viền</h2>
 <p>Đường thứ nhất — bạn bật lớp bằng JS của mình:</p>
@@ -419,7 +431,7 @@ transition-timing</code></pre>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">outline</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-focus-ring-width</span><span class="fu">)</span> <span class="dv">solid</span> <span class="fu">var(</span><span class="va">--bs-danger-focus-ring</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">outline-offset</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-focus-ring-offset</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Đường thứ hai — thuần trình duyệt, <code>data-bs-validate</code> xuất hiện <strong>0 lần</strong> trong bundle nên Bootstrap JS không hề tham gia: <code>[data-bs-validate] .form-control:user-invalid</code> và <code>[data-bs-validate~="valid"] .form-control:user-valid</code>. Muốn có pha xanh phải ghi <code>data-bs-validate="valid"</code>, vì bộ chọn dùng <code>~=</code>.</p>
+<p>Đường thứ hai — thuần trình duyệt, <code class="st-nowrap">data-bs-validate</code> xuất hiện <strong>0 lần</strong> trong bundle nên Bootstrap JS không hề tham gia: <code>[data-bs-validate] .form-control:user-invalid</code> và <code>[data-bs-validate~="valid"] .form-control:user-valid</code>. Muốn có pha xanh phải ghi <code class="st-nowrap">data-bs-validate="valid"</code>, vì bộ chọn dùng <code>~=</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">is-invalid do JS bật</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
   &lt;label class="form-label" for="fc-inv"&gt;Số điện thoại&lt;/label&gt;
   &lt;input id="fc-inv" class="form-control is-invalid" value="0123"&gt;
@@ -454,36 +466,36 @@ transition-timing</code></pre>
 </thead>
 <tbody>
 <tr>
-<td><code>.form-select</code></td>
-<td><code>select.form-control</code>; caret gắn bằng <code>background-image</code></td>
+<td><code class="st-nowrap">.form-select</code></td>
+<td><code class="st-nowrap">select.form-control</code>; caret gắn bằng <code class="st-nowrap">background-image</code></td>
 </tr>
 <tr>
-<td><code>.form-select-sm</code> / <code>-lg</code></td>
-<td><code>.form-control-sm</code> / <code>.form-control-lg</code> (dùng chung cho mọi ô)</td>
+<td><code class="st-nowrap">.form-select-sm</code> / <code class="st-nowrap">-lg</code></td>
+<td><code class="st-nowrap">.form-control-sm</code> / <code class="st-nowrap">.form-control-lg</code> (dùng chung cho mọi ô)</td>
 </tr>
 <tr>
-<td><code>.form-check</code> + <code>.form-check-input</code></td>
+<td><code class="st-nowrap">.form-check</code> + <code class="st-nowrap">.form-check-input</code></td>
 <td>lớp <code>.check</code> / <code>.radio</code> / <code>.switch</code> đặt trên chính <code>&lt;input&gt;</code></td>
 </tr>
 <tr>
-<td><code>--bs-form-control-*</code> (không tồn tại)</td>
-<td><code>--bs-control-*</code> — 29 tên</td>
+<td><code class="st-nowrap">--bs-form-control-*</code> (không tồn tại)</td>
+<td><code class="st-nowrap">--bs-control-*</code> — 29 tên</td>
 </tr>
 <tr>
-<td><code>.form-control</code> cao 38 px nhờ <code>padding</code> + <code>line-height</code></td>
+<td><code class="st-nowrap">.form-control</code> cao 38 px nhờ <code>padding</code> + <code class="st-nowrap">line-height</code></td>
 <td>cao nhờ <code>--bs-control-min-height: var(--bs-btn-input-min-height)</code></td>
 </tr>
 <tr>
-<td><code>.was-validated</code>, <code>.needs-validation</code>, <code>novalidate</code></td>
-<td><code>is-invalid</code> / <code>is-valid</code> và <code>[data-bs-validate]</code> (đã nghiệm: 0 rule cho ba cái cũ)</td>
+<td><code class="st-nowrap">.was-validated</code>, <code class="st-nowrap">.needs-validation</code>, <code>novalidate</code></td>
+<td><code class="st-nowrap">is-invalid</code> / <code class="st-nowrap">is-valid</code> và <code class="st-nowrap">[data-bs-validate]</code> (đã nghiệm: 0 rule cho ba cái cũ)</td>
 </tr>
 <tr>
-<td><code>.form-control-range</code>, <code>.custom-control-*</code></td>
-<td><code>.form-range</code> + họ token <code>--bs-range-*</code></td>
+<td><code class="st-nowrap">.form-control-range</code>, <code class="st-nowrap">.custom-control-*</code></td>
+<td><code class="st-nowrap">.form-range</code> + họ token <code class="st-nowrap">--bs-range-*</code></td>
 </tr>
 <tr>
 <td>ô disabled mờ <code>opacity: .65</code></td>
-<td><code>.form-control:disabled</code> đặt <code>opacity: 1</code>, đổi nền sang <code>--bs-control-disabled-bg</code></td>
+<td><code class="st-nowrap">.form-control:disabled</code> đặt <code>opacity: 1</code>, đổi nền sang <code class="st-nowrap">--bs-control-disabled-bg</code></td>
 </tr>
 <tr>
 <td>input <code>display: inline-block</code></td>
@@ -493,20 +505,20 @@ transition-timing</code></pre>
 </table></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Dán <code>.form-control</code> lên checkbox/radio.</strong> Đo thật: ô thành <code>display: flex</code>, <code>width: 100%</code>, <code>appearance: none</code> — mất luôn hình hộp tick. Checkbox v6 là <code>.check</code>, radio là <code>.radio</code>, switch là <code>.switch</code>, cả ba gắn trên chính <code>&lt;input&gt;</code>.</li>
-<li><strong>Đè token trên phần tử cha.</strong> Thua, vì <code>.form-control</code> tự gán token lên chính nó. Đặt inline trên ô, hoặc viết rule chạm <code>.form-control</code> ở ngoài <code>@layer</code>.</li>
-<li><strong>Viết <code>border-color</code> thẳng trên <code>.form-control</code>.</strong> Thắng <code>is-invalid</code> về mặt màu nhưng làm báo lỗi chết im lặng — chuẩn là sửa <code>--bs-control-border-color</code>.</li>
-<li><strong><code>.invalid-feedback</code> đặt trước ô nhập.</strong> Rule là <code>.is-invalid ~ .invalid-feedback</code> (anh em <strong>đứng sau</strong>, cùng cha), đặt trước thì <code>display</code> vẫn <code>none</code>.</li>
-<li><strong>Chọn <code>readonly</code> rồi tưởng nó trông khác.</strong> Dist không có rule giao diện nào cho <code>.form-control[readonly]</code>: đo ra nền trắng, <code>cursor: text</code>, viền thường. Muốn ô “chỉ đọc” trông như chữ, dùng <code>.form-control-plaintext</code>.</li>
-<li><strong>Trông chờ at-rule responsive.</strong> Quét theo stack dấu ngoặc: <code>.form-control*</code> chỉ xuất hiện trong <code>@layer forms</code>, <code>@media (prefers-reduced-motion: no-preference)</code> (2 rule transition), <code>@media (forced-colors: active)</code> — <strong>0</strong> lần trong <code>@container</code> hay <code>@media (width …)</code>.</li>
+<li><strong>Dán <code class="st-nowrap">.form-control</code> lên checkbox/radio.</strong> Đo thật: ô thành <code>display: flex</code>, <code>width: 100%</code>, <code>appearance: none</code> — mất luôn hình hộp tick. Checkbox v6 là <code>.check</code>, radio là <code>.radio</code>, switch là <code>.switch</code>, cả ba gắn trên chính <code>&lt;input&gt;</code>.</li>
+<li><strong>Đè token trên phần tử cha.</strong> Thua, vì <code class="st-nowrap">.form-control</code> tự gán token lên chính nó. Đặt inline trên ô, hoặc viết rule chạm <code class="st-nowrap">.form-control</code> ở ngoài <code>@layer</code>.</li>
+<li><strong>Viết <code class="st-nowrap">border-color</code> thẳng trên <code class="st-nowrap">.form-control</code>.</strong> Thắng <code class="st-nowrap">is-invalid</code> về mặt màu nhưng làm báo lỗi chết im lặng — chuẩn là sửa <code>--bs-control-border-color</code>.</li>
+<li><strong><code class="st-nowrap">.invalid-feedback</code> đặt trước ô nhập.</strong> Rule là <code>.is-invalid ~ .invalid-feedback</code> (anh em <strong>đứng sau</strong>, cùng cha), đặt trước thì <code>display</code> vẫn <code>none</code>.</li>
+<li><strong>Chọn <code>readonly</code> rồi tưởng nó trông khác.</strong> Dist không có rule giao diện nào cho <code class="st-nowrap">.form-control[readonly]</code>: đo ra nền trắng, <code>cursor: text</code>, viền thường. Muốn ô “chỉ đọc” trông như chữ, dùng <code class="st-nowrap">.form-control-plaintext</code>.</li>
+<li><strong>Trông chờ at-rule responsive.</strong> Quét theo stack dấu ngoặc: <code class="st-nowrap">.form-control*</code> chỉ xuất hiện trong <code>@layer forms</code>, <code>@media (prefers-reduced-motion: no-preference)</code> (2 rule transition), <code>@media (forced-colors: active)</code> — <strong>0</strong> lần trong <code>@container</code> hay <code>@media (width …)</code>.</li>
 </ul>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../bieu-mau/field.html">Field — khối form chuẩn</a>: nơi nhãn, ô nhập, gợi ý và feedback nằm cùng một grid.</li>
-<li><a href="../bieu-mau/form-adorn.html">Trang trí ô nhập</a>: <code>form-adorn:focus-within</code> và đường validation của <code>.form-ghost</code>.</li>
-<li><a href="../bieu-mau/input-group.html">Nhóm input</a>: ghép <code>.form-control</code> với nút, text, addon hai đầu.</li>
-<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a>: hai đường <code>is-invalid</code> và <code>data-bs-validate</code> chạy đầy đủ.</li>
-<li><a href="../tro-giup/focus-ring.html">Vòng focus</a>: <code>.focus-ring</code> một lớp duy nhất và token offset mặc định.</li>
+<li><a href="../bieu-mau/form-adorn.html">Trang trí ô nhập</a>: <code class="st-nowrap">form-adorn:focus-within</code> và đường validation của <code class="st-nowrap">.form-ghost</code>.</li>
+<li><a href="../bieu-mau/input-group.html">Nhóm input</a>: ghép <code class="st-nowrap">.form-control</code> với nút, text, addon hai đầu.</li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a>: hai đường <code class="st-nowrap">is-invalid</code> và <code class="st-nowrap">data-bs-validate</code> chạy đầy đủ.</li>
+<li><a href="../tro-giup/focus-ring.html">Vòng focus</a>: <code class="st-nowrap">.focus-ring</code> một lớp duy nhất và token offset mặc định.</li>
 </ul>
 
       </article>

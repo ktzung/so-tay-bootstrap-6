@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -283,7 +295,7 @@
 <ol type="1">
 <li>Bảng token <strong>không nằm trong <code>@layer</code> nào</strong>. Statement ở dòng 219 khai 11 tên (<code>colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities</code>), nhưng dist chỉ <strong>mở 7</strong> tên, trong <strong>64</strong> khối layer thật sự mở (<code>grep -c '^@layer [a-z-]* {'</code> → 64; <code>grep -o '^@layer [a-z-]* {' | awk '{print $2}' | sort -u</code> → <code>components content forms helpers layout reboot utilities</code>). Bốn tên <code>colors</code>, <code>config</code>, <code>root</code>, <code>custom</code> không có khối nào — nên CSS của bạn viết ngoài layer <strong>thắng</strong> <code>@layer components</code>.</li>
 <li>Đa số token thành phần được khai báo <strong>ngay trên selector của thành phần</strong>, không phải ở <code>:root</code>.</li>
-<li>Không có fallback cho <code>oklch()</code> / <code>color-mix()</code> / <code>light-dark()</code>: cả tệp có <strong>đúng 1</strong> khối <code>@supports</code>, và nó nói về <code>letter-spacing</code> của <code>.otp-input</code> trên iOS — không liên quan gì tới màu.</li>
+<li>Không có fallback cho <code>oklch()</code> / <code class="st-nowrap">color-mix()</code> / <code class="st-nowrap">light-dark()</code>: cả tệp có <strong>đúng 1</strong> khối <code>@supports</code>, và nó nói về <code class="st-nowrap">letter-spacing</code> của <code class="st-nowrap">.otp-input</code> trên iOS — không liên quan gì tới màu.</li>
 </ol>
 </div>
 <h2 id="bảng-token-trông-như-thế-nào">Bảng token trông như thế nào</h2>
@@ -319,13 +331,13 @@
 </tr>
 <tr>
 <td>Màu ngữ nghĩa</td>
-<td><code>--bs-&lt;họ&gt;-base</code> / <code>-bg</code> / <code>-fg</code></td>
-<td><strong>9</strong> họ <code>-base</code></td>
+<td><code class="st-nowrap">--bs-&lt;họ&gt;-base</code> / <code class="st-nowrap">-bg</code> / <code class="st-nowrap">-fg</code></td>
+<td><strong>9</strong> họ <code class="st-nowrap">-base</code></td>
 <td>cả một họ màu</td>
 </tr>
 <tr>
 <td>Thành phần</td>
-<td><code>--bs-&lt;component&gt;-&lt;prop&gt;</code></td>
+<td><code class="st-nowrap">--bs-&lt;component&gt;-&lt;prop&gt;</code></td>
 <td>xem lệnh dưới</td>
 <td>đúng một loại thành phần</td>
 </tr>
@@ -351,33 +363,33 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-body-bg</code></td>
-<td><code>--bs-bg-body</code></td>
+<td><code class="st-nowrap">--bs-body-bg</code></td>
+<td><code class="st-nowrap">--bs-bg-body</code></td>
 <td>389</td>
 </tr>
 <tr>
-<td><code>--bs-body-color</code></td>
-<td><code>--bs-fg-body</code></td>
+<td><code class="st-nowrap">--bs-body-color</code></td>
+<td><code class="st-nowrap">--bs-fg-body</code></td>
 <td>399</td>
 </tr>
 <tr>
-<td><code>--bs-border-radius</code></td>
-<td><code>--bs-radius-0 … --bs-radius-9</code>, <code>--bs-radius-pill</code></td>
+<td><code class="st-nowrap">--bs-border-radius</code></td>
+<td><code>--bs-radius-0 … --bs-radius-9</code>, <code class="st-nowrap">--bs-radius-pill</code></td>
 <td>434–445</td>
 </tr>
 <tr>
-<td><code>--bs-emphasis-color</code></td>
-<td><code>--bs-&lt;họ&gt;-fg-emphasis</code></td>
+<td><code class="st-nowrap">--bs-emphasis-color</code></td>
+<td><code class="st-nowrap">--bs-&lt;họ&gt;-fg-emphasis</code></td>
 <td>319</td>
 </tr>
 <tr>
-<td><code>--bs-font-sans-serif</code></td>
-<td><code>--bs-body-font-family</code></td>
+<td><code class="st-nowrap">--bs-font-sans-serif</code></td>
+<td><code class="st-nowrap">--bs-body-font-family</code></td>
 <td>225</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>--bs-body-*</code> chỉ còn <strong>4</strong> token: <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>line-height</code>. Họ <code>--bs-light-*</code> / <code>--bs-dark-*</code> và <code>--bs-bg-opacity</code> đều về <strong>0</strong> — màu sáng/tối và độ mờ giờ do <code>light-dark()</code> cùng <code>color-mix()</code> sinh ra tại chỗ dùng.</p>
+<p><code class="st-nowrap">--bs-body-*</code> chỉ còn <strong>4</strong> token: <code class="st-nowrap">font-family</code>, <code class="st-nowrap">font-size</code>, <code class="st-nowrap">font-weight</code>, <code class="st-nowrap">line-height</code>. Họ <code class="st-nowrap">--bs-light-*</code> / <code class="st-nowrap">--bs-dark-*</code> và <code class="st-nowrap">--bs-bg-opacity</code> đều về <strong>0</strong> — màu sáng/tối và độ mờ giờ do <code class="st-nowrap">light-dark()</code> cùng <code class="st-nowrap">color-mix()</code> sinh ra tại chỗ dùng.</p>
 <h2 id="lần-ngược-một-giá-trị-màu">Lần ngược một giá trị màu</h2>
 <p>Nguyên văn từ tệp, không thêm bớt:</p>
 <pre class="text"><code>:root, :host {                              /* khối dòng 7–217, chứa 208 token */
@@ -387,10 +399,10 @@
 }
 @layer helpers { .theme-primary { --bs-theme-bg: var(--bs-primary-bg); } }   /* dòng 11264+ */
 @layer components { .btn-solid { --bs-btn-bg: var(--bs-theme-bg); } }        /* dòng 6312 */</code></pre>
-<p>Nút <code>.btn-solid.theme-primary</code> không biết gì về màu xanh: nó đọc <code>--bs-theme-bg</code>, lớp <code>.theme-primary</code> dịch sang <code>--bs-primary-bg</code>, và token đó trỏ về <code>--bs-blue-500</code> — một bậc trong <strong>211</strong> token nấc màu. Muốn truy vết ngược chiều, grep tên token chứ đừng đọc thuộc lòng: <code>grep -n -- 'var(--bs-primary-bg)'</code> cho biết ai đọc nó, <code>grep -n -- '--bs-primary-bg:'</code> cho biết nó được gán ở đâu.</p>
-<p>Điểm chết người: <code>--bs-primary-base</code> và <code>--bs-primary-bg</code> là <strong>hai khai báo song song</strong> cùng trỏ <code>--bs-blue-500</code>. Đổi <code>-base</code> một mình thì màu nền của nút <strong>không nhúc nhích</strong>.</p>
+<p>Nút <code class="st-nowrap">.btn-solid.theme-primary</code> không biết gì về màu xanh: nó đọc <code class="st-nowrap">--bs-theme-bg</code>, lớp <code class="st-nowrap">.theme-primary</code> dịch sang <code class="st-nowrap">--bs-primary-bg</code>, và token đó trỏ về <code class="st-nowrap">--bs-blue-500</code> — một bậc trong <strong>211</strong> token nấc màu. Muốn truy vết ngược chiều, grep tên token chứ đừng đọc thuộc lòng: <code>grep -n -- 'var(--bs-primary-bg)'</code> cho biết ai đọc nó, <code>grep -n -- '--bs-primary-bg:'</code> cho biết nó được gán ở đâu.</p>
+<p>Điểm chết người: <code class="st-nowrap">--bs-primary-base</code> và <code class="st-nowrap">--bs-primary-bg</code> là <strong>hai khai báo song song</strong> cùng trỏ <code class="st-nowrap">--bs-blue-500</code>. Đổi <code class="st-nowrap">-base</code> một mình thì màu nền của nút <strong>không nhúc nhích</strong>.</p>
 <div class="callout callout-meo">
-<p>Số token “biết lật theo chế độ sáng/tối” = số token có <code>light-dark(</code> trong giá trị: <code>grep -o -- '--bs-[a-zA-Z0-9-]*:[^;]*light-dark(' bootstrap.css \| sed 's/:.*//' \| sort -u \| wc -l</code> → <strong>78</strong> (trên tổng <strong>85</strong> lời gọi <code>light-dark()</code> cả tệp). Muốn biết một token cụ thể có đổi màu hay không, grep chính nó.</p>
+<p>Số token “biết lật theo chế độ sáng/tối” = số token có <code class="st-nowrap">light-dark(</code> trong giá trị: <code>grep -o -- '--bs-[a-zA-Z0-9-]*:[^;]*light-dark(' bootstrap.css \| sed 's/:.*//' \| sort -u \| wc -l</code> → <strong>78</strong> (trên tổng <strong>85</strong> lời gọi <code class="st-nowrap">light-dark()</code> cả tệp). Muốn biết một token cụ thể có đổi màu hay không, grep chính nó.</p>
 </div>
 <h2 id="dùng-hook-đặt-tên-mà-dist-chưa-định-nghĩa">Dùng hook: đặt tên mà dist chưa định nghĩa</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bơm một hook không có mặc định</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;style&gt;
@@ -418,7 +430,7 @@
   &lt;button type="button" class="btn-solid theme-primary"&gt;Nút thừa hưởng --bs-btn-bg&lt;/button&gt;
   &lt;button type="button" class="btn-solid theme-primary" style="--bs-btn-bg: var(--bs-danger-bg)"&gt;Nút tự khai --bs-btn-bg&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">.btn-solid tự gán --bs-btn-bg, nên chỉ khai báo trên chính nút mới thắng.</p></div>
-<p>Lối ra thật khi muốn đổi <strong>toàn bộ</strong> một thành phần: sửa token <em>mà thành phần đọc</em>, không sửa token <em>của chính thành phần</em>. <code>.card</code> đọc <code>--bs-bg-body</code>, <code>.btn-solid</code> đọc <code>--bs-theme-bg</code> — hai cái đó gán ở <code>:root</code> và không bị component viết lại.</p>
+<p>Lối ra thật khi muốn đổi <strong>toàn bộ</strong> một thành phần: sửa token <em>mà thành phần đọc</em>, không sửa token <em>của chính thành phần</em>. <code>.card</code> đọc <code class="st-nowrap">--bs-bg-body</code>, <code class="st-nowrap">.btn-solid</code> đọc <code class="st-nowrap">--bs-theme-bg</code> — hai cái đó gán ở <code>:root</code> và không bị component viết lại.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đổi cả một vùng theo họ màu, không đụng component</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;style&gt;
   .st-cobalt { --bs-primary-bg: var(--bs-indigo-500); --bs-primary-fg: var(--bs-indigo-600); }
 &lt;/style&gt;
@@ -431,8 +443,8 @@
     &lt;span class="badge theme-primary"&gt;badge&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Khối .st-cobalt định nghĩa lại --bs-primary-bg/--bs-primary-fg; mọi .theme-primary bên trong lật theo.</p></div>
-<h2 id="bs-gutter-x-token-bị-khai-báo-lại-nhiều-lần-nhất"><code>--bs-gutter-x</code>: token bị khai báo lại nhiều lần nhất</h2>
-<p><code>--bs-gutter-x</code> được gán <strong>80</strong> lần (<code>grep -c -- '--bs-gutter-x:' bootstrap.css</code>) và đọc <strong>284</strong> lần — đứng đầu cả hệ thống. Lý do: <code>.container</code> và <code>.container-fluid</code> gán lại nó ngay đầu khối <code>@layer layout</code> (dòng 1426), nên đặt token trên <code>.row</code> hoặc trên khối cha là vô ích.</p>
+<h2 id="bs-gutter-x-token-bị-khai-báo-lại-nhiều-lần-nhất"><code class="st-nowrap">--bs-gutter-x</code>: token bị khai báo lại nhiều lần nhất</h2>
+<p><code class="st-nowrap">--bs-gutter-x</code> được gán <strong>80</strong> lần (<code>grep -c -- '--bs-gutter-x:' bootstrap.css</code>) và đọc <strong>284</strong> lần — đứng đầu cả hệ thống. Lý do: <code>.container</code> và <code class="st-nowrap">.container-fluid</code> gán lại nó ngay đầu khối <code>@layer layout</code> (dòng 1426), nên đặt token trên <code>.row</code> hoặc trên khối cha là vô ích.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Gutter đặt trên .container, không phải trên .row</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="container-fluid"&gt;
   &lt;div class="row g-3"&gt;&lt;div class="col-12 md:col-6 st-cell"&gt;1.5rem mặc định&lt;/div&gt;&lt;div class="col-12 md:col-6 st-cell"&gt;padding-inline: calc(var(--bs-gutter-x) * 0.5)&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -443,7 +455,7 @@
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;var(--bs-[a-zA-Z0-9-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-rn</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-10</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># -&gt; 284 --bs-gutter-x · 122 --bs-white · 102 --bs-drawer-inset · 101 --bs-black · 66 --bs-border-width</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#     57 --bs-theme-bg · 50 --bs-focus-ring-offset · 47 --bs-border-color · 46 --bs-bg-body</span></span></code></pre></div>
-<p>Đếm theo mẫu <strong>không</strong> đóng ngoặc (<code>var(--bs-…</code>), vì 282/284 lời gọi tới <code>--bs-gutter-x</code> ở dạng có fallback <code>var(--bs-gutter-x, 0)</code> — grep cả ngoặc đóng sẽ ra 2 và bạn kết luận sai. Tính cả những lời gọi <code>var()</code> xuống dòng, toàn tệp có <strong>3.946</strong> lần đọc token trên <strong>974</strong> tên khác nhau, và <strong>69</strong> token được đọc hơn 10 lần. Đổi <code>--bs-border-color</code> không phải đổi một đường viền — nó chạm 47 chỗ. Danh sách trên chính là bản đồ rủi ro khi tuỳ biến.</p>
+<p>Đếm theo mẫu <strong>không</strong> đóng ngoặc (<code class="st-nowrap">var(--bs-…</code>), vì 282/284 lời gọi tới <code class="st-nowrap">--bs-gutter-x</code> ở dạng có fallback <code>var(--bs-gutter-x, 0)</code> — grep cả ngoặc đóng sẽ ra 2 và bạn kết luận sai. Tính cả những lời gọi <code>var()</code> xuống dòng, toàn tệp có <strong>3.946</strong> lần đọc token trên <strong>974</strong> tên khác nhau, và <strong>69</strong> token được đọc hơn 10 lần. Đổi <code class="st-nowrap">--bs-border-color</code> không phải đổi một đường viền — nó chạm 47 chỗ. Danh sách trên chính là bản đồ rủi ro khi tuỳ biến.</p>
 <div class="callout callout-kinh-nghiem">
 <p>Khi một khai báo biến CSS “không ăn”, theo ba bước: (1) <code>grep -n -- '--bs-&lt;token&gt;:' bootstrap.css</code> xem nó được gán ở selector nào; (2) nếu selector đó là thành phần thì phải ghi đè <strong>trên cùng phần tử</strong>, không phải ở <code>:root</code>; (3) nếu vẫn thua, nhớ rằng hai khối token lớn (dòng 7–217 và từ 483) nằm <strong>ngoài mọi <code>@layer</code></strong>, còn mã bạn viết ngoài layer thắng mã trong <code>components</code> — luật cascade, không cần <code>!important</code>.</p>
 </div>
@@ -461,7 +473,7 @@
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="st">c = collections.Counter(re.findall(r&#39;var\(\s*(--bs-[a-zA-Z0-9-]+)&#39;, t))</span></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;reads&#39;, sum(c.values()), &#39;distinct&#39;, len(c), &#39;over10&#39;, sum(1 for v in c.values() if v &gt; 10))</span></span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
-<p>Bốn con số nên thuộc: <strong>1119</strong> token, <strong>9</strong> họ <code>-base</code>, <strong>78</strong> token lật theo <code>light-dark()</code>, <strong>0</strong> fallback oklch. Trang này chỉ khẳng định những gì đọc được từ tệp dist.</p>
+<p>Bốn con số nên thuộc: <strong>1119</strong> token, <strong>9</strong> họ <code class="st-nowrap">-base</code>, <strong>78</strong> token lật theo <code class="st-nowrap">light-dark()</code>, <strong>0</strong> fallback oklch. Trang này chỉ khẳng định những gì đọc được từ tệp dist.</p>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -479,44 +491,44 @@
 <tbody>
 <tr>
 <td><code>:root { --bs-btn-bg: red }</code> không đổi màu nút</td>
-<td><code>.btn-solid</code> tự gán <code>--bs-btn-bg</code></td>
-<td>đổi <code>--bs-theme-bg</code>, hoặc ghi đè trên chính nút</td>
+<td><code class="st-nowrap">.btn-solid</code> tự gán <code class="st-nowrap">--bs-btn-bg</code></td>
+<td>đổi <code class="st-nowrap">--bs-theme-bg</code>, hoặc ghi đè trên chính nút</td>
 </tr>
 <tr>
 <td>Card mất màu nền vừa đặt</td>
-<td>token đặt trên khối cha, <code>.card</code> gán lại <code>--bs-card-bg</code></td>
+<td>token đặt trên khối cha, <code>.card</code> gán lại <code class="st-nowrap">--bs-card-bg</code></td>
 <td>đặt <code>style</code> ngay trên <code>.card</code></td>
 </tr>
 <tr>
-<td>Đổi <code>--bs-primary-base</code> nhưng nút vẫn xanh cũ</td>
-<td><code>-base</code> và <code>-bg</code> là hai khai báo song song</td>
-<td>đổi <code>--bs-primary-bg</code></td>
+<td>Đổi <code class="st-nowrap">--bs-primary-base</code> nhưng nút vẫn xanh cũ</td>
+<td><code class="st-nowrap">-base</code> và <code class="st-nowrap">-bg</code> là hai khai báo song song</td>
+<td>đổi <code class="st-nowrap">--bs-primary-bg</code></td>
 </tr>
 <tr>
 <td>Gutter không đổi khi chỉnh <code>.row</code></td>
-<td><code>--bs-gutter-x</code> thuộc <code>.container</code>/<code>.container-fluid</code></td>
+<td><code class="st-nowrap">--bs-gutter-x</code> thuộc <code>.container</code>/<code class="st-nowrap">.container-fluid</code></td>
 <td>override trên phần tử container</td>
 </tr>
 <tr>
 <td>Trang vỡ màu trên trình duyệt cũ</td>
-<td><code>oklch</code>/<code>color-mix</code>/<code>light-dark</code> không có fallback</td>
+<td><code>oklch</code>/<code class="st-nowrap">color-mix</code>/<code class="st-nowrap">light-dark</code> không có fallback</td>
 <td>hạ dải trình duyệt hoặc biên dịch Sass</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Mở DevTools, chọn một <code>.btn-solid.theme-primary</code>, sửa <code>--bs-theme-bg</code> thành <code>var(--bs-amber-500)</code> — giải thích vì sao nó đổi được nút mà không đụng <code>--bs-btn-bg</code>.</li>
-<li>Dùng đúng <strong>một</strong> khai báo biến CSS để cả <code>.card-header</code> lẫn <code>.alert</code> cùng đổi nền sang xám đậm mà không viết lại selector nào (<code>grep -n -- '--bs-card-cap-bg:'</code>).</li>
-<li>Họ <code>--bs-menu-</code> có <strong>43</strong> token: chọn ba token ảnh hưởng nhiều nhất tới hình dáng menu và viết ba dòng CSS hạ <code>--bs-menu-max-height</code> xuống một nửa.</li>
+<li>Mở DevTools, chọn một <code class="st-nowrap">.btn-solid.theme-primary</code>, sửa <code class="st-nowrap">--bs-theme-bg</code> thành <code class="st-nowrap">var(--bs-amber-500)</code> — giải thích vì sao nó đổi được nút mà không đụng <code class="st-nowrap">--bs-btn-bg</code>.</li>
+<li>Dùng đúng <strong>một</strong> khai báo biến CSS để cả <code class="st-nowrap">.card-header</code> lẫn <code>.alert</code> cùng đổi nền sang xám đậm mà không viết lại selector nào (<code>grep -n -- '--bs-card-cap-bg:'</code>).</li>
+<li>Họ <code class="st-nowrap">--bs-menu-</code> có <strong>43</strong> token: chọn ba token ảnh hưởng nhiều nhất tới hình dáng menu và viết ba dòng CSS hạ <code class="st-nowrap">--bs-menu-max-height</code> xuống một nửa.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="install.html">Cài đặt Bootstrap 6</a> — nạp <code>bootstrap.css</code> dựng sẵn hay biên dịch Sass.</li>
 <li><a href="approach.html">Cách Bootstrap 6 được xây dựng</a> — vì sao token đi trước lớp tiện ích.</li>
 <li><a href="../tuy-bien/color.html">Hệ thống màu</a> và <a href="../tuy-bien/theme.html">Chủ đề</a> — tầng Sass đứng sau bảng token này.</li>
-<li><a href="../tien-ich/colors.html">Nền và chữ</a> — các lớp <code>bg-*</code> / <code>fg-*</code> sinh từ chính token.</li>
-<li><a href="browsers-devices.html">Trình duyệt và thiết bị</a> — dải trình duyệt chịu được <code>oklch()</code> và <code>color-mix()</code>.</li>
+<li><a href="../tien-ich/colors.html">Nền và chữ</a> — các lớp <code class="st-nowrap">bg-*</code> / <code class="st-nowrap">fg-*</code> sinh từ chính token.</li>
+<li><a href="browsers-devices.html">Trình duyệt và thiết bị</a> — dải trình duyệt chịu được <code>oklch()</code> và <code class="st-nowrap">color-mix()</code>.</li>
 </ul>
 
       </article>

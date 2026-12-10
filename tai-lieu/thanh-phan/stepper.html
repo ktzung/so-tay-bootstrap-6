@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn điều khác ngay lập tức so với thói quen v5.</strong> (1) v5 không có stepper gì cả. (2) v6 có đúng <strong>bốn lớp</strong>: <code>.stepper</code>, <code>.stepper-item</code>, <code>.stepper-horizontal</code> (+ năm tầng prefix), <code>.stepper-overflow</code> — đo từ <code>assets/bootstrap/css/bootstrap.css</code>. (3) <strong>Không có Stepper plugin</strong>: <code>grep -c tepper assets/bootstrap/js/bootstrap.bundle.js</code> ra <code>0</code>, và <code>window.bootstrap</code> chỉ lộ ra 19 cái tên không có Stepper → mọi trạng thái do <strong>bạn</strong> đặt. (4) <code>sm:stepper-horizontal</code> … <code>2xl:stepper-horizontal</code> nằm trong <strong><code>@container (width &gt;= N)</code></strong>, không phải <code>@media</code> → thiếu khối cha <code>.contains-inline</code> là stepper vĩnh viễn dọc.</p>
+<p><strong>Bốn điều khác ngay lập tức so với thói quen v5.</strong> (1) v5 không có stepper gì cả. (2) v6 có đúng <strong>bốn lớp</strong>: <code>.stepper</code>, <code class="st-nowrap">.stepper-item</code>, <code class="st-nowrap">.stepper-horizontal</code> (+ năm tầng prefix), <code class="st-nowrap">.stepper-overflow</code> — đo từ <code>assets/bootstrap/css/bootstrap.css</code>. (3) <strong>Không có Stepper plugin</strong>: <code>grep -c tepper assets/bootstrap/js/bootstrap.bundle.js</code> ra <code>0</code>, và <code>window.bootstrap</code> chỉ lộ ra 19 cái tên không có Stepper → mọi trạng thái do <strong>bạn</strong> đặt. (4) <code class="st-nowrap">sm:stepper-horizontal</code> … <code class="st-nowrap">2xl:stepper-horizontal</code> nằm trong <strong><code>@container (width &gt;= N)</code></strong>, không phải <code>@media</code> → thiếu khối cha <code class="st-nowrap">.contains-inline</code> là stepper vĩnh viễn dọc.</p>
 </div>
 <h2 id="bốn-lớp-không-hơn">Bốn lớp, không hơn</h2>
 <div class="st-table-wrap"><table>
@@ -302,17 +314,17 @@
 <td>Hộp chứa, mặc định <strong>dọc</strong>, tự đánh số</td>
 </tr>
 <tr>
-<td><code>.stepper-item</code></td>
+<td><code class="st-nowrap">.stepper-item</code></td>
 <td><code>position: relative; display: grid; grid-template-columns: var(--bs-stepper-size) auto</code></td>
 <td>Một bước: chấm + nhãn</td>
 </tr>
 <tr>
-<td><code>.stepper-horizontal</code></td>
+<td><code class="st-nowrap">.stepper-horizontal</code></td>
 <td><code>display: inline-grid; grid-auto-columns: 1fr; grid-auto-flow: column</code></td>
 <td>Đổi sang ngang, các bước rộng đều nhau</td>
 </tr>
 <tr>
-<td><code>.stepper-overflow</code></td>
+<td><code class="st-nowrap">.stepper-overflow</code></td>
 <td><code>container-type: inline-size; overflow-x: auto; overscroll-behavior-x: contain</code></td>
 <td>Cuộn ngang khi tràn (mục sau)</td>
 </tr>
@@ -325,7 +337,7 @@
   &lt;li class="stepper-item"&gt;Thanh toán&lt;/li&gt;
 &lt;/ol&gt;</textarea></div></div></div></div>
 <h2 id="số-và-đường-nối-đều-là-pseudo-element">Số và đường nối đều là pseudo-element</h2>
-<p>Đây là câu hỏi hay bị đoán sai: không có <code>&lt;span&gt;1&lt;/span&gt;</code> nào, và marker của <code>&lt;ol&gt;</code> đã bị tắt.</p>
+<p>Đây là câu hỏi hay bị đoán sai: không có <code class="st-nowrap">&lt;span&gt;1&lt;/span&gt;</code> nào, và marker của <code>&lt;ol&gt;</code> đã bị tắt.</p>
 <pre class="text"><code>.stepper-item::before {
   content: counter(stepper); counter-increment: stepper;          /* số bước */
   display: flex; align-items: center; justify-content: center; z-index: 1;
@@ -340,14 +352,14 @@
   height: calc(100% + var(--bs-stepper-gap));                      /* tới tâm chấm kế tiếp */
 }
 .stepper-item:last-child::after { display: none }</code></pre>
-<p>Hệ quả thực tế: số <strong>tự tăng</strong> nên bạn không đánh số thủ công, cũng không đặt bước bắt đầu là 5 được trừ khi tự viết <code>counter-set</code>. Vì <code>list-style-type: ""</code> và <code>&lt;ol&gt;</code> thành hộp grid, VoiceOver/Safari hay bỏ vai trò danh sách — thêm <code>role="list"</code> vào <code>&lt;ol&gt;</code> cho chắc. <code>counter-increment</code> gắn vào <code>.stepper-item</code> chứ không gắn vào <code>&lt;li&gt;</code>, nên <code>&lt;div class="stepper"&gt;</code> với <code>&lt;a class="stepper-item"&gt;</code> vẫn đánh số bình thường (đã đo).</p>
+<p>Hệ quả thực tế: số <strong>tự tăng</strong> nên bạn không đánh số thủ công, cũng không đặt bước bắt đầu là 5 được trừ khi tự viết <code class="st-nowrap">counter-set</code>. Vì <code>list-style-type: ""</code> và <code>&lt;ol&gt;</code> thành hộp grid, VoiceOver/Safari hay bỏ vai trò danh sách — thêm <code>role="list"</code> vào <code>&lt;ol&gt;</code> cho chắc. <code class="st-nowrap">counter-increment</code> gắn vào <code class="st-nowrap">.stepper-item</code> chứ không gắn vào <code>&lt;li&gt;</code>, nên <code>&lt;div class="stepper"&gt;</code> với <code>&lt;a class="stepper-item"&gt;</code> vẫn đánh số bình thường (đã đo).</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">To nhỏ theo token, không theo lớp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;ol class="stepper" style="--bs-stepper-size: 2.75rem; --bs-stepper-track-size: 4px; --bs-stepper-gap: 3rem; --bs-stepper-font-size: var(--bs-font-size-lg)"&gt;
   &lt;li class="stepper-item active"&gt;Chọn gói&lt;/li&gt;
   &lt;li class="stepper-item active"&gt;Điền thông tin&lt;/li&gt;
   &lt;li class="stepper-item"&gt;Xác nhận&lt;/li&gt;
 &lt;/ol&gt;</textarea></div></div></div><p class="st-demo__hint">Chỉ đổi biến CSS, không viết rule mới</p></div>
 <h2 id="trạng-thái-dist-chỉ-có-.active">Trạng thái: dist chỉ có <code>.active</code></h2>
-<p>Nghiệm bằng grep trên bản dựng: họ stepper có đúng <code>.stepper-item.active</code>, <strong>không có</strong> <code>.done</code>, <code>.current</code>, <code>.complete</code>, và chuỗi <code>aria-current</code> xuất hiện <strong>0 lần</strong> trong cả tệp CSS. Phần tử chỉ mang <code>aria-current="step"</code> vẫn ra chấm xám — đã đo <code>background-color</code> của <code>::before</code>: <code>oklch(0.959994 …)</code> tức <code>--bs-bg-2</code>.</p>
+<p>Nghiệm bằng grep trên bản dựng: họ stepper có đúng <code class="st-nowrap">.stepper-item.active</code>, <strong>không có</strong> <code>.done</code>, <code>.current</code>, <code>.complete</code>, và chuỗi <code class="st-nowrap">aria-current</code> xuất hiện <strong>0 lần</strong> trong cả tệp CSS. Phần tử chỉ mang <code class="st-nowrap">aria-current="step"</code> vẫn ra chấm xám — đã đo <code class="st-nowrap">background-color</code> của <code>::before</code>: <code>oklch(0.959994 …)</code> tức <code class="st-nowrap">--bs-bg-2</code>.</p>
 <pre class="text"><code>.stepper-item.active::before, .stepper-item.active::after {
   color: var(--bs-theme-contrast, var(--bs-stepper-active-color));
   background-color: var(--bs-theme-bg, var(--bs-stepper-active-bg));
@@ -370,9 +382,9 @@
   box-shadow: 0 0 0 3px var(--bs-primary-bg-subtle) }        /* halo cho bước hiện tại */
 .wz [data-bc=&quot;todo&quot;]::before { opacity: .55 }</code></pre>
 <h2 id="chế-độ-ngang-là-container-query">Chế độ ngang là container query</h2>
-<p>Đo at-rule bao quanh bằng đoạn mã brace-aware trong <code>build/khuon-soan.md</code>: phần thân của <code>.md\:stepper-horizontal</code> nằm trong <strong><code>@container (width &gt;= 768px)</code></strong>. Đủ <strong>năm tầng</strong>: <code>sm</code> 576 · <code>md</code> 768 · <code>lg</code> 1024 · <code>xl</code> 1280 · <code>2xl</code> 1536 — không có <code>xs:stepper-horizontal</code>.</p>
-<p>Đo trên Chromium với cửa sổ 1400 px: khối cha <code>.contains-inline</code> rộng <strong>767 px → <code>grid-auto-flow: row</code></strong> (dọc), rộng <strong>900 px → <code>column</code></strong> (ngang). Cùng trang, cùng cửa sổ. Và khi <strong>không</strong> có cha container nào, lớp <code>md:stepper-horizontal</code> không bao giờ ăn — đã đo <code>row</code> ở cửa sổ 1400 px.</p>
-<p>Vì sao v6 chọn container query? Vì stepper sống trong <strong>layout admin panel</strong>: cột nội dung rộng bao nhiêu do sidebar và panel kéo thả quyết định, không do cửa sổ. <code>@media</code> sẽ xếp ngang một stepper bị nhồi trong cột 300 px. Đây cũng là thành phần mà <strong>ô chọn bề rộng trên thanh công cụ khung demo đổi được lớp này</strong> — nó hạ <code>max-width</code> của khung xem, tức hạ luôn bề rộng container.</p>
+<p>Đo at-rule bao quanh bằng đoạn mã brace-aware trong <code class="st-nowrap">build/khuon-soan.md</code>: phần thân của <code class="st-nowrap">.md\:stepper-horizontal</code> nằm trong <strong><code>@container (width &gt;= 768px)</code></strong>. Đủ <strong>năm tầng</strong>: <code>sm</code> 576 · <code>md</code> 768 · <code>lg</code> 1024 · <code>xl</code> 1280 · <code>2xl</code> 1536 — không có <code class="st-nowrap">xs:stepper-horizontal</code>.</p>
+<p>Đo trên Chromium với cửa sổ 1400 px: khối cha <code class="st-nowrap">.contains-inline</code> rộng <strong>767 px → <code>grid-auto-flow: row</code></strong> (dọc), rộng <strong>900 px → <code>column</code></strong> (ngang). Cùng trang, cùng cửa sổ. Và khi <strong>không</strong> có cha container nào, lớp <code class="st-nowrap">md:stepper-horizontal</code> không bao giờ ăn — đã đo <code>row</code> ở cửa sổ 1400 px.</p>
+<p>Vì sao v6 chọn container query? Vì stepper sống trong <strong>layout admin panel</strong>: cột nội dung rộng bao nhiêu do sidebar và panel kéo thả quyết định, không do cửa sổ. <code>@media</code> sẽ xếp ngang một stepper bị nhồi trong cột 300 px. Đây cũng là thành phần mà <strong>ô chọn bề rộng trên thanh công cụ khung demo đổi được lớp này</strong> — nó hạ <code class="st-nowrap">max-width</code> của khung xem, tức hạ luôn bề rộng container.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">md:stepper-horizontal trong .contains-inline</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="contains-inline"&gt;
   &lt;ol class="stepper md:stepper-horizontal" role="list"&gt;
     &lt;li class="stepper-item active"&gt;Giỏ hàng&lt;/li&gt;
@@ -387,13 +399,13 @@
   &lt;li class="stepper-item"&gt;Thanh toán&lt;/li&gt;
 &lt;/ol&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo ô bề rộng xuống 375 rồi lên 1024: vẫn dọc — vì không có khối container nào để truy vấn</p></div>
 <div class="callout callout-can-bao">
-<p>docs 6.0 viết ví dụ <code>class="stepper stepper-vertical"</code> — <strong><code>.stepper-vertical</code> không tồn tại trong bản dựng</strong> (<code>grep -c '\.stepper-vertical'</code> ra <code>0</code>). Dán vào trình duyệt không báo lỗi, cũng không thay đổi gì, vì dọc đã là mặc định. Muốn chắc chắn dọc trong khối hẹp thì bỏ hẳn tầng <code>md:</code>, dùng <code>.stepper</code> trần.</p>
+<p>docs 6.0 viết ví dụ <code>class="stepper stepper-vertical"</code> — <strong><code class="st-nowrap">.stepper-vertical</code> không tồn tại trong bản dựng</strong> (<code>grep -c '\.stepper-vertical'</code> ra <code>0</code>). Dán vào trình duyệt không báo lỗi, cũng không thay đổi gì, vì dọc đã là mặc định. Muốn chắc chắn dọc trong khối hẹp thì bỏ hẳn tầng <code>md:</code>, dùng <code>.stepper</code> trần.</p>
 </div>
 <h2 id="stepper-overflow-cuộn-ngang-khi-bước-quá-nhiều">.stepper-overflow: cuộn ngang khi bước quá nhiều</h2>
 <pre class="text"><code>.stepper-overflow { container-type: inline-size; overflow-x: auto;
                     overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch }
 .stepper-overflow &gt; .stepper { width: max-content; min-width: 100% }</code></pre>
-<p>Đúng như nghi ngờ: nó cho phép <strong>lăn ngang bên trong</strong> khi stepper tràn khung cha, và <code>min-width: 100%</code> giữ các bước trải đủ rộng khi chưa tràn. <code>container-type: inline-size</code> biến chính nó thành khối container, nên <code>.sm:stepper-horizontal</code> đặt bên trong phản ứng theo bề rộng wrapper chứ không theo cửa sổ. Đã đo: wrapper 620 px, nội dung 709 px → <code>scrollWidth &gt; clientWidth</code>, kéo được.</p>
+<p>Đúng như nghi ngờ: nó cho phép <strong>lăn ngang bên trong</strong> khi stepper tràn khung cha, và <code>min-width: 100%</code> giữ các bước trải đủ rộng khi chưa tràn. <code>container-type: inline-size</code> biến chính nó thành khối container, nên <code class="st-nowrap">.sm:stepper-horizontal</code> đặt bên trong phản ứng theo bề rộng wrapper chứ không theo cửa sổ. Đã đo: wrapper 620 px, nội dung 709 px → <code>scrollWidth &gt; clientWidth</code>, kéo được.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Stepper ngang có cuộn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="stepper-overflow"&gt;
   &lt;ol class="stepper stepper-horizontal" role="list"&gt;
     &lt;li class="stepper-item active"&gt;Xác minh địa chỉ email&lt;/li&gt;
@@ -405,7 +417,7 @@
   &lt;/ol&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Di chuột vào khung rồi lăn ngang (hoặc kéo)</p></div>
 <h2 id="wizard-thật-stepper-tab-nút-bước-trướcsau">Wizard thật: stepper + Tab + nút Bước trước/Sau</h2>
-<p>Stepper không tự đổi nội dung — ghép với plugin Tab (một trong 19 plugin). Đặt <code>role="tablist"</code> trên hộp, <code>role="tab"</code> trên từng bước, <code>data-bs-toggle="tab"</code>, <code>data-bs-target</code> trỏ vào <code>.tab-pane</code>:</p>
+<p>Stepper không tự đổi nội dung — ghép với plugin Tab (một trong 19 plugin). Đặt <code>role="tablist"</code> trên hộp, <code>role="tab"</code> trên từng bước, <code class="st-nowrap">data-bs-toggle="tab"</code>, <code class="st-nowrap">data-bs-target</code> trỏ vào <code class="st-nowrap">.tab-pane</code>:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Wizard ba bước — bấm vào bước để đổi nội dung</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="contains-inline"&gt;
   &lt;div class="stepper stepper-horizontal" role="tablist" id="wz"&gt;
     &lt;button type="button" role="tab" class="stepper-item active" data-bs-toggle="tab" data-bs-target="#wz-1" aria-controls="wz-1" aria-selected="true"&gt;Tài khoản&lt;/button&gt;
@@ -422,7 +434,7 @@
     &lt;button type="button" class="btn btn-solid theme-primary"&gt;Bước sau&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm bước 2, 3: panel đổi thật. Nút Bước trước/Sau cần khối JS bên dưới, vì khung demo chèn HTML bằng innerHTML nên script trong đó không chạy.</p></div>
-<p>Đã đo trên Chromium: bấm bước 2 thì <code>.tab-pane</code> thứ hai nhận <code>active show</code>, plugin Tab <strong>chuyển</strong> <code>.active</code> sang bước được bấm chứ không giữ các bước trước — nên wizard “các bước đã xong vẫn màu” phải do JS của bạn vẽ. Nó cũng <strong>không</strong> ghi lại <code>aria-selected</code> (đo được <code>aria-selected="false"</code> trên bước đang active).</p>
+<p>Đã đo trên Chromium: bấm bước 2 thì <code class="st-nowrap">.tab-pane</code> thứ hai nhận <code>active show</code>, plugin Tab <strong>chuyển</strong> <code>.active</code> sang bước được bấm chứ không giữ các bước trước — nên wizard “các bước đã xong vẫn màu” phải do JS của bạn vẽ. Nó cũng <strong>không</strong> ghi lại <code class="st-nowrap">aria-selected</code> (đo được <code class="st-nowrap">aria-selected="false"</code> trên bước đang active).</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> wz <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">getElementById</span>(<span class="st">&quot;wz&quot;</span>)<span class="op">;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> steps <span class="op">=</span> [<span class="op">...</span>wz<span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">&quot;.stepper-item&quot;</span>)]<span class="op">;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> [truoc<span class="op">,</span> sau] <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">&quot;#wz ~ * .btn, .btn&quot;</span>)<span class="op">;</span>   <span class="co">// nút của bạn</span></span>
@@ -444,25 +456,25 @@
 <span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>sau<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;click&quot;</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="fu">ve</span>(n <span class="op">+</span> <span class="dv">1</span>))<span class="op">;</span></span>
 <span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ve</span>(<span class="dv">0</span>)<span class="op">;</span></span></code></pre></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Stepper không phải progress bar.</strong> Stepper nói “có 4 bước, bạn ở bước 2”; <a href="../thanh-phan/progress.html">Progress</a> nói “đã xong 40%” của một việc liền mạch. Đừng lấy stepper làm progress giả bằng cách đặt 10 bước vô nghĩa. Ngược lại, đừng coi <code>.stepper-item</code> là nút bấm mặc định: nếu bước chưa tới thì dùng <code>aria-disabled="true"</code> + chặn trong handler, <strong>không</strong> dùng thuộc tính <code>disabled</code> — <code>disabled</code> đá bước hiện tại ra khỏi tab order và người dùng bàn phím không đọc được lý do. Hai bảng này cũng dễ trộn: nếu các bước chỉ đổi nội dung trong cùng trang thì Tab/stepper; nếu mỗi bước là một URL thì dùng <code>&lt;a&gt;</code> và để stepper chỉ mang tính mô tả.</p>
+<p><strong>Stepper không phải progress bar.</strong> Stepper nói “có 4 bước, bạn ở bước 2”; <a href="../thanh-phan/progress.html">Progress</a> nói “đã xong 40%” của một việc liền mạch. Đừng lấy stepper làm progress giả bằng cách đặt 10 bước vô nghĩa. Ngược lại, đừng coi <code class="st-nowrap">.stepper-item</code> là nút bấm mặc định: nếu bước chưa tới thì dùng <code class="st-nowrap">aria-disabled="true"</code> + chặn trong handler, <strong>không</strong> dùng thuộc tính <code>disabled</code> — <code>disabled</code> đá bước hiện tại ra khỏi tab order và người dùng bàn phím không đọc được lý do. Hai bảng này cũng dễ trộn: nếu các bước chỉ đổi nội dung trong cùng trang thì Tab/stepper; nếu mỗi bước là một URL thì dùng <code>&lt;a&gt;</code> và để stepper chỉ mang tính mô tả.</p>
 </div>
 <h2 id="in-wizard-và-hồi-cứu-v5">In wizard và hồi cứu v5</h2>
-<p><code>@media print</code> trong bản dist đếm được <strong>0 khối</strong> — không có quy tắc in nào cho stepper. In wizard mặc định ra cả bốn chấm màu trên cùng một trang, và <code>.stepper-overflow</code> cắt mất phần tử tràn. Muốn in gọn thì tự viết:</p>
+<p><code>@media print</code> trong bản dist đếm được <strong>0 khối</strong> — không có quy tắc in nào cho stepper. In wizard mặc định ra cả bốn chấm màu trên cùng một trang, và <code class="st-nowrap">.stepper-overflow</code> cắt mất phần tử tràn. Muốn in gọn thì tự viết:</p>
 <pre class="text"><code>@media print {
   .stepper-overflow { overflow: visible }
   .stepper.stepper-horizontal { grid-auto-flow: row }   /* dọc tốn giấy ít hơn ngang bị cắt */
   .stepper-item::before { -webkit-print-color-adjust: exact; print-color-adjust: exact }
 }</code></pre>
-<p>v5 không có stepper, nên hai đường phổ biến là <code>list-group</code> tự chế hoặc thư viện ngoài. Bản <code>list-group</code> ngắn nhất trông như sau — cùng 4 bước, nhưng đường nối và chấm tròn là CSS của bạn (<a href="../thanh-phan/list-group.html">List group</a>):</p>
+<p>v5 không có stepper, nên hai đường phổ biến là <code class="st-nowrap">list-group</code> tự chế hoặc thư viện ngoài. Bản <code class="st-nowrap">list-group</code> ngắn nhất trông như sau — cùng 4 bước, nhưng đường nối và chấm tròn là CSS của bạn (<a href="../thanh-phan/list-group.html">List group</a>):</p>
 <pre class="text"><code>&lt;ol class=&quot;list-group list-group-numbered&quot;&gt;           &lt;!-- 6 dòng markup --&gt;
   &lt;li class=&quot;list-group-item active&quot;&gt;Tạo tài khoản&lt;/li&gt;
   &lt;li class=&quot;list-group-item active&quot;&gt;Xác minh email&lt;/li&gt;
   &lt;li class=&quot;list-group-item&quot;&gt;Hoàn thiện hồ sơ&lt;/li&gt;
 &lt;/ol&gt;
 /* + ~25 dòng CSS tự viết: ::before vẽ tròn, ::after vẽ nối, last-child tắt nối */</code></pre>
-<p>Ở v6, đúng việc đó là <code>.stepper</code> + <code>.stepper-item</code> + <code>.active</code> — không cần dòng CSS nào.</p>
+<p>Ở v6, đúng việc đó là <code>.stepper</code> + <code class="st-nowrap">.stepper-item</code> + <code>.active</code> — không cần dòng CSS nào.</p>
 <div class="callout callout-meo">
-<p>Stepper ngang dùng <code>display: inline-grid</code>, nên nó <strong>co lại theo nội dung</strong>: đặt <code>.text-center</code> hoặc <code>.text-end</code> trên khối cha để dịch cả cụm, và thêm <code>.w-100</code> trên <code>.stepper</code> để các bước giãn đầy chiều ngang (khi đó căn chỉnh không còn tác dụng). Trong layout admin, muốn stepper bám cột nội dung mà không cần viết <code>.contains-inline</code>, hãy bọc nó trong <code>.stepper-overflow</code> — wrapper này đã có sẵn <code>container-type: inline-size</code>.</p>
+<p>Stepper ngang dùng <code>display: inline-grid</code>, nên nó <strong>co lại theo nội dung</strong>: đặt <code class="st-nowrap">.text-center</code> hoặc <code class="st-nowrap">.text-end</code> trên khối cha để dịch cả cụm, và thêm <code class="st-nowrap">.w-100</code> trên <code>.stepper</code> để các bước giãn đầy chiều ngang (khi đó căn chỉnh không còn tác dụng). Trong layout admin, muốn stepper bám cột nội dung mà không cần viết <code class="st-nowrap">.contains-inline</code>, hãy bọc nó trong <code class="st-nowrap">.stepper-overflow</code> — wrapper này đã có sẵn <code>container-type: inline-size</code>.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>

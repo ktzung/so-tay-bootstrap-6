@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,18 +291,18 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Đổi so với v5:</strong> <code>.pe-none</code> / <code>.pe-auto</code> giữ nguyên; họ <code>user-select</code> có thêm một lớp mới <code>.user-select-text</code>. <strong>Hai điều docs không nói rõ:</strong> dist 6.0.0-alpha.2 <strong>không có bất kỳ lớp <code>.cursor-*</code> nào</strong> (đã grep = 0 kết quả), và prefix <code>hover:</code> mới sinh đúng 28 lớp thuộc họ <code>hover:link-*</code> / <code>hover:underline-*</code> — đừng viết <code>.hover:opacity-50</code>, đó là lớp chết.</p>
+<p><strong>Đổi so với v5:</strong> <code class="st-nowrap">.pe-none</code> / <code class="st-nowrap">.pe-auto</code> giữ nguyên; họ <code class="st-nowrap">user-select</code> có thêm một lớp mới <code class="st-nowrap">.user-select-text</code>. <strong>Hai điều docs không nói rõ:</strong> dist 6.0.0-alpha.2 <strong>không có bất kỳ lớp <code class="st-nowrap">.cursor-*</code> nào</strong> (đã grep = 0 kết quả), và prefix <code>hover:</code> mới sinh đúng 28 lớp thuộc họ <code class="st-nowrap">hover:link-*</code> / <code class="st-nowrap">hover:underline-*</code> — đừng viết <code class="st-nowrap">.hover:opacity-50</code>, đó là lớp chết.</p>
 </div>
 <h2 id="pointer-events-.pe-none-và-.pe-auto">pointer-events: .pe-none và .pe-auto</h2>
 <p>Bootstrap khai báo trong <code>@layer utilities</code>:</p>
 <pre class="text"><code>.pe-none { pointer-events: none; }
 .pe-auto { pointer-events: auto; }</code></pre>
-<p><code>pointer-events</code> kế thừa từ cha xuống con, nên <code>.pe-none</code> trên phần tử cha vô hiệu hóa cả cụm; đặt <code>.pe-auto</code> lại trên chính một phần tử con sẽ “mở” riêng nó. Dùng <code>.pe-none</code> cho overlay, trạng thái loading, phần tử tạm thời không cho bấm.</p>
+<p><code class="st-nowrap">pointer-events</code> kế thừa từ cha xuống con, nên <code class="st-nowrap">.pe-none</code> trên phần tử cha vô hiệu hóa cả cụm; đặt <code class="st-nowrap">.pe-auto</code> lại trên chính một phần tử con sẽ “mở” riêng nó. Dùng <code class="st-nowrap">.pe-none</code> cho overlay, trạng thái loading, phần tử tạm thời không cho bấm.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">pe-none và pe-auto</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="m-0 mb-2"&gt;&lt;a href="#" class="pe-none" tabindex="-1" aria-disabled="true"&gt;Liên kết này&lt;/a&gt; không bấm được bằng chuột.&lt;/p&gt;
 &lt;p class="m-0 mb-2"&gt;&lt;a href="#" class="pe-auto"&gt;Liên kết này&lt;/a&gt; bấm được (mặc định).&lt;/p&gt;
 &lt;p class="m-0 pe-none"&gt;Thẻ cha mang &lt;code&gt;.pe-none&lt;/code&gt; nên mọi thứ bên trong câm lặng — trừ &lt;a href="#" class="pe-auto"&gt;riêng liên kết này&lt;/a&gt; mang &lt;code&gt;.pe-auto&lt;/code&gt; vẫn bấm được.&lt;/p&gt;</textarea></div></div></div></div>
 <h2 id="bẫy-accessibility-của-.pe-none">Bẫy accessibility của .pe-none</h2>
-<p>Đây là chỗ nguy hiểm nhất của họ tiện ích này: <code>pointer-events: none</code> <strong>chỉ chặn con trỏ</strong>. Một liên kết hay nút mang <code>.pe-none</code>:</p>
+<p>Đây là chỗ nguy hiểm nhất của họ tiện ích này: <code>pointer-events: none</code> <strong>chỉ chặn con trỏ</strong>. Một liên kết hay nút mang <code class="st-nowrap">.pe-none</code>:</p>
 <ul>
 <li>vẫn nằm trong thứ tự Tab — người dùng bàn phím vẫn focus được và vẫn kích hoạt được bằng Enter/Space;</li>
 <li>vẫn được screen reader đọc lên như phần tử bình thường, không hề biết là “vô hiệu hóa”.</li>
@@ -308,14 +320,14 @@
 <p>Thứ tự ưu tiên khi muốn “tắt” một phần tử:</p>
 <ol type="1">
 <li><strong>Control form</strong>: thêm thuộc tính HTML <code>disabled</code> — chặn đủ kênh, screen reader hiểu ngay.</li>
-<li><strong>Liên kết</strong>: bỏ <code>href</code>, hoặc giữ <code>href</code> kèm <code>tabindex="-1"</code> và <code>aria-disabled="true"</code> để bàn phím không nhảy vào và công nghệ hỗ trợ đọc đúng trạng thái.</li>
-<li><strong>Cần ẩn hẳn</strong>: dùng <code>d-none</code> hoặc <code>.visually-hidden</code> (xem <a href="../tro-giup/visually-hidden.html">visually-hidden</a>) — ẩn khỏi cả pointer lẫn assistive technology.</li>
+<li><strong>Liên kết</strong>: bỏ <code>href</code>, hoặc giữ <code>href</code> kèm <code class="st-nowrap">tabindex="-1"</code> và <code class="st-nowrap">aria-disabled="true"</code> để bàn phím không nhảy vào và công nghệ hỗ trợ đọc đúng trạng thái.</li>
+<li><strong>Cần ẩn hẳn</strong>: dùng <code class="st-nowrap">d-none</code> hoặc <code class="st-nowrap">.visually-hidden</code> (xem <a href="../tro-giup/visually-hidden.html">visually-hidden</a>) — ẩn khỏi cả pointer lẫn assistive technology.</li>
 </ol>
 <div class="callout callout-can-bao">
-<p>Đừng dùng <code>.pe-none</code> như một cách “vô hiệu hóa” nhanh cho nút hay form. Nó chỉ chặn chuột — bàn phím và screen reader vẫn nhìn thấy phần tử. Luôn đối chiếu với <a href="../bat-dau/accessibility.html">trang Accessibility</a> trước khi ship.</p>
+<p>Đừng dùng <code class="st-nowrap">.pe-none</code> như một cách “vô hiệu hóa” nhanh cho nút hay form. Nó chỉ chặn chuột — bàn phím và screen reader vẫn nhìn thấy phần tử. Luôn đối chiếu với <a href="../bat-dau/accessibility.html">trang Accessibility</a> trước khi ship.</p>
 </div>
 <h2 id="overlay-pe-auto-mẹo-thực-chiến">Overlay + pe-auto: mẹo thực chiến</h2>
-<p>Case kinh điển: lớp phủ mờ che toàn thẻ (khi loading, khi locked) nhưng vẫn phải cho bấm một nút “Xem thêm” bên trong. Năm đời v5 bạn phải tính <code>z-index</code> và tách nút ra khỏi lớp phủ; với v6 chỉ cần <code>pe-none</code> trên overlay và <code>pe-auto</code> trên chính cái nút.</p>
+<p>Case kinh điển: lớp phủ mờ che toàn thẻ (khi loading, khi locked) nhưng vẫn phải cho bấm một nút “Xem thêm” bên trong. Năm đời v5 bạn phải tính <code class="st-nowrap">z-index</code> và tách nút ra khỏi lớp phủ; với v6 chỉ cần <code class="st-nowrap">pe-none</code> trên overlay và <code class="st-nowrap">pe-auto</code> trên chính cái nút.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Overlay pe-none, nút bên trong pe-auto</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card position-relative overflow-hidden"&gt;
   &lt;div class="card-body"&gt;
     &lt;h5&gt;Báo cáo tuần&lt;/h5&gt;
@@ -326,10 +338,10 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo thả, bấm thử khắp vùng phủ — chỉ nút 'Xem thêm' là còn phản hồi</p></div>
 <div class="callout callout-meo">
-<p>Quy tắc nhớ: <code>pointer-events</code> kế thừa xuống con nhưng con có thể “nối lại” bằng <code>.pe-auto</code>. Đặt <code>pe-none</code> ở lớp phủ, đặt <code>pe-auto</code> ở <strong>đúng</strong> phần tử tương tác bạn muốn sống — không cần đụng tới <code>z-index</code> hay JavaScript.</p>
+<p>Quy tắc nhớ: <code class="st-nowrap">pointer-events</code> kế thừa xuống con nhưng con có thể “nối lại” bằng <code class="st-nowrap">.pe-auto</code>. Đặt <code class="st-nowrap">pe-none</code> ở lớp phủ, đặt <code class="st-nowrap">pe-auto</code> ở <strong>đúng</strong> phần tử tương tác bạn muốn sống — không cần đụng tới <code class="st-nowrap">z-index</code> hay JavaScript.</p>
 </div>
 <h2 id="họ-user-select-none-auto-text-all">Họ user-select: none, auto, text, all</h2>
-<p>Bốn lớp trong dist (tất cả đặt cả <code>-webkit-user-select</code> lẫn <code>user-select</code>):</p>
+<p>Bốn lớp trong dist (tất cả đặt cả <code class="st-nowrap">-webkit-user-select</code> lẫn <code class="st-nowrap">user-select</code>):</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -345,22 +357,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.user-select-none</code></td>
+<td><code class="st-nowrap">.user-select-none</code></td>
 <td><code>none</code></td>
 <td>Mục kéo-thả (drag handle), nút bấm, nhãn chữ to trang trí — chỗ bôi đen chỉ tổ lỗi thao tác</td>
 </tr>
 <tr>
-<td><code>.user-select-auto</code></td>
+<td><code class="st-nowrap">.user-select-auto</code></td>
 <td><code>auto</code></td>
 <td>Trả về hành vi mặc định của trình duyệt</td>
 </tr>
 <tr>
-<td><code>.user-select-text</code></td>
+<td><code class="st-nowrap">.user-select-text</code></td>
 <td><code>text</code></td>
 <td>Ép <strong>được chọn chữ</strong> dù phần tử cha đang <code>user-select: none</code> — mới ở v6</td>
 </tr>
 <tr>
-<td><code>.user-select-all</code></td>
+<td><code class="st-nowrap">.user-select-all</code></td>
 <td><code>all</code></td>
 <td>Mã giảm giá, mã OTP, ID, snippet — một cú click khối ra cả dòng để copy</td>
 </tr>
@@ -377,15 +389,15 @@
   &lt;p class="user-select-text m-0"&gt;Nhưng đoạn này mang &lt;code&gt;.user-select-text&lt;/code&gt; nên bạn vẫn bôi đen và copy bình thường.&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cả khối bị user-select-none; riêng đoạn text vẫn bôi đen được</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Đừng phủ <code>user-select-none</code> lên nội dung đọc.</strong> Trên iOS/Safari, <code>user-select: none</code> chặn luôn menu ngữ cảnh Copy — người dùng không sao chép được đoạn văn bạn vừa chặn, kể cả qua chọn chữ của hệ thống. Nó cũng cản các công cụ đọc-hỗ-trợ (kéo thả chữ vào app dịch, Read aloud chọn vùng). Quy trình an toàn: chỉ áp <code>user-select-none</code> ở mức component (nút, handle kéo, icon), rồi “nối” lại bằng <code>.user-select-text</code> cho mọi khối văn bản người dùng cần đọc — tính năng này v5 không có, phải chờ v6.</p>
+<p><strong>Đừng phủ <code class="st-nowrap">user-select-none</code> lên nội dung đọc.</strong> Trên iOS/Safari, <code>user-select: none</code> chặn luôn menu ngữ cảnh Copy — người dùng không sao chép được đoạn văn bạn vừa chặn, kể cả qua chọn chữ của hệ thống. Nó cũng cản các công cụ đọc-hỗ-trợ (kéo thả chữ vào app dịch, Read aloud chọn vùng). Quy trình an toàn: chỉ áp <code class="st-nowrap">user-select-none</code> ở mức component (nút, handle kéo, icon), rồi “nối” lại bằng <code class="st-nowrap">.user-select-text</code> cho mọi khối văn bản người dùng cần đọc — tính năng này v5 không có, phải chờ v6.</p>
 </div>
 <h2 id="cursor-bootstrap-6-không-sinh-utilities">Cursor: Bootstrap 6 không sinh utilities</h2>
-<p>Kiểm chứng bằng grep trên <code>bootstrap.css</code> của dist alpha.2: <strong>không tồn tại lớp <code>.cursor-*</code> nào</strong>. Bootstrap chỉ đặt <code>cursor</code> nội bộ theo component (<code>.btn</code> → <code>pointer</code>, nút <code>disabled</code> → <code>not-allowed</code>, <code>input</code> → <code>text</code>). Vậy nên nếu docs hoặc bài cũ gợi ý <code>.cursor-pointer</code>, đó là lớp chết — bạn phải tự viết CSS:</p>
+<p>Kiểm chứng bằng grep trên <code>bootstrap.css</code> của dist alpha.2: <strong>không tồn tại lớp <code class="st-nowrap">.cursor-*</code> nào</strong>. Bootstrap chỉ đặt <code>cursor</code> nội bộ theo component (<code>.btn</code> → <code>pointer</code>, nút <code>disabled</code> → <code class="st-nowrap">not-allowed</code>, <code>input</code> → <code>text</code>). Vậy nên nếu docs hoặc bài cũ gợi ý <code class="st-nowrap">.cursor-pointer</code>, đó là lớp chết — bạn phải tự viết CSS:</p>
 <pre class="text"><code>.cursor-pointer      { cursor: pointer; }
 .cursor-grab         { cursor: grab; }
 .cursor-grabbing     { cursor: grabbing; }
 .cursor-not-allowed  { cursor: not-allowed; }</code></pre>
-<p>Nếu tự biên dịch Sass, đăng ký luôn vào utilities API để được cả biến thể breakpoint (<code>md:cursor-pointer</code>…) miễn phí:</p>
+<p>Nếu tự biên dịch Sass, đăng ký luôn vào utilities API để được cả biến thể breakpoint (<code class="st-nowrap">md:cursor-pointer</code>…) miễn phí:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$utilities</span><span class="ch">:</span> <span class="fu">map-merge(</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">$utilities</span><span class="op">,</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">(</span></span>
@@ -413,28 +425,28 @@
 <tbody>
 <tr>
 <td>Tắt pointer</td>
-<td><code>.pe-none</code></td>
-<td><code>.pe-none</code> — không đổi</td>
+<td><code class="st-nowrap">.pe-none</code></td>
+<td><code class="st-nowrap">.pe-none</code> — không đổi</td>
 </tr>
 <tr>
 <td>Bật lại pointer cho con</td>
-<td><code>.pe-auto</code></td>
-<td><code>.pe-auto</code> — không đổi</td>
+<td><code class="st-nowrap">.pe-auto</code></td>
+<td><code class="st-nowrap">.pe-auto</code> — không đổi</td>
 </tr>
 <tr>
 <td>Chặn chọn chữ</td>
-<td><code>.user-select-none</code></td>
-<td><code>.user-select-none</code> — không đổi</td>
+<td><code class="st-nowrap">.user-select-none</code></td>
+<td><code class="st-nowrap">.user-select-none</code> — không đổi</td>
 </tr>
 <tr>
 <td>Cho chọn lại</td>
 <td>phải tự viết CSS</td>
-<td><code>.user-select-text</code> — <strong>mới</strong></td>
+<td><code class="st-nowrap">.user-select-text</code> — <strong>mới</strong></td>
 </tr>
 <tr>
 <td>Click chọn cả khối</td>
-<td><code>.user-select-all</code></td>
-<td><code>.user-select-all</code> — không đổi</td>
+<td><code class="st-nowrap">.user-select-all</code></td>
+<td><code class="st-nowrap">.user-select-all</code> — không đổi</td>
 </tr>
 <tr>
 <td>Đổi con trỏ chuột</td>
@@ -444,17 +456,17 @@
 <tr>
 <td>Style khi hover</td>
 <td>viết CSS</td>
-<td>prefix <code>hover:</code> mới có 28 lớp <code>link-*</code>/<code>underline-*</code>; <code>.hover:opacity-50</code> chưa sinh</td>
+<td>prefix <code>hover:</code> mới có 28 lớp <code class="st-nowrap">link-*</code>/<code class="st-nowrap">underline-*</code>; <code class="st-nowrap">.hover:opacity-50</code> chưa sinh</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bat-dau/accessibility.html">Accessibility</a> — checklist trước khi dùng <code>pe-none</code> hay <code>user-select-none</code> lên nội dung thật.</li>
+<li><a href="../bat-dau/accessibility.html">Accessibility</a> — checklist trước khi dùng <code class="st-nowrap">pe-none</code> hay <code class="st-nowrap">user-select-none</code> lên nội dung thật.</li>
 <li><a href="../tien-ich/effects.html">Effects</a> — họ opacity/shadow thường đi kèm overlay ở trang này.</li>
 <li><a href="../tien-ich/api.html">API tiện ích</a> — cơ chế khai báo utility để tự thêm nhóm <code>cursor</code>.</li>
-<li><a href="../tro-giup/stretched-link.html">Stretched link</a> — đối thủ của overlay: biến cả thẻ thành vùng bấm mà không cần <code>pe-none</code>.</li>
-<li><a href="../tro-giup/focus-ring.html">Focus ring</a> — vì sao phần tử <code>pe-none</code> vẫn hiện vòng focus, và cách xử lý.</li>
+<li><a href="../tro-giup/stretched-link.html">Stretched link</a> — đối thủ của overlay: biến cả thẻ thành vùng bấm mà không cần <code class="st-nowrap">pe-none</code>.</li>
+<li><a href="../tro-giup/focus-ring.html">Focus ring</a> — vì sao phần tử <code class="st-nowrap">pe-none</code> vẫn hiện vòng focus, và cách xử lý.</li>
 </ul>
 
       </article>

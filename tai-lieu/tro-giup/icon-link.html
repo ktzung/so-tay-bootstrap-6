@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -282,13 +294,13 @@
 <p><strong>Bốn điểm nghiệm từ <code>bootstrap.css</code> alpha.2 mà thói quen v5 không cho bạn:</strong></p>
 <ul>
 <li>Rule nằm trong <code>@layer helpers</code> — CSS của bạn <strong>không</strong> đặt trong layer sẽ thắng mà không cần <code>!important</code>.</li>
-<li>Màu gạch chân là <code>color-mix(in oklch, var(--bs-link-color) 50%, transparent)</code>: nét mờ 50%, đổi <code>--bs-link-color</code> là chữ và nét đổi cùng nhau.</li>
+<li>Màu gạch chân là <code>color-mix(in oklch, var(--bs-link-color) 50%, transparent)</code>: nét mờ 50%, đổi <code class="st-nowrap">--bs-link-color</code> là chữ và nét đổi cùng nhau.</li>
 <li><code>1em</code> và <code>fill: currentcolor</code> chỉ áp cho <strong>con trực tiếp mang lớp <code>.bi</code></strong> (selector <code>.icon-link &gt; .bi</code>). Quên lớp hoặc lồng icon thêm một tầng là phải tự cỡ.</li>
-<li>Selector trigger gồm cả <code>:hover</code> <strong>và</strong> <code>:focus-visible</code>: dùng bàn phím cũng thấy icon nhúc nhích.</li>
+<li>Selector trigger gồm cả <code>:hover</code> <strong>và</strong> <code class="st-nowrap">:focus-visible</code>: dùng bàn phím cũng thấy icon nhúc nhích.</li>
 </ul>
 </div>
 <h2 id="cơ-chế-dist-thật-sự-làm-gì">Cơ chế: dist thật sự làm gì</h2>
-<p>Icon nhúng kiểu cũ là phần tử nội dòng (inline) căn theo đường cơ (baseline) của chữ — SVG cao hơn chữ nên trông như trôi lên mép trên. <code>.icon-link</code> bỏ hẳn cuộc chơi baseline:</p>
+<p>Icon nhúng kiểu cũ là phần tử nội dòng (inline) căn theo đường cơ (baseline) của chữ — SVG cao hơn chữ nên trông như trôi lên mép trên. <code class="st-nowrap">.icon-link</code> bỏ hẳn cuộc chơi baseline:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* trích nguyên văn từ @layer helpers, bootstrap.css 6.0.0-alpha.2 */</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.icon-link</span> {</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-icon-link-gap</span><span class="ch">:</span> <span class="dv">0.375</span><span class="dt">rem</span><span class="op">;</span></span>
@@ -313,7 +325,7 @@
 <ul>
 <li><code>display: inline-flex</code> + <code>align-items: center</code>: icon và chữ thành hai flex item, lấy <strong>giữa hộp</strong> làm chuẩn thay vì đường cơ chữ — đổi font, đổi cỡ chữ vẫn thẳng hàng.</li>
 <li><code>gap: 0.375rem</code>: khoảng cách icon–chữ do flex quản, không padding hay margin.</li>
-<li>Underline: <code>text-underline-offset: 0.25em</code> hạ nét gạch xuống xa chân chữ, <code>text-decoration-color</code> trộn 50% trong suốt nên nét dịu mắt. Rule <strong>không khai báo <code>text-decoration-skip-ink</code></strong> (thuộc tính đó trong dist chỉ xuất hiện ở <code>abbr[title]</code> của reboot); nét tránh icon là hệ quả cấu trúc — <code>&lt;svg&gt;</code> là phần tử thay thế (replaced element), decoration của chuỗi chữ không lan lên nó.</li>
+<li>Underline: <code>text-underline-offset: 0.25em</code> hạ nét gạch xuống xa chân chữ, <code class="st-nowrap">text-decoration-color</code> trộn 50% trong suốt nên nét dịu mắt. Rule <strong>không khai báo <code class="st-nowrap">text-decoration-skip-ink</code></strong> (thuộc tính đó trong dist chỉ xuất hiện ở <code>abbr[title]</code> của reboot); nét tránh icon là hệ quả cấu trúc — <code>&lt;svg&gt;</code> là phần tử thay thế (replaced element), decoration của chuỗi chữ không lan lên nó.</li>
 <li><code>flex-shrink: 0</code> trên <code>.bi</code>: chữ dài xuống dòng thì icon không bị bóp méo.</li>
 <li><code>backface-visibility: hidden</code>: đẩy liên kết thành layer riêng để <code>transform</code> lúc hover chạy mượt, không rìa răng cưa.</li>
 </ul>
@@ -327,8 +339,8 @@
     Icon link
   &lt;/a&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cùng một SVG: không có .icon-link thì icon trôi trên đường cơ chữ</p></div>
-<h2 id="icon-bên-phải-và-.icon-link-hover">Icon bên phải và <code>.icon-link-hover</code></h2>
-<p>Đặt icon sau chữ bằng cách đổi thứ tự con trong markup — flex giữ nguyên căn giữa. Thêm <code>.icon-link-hover</code> để icon dịch sang phải khi tương tác:</p>
+<h2 id="icon-bên-phải-và-.icon-link-hover">Icon bên phải và <code class="st-nowrap">.icon-link-hover</code></h2>
+<p>Đặt icon sau chữ bằng cách đổi thứ tự con trong markup — flex giữ nguyên căn giữa. Thêm <code class="st-nowrap">.icon-link-hover</code> để icon dịch sang phải khi tương tác:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Mũi tên dịch khi hover</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;a class="icon-link icon-link-hover" href="#"&gt;
   Đọc tiếp
   &lt;svg xmlns="http://www.w3.org/2000/svg" class="bi" viewBox="0 0 16 16" aria-hidden="true"&gt;&lt;path d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/&gt;&lt;/svg&gt;
@@ -341,15 +353,15 @@
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">.icon-link-hover</span><span class="in">:focus-visible</span> <span class="op">&gt;</span> <span class="fu">.bi</span> {</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">transform</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-icon-link-transform</span><span class="op">,</span> <span class="fu">var(</span><span class="va">--bs-icon-link-icon-transform</span><span class="fu">))</span><span class="op">;</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Vì sao <code>transition</code> phải guard bằng <code>prefers-reduced-motion</code>: với người bật “giảm chuyển động” trong hệ điều hành, animation lặp lại có thể gây chóng mặt (rối loạn tiền đình) — nên bootstrap chỉ bỏ <strong>quá trình</strong> chạy, giữ nguyên <strong>thông tin</strong>: icon vẫn nhảy sang <code>0.25em</code> nhưng tức thì, không bay. <code>:focus-visible</code> đi kèm <code>:hover</code> nghĩa là người dùng bàn phím cũng thấy tín hiệu “link này có hành động”, mà không cần vòng focus bổ sung.</p>
+<p>Vì sao <code>transition</code> phải guard bằng <code class="st-nowrap">prefers-reduced-motion</code>: với người bật “giảm chuyển động” trong hệ điều hành, animation lặp lại có thể gây chóng mặt (rối loạn tiền đình) — nên bootstrap chỉ bỏ <strong>quá trình</strong> chạy, giữ nguyên <strong>thông tin</strong>: icon vẫn nhảy sang <code>0.25em</code> nhưng tức thì, không bay. <code class="st-nowrap">:focus-visible</code> đi kèm <code>:hover</code> nghĩa là người dùng bàn phím cũng thấy tín hiệu “link này có hành động”, mà không cần vòng focus bổ sung.</p>
 <div class="callout callout-meo">
-<p><code>--bs-icon-link-transform</code> là móc treo <strong>không có giá trị mặc định</strong> trong dist — nó đọc trước, trượt mới fallback về <code>--bs-icon-link-icon-transform</code>. Muốn mũi tên bay lên thay vì sang ngang, chỉ cần ghi đè nó trên phần tử hoặc trên <code>.icon-link-hover</code> của bạn.</p>
+<p><code class="st-nowrap">--bs-icon-link-transform</code> là móc treo <strong>không có giá trị mặc định</strong> trong dist — nó đọc trước, trượt mới fallback về <code>--bs-icon-link-icon-transform</code>. Muốn mũi tên bay lên thay vì sang ngang, chỉ cần ghi đè nó trên phần tử hoặc trên <code class="st-nowrap">.icon-link-hover</code> của bạn.</p>
 </div>
 <h2 id="khi-icon-là-nội-dung-duy-nhất">Khi icon là nội dung duy nhất</h2>
 <p>Quy tắc trợ năng phân theo vai trò icon:</p>
 <ul>
-<li>Icon <strong>trang trí</strong> (đã có chữ bên cạnh mô tả ý nghĩa): <code>aria-hidden="true"</code> để trình đọc màn hình bỏ qua — cả hai demo trên đều làm vậy.</li>
-<li>Icon <strong>mang nghĩa</strong>, ví dụ link chỉ có hình: phần tử không còn chữ nào để đọc. Hoặc bọc nhãn bằng <code>.visually-hidden</code>, hoặc cho SVG <code>role="img"</code> + <code>aria-label</code>. Im lặng là lỗi nặng nhất: máy đọc sẽ bịa ra gì đó từ thuộc tính hoặc bỏ hẳn link.</li>
+<li>Icon <strong>trang trí</strong> (đã có chữ bên cạnh mô tả ý nghĩa): <code class="st-nowrap">aria-hidden="true"</code> để trình đọc màn hình bỏ qua — cả hai demo trên đều làm vậy.</li>
+<li>Icon <strong>mang nghĩa</strong>, ví dụ link chỉ có hình: phần tử không còn chữ nào để đọc. Hoặc bọc nhãn bằng <code class="st-nowrap">.visually-hidden</code>, hoặc cho SVG <code>role="img"</code> + <code class="st-nowrap">aria-label</code>. Im lặng là lỗi nặng nhất: máy đọc sẽ bịa ra gì đó từ thuộc tính hoặc bỏ hẳn link.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Icon-only link có nhãn ẩn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;a class="icon-link icon-link-hover" href="#"&gt;
   &lt;svg xmlns="http://www.w3.org/2000/svg" class="bi" viewBox="0 0 16 16" aria-hidden="true"&gt;
@@ -358,7 +370,7 @@
   &lt;/svg&gt;
   &lt;span class="visually-hidden"&gt;Sao chép liên kết&lt;/span&gt;
 &lt;/a&gt;</textarea></div></div></div><p class="st-demo__hint">Nhãn span chỉ máy đọc thấy, mắt không thấy</p></div>
-<p>SVG ở đây vẫn <code>aria-hidden="true"</code> vì nhãn thật nằm trong <code>.visually-hidden</code> — hai cơ chế thay thế nhau, đừng bật cả hai. Đọc thêm ở <a href="../bat-dau/accessibility.html">trợ năng</a> và <a href="../tro-giup/visually-hidden.html">visually-hidden</a>.</p>
+<p>SVG ở đây vẫn <code class="st-nowrap">aria-hidden="true"</code> vì nhãn thật nằm trong <code class="st-nowrap">.visually-hidden</code> — hai cơ chế thay thế nhau, đừng bật cả hai. Đọc thêm ở <a href="../bat-dau/accessibility.html">trợ năng</a> và <a href="../tro-giup/visually-hidden.html">visually-hidden</a>.</p>
 <h2 id="tùy-biến-bằng-biến-css-và-tiện-ích-link">Tùy biến bằng biến CSS và tiện ích link</h2>
 <p>Bootstrap <strong>không đi kèm bộ icon</strong>. <code>bootstrap.css</code> chỉ chứa hook <code>.bi</code>; họ icon thật thuộc dự án tách biệt Bootstrap Icons — <code>npm i bootstrap-icons</code> hoặc CDN <code>cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css</code>, dùng dạng font: <code>&lt;i class="bi bi-arrow-right"&gt;&lt;/i&gt;</code>. Thư viện khác (Lucide, Tabler, Font Awesome) xài được, miễn phần tử <strong>con trực tiếp</strong> mang lớp <code>bi</code> để dist áp <code>1em</code> + <code>fill</code>. Với SVG inline như các demo trên, không cần cài gì.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đổi hướng bay của icon</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;a class="icon-link icon-link-hover" style="--bs-icon-link-transform: translate3d(0, -0.125rem, 0);" href="#"&gt;
@@ -368,13 +380,13 @@
   &lt;/svg&gt;
   Tải lên
 &lt;/a&gt;</textarea></div></div></div><p class="st-demo__hint">--bs-icon-link-transform override ngay trên phần tử</p></div>
-<p>Gạch chân phối được với tiện ích link của dist (<code>underline-*</code>, <code>underline-offset-*</code>, <code>underline-opacity-*</code> đều có thật):</p>
+<p>Gạch chân phối được với tiện ích link của dist (<code class="st-nowrap">underline-*</code>, <code class="st-nowrap">underline-offset-*</code>, <code class="st-nowrap">underline-opacity-*</code> đều có thật):</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Icon link xanh lá, gạch đậm offset</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;a class="icon-link icon-link-hover theme-success underline-success underline-offset-3 underline-opacity-30" href="#"&gt;
   Báo giá gói thầu
   &lt;svg xmlns="http://www.w3.org/2000/svg" class="bi" viewBox="0 0 16 16" aria-hidden="true"&gt;&lt;path d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/&gt;&lt;/svg&gt;
 &lt;/a&gt;</textarea></div></div></div><p class="st-demo__hint">theme-success kéo cả chữ lẫn màu underline đi theo</p></div>
 <div class="callout callout-loi">
-<p>Docs 6.0 ghép <code>hover:underline-opacity-80</code> vào ví dụ tiện ích, nhưng dist alpha.2 chỉ sinh <strong>28</strong> lớp có prefix <code>hover:</code> và tất cả thuộc họ <code>hover:link-*</code> — chưa có <code>hover:underline-opacity-80</code>. Dùng utilities không prefix như demo trên, hoặc tự viết CSS; đừng copy nguyên lớp chết.</p>
+<p>Docs 6.0 ghép <code>hover:underline-opacity-80</code> vào ví dụ tiện ích, nhưng dist alpha.2 chỉ sinh <strong>28</strong> lớp có prefix <code>hover:</code> và tất cả thuộc họ <code class="st-nowrap">hover:link-*</code> — chưa có <code>hover:underline-opacity-80</code>. Dùng utilities không prefix như demo trên, hoặc tự viết CSS; đừng copy nguyên lớp chết.</p>
 </div>
 <h2 id="bảng-token-và-bẫy-thường-gặp">Bảng token và bẫy thường gặp</h2>
 <div class="st-table-wrap"><table>
@@ -392,7 +404,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-icon-link-gap</code></td>
+<td><code class="st-nowrap">--bs-icon-link-gap</code></td>
 <td><code>0.375rem</code></td>
 <td>khoảng cách icon – chữ</td>
 </tr>
@@ -402,9 +414,9 @@
 <td>hạ nét gạch chân khỏi đường cơ</td>
 </tr>
 <tr>
-<td><code>--bs-icon-link-icon-size</code></td>
+<td><code class="st-nowrap">--bs-icon-link-icon-size</code></td>
 <td><code>1em</code></td>
-<td>rộng + cao của <code>.bi</code>, bám <code>font-size</code> link</td>
+<td>rộng + cao của <code>.bi</code>, bám <code class="st-nowrap">font-size</code> link</td>
 </tr>
 <tr>
 <td><code>--bs-icon-link-icon-transition</code></td>
@@ -417,7 +429,7 @@
 <td>vector dịch khi hover/focus</td>
 </tr>
 <tr>
-<td><code>--bs-icon-link-transform</code></td>
+<td><code class="st-nowrap">--bs-icon-link-transform</code></td>
 <td>không đặt sẵn</td>
 <td>móc override từng phần tử</td>
 </tr>
@@ -425,18 +437,18 @@
 </table></div>
 <p>Bẫy hay gặp:</p>
 <ul>
-<li><strong>Underline không phủ lên icon — đúng chủ ý, đừng sửa.</strong> Muốn ẩn nét hẳn thì thêm <code>text-decoration-none</code> (có trong dist); đừng chữa bằng padding hay border-bottom.</li>
-<li><strong>Selector là <code>.icon-link &gt; .bi</code>, không phải descendant.</strong> Lồng icon vào một <code>&lt;span&gt;</code> bọc ngoài thì <code>1em</code>, <code>fill</code>, <code>flex-shrink</code>, <code>transition</code> đều bay hơi — SVG trần không width/height sẽ rơi về kích thước nội tại 300×150.</li>
-<li><strong>Tự chế biến thể thì dùng <code>gap</code>, đừng thêm margin cho icon.</strong> Margin cộng dồn với <code>gap</code> sẵn có, khoảng cách thành <code>0.375rem + margin</code> lệch hẳn các link khác; muốn đổi khoảng cách chỉ cần ghi đè <code>--bs-icon-link-gap</code>.</li>
+<li><strong>Underline không phủ lên icon — đúng chủ ý, đừng sửa.</strong> Muốn ẩn nét hẳn thì thêm <code class="st-nowrap">text-decoration-none</code> (có trong dist); đừng chữa bằng padding hay border-bottom.</li>
+<li><strong>Selector là <code>.icon-link &gt; .bi</code>, không phải descendant.</strong> Lồng icon vào một <code>&lt;span&gt;</code> bọc ngoài thì <code>1em</code>, <code>fill</code>, <code class="st-nowrap">flex-shrink</code>, <code>transition</code> đều bay hơi — SVG trần không width/height sẽ rơi về kích thước nội tại 300×150.</li>
+<li><strong>Tự chế biến thể thì dùng <code>gap</code>, đừng thêm margin cho icon.</strong> Margin cộng dồn với <code>gap</code> sẵn có, khoảng cách thành <code>0.375rem + margin</code> lệch hẳn các link khác; muốn đổi khoảng cách chỉ cần ghi đè <code class="st-nowrap">--bs-icon-link-gap</code>.</li>
 <li><strong><code>&lt;img&gt;</code> làm icon:</strong> quy tắc cỡ chỉ nhắm <code>.bi</code>, ảnh raster phải tự <code>width</code>/<code>height</code> — và nhớ <code>alt=""</code> nếu trang trí.</li>
 </ul>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a> — mảnh ghép bắt buộc của icon-only link.</li>
-<li><a href="../bat-dau/accessibility.html">Trợ năng (Accessibility)</a> — khi nào <code>aria-hidden</code>, khi nào <code>role="img"</code> + <code>aria-label</code>.</li>
-<li><a href="../tien-ich/colors.html">Màu: text, nền, link</a> — họ <code>link-*</code>, <code>underline-*</code> phối với icon link.</li>
+<li><a href="../bat-dau/accessibility.html">Trợ năng (Accessibility)</a> — khi nào <code class="st-nowrap">aria-hidden</code>, khi nào <code>role="img"</code> + <code class="st-nowrap">aria-label</code>.</li>
+<li><a href="../tien-ich/colors.html">Màu: text, nền, link</a> — họ <code class="st-nowrap">link-*</code>, <code class="st-nowrap">underline-*</code> phối với icon link.</li>
 <li><a href="../tro-giup/hover-lift.html">Hover lift</a> — helper chuyển động khác cũng guard bằng reduce motion.</li>
-<li><a href="../bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a> — hệ thống <code>--bs-*</code> và cách override đúng tầng.</li>
+<li><a href="../bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a> — hệ thống <code class="st-nowrap">--bs-*</code> và cách override đúng tầng.</li>
 </ul>
 
       </article>

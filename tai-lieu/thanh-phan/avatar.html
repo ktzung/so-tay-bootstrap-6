@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Avatar là thành phần MỚI ở v6.</strong> Bootstrap 5 không có lớp avatar nào. Trong <code>bootstrap.css</code> 6.0.0-alpha.2, họ avatar gồm đúng 13 lớp: <code>.avatar</code> <code>.avatar-img</code> <code>.avatar-subtle</code> <code>.avatar-status</code> <code>.avatar-xs</code> <code>.avatar-sm</code> <code>.avatar-lg</code> <code>.avatar-xl</code> <code>.avatar-stack</code> <code>.avatar-stack-xs</code> <code>.avatar-stack-sm</code> <code>.avatar-stack-lg</code> <code>.avatar-stack-xl</code>, cộng bốn lớp <code>.status-online|offline|busy|away</code> (chỉ chạy khi đi kèm <code>.avatar-status</code>). Không có <code>.avatar-md</code> (mặc định đã là 2.5rem), không có <code>.avatar-square</code>, không có bậc phản hồi kiểu <code>.md:avatar-lg</code>.</p>
+<p><strong>Avatar là thành phần MỚI ở v6.</strong> Bootstrap 5 không có lớp avatar nào. Trong <code>bootstrap.css</code> 6.0.0-alpha.2, họ avatar gồm đúng 13 lớp: <code>.avatar</code> <code class="st-nowrap">.avatar-img</code> <code class="st-nowrap">.avatar-subtle</code> <code class="st-nowrap">.avatar-status</code> <code class="st-nowrap">.avatar-xs</code> <code class="st-nowrap">.avatar-sm</code> <code class="st-nowrap">.avatar-lg</code> <code class="st-nowrap">.avatar-xl</code> <code class="st-nowrap">.avatar-stack</code> <code class="st-nowrap">.avatar-stack-xs</code> <code class="st-nowrap">.avatar-stack-sm</code> <code class="st-nowrap">.avatar-stack-lg</code> <code class="st-nowrap">.avatar-stack-xl</code>, cộng bốn lớp <code>.status-online|offline|busy|away</code> (chỉ chạy khi đi kèm <code class="st-nowrap">.avatar-status</code>). Không có <code class="st-nowrap">.avatar-md</code> (mặc định đã là 2.5rem), không có <code class="st-nowrap">.avatar-square</code>, không có bậc phản hồi kiểu <code class="st-nowrap">.md:avatar-lg</code>.</p>
 </div>
 <h2 id="avatar-thay-cho-đoạn-css-bạn-từng-tự-viết">Avatar thay cho đoạn CSS bạn từng tự viết</h2>
 <p>Ở v5, khối sáu dòng dưới đây (năm dòng khai báo + một dòng cho ảnh) nằm trong <code>style.css</code> của gần như mọi dự án.</p>
@@ -307,22 +319,22 @@
 <thead>
 <tr>
 <th>Lớp</th>
-<th><code>--bs-avatar-size</code></th>
-<th><code>--bs-avatar-status-size</code></th>
-<th><code>--bs-avatar-border-width</code></th>
+<th><code class="st-nowrap">--bs-avatar-size</code></th>
+<th><code class="st-nowrap">--bs-avatar-status-size</code></th>
+<th><code class="st-nowrap">--bs-avatar-border-width</code></th>
 <th>Chữ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>.avatar-xs</code></td>
+<td><code class="st-nowrap">.avatar-xs</code></td>
 <td>1.5rem (24px)</td>
 <td>0.625rem (10px)</td>
 <td>2px</td>
 <td>9.6px</td>
 </tr>
 <tr>
-<td><code>.avatar-sm</code></td>
+<td><code class="st-nowrap">.avatar-sm</code></td>
 <td>2rem (32px)</td>
 <td>0.75rem (12px)</td>
 <td>2px</td>
@@ -336,14 +348,14 @@
 <td>16px</td>
 </tr>
 <tr>
-<td><code>.avatar-lg</code></td>
+<td><code class="st-nowrap">.avatar-lg</code></td>
 <td>3rem (48px)</td>
 <td>1rem (16px)</td>
 <td>3px</td>
 <td>19.2px</td>
 </tr>
 <tr>
-<td><code>.avatar-xl</code></td>
+<td><code class="st-nowrap">.avatar-xl</code></td>
 <td>4rem (64px)</td>
 <td>1.25rem (20px)</td>
 <td>4px</td>
@@ -351,7 +363,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Cỡ chữ không phải hằng số: <code>font-size: calc(var(--bs-avatar-size) * 0.4)</code>, nên chữ viết tắt co theo avatar. Với <code>.avatar-xs</code> ra 9.6px — dưới ngưỡng dễ đọc, đừng nhét hai ký tự vào đó.</p>
+<p>Cỡ chữ không phải hằng số: <code>font-size: calc(var(--bs-avatar-size) * 0.4)</code>, nên chữ viết tắt co theo avatar. Với <code class="st-nowrap">.avatar-xs</code> ra 9.6px — dưới ngưỡng dễ đọc, đừng nhét hai ký tự vào đó.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Năm bậc, trái sang: xs → xl</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex align-items-center gap-3"&gt;
   &lt;span class="avatar avatar-xs theme-primary"&gt;XS&lt;/span&gt;
   &lt;span class="avatar avatar-sm theme-secondary"&gt;SM&lt;/span&gt;
@@ -361,20 +373,20 @@
   &lt;span class="avatar theme-info" style="--bs-avatar-size: 5.5rem"&gt;5.5&lt;/span&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô cuối ghi đè --bs-avatar-size trực tiếp trên phần tử</p></div>
 <div class="callout callout-loi">
-<p>Ba chỗ docs 6.0 đi trước bản alpha. (1) Docs viết <code>--avatar-size</code>; dist khai báo <code>--bs-avatar-size</code> — thiếu prefix là không ăn. (2) Docs nói <code>$avatar-sizes</code> là Sass map, nhưng bundle tải về chỉ có <code>assets/bootstrap/css</code> và <code>js</code>, không kèm <code>scss/</code>: muốn đổi bảng cỡ phải tự viết lớp. (3) Token <code>--bs-avatar-font-weight</code> được <code>.avatar</code> <strong>đọc</strong> với dự phòng <code>--bs-font-weight-medium</code> nhưng không nơi nào <strong>khai báo</strong>, kể cả <code>:root</code>. Muốn chữ đậm hơn thì gán lấy.</p>
+<p>Ba chỗ docs 6.0 đi trước bản alpha. (1) Docs viết <code class="st-nowrap">--avatar-size</code>; dist khai báo <code class="st-nowrap">--bs-avatar-size</code> — thiếu prefix là không ăn. (2) Docs nói <code class="st-nowrap">$avatar-sizes</code> là Sass map, nhưng bundle tải về chỉ có <code class="st-nowrap">assets/bootstrap/css</code> và <code>js</code>, không kèm <code class="st-nowrap">scss/</code>: muốn đổi bảng cỡ phải tự viết lớp. (3) Token <code class="st-nowrap">--bs-avatar-font-weight</code> được <code>.avatar</code> <strong>đọc</strong> với dự phòng <code class="st-nowrap">--bs-font-weight-medium</code> nhưng không nơi nào <strong>khai báo</strong>, kể cả <code>:root</code>. Muốn chữ đậm hơn thì gán lấy.</p>
 </div>
 <h2 id="avatar-ảnh-wrapper-mới-cấp-object-fit">Avatar ảnh: wrapper mới cấp object-fit</h2>
-<p><code>object-fit: cover</code> nằm trong rule <code>.avatar &gt; .avatar-img { width:100%; height:100%; object-fit:cover }</code>. Đứng một mình, <code>.avatar-img</code> chỉ còn <code>border-radius</code>: nó giãn theo <code>width</code>/<code>height</code> của chính mình và không hề có <code>object-fit</code>, nên ảnh ngang bị ép méo.</p>
+<p><code>object-fit: cover</code> nằm trong rule <code>.avatar &gt; .avatar-img { width:100%; height:100%; object-fit:cover }</code>. Đứng một mình, <code class="st-nowrap">.avatar-img</code> chỉ còn <code class="st-nowrap">border-radius</code>: nó giãn theo <code>width</code>/<code>height</code> của chính mình và không hề có <code class="st-nowrap">object-fit</code>, nên ảnh ngang bị ép méo.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Trong wrapper (trái) và trần (phải)</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex align-items-center gap-4"&gt;
   &lt;span class="avatar avatar-lg"&gt;&lt;img class="avatar-img" src="../../assets/anh/bench-1.svg" alt=""&gt;&lt;/span&gt;
   &lt;img class="avatar-img object-fit-cover" src="../../assets/anh/bench-1.svg" alt="" width="48" height="48"&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">bench-1.svg là ảnh 800x600; ô phải cần thêm .object-fit-cover</p></div>
-<p><code>.img-fluid</code> và <code>.rounded-circle</code> của v5 không thay được: <code>.img-fluid</code> đặt <code>height:auto</code> nên từ chối khung vuông, <code>.rounded-circle</code> bo góc mà không cắt ảnh. Cũng để ý <code>.avatar</code> <strong>không</strong> đặt <code>overflow:hidden</code> như đoạn CSS tự viết ở trên — chính <code>.avatar-img</code> tự bo góc bằng <code>border-radius: var(--bs-avatar-border-radius, 50%)</code>, nên ảnh đứng một mình vẫn tròn.</p>
+<p><code class="st-nowrap">.img-fluid</code> và <code class="st-nowrap">.rounded-circle</code> của v5 không thay được: <code class="st-nowrap">.img-fluid</code> đặt <code>height:auto</code> nên từ chối khung vuông, <code class="st-nowrap">.rounded-circle</code> bo góc mà không cắt ảnh. Cũng để ý <code>.avatar</code> <strong>không</strong> đặt <code>overflow:hidden</code> như đoạn CSS tự viết ở trên — chính <code class="st-nowrap">.avatar-img</code> tự bo góc bằng <code>border-radius: var(--bs-avatar-border-radius, 50%)</code>, nên ảnh đứng một mình vẫn tròn.</p>
 <div class="callout callout-meo">
-<p>Đổi hình dáng avatar bằng token, đừng mở file CSS: <code>--bs-avatar-border-radius</code> đặt nội tuyến trên <code>.avatar</code> cho avatar vuông bo góc (<code>var(--bs-radius-3)</code>), vì <code>.avatar-img</code> đọc biến này theo chuỗi thừa kế. <code>--bs-avatar-border-width</code> chỉ hiện tác dụng bên trong <code>.avatar-stack</code> — rule border nằm ở <code>.avatar-stack .avatar</code>.</p>
+<p>Đổi hình dáng avatar bằng token, đừng mở file CSS: <code>--bs-avatar-border-radius</code> đặt nội tuyến trên <code>.avatar</code> cho avatar vuông bo góc (<code class="st-nowrap">var(--bs-radius-3)</code>), vì <code class="st-nowrap">.avatar-img</code> đọc biến này theo chuỗi thừa kế. <code class="st-nowrap">--bs-avatar-border-width</code> chỉ hiện tác dụng bên trong <code class="st-nowrap">.avatar-stack</code> — rule border nằm ở <code>.avatar-stack .avatar</code>.</p>
 </div>
 <h2 id="chữ-viết-tắt-và-bảng-màu">Chữ viết tắt và bảng màu</h2>
-<p>Cả nền lẫn chữ do <code>.theme-*</code> lo: <code>.avatar</code> dùng <code>background-color: var(--bs-theme-bg, var(--bs-avatar-bg))</code> và <code>color: var(--bs-theme-contrast, var(--bs-avatar-color))</code>. Vì <code>.theme-primary</code> đặt sẵn <code>--bs-theme-contrast</code>, bạn <strong>không</strong> cần <code>.fg-contrast-primary</code>; lớp đó chỉ hữu ích khi muốn ghi đè chữ một mình nó. Nội dung chữ luôn bị <code>text-transform: uppercase</code>.</p>
+<p>Cả nền lẫn chữ do <code class="st-nowrap">.theme-*</code> lo: <code>.avatar</code> dùng <code>background-color: var(--bs-theme-bg, var(--bs-avatar-bg))</code> và <code>color: var(--bs-theme-contrast, var(--bs-avatar-color))</code>. Vì <code class="st-nowrap">.theme-primary</code> đặt sẵn <code class="st-nowrap">--bs-theme-contrast</code>, bạn <strong>không</strong> cần <code class="st-nowrap">.fg-contrast-primary</code>; lớp đó chỉ hữu ích khi muốn ghi đè chữ một mình nó. Nội dung chữ luôn bị <code>text-transform: uppercase</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba người dùng, ba bảng màu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex align-items-center gap-3"&gt;
   &lt;span class="avatar theme-primary"&gt;KT&lt;/span&gt;
   &lt;span class="avatar theme-success"&gt;NA&lt;/span&gt;
@@ -383,9 +395,9 @@
   &lt;span class="avatar avatar-subtle theme-success"&gt;NA&lt;/span&gt;
   &lt;span class="avatar avatar-subtle theme-warning"&gt;QH&lt;/span&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ba ô sau dùng .avatar-subtle</p></div>
-<p><code>.avatar-subtle</code> đổi sang <code>--bs-theme-bg-subtle</code> cho nền và <code>--bs-theme-fg</code> cho chữ — cặp này giữ tương phản ở cả chế độ sáng lẫn tối. Ngược lại <code>theme-muted</code> không đặt nền, avatar rơi về <code>--bs-avatar-bg</code> (tức <code>--bs-bg-2</code>): đó là cách đúng để có avatar xám mặc định chưa gán màu.</p>
-<h2 id="trạng-thái-.avatar-status">Trạng thái: <code>.avatar-status</code></h2>
-<p>Dot nằm góc <strong>dưới phải</strong>, <code>position:absolute</code> với <code>right/bottom: calc(var(--bs-avatar-status-border-width) * -1)</code> — lệch ra ngoài 2px, viền 2px màu <code>--bs-bg-body</code> tạo khe hở giữa dot và ảnh. Bốn trạng thái khác nhau ở <strong>cả màu lẫn hình</strong>:</p>
+<p><code class="st-nowrap">.avatar-subtle</code> đổi sang <code class="st-nowrap">--bs-theme-bg-subtle</code> cho nền và <code class="st-nowrap">--bs-theme-fg</code> cho chữ — cặp này giữ tương phản ở cả chế độ sáng lẫn tối. Ngược lại <code class="st-nowrap">theme-muted</code> không đặt nền, avatar rơi về <code class="st-nowrap">--bs-avatar-bg</code> (tức <code class="st-nowrap">--bs-bg-2</code>): đó là cách đúng để có avatar xám mặc định chưa gán màu.</p>
+<h2 id="trạng-thái-.avatar-status">Trạng thái: <code class="st-nowrap">.avatar-status</code></h2>
+<p>Dot nằm góc <strong>dưới phải</strong>, <code>position:absolute</code> với <code>right/bottom: calc(var(--bs-avatar-status-border-width) * -1)</code> — lệch ra ngoài 2px, viền 2px màu <code class="st-nowrap">--bs-bg-body</code> tạo khe hở giữa dot và ảnh. Bốn trạng thái khác nhau ở <strong>cả màu lẫn hình</strong>:</p>
 <div class="st-table-wrap"><table>
 <thead>
 <tr>
@@ -396,23 +408,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.status-online</code></td>
-<td><code>--bs-green-500</code></td>
+<td><code class="st-nowrap">.status-online</code></td>
+<td><code class="st-nowrap">--bs-green-500</code></td>
 <td>50% (tròn)</td>
 </tr>
 <tr>
-<td><code>.status-away</code></td>
-<td><code>--bs-yellow-500</code></td>
+<td><code class="st-nowrap">.status-away</code></td>
+<td><code class="st-nowrap">--bs-yellow-500</code></td>
 <td>50% (tròn)</td>
 </tr>
 <tr>
-<td><code>.status-busy</code></td>
-<td><code>--bs-red-500</code></td>
+<td><code class="st-nowrap">.status-busy</code></td>
+<td><code class="st-nowrap">--bs-red-500</code></td>
 <td>20% (vuông bo)</td>
 </tr>
 <tr>
-<td><code>.status-offline</code></td>
-<td><code>--bs-gray-400</code></td>
+<td><code class="st-nowrap">.status-offline</code></td>
+<td><code class="st-nowrap">--bs-gray-400</code></td>
 <td>20% (vuông bo)</td>
 </tr>
 </tbody>
@@ -425,7 +437,7 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">sm → mặc định → lg → xl</p></div>
 <p><code>.avatar</code> đã đặt <code>position: relative</code> nên dot bám đúng khung. Đừng tách dot ra ngoài wrapper — nó sẽ nhảy theo phần tử định vị gần nhất.</p>
 <h2 id="nhóm-avatar-margin-âm-không-phải-gap">Nhóm avatar: margin âm, không phải gap</h2>
-<p><code>.avatar-stack</code> là <code>display:inline-flex; flex-direction: row-reverse</code>, còn phần chồng lấn làm bằng <strong>margin âm</strong>: <code>margin-left: calc(var(--bs-avatar-size) * var(--bs-avatar-stack-spacing))</code> với <code>--bs-avatar-stack-spacing: -0.3</code>. Trong rule không có <code>gap</code> nào. Suy ra: mặc định chồng <code>-0.75rem</code> (12px), <code>.avatar-stack-xs</code> chồng <code>-0.45rem</code>, <code>.avatar-stack-xl</code> chồng <code>-1.2rem</code> — nhóm to tự chồng nhiều hơn vì hệ số nhân theo size. Nhóm 5 avatar mặc định rộng <code>5 × 40 − 4 × 12 = 152px</code>, không phải 200px.</p>
+<p><code class="st-nowrap">.avatar-stack</code> là <code>display:inline-flex; flex-direction: row-reverse</code>, còn phần chồng lấn làm bằng <strong>margin âm</strong>: <code>margin-left: calc(var(--bs-avatar-size) * var(--bs-avatar-stack-spacing))</code> với <code>--bs-avatar-stack-spacing: -0.3</code>. Trong rule không có <code>gap</code> nào. Suy ra: mặc định chồng <code class="st-nowrap">-0.75rem</code> (12px), <code class="st-nowrap">.avatar-stack-xs</code> chồng <code class="st-nowrap">-0.45rem</code>, <code class="st-nowrap">.avatar-stack-xl</code> chồng <code class="st-nowrap">-1.2rem</code> — nhóm to tự chồng nhiều hơn vì hệ số nhân theo size. Nhóm 5 avatar mặc định rộng <code>5 × 40 − 4 × 12 = 152px</code>, không phải 200px.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nhóm avatar và ô đếm số dư</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex align-items-center gap-4"&gt;
   &lt;div class="avatar-stack"&gt;&lt;span class="avatar theme-primary"&gt;KT&lt;/span&gt;&lt;span class="avatar theme-success"&gt;NA&lt;/span&gt;&lt;span class="avatar theme-warning"&gt;QH&lt;/span&gt;&lt;span class="avatar theme-info"&gt;ĐM&lt;/span&gt;&lt;span class="avatar theme-secondary"&gt;LT&lt;/span&gt;&lt;/div&gt;
   &lt;div class="avatar-stack"&gt;&lt;span class="avatar"&gt;&lt;img class="avatar-img" src="../../assets/anh/bench-1.svg" alt=""&gt;&lt;/span&gt;&lt;span class="avatar"&gt;&lt;img class="avatar-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect width='80' height='80' fill='%230ea5a4'/%3E%3C/svg%3E" alt=""&gt;&lt;/span&gt;&lt;span class="avatar theme-secondary"&gt;+5&lt;/span&gt;&lt;/div&gt;
@@ -438,7 +450,7 @@
   &lt;div class="avatar-stack avatar-stack-xl"&gt;&lt;span class="avatar theme-inverse"&gt;A&lt;/span&gt;&lt;span class="avatar theme-inverse"&gt;B&lt;/span&gt;&lt;span class="avatar theme-inverse"&gt;C&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">.avatar-stack-md không tồn tại — bỏ lớp size là ra md</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><code>row-reverse</code> cộng <code>:last-child { margin-left: 0 }</code> khiến avatar <strong>đầu tiên trong DOM</strong> nằm ngoài cùng bên phải và được vẽ đè lên các avatar sau — ngược trực giác đọc trái-sang-phải, nên đừng “sửa” thứ tự bằng cách đảo markup. Muốn nhóm khít hơn, đặt <code>--bs-avatar-stack-spacing: -0.15</code> trên <code>.avatar-stack</code>: đó là hệ số vô hướng, gõ <code>-30%</code> sẽ làm hỏng phép <code>calc()</code>.</p>
+<p><code class="st-nowrap">row-reverse</code> cộng <code>:last-child { margin-left: 0 }</code> khiến avatar <strong>đầu tiên trong DOM</strong> nằm ngoài cùng bên phải và được vẽ đè lên các avatar sau — ngược trực giác đọc trái-sang-phải, nên đừng “sửa” thứ tự bằng cách đảo markup. Muốn nhóm khít hơn, đặt <code>--bs-avatar-stack-spacing: -0.15</code> trên <code class="st-nowrap">.avatar-stack</code>: đó là hệ số vô hướng, gõ <code class="st-nowrap">-30%</code> sẽ làm hỏng phép <code>calc()</code>.</p>
 </div>
 <h2 id="trợ-năng">Trợ năng</h2>
 <p>Chọn <code>alt</code> thế nào phụ thuộc vào việc tên người đã xuất hiện cạnh avatar hay chưa.</p>
@@ -448,16 +460,16 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô thứ hai bấm được: aria-label đặt trên điều khiển</p></div>
 <ul>
 <li>Đã có tên bên cạnh → <code>alt=""</code>; avatar là ảnh trang trí, đọc tên hai lần là lỗi.</li>
-<li>Avatar là liên kết/nút → <code>aria-label</code> trên chính điều khiển, <code>alt=""</code> cho ảnh bên trong.</li>
+<li>Avatar là liên kết/nút → <code class="st-nowrap">aria-label</code> trên chính điều khiển, <code>alt=""</code> cho ảnh bên trong.</li>
 <li><code>text-transform: uppercase</code> không đổi cách screen-reader đọc: muốn đọc “KA” thì ghi nội dung là “KA”.</li>
-<li>Trạng thái chỉ có màu và hình → bắt buộc <code>role="img"</code> + <code>aria-label</code>. Dist bọc <code>.avatar-status</code> trong <code>@media (forced-colors: active)</code> với <code>forced-color-adjust: none</code> để dot không bị hoà vào nền.</li>
+<li>Trạng thái chỉ có màu và hình → bắt buộc <code>role="img"</code> + <code class="st-nowrap">aria-label</code>. Dist bọc <code class="st-nowrap">.avatar-status</code> trong <code>@media (forced-colors: active)</code> với <code>forced-color-adjust: none</code> để dot không bị hoà vào nền.</li>
 </ul>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../thanh-phan/badge.html">Badge</a> — nhãn nhỏ đặt cạnh avatar để đếm thông báo.</li>
 <li><a href="../thanh-phan/list-group.html">List group</a> — chỗ avatar xuất hiện nhiều nhất: hàng người dùng.</li>
 <li><a href="../thanh-phan/chips.html">Chips</a> — gắn avatar vào tag người được nhắc.</li>
-<li><a href="../tien-ich/colors.html">Màu và theme</a> — nguồn của <code>--bs-theme-bg</code> và <code>--bs-theme-contrast</code>.</li>
+<li><a href="../tien-ich/colors.html">Màu và theme</a> — nguồn của <code class="st-nowrap">--bs-theme-bg</code> và <code class="st-nowrap">--bs-theme-contrast</code>.</li>
 <li><a href="../thanh-phan/button.html">Nút</a> — kết hợp <code>.avatar</code> trong nút người dùng.</li>
 </ul>
 

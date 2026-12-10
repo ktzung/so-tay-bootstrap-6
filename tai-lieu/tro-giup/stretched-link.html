@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba điều dist cho phép bạn khẳng định.</strong> Selector vẫn là <code>.stretched-link::after</code> trần, <strong>không</strong> bọc trong <code>:where()</code> — độ đặc <code>(0,1,1)</code>. <code>z-index</code> của lớp phủ không nằm cứng trong rule mà đọc từ biến <code>--bs-stretched-link-z-index</code> (mặc định <code>1</code>), đổi được tại runtime. Và vì rule nằm trong <code>@layer helpers</code>, mọi CSS <strong>không khai báo layer</strong> của bạn thắng nó mà không cần <code>!important</code>.</p>
+<p><strong>Ba điều dist cho phép bạn khẳng định.</strong> Selector vẫn là <code class="st-nowrap">.stretched-link::after</code> trần, <strong>không</strong> bọc trong <code>:where()</code> — độ đặc <code>(0,1,1)</code>. <code class="st-nowrap">z-index</code> của lớp phủ không nằm cứng trong rule mà đọc từ biến <code>--bs-stretched-link-z-index</code> (mặc định <code>1</code>), đổi được tại runtime. Và vì rule nằm trong <code>@layer helpers</code>, mọi CSS <strong>không khai báo layer</strong> của bạn thắng nó mà không cần <code>!important</code>.</p>
 </div>
 <h2 id="bốn-khai-báo-tạo-nên-vùng-bấm">Bốn khai báo tạo nên vùng bấm</h2>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">@layer</span> helpers {</span>
@@ -347,7 +359,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bản trái: lớp phủ chạm tới khung có viền, không phải ô xám. Bản phải: thêm .position-relative. Kéo giãn cửa sổ để hai cột đổi chỗ.</p></div>
 <h2 id="kết-hợp-với-card">Kết hợp với Card</h2>
-<p><a href="../thanh-phan/card.html">Card</a> là trường hợp phổ biến nhất vì dist đã đặt <code>position: relative</code> sẵn trong rule <code>.card</code> — bạn chỉ cần thêm lớp lên liên kết, không sửa gì khác. Cùng lý do, <code>.list-group-item</code> cũng đã định vị, nên docs v6 dùng <code>.stretched-link</code> trên <code>&lt;label&gt;</code> để biến cả item danh sách thành vùng chạm.</p>
+<p><a href="../thanh-phan/card.html">Card</a> là trường hợp phổ biến nhất vì dist đã đặt <code>position: relative</code> sẵn trong rule <code>.card</code> — bạn chỉ cần thêm lớp lên liên kết, không sửa gì khác. Cùng lý do, <code class="st-nowrap">.list-group-item</code> cũng đã định vị, nên docs v6 dùng <code class="st-nowrap">.stretched-link</code> trên <code>&lt;label&gt;</code> để biến cả item danh sách thành vùng chạm.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Card với nút stretched — cả thẻ là một liên kết</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card" style="max-width: 20rem"&gt;
   &lt;img class="card-img-top w-100 ratio-16x9 object-fit-cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 170'%3E%3Crect width='300' height='170' fill='%232f6fed'/%3E%3Ccircle cx='70' cy='60' r='34' fill='%2374c0fc'/%3E%3Crect x='150' y='40' width='110' height='90' fill='%23d0e2ff'/%3E%3C/svg%3E" alt="Ảnh minh hoạ"&gt;
   &lt;div class="card-body"&gt;
@@ -357,10 +369,10 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
 <div class="callout callout-loi">
-<p>Ví dụ của docs 6.0 vẫn viết <code>&lt;h5 class="card-title"&gt;</code> và <code>&lt;p class="card-text"&gt;</code>, nhưng <code>bootstrap.css</code> alpha.2 <strong>không sinh</strong> hai lớp đó (<code>grep -c card-title</code> ra 0). Dist chỉ có <code>.card-subtitle</code>, <code>.card-header</code>, <code>.card-footer</code>, <code>.card-body</code>. Dùng class trần sẽ không sai nhưng cũng chẳng có tác dụng — hãy định kiểu bằng <code>.mb-2</code>, <code>.small</code> như demo ở trên.</p>
+<p>Ví dụ của docs 6.0 vẫn viết <code>&lt;h5 class="card-title"&gt;</code> và <code>&lt;p class="card-text"&gt;</code>, nhưng <code>bootstrap.css</code> alpha.2 <strong>không sinh</strong> hai lớp đó (<code>grep -c card-title</code> ra 0). Dist chỉ có <code class="st-nowrap">.card-subtitle</code>, <code class="st-nowrap">.card-header</code>, <code class="st-nowrap">.card-footer</code>, <code class="st-nowrap">.card-body</code>. Dùng class trần sẽ không sai nhưng cũng chẳng có tác dụng — hãy định kiểu bằng <code class="st-nowrap">.mb-2</code>, <code>.small</code> như demo ở trên.</p>
 </div>
 <h2 id="transform-filter-và-will-change-đổi-containing-block">transform, filter và will-change đổi containing block</h2>
-<p>Bốn nhóm khai báo sau biến một phần tử <strong>không</strong> định vị thành containing block, và lớp phủ lập tức bị nhốt vào trong nó thay vì lan ra khối bạn mong muốn: <code>position</code> khác <code>static</code>, <code>transform</code> hoặc <code>perspective</code> khác <code>none</code>, <code>will-change: transform</code>, <code>filter</code> khác <code>none</code>. Đây là lý do phổ biến nhất khiến “stretched link không chạy”: bạn bọc card bằng <code>.hover-lift</code> hoặc một hiệu ứng <code>transform</code> ở tầng cao hơn.</p>
+<p>Bốn nhóm khai báo sau biến một phần tử <strong>không</strong> định vị thành containing block, và lớp phủ lập tức bị nhốt vào trong nó thay vì lan ra khối bạn mong muốn: <code>position</code> khác <code>static</code>, <code>transform</code> hoặc <code>perspective</code> khác <code>none</code>, <code>will-change: transform</code>, <code>filter</code> khác <code>none</code>. Đây là lý do phổ biến nhất khiến “stretched link không chạy”: bạn bọc card bằng <code class="st-nowrap">.hover-lift</code> hoặc một hiệu ứng <code>transform</code> ở tầng cao hơn.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hai cách giết vùng bấm trong cùng một card</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card" style="max-width: 24rem"&gt;
   &lt;div class="card-body"&gt;
     &lt;p class="mb-3"&gt;
@@ -372,9 +384,9 @@
     &lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bản trên: position: relative đặt lên chính liên kết. Bản dưới: transform đặt lên thẻ p.</p></div>
-<p>Một hệ quả khác: docs cảnh báo không trộn <code>.stretched-link</code> trong bảng. <code>position: relative</code> trên <code>&lt;tr&gt;</code>/<code>&lt;td&gt;</code> không cho một containing block đáng tin giữa các trình duyệt, nên vùng bấm sẽ méo. Muốn cả hàng bảng dẫn tới một trang, bọc <code>href</code> quanh chính <code>&lt;tr&gt;</code> bằng JS hoặc đặt liên kết ở ô cuối.</p>
+<p>Một hệ quả khác: docs cảnh báo không trộn <code class="st-nowrap">.stretched-link</code> trong bảng. <code>position: relative</code> trên <code>&lt;tr&gt;</code>/<code>&lt;td&gt;</code> không cho một containing block đáng tin giữa các trình duyệt, nên vùng bấm sẽ méo. Muốn cả hàng bảng dẫn tới một trang, bọc <code>href</code> quanh chính <code>&lt;tr&gt;</code> bằng JS hoặc đặt liên kết ở ô cuối.</p>
 <h2 id="xung-đột-vùng-bấm-hai-stretched-link-và-z-index">Xung đột vùng bấm: hai stretched-link và z-index</h2>
-<p>Cùng một khối mà có hai <code>.stretched-link</code> thì hai lớp phủ rộng như nhau, cùng <code>z-index: 1</code>; liên kết <strong>muộn hơn trong DOM</strong> che liên kết trước, và liên kết kia thành chữ trang trí không bấm được. Link phụ (tác giả, chia sẻ, nút lưu) cũng chìm, vì nội dung thường dựng ở tầng thấp hơn hộp tuyệt đối có <code>z-index</code> dương.</p>
+<p>Cùng một khối mà có hai <code class="st-nowrap">.stretched-link</code> thì hai lớp phủ rộng như nhau, cùng <code>z-index: 1</code>; liên kết <strong>muộn hơn trong DOM</strong> che liên kết trước, và liên kết kia thành chữ trang trí không bấm được. Link phụ (tác giả, chia sẻ, nút lưu) cũng chìm, vì nội dung thường dựng ở tầng thấp hơn hộp tuyệt đối có <code class="st-nowrap">z-index</code> dương.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Sai: nút Lưu và link tác giả nằm dưới lớp phủ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card" style="max-width: 22rem"&gt;
   &lt;div class="card-body"&gt;
     &lt;h5 class="mb-2"&gt;Sai&lt;/h5&gt;
@@ -397,9 +409,9 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">z-index của lớp phủ đến từ --bs-stretched-link-z-index; đặt nó xuống 0 rồi dùng position-relative cho link phụ cũng chạy.</p></div>
-<p><code>z-2</code> ăn được vì cả hai phần tử đều mang <code>position: relative</code>; nếu bỏ <code>position-relative</code> thì <code>z-2</code> vô nghĩa với phần tử <code>static</code> — trừ khi nó là con trực tiếp của flex/grid container (<code>.card-body</code> là flex column, nên con trực tiếp của nó dùng được <code>z-index</code> mà không cần định vị). Xem bảng token và luật stacking trong <a href="../bo-cuc/z-index.html">Z-index</a>.</p>
+<p><code class="st-nowrap">z-2</code> ăn được vì cả hai phần tử đều mang <code>position: relative</code>; nếu bỏ <code class="st-nowrap">position-relative</code> thì <code class="st-nowrap">z-2</code> vô nghĩa với phần tử <code>static</code> — trừ khi nó là con trực tiếp của flex/grid container (<code class="st-nowrap">.card-body</code> là flex column, nên con trực tiếp của nó dùng được <code class="st-nowrap">z-index</code> mà không cần định vị). Xem bảng token và luật stacking trong <a href="../bo-cuc/z-index.html">Z-index</a>.</p>
 <div class="callout callout-meo">
-<p>Vì <code>z-index</code> của lớp phủ đọc từ biến, bạn đổi nó ngay trên thẻ: <code>&lt;a class="stretched-link" style="--bs-stretched-link-z-index: 3"&gt;</code>. Hạ xuống <code>0</code> thì mọi phần tử định vị đứng sau trong DOM tự nổi lên, không cần <code>.z-2</code>. Nhờ biến CSS mà v6 cho chỉnh tại runtime, không phải viết lại selector <code>::after</code> của riêng bạn.</p>
+<p>Vì <code class="st-nowrap">z-index</code> của lớp phủ đọc từ biến, bạn đổi nó ngay trên thẻ: <code>&lt;a class="stretched-link" style="--bs-stretched-link-z-index: 3"&gt;</code>. Hạ xuống <code>0</code> thì mọi phần tử định vị đứng sau trong DOM tự nổi lên, không cần <code class="st-nowrap">.z-2</code>. Nhờ biến CSS mà v6 cho chỉnh tại runtime, không phải viết lại selector <code>::after</code> của riêng bạn.</p>
 </div>
 <h2 id="trợ-năng-vùng-bấm-rộng-nhãn-vẫn-hẹp">Trợ năng: vùng bấm rộng, nhãn vẫn hẹp</h2>
 <p><code>href</code> chỉ nằm trên một phần tử, nên công nghệ trợ năng chỉ <strong>thấy</strong> một liên kết với tên do nội dung của nó quyết định. Card ở demo trên được đọc là “Bài viết dài, liên kết” — ảnh và đoạn văn không góp vào nhãn, dù chuột bấm được vào đó. Ba hệ quả thực tế:</p>
@@ -408,15 +420,15 @@
 <li>Đừng nhân bản liên kết trùng đích. Nếu ảnh, tiêu đề và nút cùng trỏ một URL, người dùng bàn phím phải Tab qua ba điểm dừng cho cùng một nơi, và trình đọc màn hình liệt kê ba mục giống hệt nhau — vi phạm WCAG 2.4.4 về nhãn liên kết.</li>
 <li>Vòng focus nằm ở chữ, không ở viền card, nên người dùng bàn phím không nhìn ra vùng bấm. Cần thì tự viền cả khối bằng <code>:has()</code> hoặc dùng <a href="../tro-giup/focus-ring.html">focus-ring</a>.</li>
 </ul>
-<p>Khi hành động là <strong>tác vụ</strong> (lưu, xoá, thêm vào giỏ) chứ không phải điều hướng, <code>&lt;button&gt;</code> là phần tử đúng — đừng bọc nó trong stretched link. Khi card có hai liên kết thật trở lên, cân nhắc bỏ hẳn <code>.stretched-link</code> và chỉ để liên kết ở tiêu đề.</p>
+<p>Khi hành động là <strong>tác vụ</strong> (lưu, xoá, thêm vào giỏ) chứ không phải điều hướng, <code>&lt;button&gt;</code> là phần tử đúng — đừng bọc nó trong stretched link. Khi card có hai liên kết thật trở lên, cân nhắc bỏ hẳn <code class="st-nowrap">.stretched-link</code> và chỉ để liên kết ở tiêu đề.</p>
 <h2 id="stretched-link-khác-icon-link-ở-đâu">stretched-link khác icon-link ở đâu</h2>
-<p><a href="../tro-giup/icon-link.html">Icon link</a> là thái cực ngược. <code>.icon-link</code> chỉ thêm <code>display: inline-flex</code>, <code>gap</code> và cỡ icon; vùng bấm của nó đúng bằng hộp chữ + icon, không lan ra khối quanh. Phần tử không cần <code>position: relative</code>, không che text, không gây xung đột <code>z-index</code> — đổi lại bạn mất vùng chạm rộng. <code>.icon-link-hover</code> chỉ làm icon trượt khi hover/focus, <strong>không</strong> mở rộng vùng bấm như nhiều người nhầm.</p>
+<p><a href="../tro-giup/icon-link.html">Icon link</a> là thái cực ngược. <code class="st-nowrap">.icon-link</code> chỉ thêm <code>display: inline-flex</code>, <code>gap</code> và cỡ icon; vùng bấm của nó đúng bằng hộp chữ + icon, không lan ra khối quanh. Phần tử không cần <code>position: relative</code>, không che text, không gây xung đột <code class="st-nowrap">z-index</code> — đổi lại bạn mất vùng chạm rộng. <code class="st-nowrap">.icon-link-hover</code> chỉ làm icon trượt khi hover/focus, <strong>không</strong> mở rộng vùng bấm như nhiều người nhầm.</p>
 <div class="st-table-wrap"><table>
 <thead>
 <tr>
 <th></th>
-<th><code>.stretched-link</code></th>
-<th><code>.icon-link</code></th>
+<th><code class="st-nowrap">.stretched-link</code></th>
+<th><code class="st-nowrap">.icon-link</code></th>
 </tr>
 </thead>
 <tbody>
@@ -437,7 +449,7 @@
 </tr>
 <tr>
 <td>Nhiều liên kết liền nhau</td>
-<td>xung đột, cần <code>z-index</code></td>
+<td>xung đột, cần <code class="st-nowrap">z-index</code></td>
 <td>an toàn</td>
 </tr>
 </tbody>
@@ -466,9 +478,9 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Di chuột trên vùng trắng của bản trái: con trỏ thành bàn tay. Bản phải giữ bôi đen được đoạn văn.</p></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../tro-giup/position.html">Position</a> — họ <code>.position-*</code> và <code>.top-*</code>/<code>.start-*</code>, nền tảng để hiểu containing block.</li>
-<li><a href="../bo-cuc/z-index.html">Z-index</a> — token <code>--bs-z-*</code>, các lớp <code>.z-0</code> tới <code>.z-3</code>, bẫy stacking context.</li>
-<li><a href="../thanh-phan/card.html">Card</a> — nơi <code>.stretched-link</code> phát huy nhiều nhất và các biến thể <code>.card-img-overlay</code>.</li>
+<li><a href="../tro-giup/position.html">Position</a> — họ <code class="st-nowrap">.position-*</code> và <code class="st-nowrap">.top-*</code>/<code class="st-nowrap">.start-*</code>, nền tảng để hiểu containing block.</li>
+<li><a href="../bo-cuc/z-index.html">Z-index</a> — token <code class="st-nowrap">--bs-z-*</code>, các lớp <code class="st-nowrap">.z-0</code> tới <code class="st-nowrap">.z-3</code>, bẫy stacking context.</li>
+<li><a href="../thanh-phan/card.html">Card</a> — nơi <code class="st-nowrap">.stretched-link</code> phát huy nhiều nhất và các biến thể <code class="st-nowrap">.card-img-overlay</code>.</li>
 <li><a href="../tro-giup/icon-link.html">Icon link</a> — lựa chọn đối lập khi card có nhiều liên kết.</li>
 <li><a href="../bat-dau/accessibility.html">Trợ năng</a> — mục tiêu chạm, nhãn liên kết và những gì Bootstrap không tự lo.</li>
 </ul>

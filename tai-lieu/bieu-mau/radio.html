@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,10 +293,10 @@
 <div class="callout callout-quan-trong">
 <p>Bốn điều người đến từ v5 phải biết trước khi gõ:</p>
 <ul>
-<li><code>.form-check</code>, <code>.form-check-input</code>, <code>.form-check-label</code>: <strong>0 rule</strong> trong <code>bootstrap.css</code>, <strong>0 lần</strong> trong <code>bootstrap.bundle.js</code>.</li>
-<li>Lớp <code>.radio</code> gắn <strong>trên chính input</strong> — bằng chứng là bộ chọn <code>.radio:checked</code>, <code>.radio:focus-visible</code>, <code>.radio:disabled ~ label</code>. Không còn phần tử bọc, không còn lớp riêng cho nhãn.</li>
-<li>Nhóm radio chạy bằng thuộc tính <code>name</code> gốc của HTML; <code>data-bs-toggle</code> <strong>không</strong> nhận giá trị nào cho radio (bundle chỉ nghe 12 giá trị đã nghiệm, không có <code>radio</code>, và chuỗi <code>radio</code> xuất hiện <strong>0 lần</strong> trong bundle).</li>
-<li>Bù lại, v6 cho sẵn <strong>thẻ chọn</strong> bằng <code>.form-field-card</code> — thứ mà v5 bắt bạn tự viết CSS.</li>
+<li><code class="st-nowrap">.form-check</code>, <code class="st-nowrap">.form-check-input</code>, <code class="st-nowrap">.form-check-label</code>: <strong>0 rule</strong> trong <code>bootstrap.css</code>, <strong>0 lần</strong> trong <code>bootstrap.bundle.js</code>.</li>
+<li>Lớp <code>.radio</code> gắn <strong>trên chính input</strong> — bằng chứng là bộ chọn <code>.radio:checked</code>, <code class="st-nowrap">.radio:focus-visible</code>, <code>.radio:disabled ~ label</code>. Không còn phần tử bọc, không còn lớp riêng cho nhãn.</li>
+<li>Nhóm radio chạy bằng thuộc tính <code>name</code> gốc của HTML; <code class="st-nowrap">data-bs-toggle</code> <strong>không</strong> nhận giá trị nào cho radio (bundle chỉ nghe 12 giá trị đã nghiệm, không có <code>radio</code>, và chuỗi <code>radio</code> xuất hiện <strong>0 lần</strong> trong bundle).</li>
+<li>Bù lại, v6 cho sẵn <strong>thẻ chọn</strong> bằng <code class="st-nowrap">.form-field-card</code> — thứ mà v5 bắt bạn tự viết CSS.</li>
 </ul>
 </div>
 <h2 id="khung-tối-giản-input-label-không-gì-thêm">Khung tối giản: input + label, không gì thêm</h2>
@@ -297,8 +309,8 @@
 &lt;div class="form-field"&gt;
   &lt;input class="radio" type="radio" name="ht" id="ht3"&gt; &lt;label for="ht3"&gt;Nhận tại cửa hàng&lt;/label&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm chọn — viên tròn bung ra bằng transition; đây là thành phần thuần CSS nên kéo giãn cửa sổ không đổi gì</p></div>
-<p><code>.form-field</code> là <code>display: grid; gap: .5rem</code>, và ngay khi dist thấy <code>.form-field:has(&gt; .radio)</code> nó đổi sang <code>grid-template-columns: auto 1fr</code>: radio vào cột 1, nhãn vào cột 2. Đo <code>getComputedStyle</code> trên khối đầu tiên trong khung 936 px: <code>20px 908px</code> — cột 1 đúng bằng <code>--bs-radio-size</code> — cùng <code>column-gap: 8px</code>, <code>align-items: start</code>, <code>justify-self: start</code> trên nhãn. Không cần <code>.mb-3</code> hay lớp định vị nào thêm.</p>
-<p><strong>Viên tròn vẽ bằng gì?</strong> Dist <strong>không</strong> có token icon cho radio: <code>grep -oE -- '--bs-radio-[a-z-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> ra đúng 8 cái — <code>size margin-block bg border-color checked-bg checked-border-color disabled-bg disabled-opacity</code>. <code>.check</code> có 15 token, gồm <code>--bs-check-icon-checked</code> và <code>--bs-check-icon-indeterminate</code> vẽ bằng <code>mask-image</code>; phía radio, <code>--bs-radio-icon-*</code> = <strong>0 kết quả</strong>. Hình dạng đến từ một pseudo thuần CSS, đo bằng <code>getComputedStyle</code>:</p>
+<p><code class="st-nowrap">.form-field</code> là <code>display: grid; gap: .5rem</code>, và ngay khi dist thấy <code>.form-field:has(&gt; .radio)</code> nó đổi sang <code>grid-template-columns: auto 1fr</code>: radio vào cột 1, nhãn vào cột 2. Đo <code>getComputedStyle</code> trên khối đầu tiên trong khung 936 px: <code>20px 908px</code> — cột 1 đúng bằng <code class="st-nowrap">--bs-radio-size</code> — cùng <code>column-gap: 8px</code>, <code>align-items: start</code>, <code>justify-self: start</code> trên nhãn. Không cần <code class="st-nowrap">.mb-3</code> hay lớp định vị nào thêm.</p>
+<p><strong>Viên tròn vẽ bằng gì?</strong> Dist <strong>không</strong> có token icon cho radio: <code>grep -oE -- '--bs-radio-[a-z-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> ra đúng 8 cái — <code>size margin-block bg border-color checked-bg checked-border-color disabled-bg disabled-opacity</code>. <code>.check</code> có 15 token, gồm <code class="st-nowrap">--bs-check-icon-checked</code> và <code>--bs-check-icon-indeterminate</code> vẽ bằng <code class="st-nowrap">mask-image</code>; phía radio, <code class="st-nowrap">--bs-radio-icon-*</code> = <strong>0 kết quả</strong>. Hình dạng đến từ một pseudo thuần CSS, đo bằng <code>getComputedStyle</code>:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -325,9 +337,9 @@
 </tr>
 </tbody>
 </table></div>
-<p>Cái chấm <strong>là</strong> một hình tròn <code>::before</code> co lại rồi phồng lên, màu lấy theo <code>currentcolor</code> nên đổi theo màu chữ chứ không phải SVG nhúng trong token. Vì <code>inset</code> tính bằng <code>calc(var(--bs-radio-size) * 0.25)</code>, đè <code>--bs-radio-size</code> là cả ô lẫn chấm cùng lớn — không phải chỉnh hai nơi.</p>
+<p>Cái chấm <strong>là</strong> một hình tròn <code>::before</code> co lại rồi phồng lên, màu lấy theo <code>currentcolor</code> nên đổi theo màu chữ chứ không phải SVG nhúng trong token. Vì <code>inset</code> tính bằng <code>calc(var(--bs-radio-size) * 0.25)</code>, đè <code class="st-nowrap">--bs-radio-size</code> là cả ô lẫn chấm cùng lớn — không phải chỉnh hai nơi.</p>
 <div class="callout callout-ghi-chu">
-<p>Đếm trên dist: <strong>19 rule</strong> có selector <strong>mở đầu</strong> bằng <code>.radio</code>, <strong>35 rule</strong> chạm tới <code>.radio</code> nếu tính cả nhánh <code>:has()</code> của <code>.form-field</code> và <code>[data-bs-validate]</code>. Ba cái tên trong họ, từ <code>grep -oE '\.radio[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort | uniq -c</code>: <code>.radio</code> 39, <code>.radio-sm</code> 2, <code>.radio-lg</code> 2.</p>
+<p>Đếm trên dist: <strong>19 rule</strong> có selector <strong>mở đầu</strong> bằng <code>.radio</code>, <strong>35 rule</strong> chạm tới <code>.radio</code> nếu tính cả nhánh <code>:has()</code> của <code class="st-nowrap">.form-field</code> và <code class="st-nowrap">[data-bs-validate]</code>. Ba cái tên trong họ, từ <code>grep -oE '\.radio[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort | uniq -c</code>: <code>.radio</code> 39, <code class="st-nowrap">.radio-sm</code> 2, <code class="st-nowrap">.radio-lg</code> 2.</p>
 </div>
 <h2 id="cỡ-nhỏ-và-cỡ-lớn-kéo-theo-cỡ-chữ-của-nhãn">Cỡ nhỏ và cỡ lớn kéo theo cỡ chữ của nhãn</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba cỡ radio</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
@@ -339,7 +351,7 @@
 &lt;div class="form-field"&gt;
   &lt;input class="radio radio-lg" type="radio" name="size3" id="s3" checked&gt; &lt;label for="s3"&gt;Lớn — .radio-lg&lt;/label&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ba ô mang name khác nhau để cùng ở trạng thái chọn — chữ 'Nhỏ' và 'Lớn' đổi cỡ theo lớp size</p></div>
-<p>Số đo từ <code>getComputedStyle</code>: <code>.radio-sm</code> → ô <strong>16px</strong>, nhãn <strong>14px</strong>, <code>margin-block</code> 2px; mặc định → <strong>20px</strong>, nhãn <strong>16px</strong>; <code>.radio-lg</code> → <strong>24px</strong>, nhãn <strong>20px</strong>, <code>margin-block</code> 6px. Hai rule <code>.radio-sm + label</code> và <code>.radio-lg + label</code> đòi nhãn là <strong>anh em kề ngay sau</strong> input: đặt nhãn trước thì cỡ ô vẫn đổi mà chữ vẫn 16px.</p>
+<p>Số đo từ <code>getComputedStyle</code>: <code class="st-nowrap">.radio-sm</code> → ô <strong>16px</strong>, nhãn <strong>14px</strong>, <code class="st-nowrap">margin-block</code> 2px; mặc định → <strong>20px</strong>, nhãn <strong>16px</strong>; <code class="st-nowrap">.radio-lg</code> → <strong>24px</strong>, nhãn <strong>20px</strong>, <code class="st-nowrap">margin-block</code> 6px. Hai rule <code>.radio-sm + label</code> và <code>.radio-lg + label</code> đòi nhãn là <strong>anh em kề ngay sau</strong> input: đặt nhãn trước thì cỡ ô vẫn đổi mà chữ vẫn 16px.</p>
 <h2 id="nhóm-radio-và-mô-tả-đi-kèm">Nhóm radio và mô tả đi kèm</h2>
 <p>Cùng <code>name</code> là toàn bộ cơ chế loại trừ. Đo thật: <code>#ht1</code> đang checked, gọi <code>#ht2.click()</code> thì cặp giá trị <code>checked</code> chuyển từ <code>[true, false]</code> sang <code>[false, true]</code> — không dòng JS nào của Bootstrap tham gia. Muốn cả nhóm dùng chung nhãn, đặt cả nhóm trong <code>&lt;fieldset class="form-field"&gt;</code> với <code>&lt;legend class="form-label"&gt;</code>: <code>:has(&gt; .radio)</code> vẫn bật hai cột, legend và radio cùng cột 1, nhãn cột 2.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Mỗi phương án một dòng mô tả</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
@@ -350,8 +362,8 @@
   &lt;input class="radio" type="radio" name="goi" id="g2"&gt;
   &lt;div class="form-field-content"&gt;&lt;label for="g2" class="fw-medium"&gt;Gói Không quảng cáo&lt;/label&gt;&lt;small class="form-text"&gt;59.000đ — tải offline&lt;/small&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào dòng chữ nhỏ vẫn chọn được — .form-field-content rơi xuống cột 2</p></div>
-<p><code>.form-field-content</code> chỉ có <strong>một rule</strong>: <code>display: flex; flex-direction: column; align-items: flex-start</code>. Tài liệu 6.0 nói lớp này “bảo đảm khoảng cách hợp lý”, nhưng đo thì <code>gap: normal</code> — <strong>dist không khai gap</strong>. Muốn nhãn và mô tả hở đều, thêm <code>.gap-3</code> (<code>gap: 0.5rem</code>, đúng nhịp của <code>.form-field</code>).</p>
-<h2 id="màu-token-thì-ít-theme--thì-mạnh-tay">Màu: token thì ít, <code>theme-*</code> thì mạnh tay</h2>
+<p><code class="st-nowrap">.form-field-content</code> chỉ có <strong>một rule</strong>: <code>display: flex; flex-direction: column; align-items: flex-start</code>. Tài liệu 6.0 nói lớp này “bảo đảm khoảng cách hợp lý”, nhưng đo thì <code>gap: normal</code> — <strong>dist không khai gap</strong>. Muốn nhãn và mô tả hở đều, thêm <code class="st-nowrap">.gap-3</code> (<code>gap: 0.5rem</code>, đúng nhịp của <code class="st-nowrap">.form-field</code>).</p>
+<h2 id="màu-token-thì-ít-theme--thì-mạnh-tay">Màu: token thì ít, <code class="st-nowrap">theme-*</code> thì mạnh tay</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đổi màu bằng theme-*</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
   &lt;input class="radio theme-primary" type="radio" name="mau1" id="m1" checked&gt; &lt;label for="m1"&gt;Primary&lt;/label&gt;
 &lt;/div&gt;
@@ -361,22 +373,22 @@
 &lt;div class="form-field"&gt;
   &lt;input class="radio theme-accent" type="radio" name="mau3" id="m3"&gt; &lt;label for="m3"&gt;Accent&lt;/label&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ba ô mang name khác nhau để cả ba màu cùng hiện — dòng Accent chưa chọn mà vẫn đặc</p></div>
-<p>Ô được chọn mặc định đọc cặp <code>--bs-control-checked-bg</code> / <code>--bs-control-checked-border-color</code>. Dòng Accent ở trên chưa ai chọn mà vẫn đặc, vì chính rule nền của <code>.radio</code> đã đọc token theme:</p>
+<p>Ô được chọn mặc định đọc cặp <code class="st-nowrap">--bs-control-checked-bg</code> / <code>--bs-control-checked-border-color</code>. Dòng Accent ở trên chưa ai chọn mà vẫn đặc, vì chính rule nền của <code>.radio</code> đã đọc token theme:</p>
 <pre class="text"><code>.radio         { background-color: var(--bs-theme-bg, var(--bs-radio-bg));
                  border: 1px solid var(--bs-theme-bg, var(--bs-radio-border-color)); }
 .radio:checked { color: var(--bs-theme-contrast, var(--bs-primary-contrast));
                  background-color: var(--bs-theme-bg, var(--bs-radio-checked-bg)); }</code></pre>
-<p><code>--bs-theme-bg</code> do <code>.theme-*</code> gán và <strong>kế thừa được</strong>, nên lớp màu ảnh hưởng cả trạng thái chưa chọn.</p>
+<p><code class="st-nowrap">--bs-theme-bg</code> do <code class="st-nowrap">.theme-*</code> gán và <strong>kế thừa được</strong>, nên lớp màu ảnh hưởng cả trạng thái chưa chọn.</p>
 <div class="callout callout-loi">
-<p>Tài liệu 6.0 viết “Modify the appearance of <strong>checked</strong> radios by adding <code>.theme-{color}</code>”. Ở alpha.2 điều đó sai: đo <code>.radio.theme-primary</code> ở trạng thái <strong>chưa chọn</strong> cho <code>background-color: oklch(0.6 0.24 240)</code> và <code>border-color</code> y hệt — ô đặc như đã được chọn, mà chấm giữa vẫn lấy màu chữ thường nên thành vệt tối. Tệ hơn, đặt <code>.theme-success</code> trên <strong>phần tử cha</strong> cũng rò xuống: đo một <code>&lt;label class="form-field-card theme-success"&gt;</code> chứa radio chưa chọn, ô bên trong đã xanh (<code>oklch(0.64 0.22 160)</code>). Muốn chỉ tô khi chọn, đừng dùng <code>theme-*</code>: đè token trên input, <code>style="--bs-radio-checked-bg: …; --bs-radio-checked-border-color: …"</code>.</p>
+<p>Tài liệu 6.0 viết “Modify the appearance of <strong>checked</strong> radios by adding <code class="st-nowrap">.theme-{color}</code>”. Ở alpha.2 điều đó sai: đo <code class="st-nowrap">.radio.theme-primary</code> ở trạng thái <strong>chưa chọn</strong> cho <code>background-color: oklch(0.6 0.24 240)</code> và <code class="st-nowrap">border-color</code> y hệt — ô đặc như đã được chọn, mà chấm giữa vẫn lấy màu chữ thường nên thành vệt tối. Tệ hơn, đặt <code class="st-nowrap">.theme-success</code> trên <strong>phần tử cha</strong> cũng rò xuống: đo một <code>&lt;label class="form-field-card theme-success"&gt;</code> chứa radio chưa chọn, ô bên trong đã xanh (<code>oklch(0.64 0.22 160)</code>). Muốn chỉ tô khi chọn, đừng dùng <code class="st-nowrap">theme-*</code>: đè token trên input, <code>style="--bs-radio-checked-bg: …; --bs-radio-checked-border-color: …"</code>.</p>
 </div>
-<h2 id="radio-card-.form-field-card-lo-phần-bọc-bạn-lo-phần-màu">Radio card: <code>.form-field-card</code> lo phần bọc, bạn lo phần màu</h2>
+<h2 id="radio-card-.form-field-card-lo-phần-bọc-bạn-lo-phần-màu">Radio card: <code class="st-nowrap">.form-field-card</code> lo phần bọc, bạn lo phần màu</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nhóm radio dạng thẻ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3" style="max-width: 28rem"&gt;
   &lt;label class="form-field-card"&gt;&lt;input class="radio" type="radio" name="card" id="c1" checked&gt; &lt;span class="d-block fw-semibold"&gt;Tại bàn làm việc&lt;/span&gt; &lt;small class="form-text"&gt;Nhận ngay, không phí ship&lt;/small&gt;&lt;/label&gt;
   &lt;label class="form-field-card"&gt;&lt;input class="radio" type="radio" name="card" id="c2"&gt; &lt;span class="d-block fw-semibold"&gt;Tại quầy giao dịch&lt;/span&gt; &lt;small class="form-text"&gt;Mở cửa 8:00–17:00&lt;/small&gt;&lt;/label&gt;
   &lt;label class="form-field-card"&gt;&lt;input class="radio" type="radio" name="card" id="c3"&gt; &lt;span class="d-block fw-semibold"&gt;Chuyển phát nhanh&lt;/span&gt; &lt;small class="form-text"&gt;2–3 ngày làm việc&lt;/small&gt;&lt;/label&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào góc nào của thẻ cũng chọn được — thẻ đang chọn đổi nền và có viền xám</p></div>
-<p>Họ <code>.form-field-card</code> có <strong>4 rule</strong>: rule nền (<code>position: relative</code>, <code>padding: calc(var(--bs-spacer) * .75)</code> = 12px, <code>cursor: pointer</code>, <code>border: var(--bs-border-width) solid transparent</code>, <code>border-radius: var(--bs-radius-7)</code> = 12px), <code>:hover</code> (<code>--bs-bg-1</code>), <code>label::before</code> phủ <code>inset: 0</code>, và <strong><code>:has(:checked)</code> có thật</strong> — <code>.form-field-card:has(:checked)</code>. Đo trên Chromium: thẻ chưa chọn <code>border-color: rgba(0,0,0,0)</code>, thẻ đã chọn <code>background: oklch(.976 …)</code> + <code>border-color: oklch(.84 …)</code>; <code>elementFromPoint</code> ở mép dưới-trái trả về chính nhãn, tức cả thẻ là vùng bấm.</p>
+<p>Họ <code class="st-nowrap">.form-field-card</code> có <strong>4 rule</strong>: rule nền (<code>position: relative</code>, <code>padding: calc(var(--bs-spacer) * .75)</code> = 12px, <code>cursor: pointer</code>, <code>border: var(--bs-border-width) solid transparent</code>, <code>border-radius: var(--bs-radius-7)</code> = 12px), <code>:hover</code> (<code class="st-nowrap">--bs-bg-1</code>), <code>label::before</code> phủ <code>inset: 0</code>, và <strong><code>:has(:checked)</code> có thật</strong> — <code>.form-field-card:has(:checked)</code>. Đo trên Chromium: thẻ chưa chọn <code>border-color: rgba(0,0,0,0)</code>, thẻ đã chọn <code>background: oklch(.976 …)</code> + <code>border-color: oklch(.84 …)</code>; <code>elementFromPoint</code> ở mép dưới-trái trả về chính nhãn, tức cả thẻ là vùng bấm.</p>
 <p>Điều dist <strong>không</strong> làm: tô màu nhấn. Hai giá trị trên đều xám trung tính, và không có token nào cho trạng thái đã chọn của thẻ. Muốn thẻ sáng theo màu thương hiệu, tự viết <code>:has()</code> — đoạn CSS mà v5 bắt bạn tự mò:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* v6 alpha.2 chưa sinh rule này — đưa vào stylesheet của dự án */</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.radio-card-chon</span><span class="in">:has(:checked)</span> {</span>
@@ -397,16 +409,16 @@
   &lt;/div&gt;
   &lt;button type="submit" class="btn btn-solid theme-primary"&gt;Gửi&lt;/button&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm 'Gửi' ở khối dưới: :user-invalid chỉ bật sau tương tác thật, không bật lúc tải trang</p></div>
-<p>Đường một: <code>.radio.is-invalid { --bs-radio-border-color: var(--bs-danger-border); --bs-radio-checked-bg: var(--bs-danger-bg); --bs-radio-checked-border-color: var(--bs-danger-bg) }</code>, <code>.radio.is-valid</code> đối xứng với <code>success</code>. Đường hai: <code>[data-bs-validate] .radio:user-invalid</code> — pseudo gốc trình duyệt, không cần JS Bootstrap (chuỗi <code>data-bs-validate</code> xuất hiện <strong>0 lần</strong> trong bundle). Cả hai còn nối vào nhãn qua <code>:has()</code>: bộ chọn <code>.form-field:has(.radio.is-invalid) label</code> và bản <code>[data-bs-validate] .form-field:has(.radio:user-invalid) label</code> cùng đặt <code>color: var(--bs-danger-fg)</code>. Nghiệm sau <code>form.requestSubmit()</code>: viền ô thành <code>oklab(.75 …)</code>, nhãn thành <code>oklch(.504 .185 20)</code>, <code>.invalid-feedback</code> chuyển <code>display: block</code> — với điều kiện feedback là <strong>anh em đứng sau</strong> input.</p>
+<p>Đường một: <code>.radio.is-invalid { --bs-radio-border-color: var(--bs-danger-border); --bs-radio-checked-bg: var(--bs-danger-bg); --bs-radio-checked-border-color: var(--bs-danger-bg) }</code>, <code class="st-nowrap">.radio.is-valid</code> đối xứng với <code>success</code>. Đường hai: <code>[data-bs-validate] .radio:user-invalid</code> — pseudo gốc trình duyệt, không cần JS Bootstrap (chuỗi <code class="st-nowrap">data-bs-validate</code> xuất hiện <strong>0 lần</strong> trong bundle). Cả hai còn nối vào nhãn qua <code>:has()</code>: bộ chọn <code>.form-field:has(.radio.is-invalid) label</code> và bản <code>[data-bs-validate] .form-field:has(.radio:user-invalid) label</code> cùng đặt <code>color: var(--bs-danger-fg)</code>. Nghiệm sau <code>form.requestSubmit()</code>: viền ô thành <code>oklab(.75 …)</code>, nhãn thành <code>oklch(.504 .185 20)</code>, <code class="st-nowrap">.invalid-feedback</code> chuyển <code>display: block</code> — với điều kiện feedback là <strong>anh em đứng sau</strong> input.</p>
 <div class="callout callout-meo">
-<p>Ràng buộc <code>required</code> áp cho <strong>cả nhóm cùng <code>name</code></strong>, nên chỉ gắn vào input đầu tiên của nhóm. Gắn cả ba thì ba ô cùng đỏ, và sau khi chọn, hai ô kia vẫn giữ trạng thái lỗi. Muốn tô cả nhóm, đánh dấu trên <code>.form-field</code> cha hoặc dùng <code>aria-invalid</code>, đừng nhân lớp trên từng input.</p>
+<p>Ràng buộc <code>required</code> áp cho <strong>cả nhóm cùng <code>name</code></strong>, nên chỉ gắn vào input đầu tiên của nhóm. Gắn cả ba thì ba ô cùng đỏ, và sau khi chọn, hai ô kia vẫn giữ trạng thái lỗi. Muốn tô cả nhóm, đánh dấu trên <code class="st-nowrap">.form-field</code> cha hoặc dùng <code class="st-nowrap">aria-invalid</code>, đừng nhân lớp trên từng input.</p>
 </div>
-<h2 id="radio-hay-select.form-control">Radio hay <code>select.form-control</code>?</h2>
-<p><code>select.form-control</code> cao <strong>38px</strong>, <code>appearance: none</code>, caret gắn bằng <code>background-image: var(--bs-control-select-bg)</code> và <code>padding-inline-end: calc(var(--bs-control-padding-x) * 3)</code> = 36px; <code>[multiple]</code> hoặc <code>size</code> khác <code>1</code> thì dist gỡ caret.</p>
+<h2 id="radio-hay-select.form-control">Radio hay <code class="st-nowrap">select.form-control</code>?</h2>
+<p><code class="st-nowrap">select.form-control</code> cao <strong>38px</strong>, <code>appearance: none</code>, caret gắn bằng <code>background-image: var(--bs-control-select-bg)</code> và <code>padding-inline-end: calc(var(--bs-control-padding-x) * 3)</code> = 36px; <code>[multiple]</code> hoặc <code>size</code> khác <code>1</code> thì dist gỡ caret.</p>
 <ul>
 <li><strong>≤ 5–7 phương án và việc chọn là quyết định chính</strong> → radio: mọi lựa chọn hiện ra ngay, không phải bấm mở.</li>
-<li><strong>Danh sách dài hoặc phương án phụ</strong> → <code>select.form-control</code>: mười dòng radio sẽ chiếm chỗ cả biểu mẫu.</li>
-<li><strong>Cần mô tả, giá tiền, ảnh cho từng phương án</strong> → <code>.form-field-card</code>, vì <code>&lt;option&gt;</code> chỉ chứa được chữ.</li>
+<li><strong>Danh sách dài hoặc phương án phụ</strong> → <code class="st-nowrap">select.form-control</code>: mười dòng radio sẽ chiếm chỗ cả biểu mẫu.</li>
+<li><strong>Cần mô tả, giá tiền, ảnh cho từng phương án</strong> → <code class="st-nowrap">.form-field-card</code>, vì <code>&lt;option&gt;</code> chỉ chứa được chữ.</li>
 </ul>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -435,48 +447,48 @@
 </tr>
 <tr>
 <td><code>&lt;label class="form-check-label"&gt;</code></td>
-<td><code>&lt;label for&gt;</code> trần, <code>.form-label</code> cho nhãn chung</td>
+<td><code>&lt;label for&gt;</code> trần, <code class="st-nowrap">.form-label</code> cho nhãn chung</td>
 <td>Dist đã có <code>.radio-sm + label</code>, nhãn không cần lớp riêng</td>
 </tr>
 <tr>
 <td>SVG nền cho ô chọn</td>
 <td><code>::before</code> + <code>currentcolor</code> + <code>border-radius: 50%</code></td>
-<td>Radio không có token <code>icon-*</code>, theo màu chữ</td>
+<td>Radio không có token <code class="st-nowrap">icon-*</code>, theo màu chữ</td>
 </tr>
 <tr>
-<td><code>data-bs-toggle="button"</code> cho mọi radio dạng nút</td>
-<td><code>.btn-check</code> + <code>&lt;label class="btn btn-solid"&gt;</code> chỉ khi muốn dạng nút</td>
-<td>Radio thường không cần <code>data-bs-toggle</code> nào</td>
+<td><code class="st-nowrap">data-bs-toggle="button"</code> cho mọi radio dạng nút</td>
+<td><code class="st-nowrap">.btn-check</code> + <code>&lt;label class="btn btn-solid"&gt;</code> chỉ khi muốn dạng nút</td>
+<td>Radio thường không cần <code class="st-nowrap">data-bs-toggle</code> nào</td>
 </tr>
 <tr>
 <td>“Card radio” tự viết CSS từ đầu</td>
-<td><code>.form-field-card</code> + <code>:has(:checked)</code> dựng sẵn</td>
+<td><code class="st-nowrap">.form-field-card</code> + <code>:has(:checked)</code> dựng sẵn</td>
 <td>v6 lo phần bọc và viền xám, bạn thêm màu nhấn</td>
 </tr>
 <tr>
-<td><code>.was-validated</code> / JS thêm lớp</td>
-<td><code>[data-bs-validate]</code> hoặc <code>is-invalid</code></td>
-<td><code>:user-invalid</code> gốc thay bước trung gian</td>
+<td><code class="st-nowrap">.was-validated</code> / JS thêm lớp</td>
+<td><code class="st-nowrap">[data-bs-validate]</code> hoặc <code class="st-nowrap">is-invalid</code></td>
+<td><code class="st-nowrap">:user-invalid</code> gốc thay bước trung gian</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ol type="1">
-<li><strong>Dán nguyên markup v5.</strong> <code>.form-check</code> không có rule nào: radio hiện ô tròn trần, không lỗi cú pháp, không cảnh báo.</li>
+<li><strong>Dán nguyên markup v5.</strong> <code class="st-nowrap">.form-check</code> không có rule nào: radio hiện ô tròn trần, không lỗi cú pháp, không cảnh báo.</li>
 <li><strong>Nhầm <code>class="radio"</code> với <code>type="radio"</code>.</strong> <code>type</code> mới cho nó trạng thái chọn; <code>&lt;span class="radio"&gt;</code> tròn nhưng không bao giờ <code>:checked</code>.</li>
 <li><strong>Ba radio không loại trừ nhau.</strong> Thiếu <code>name</code>, hoặc <code>name</code> lệch nhau vì copy-paste. Đây là cơ chế HTML thuần.</li>
-<li><strong>Quên <code>aria-label</code> khi không có nhãn nhìn thấy.</strong> Radio vẫn cần tên cho công nghệ hỗ trợ — docs 6.0 nói rõ.</li>
-<li><strong>Nhãn không đổi cỡ.</strong> <code>.radio-sm + label</code> đòi nhãn kề ngay sau input; chèn icon hay bọc nhãn vào <code>.form-field-content</code> đều làm rule thôi ăn.</li>
-<li><strong><code>theme-*</code> trên phần tử bọc.</strong> <code>--bs-theme-bg</code> kế thừa xuống, tô đầy mọi radio bên trong kể cả ô chưa chọn.</li>
-<li><strong>Đè <code>--bs-radio-size</code> ở <code>:root</code>.</strong> Không ăn: tám token khai báo <strong>ngay trên lớp</strong> <code>.radio</code>. Đè trên chính input hoặc phần tử bọc gần nhất.</li>
+<li><strong>Quên <code class="st-nowrap">aria-label</code> khi không có nhãn nhìn thấy.</strong> Radio vẫn cần tên cho công nghệ hỗ trợ — docs 6.0 nói rõ.</li>
+<li><strong>Nhãn không đổi cỡ.</strong> <code>.radio-sm + label</code> đòi nhãn kề ngay sau input; chèn icon hay bọc nhãn vào <code class="st-nowrap">.form-field-content</code> đều làm rule thôi ăn.</li>
+<li><strong><code class="st-nowrap">theme-*</code> trên phần tử bọc.</strong> <code class="st-nowrap">--bs-theme-bg</code> kế thừa xuống, tô đầy mọi radio bên trong kể cả ô chưa chọn.</li>
+<li><strong>Đè <code class="st-nowrap">--bs-radio-size</code> ở <code>:root</code>.</strong> Không ăn: tám token khai báo <strong>ngay trên lớp</strong> <code>.radio</code>. Đè trên chính input hoặc phần tử bọc gần nhất.</li>
 <li><strong>Đợi JS Bootstrap đổi giao diện.</strong> Bundle có 0 lần chuỗi <code>radio</code>; tự đọc <code>input[name=...]:checked</code>.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bieu-mau/field.html">Field — khối form chuẩn</a>: đủ họ <code>.form-field</code>, <code>.form-field-card</code>, <code>.form-group</code>.</li>
-<li><a href="../bieu-mau/checkbox.html">Checkbox</a>: cùng họ nhưng có token <code>icon-*</code> và trạng thái indeterminate.</li>
+<li><a href="../bieu-mau/field.html">Field — khối form chuẩn</a>: đủ họ <code class="st-nowrap">.form-field</code>, <code class="st-nowrap">.form-field-card</code>, <code class="st-nowrap">.form-group</code>.</li>
+<li><a href="../bieu-mau/checkbox.html">Checkbox</a>: cùng họ nhưng có token <code class="st-nowrap">icon-*</code> và trạng thái indeterminate.</li>
 <li><a href="../bieu-mau/switch.html">Switch</a>: bản 23 rule của cùng câu chuyện “lớp trên input”.</li>
-<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a>: hai pha lỗi/xanh và bộ selector <code>[data-bs-validate]</code>.</li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a>: hai pha lỗi/xanh và bộ selector <code class="st-nowrap">[data-bs-validate]</code>.</li>
 <li><a href="../thanh-phan/menu.html">Menu</a>: khi danh sách dài hơn mức radio gánh nổi nhưng vẫn chỉ chọn một.</li>
 </ul>
 

@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,8 +293,8 @@
 <div class="callout callout-ghi-chu">
 <p><strong>Hai loại tuyên bố trong trang này, và cách phân biệt chúng.</strong></p>
 <ul>
-<li><strong>(a) Theo docs/repo</strong>: nguyên văn từ <code>twbs/bootstrap</code> nhánh <code>main</code> (<code>CONTRIBUTING.md</code>, <code>package.json</code>) và từ trang Contribute của docs v5.3. Đường dẫn <code>https://getbootstrap.com/docs/6.0/getting-started/contribute/</code> <strong>tại thời điểm viết trang trả về 404</strong>, nên lệnh docs site được đối chiếu từ bản v5.3 và từ <code>package.json</code> của <code>main</code> — không phải từ một trang v6 đã xuất bản.</li>
-<li><strong>(b) Đã nghiệm trên dist của sổ tay</strong>: kết quả <code>ls</code>/<code>find</code>/<code>grep</code> thật trên <code>assets/bootstrap/</code> của bản 6.0.0-alpha.2 mà sổ tay đang dùng, in lại đầy đủ ở mục gần cuối trang.</li>
+<li><strong>(a) Theo docs/repo</strong>: nguyên văn từ <code class="st-nowrap">twbs/bootstrap</code> nhánh <code>main</code> (<code>CONTRIBUTING.md</code>, <code>package.json</code>) và từ trang Contribute của docs v5.3. Đường dẫn <code>https://getbootstrap.com/docs/6.0/getting-started/contribute/</code> <strong>tại thời điểm viết trang trả về 404</strong>, nên lệnh docs site được đối chiếu từ bản v5.3 và từ <code>package.json</code> của <code>main</code> — không phải từ một trang v6 đã xuất bản.</li>
+<li><strong>(b) Đã nghiệm trên dist của sổ tay</strong>: kết quả <code>ls</code>/<code>find</code>/<code>grep</code> thật trên <code class="st-nowrap">assets/bootstrap/</code> của bản 6.0.0-alpha.2 mà sổ tay đang dùng, in lại đầy đủ ở mục gần cuối trang.</li>
 </ul>
 <p>Không dòng nào ở đây nói “đã chạy <code>npm test</code>” hay “đã chạy stylelint” — chưa chạy, và khi mở PR thật thì chính bạn phải chạy.</p>
 </div>
@@ -306,7 +318,7 @@
 <tbody>
 <tr>
 <td>Sửa docs, typo, ví dụ thiếu</td>
-<td><code>site/src/content/docs/</code>, <code>site/src/examples/</code></td>
+<td><code class="st-nowrap">site/src/content/docs/</code>, <code class="st-nowrap">site/src/examples/</code></td>
 <td>Cao nhất</td>
 <td>Không đụng code nhưng vẫn phải qua <code>npm run docs-lint</code>; <code>npm run screenshots</code> cập nhật ảnh ví dụ.</td>
 </tr>
@@ -318,21 +330,21 @@
 </tr>
 <tr>
 <td>Sửa CSS (rule sai, thiếu state, contrast)</td>
-<td><code>scss/</code></td>
+<td><code class="st-nowrap">scss/</code></td>
 <td>Trung bình</td>
 <td>Phải giải thích bằng token/layer, xem mục dưới.</td>
 </tr>
 <tr>
 <td>Sửa JavaScript (plugin, dismiss, option)</td>
-<td><code>js/src/</code></td>
+<td><code class="st-nowrap">js/src/</code></td>
 <td>Trung bình</td>
-<td>Kèm test trong <code>js/tests/</code>, <code>scss/tests/</code>; “Please ask first” nếu thay đổi lớn.</td>
+<td>Kèm test trong <code class="st-nowrap">js/tests/</code>, <code class="st-nowrap">scss/tests/</code>; “Please ask first” nếu thay đổi lớn.</td>
 </tr>
 <tr>
 <td>Dịch tài liệu</td>
 <td>Không nằm trong repo này</td>
 <td>Khác quy trình</td>
-<td>Docs v5.3 có trang About → Translations tập hợp bản dịch do cộng đồng duy trì, không phải PR vào <code>twbs/bootstrap</code>.</td>
+<td>Docs v5.3 có trang About → Translations tập hợp bản dịch do cộng đồng duy trì, không phải PR vào <code class="st-nowrap">twbs/bootstrap</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -341,7 +353,7 @@
 <ol type="1">
 <li>“Download and install Node.js, which we use to manage our dependencies.”</li>
 <li>“Either download Bootstrap’s sources or fork and clone Bootstrap’s repository.”</li>
-<li>“Navigate to the root <code>/bootstrap</code> directory and run <code>npm install</code> to install our local dependencies listed in package.json.”</li>
+<li>“Navigate to the root <code class="st-nowrap">/bootstrap</code> directory and run <code>npm install</code> to install our local dependencies listed in package.json.”</li>
 </ol>
 <p>Điểm cần nói thẳng: <strong>docs không nêu con số Node cụ thể nào trong trang Contribute.</strong> Giới hạn phiên bản nằm ở tệp <code>.nvmrc</code> và ở CI, không nằm trong prose — <code>main</code> đang ghi <code>24.18.0</code> (loại <strong>(a)</strong>: đọc tệp thô từ GitHub, sổ tay không cài Node theo tệp này). Hãy đọc <code>.nvmrc</code> ngay trong checkout của bạn rồi <code>nvm use</code>, thay vì đoán.</p>
 <div class="st-table-wrap"><table>
@@ -360,7 +372,7 @@
 <tbody>
 <tr>
 <td>Trình quản lý gói, Node</td>
-<td>npm (<code>package-lock.json</code>, có <code>lockfile-lint</code>); <code>.nvmrc</code> = <code>24.18.0</code></td>
+<td>npm (<code class="st-nowrap">package-lock.json</code>, có <code class="st-nowrap">lockfile-lint</code>); <code>.nvmrc</code> = <code>24.18.0</code></td>
 <td>Cao cho npm; trung bình cho Node — đọc tệp, không chạy cài.</td>
 </tr>
 <tr>
@@ -381,8 +393,8 @@
 </tbody>
 </table></div>
 <div class="callout callout-can-bao">
-<p><strong>Cấm sửa tệp sinh tự động.</strong> CONTRIBUTING nói nguyên văn: “Do not edit <code>bootstrap.css</code> or <code>bootstrap.js</code>, and do not commit any dist files (<code>dist/</code> or <code>js/dist</code>). Those files are automatically generated by our build tools.” Nguồn phải sửa là <code>scss/</code> và <code>js/src/</code>.</p>
-<p>Đây cũng là chỗ người mới nhầm to nhất: bản npm cài vào dự án <strong>có</strong> <code>dist/</code>, còn trong repo thì <code>dist/</code> là đầu ra của <code>npm run dist</code>. Muốn đọc Sass để hiểu CSS sinh ra thế nào, mở repo hoặc <code>node_modules/bootstrap/scss/</code>, đừng mở <code>dist/css/bootstrap.css</code> rồi sửa nó. Sổ tay nghiệm đúng hiện tượng này trên chính bản dist mình đang dùng: <code>find assets/bootstrap -name '*.scss' | wc -l</code> trả về <strong>0</strong>.</p>
+<p><strong>Cấm sửa tệp sinh tự động.</strong> CONTRIBUTING nói nguyên văn: “Do not edit <code>bootstrap.css</code> or <code>bootstrap.js</code>, and do not commit any dist files (<code class="st-nowrap">dist/</code> or <code class="st-nowrap">js/dist</code>). Those files are automatically generated by our build tools.” Nguồn phải sửa là <code class="st-nowrap">scss/</code> và <code class="st-nowrap">js/src/</code>.</p>
+<p>Đây cũng là chỗ người mới nhầm to nhất: bản npm cài vào dự án <strong>có</strong> <code class="st-nowrap">dist/</code>, còn trong repo thì <code class="st-nowrap">dist/</code> là đầu ra của <code>npm run dist</code>. Muốn đọc Sass để hiểu CSS sinh ra thế nào, mở repo hoặc <code>node_modules/bootstrap/scss/</code>, đừng mở <code class="st-nowrap">dist/css/bootstrap.css</code> rồi sửa nó. Sổ tay nghiệm đúng hiện tượng này trên chính bản dist mình đang dùng: <code>find assets/bootstrap -name '*.scss' | wc -l</code> trả về <strong>0</strong>.</p>
 </div>
 <h2 id="cây-repo-lỗi-của-bạn-nằm-ở-tệp-nào">Cây repo: lỗi của bạn nằm ở tệp nào</h2>
 <pre class="text"><code>bootstrap/
@@ -396,7 +408,7 @@
 ├── site/src/examples/      # mã nguồn các ví dụ chạy trong docs
 ├── build/                  # script rolldown, postcss, sri, bundlewatch của repo
 └── .browserslistrc, .github/CONTRIBUTING.md</code></pre>
-<p>Ba quy tắc định vị nhanh theo đúng CONTRIBUTING: lỗi <strong>CSS</strong> → <code>scss/</code>, không bao giờ <code>dist/css/</code>; lỗi <strong>JavaScript</strong> → <code>js/src/</code>, không bao giờ <code>js/dist/</code>; lỗi <strong>docs</strong> → <code>site/src/content/docs/</code>, và <strong>không sửa nhánh <code>gh-pages</code></strong> — “That branch is generated from the documentation source files and is managed separately by the Bootstrap Core Team.”</p>
+<p>Ba quy tắc định vị nhanh theo đúng CONTRIBUTING: lỗi <strong>CSS</strong> → <code class="st-nowrap">scss/</code>, không bao giờ <code class="st-nowrap">dist/css/</code>; lỗi <strong>JavaScript</strong> → <code class="st-nowrap">js/src/</code>, không bao giờ <code class="st-nowrap">js/dist/</code>; lỗi <strong>docs</strong> → <code class="st-nowrap">site/src/content/docs/</code>, và <strong>không sửa nhánh <code class="st-nowrap">gh-pages</code></strong> — “That branch is generated from the documentation source files and is managed separately by the Bootstrap Core Team.”</p>
 <h2 id="tái-hiện-lỗi-bằng-một-tệp-html-tối-giản">Tái hiện lỗi bằng một tệp HTML tối giản</h2>
 <p>Bug report tốt phải có reduced test case. Bộ nạp tối giản cho Bootstrap 6 là bốn thẻ mà sổ tay đã nghiệm trên bản 6.0.0-alpha.2 (xem <a href="quickstart.html">quickstart.html</a> và <a href="../bat-dau/install.html">../bat-dau/install.html</a>):</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!doctype</span> html<span class="dt">&gt;</span></span>
@@ -415,7 +427,7 @@
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> type=</span><span class="st">&quot;module&quot;</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div>
-<p>Nguyên tắc chọn lớp cho test case: <strong>chỉ dùng lớp có thật trong bản bạn báo lỗi</strong>. Sổ tay chỉ dựng demo bằng lớp đã nghiệm, nên mọi khung demo đều phải qua cổng <code>build/kiem_lop.py</code> — chính cái cổng đó là thứ docs của v6 cần khi bạn viết ví dụ.</p>
+<p>Nguyên tắc chọn lớp cho test case: <strong>chỉ dùng lớp có thật trong bản bạn báo lỗi</strong>. Sổ tay chỉ dựng demo bằng lớp đã nghiệm, nên mọi khung demo đều phải qua cổng <code class="st-nowrap">build/kiem_lop.py</code> — chính cái cổng đó là thứ docs của v6 cần khi bạn viết ví dụ.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Báo lỗi reduced: chỉ giữ phần tử liên quan</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="container py-4"&gt;
   &lt;h2 class="h4 mb-3"&gt;Trước khi cắt&lt;/h2&gt;
   &lt;p class="fg-secondary mb-4"&gt;Một trang 400 dòng chứa bug giống hệt một trang 20 dòng chứa bug, nhưng chỉ trang 20 dòng có thể được đọc bởi người không viết ra nó.&lt;/p&gt;
@@ -429,18 +441,18 @@
 <p>Bảy bước rút gọn từ mục “Pull requests”, giữ nguyên tên lệnh:</p>
 <ol type="1">
 <li>Fork rồi clone fork của bạn, gắn repo gốc làm remote: <code>git clone https://github.com/&lt;your-username&gt;/bootstrap.git</code>, <code>git remote add upstream https://github.com/twbs/bootstrap.git</code>.</li>
-<li>Lấy thay đổi mới nhất trước khi làm gì: <code>git checkout main</code> rồi <code>git pull upstream main</code>. v6 phát triển trên <code>main</code>, v5 duy trì trên <code>v5-dev</code> — đúng hai nhánh mà nhãn <code>v6</code>/<code>v5</code> của issue tracker nói tới.</li>
+<li>Lấy thay đổi mới nhất trước khi làm gì: <code>git checkout main</code> rồi <code>git pull upstream main</code>. v6 phát triển trên <code>main</code>, v5 duy trì trên <code class="st-nowrap">v5-dev</code> — đúng hai nhánh mà nhãn <code>v6</code>/<code>v5</code> của issue tracker nói tới.</li>
 <li>Cài phụ thuộc: <code>npm install</code>.</li>
 <li>Tạo nhánh chủ đề riêng cho từng thay đổi: <code>git checkout -b &lt;topic-branch-name&gt;</code>.</li>
 <li>Commit theo lát logic theo git commit message guidelines, dọn lịch sử bằng interactive rebase <strong>trước khi</strong> push.</li>
 <li>Xác nhận patch vẫn dựng được dist: <code>npm run dist</code>; rồi rebase upstream vào nhánh: <code>git pull --rebase upstream main</code>.</li>
-<li>Push — nhưng không push <code>dist/</code> và <code>js/dist</code> — bằng <code>git push origin &lt;topic-branch-name&gt;</code>, rồi mở PR vào <code>main</code> “with a clear title and description”.</li>
+<li>Push — nhưng không push <code class="st-nowrap">dist/</code> và <code class="st-nowrap">js/dist</code> — bằng <code>git push origin &lt;topic-branch-name&gt;</code>, rồi mở PR vào <code>main</code> “with a clear title and description”.</li>
 </ol>
 <div class="callout callout-quan-trong">
 <p><strong>“Please ask first” với mọi PR đáng kể.</strong> Nguyên văn: “Please ask first before embarking on any <strong>significant</strong> pull request (e.g. implementing features, refactoring code, porting to a different language), otherwise you risk spending a lot of time working on something that the project’s developers might not want to merge.” Việc nhỏ thì mở PR thẳng. Hai ràng buộc đi kèm cũng nguyên văn: gửi patch tức là đồng ý cấp phép theo <strong>MIT License</strong> cho code và <strong>CC BY 3.0 Unported</strong> cho tài liệu.</p>
 </div>
 <h2 id="lệnh-dựng-lint-test-trong-package.json">Lệnh dựng, lint, test trong package.json</h2>
-<p>Tên script và thân lệnh dưới đây lấy từ <code>package.json</code> nhánh <code>main</code> (version <code>6.0.0-alpha.2</code>). Docs v5.3 liệt kê đúng nhóm chính trong bảng “Primary tasks”: <code>npm start</code>, <code>npm run dist</code>, <code>npm test</code>, <code>npm run docs-serve</code>.</p>
+<p>Tên script và thân lệnh dưới đây lấy từ <code>package.json</code> nhánh <code>main</code> (version <code class="st-nowrap">6.0.0-alpha.2</code>). Docs v5.3 liệt kê đúng nhóm chính trong bảng “Primary tasks”: <code>npm start</code>, <code>npm run dist</code>, <code>npm test</code>, <code>npm run docs-serve</code>.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -492,7 +504,7 @@
 </tr>
 <tr>
 <td><code>npm run docs-serve</code></td>
-<td><code>npm run astro-dev -- --host</code> (port <code>${PORT:-9001}</code>)</td>
+<td><code>npm run astro-dev -- --host</code> (port <code class="st-nowrap">${PORT:-9001}</code>)</td>
 <td>Xem patch của bạn trên docs site.</td>
 </tr>
 <tr>
@@ -508,15 +520,15 @@
 </tbody>
 </table></div>
 <div class="callout callout-meo">
-<p><strong>Đừng nhớ hết bảng trên.</strong> Docs v5.3 đưa đúng một mẹo: chạy <code>npm run</code> trần để in ra mọi npm script của repo — danh sách đó luôn khớp phiên bản bạn đang checkout, còn bảng này chỉ khớp <code>main</code> tại thời điểm sổ tay đọc. Muốn xem docs mà không dựng lại gì, <code>npm run docs-serve-only</code> phục vụ thư mục <code>_site</code> bằng <code>sirv-cli</code> ở cổng 9001.</p>
+<p><strong>Đừng nhớ hết bảng trên.</strong> Docs v5.3 đưa đúng một mẹo: chạy <code>npm run</code> trần để in ra mọi npm script của repo — danh sách đó luôn khớp phiên bản bạn đang checkout, còn bảng này chỉ khớp <code>main</code> tại thời điểm sổ tay đọc. Muốn xem docs mà không dựng lại gì, <code>npm run docs-serve-only</code> phục vụ thư mục <code>_site</code> bằng <code class="st-nowrap">sirv-cli</code> ở cổng 9001.</p>
 </div>
 <h2 id="bốn-mắt-xích-của-pipeline-dựng-theo-docs-v6">Bốn mắt xích của pipeline dựng (theo docs v6)</h2>
-<p><strong>Dart Sass</strong> biên dịch <code>scss/</code> thành CSS. <strong>PostCSS</strong> chạy hai plugin: <a  href="https://github.com/postcss/autoprefixer" target="_blank" rel="noopener">Autoprefixer</a> thêm vendor prefix theo danh sách trong <code>.browserslistrc</code>, còn <a  href="https://github.com/twbs/postcss-prefix-custom-properties" target="_blank" rel="noopener">postcss-prefix-custom-properties</a> gắn prefix <code>bs-</code> cho mọi biến — nguồn Sass viết tên trần <code>--border-radius</code>, tệp <code>bootstrap.css</code> bạn đọc sinh ra <code>--bs-border-radius</code>. Đó là lý do toàn bộ <strong>1.119</strong> token trong dist đều mở đầu bằng <code>--bs-</code>. Cấu hình PostCSS nằm ở <code>build/postcss.config.mjs</code>. <strong>Rolldown</strong> (bundler Rust của đội Vite) gom phần JS viết bằng TypeScript trong <code>js/src/</code>, rồi <strong>terser</strong> nén; v5 dùng Rollup + Babel, còn Rolldown tự xoá type và hạ cú pháp nên Babel bị bỏ hẳn.</p>
-<div class="callout-kinh-nghiem">
+<p><strong>Dart Sass</strong> biên dịch <code class="st-nowrap">scss/</code> thành CSS. <strong>PostCSS</strong> chạy hai plugin: <a  href="https://github.com/postcss/autoprefixer" target="_blank" rel="noopener">Autoprefixer</a> thêm vendor prefix theo danh sách trong <code>.browserslistrc</code>, còn <a  href="https://github.com/twbs/postcss-prefix-custom-properties" target="_blank" rel="noopener">postcss-prefix-custom-properties</a> gắn prefix <code class="st-nowrap">bs-</code> cho mọi biến — nguồn Sass viết tên trần <code class="st-nowrap">--border-radius</code>, tệp <code>bootstrap.css</code> bạn đọc sinh ra <code class="st-nowrap">--bs-border-radius</code>. Đó là lý do toàn bộ <strong>1.119</strong> token trong dist đều mở đầu bằng <code class="st-nowrap">--bs-</code>. Cấu hình PostCSS nằm ở <code class="st-nowrap">build/postcss.config.mjs</code>. <strong>Rolldown</strong> (bundler Rust của đội Vite) gom phần JS viết bằng TypeScript trong <code class="st-nowrap">js/src/</code>, rồi <strong>terser</strong> nén; v5 dùng Rollup + Babel, còn Rolldown tự xoá type và hạ cú pháp nên Babel bị bỏ hẳn.</p>
+<div class="callout callout-kinh-nghiem">
 <p><strong>Rolldown không đọc <code>.browserslistrc</code>.</strong> Repo có <code>build/browser-targets.mjs</code> để giải tệp đó lúc build rồi chuyển thành danh sách target Rolldown mong — nhờ vậy CSS và JS vẫn chung một danh sách trình duyệt. PR đụng cú pháp JS hiện đại rơi ở mắt xích này chứ không ở Babel, và đó cũng là chỗ <code>@supports</code> của dist (đúng <strong>1</strong> khối trong <code>bootstrap.css</code>) được quyết định.</p>
 </div>
 <h2 id="xem-patch-của-mình-trên-docs-site">Xem patch của mình trên docs site</h2>
-<p>Theo docs, site chạy bằng <strong>Astro</strong> (“Running our documentation locally requires the use of Astro”), ba bước: chạy tooling setup để cài dependencies, chạy <code>npm run docs-serve</code> từ thư mục gốc, mở <code>http://localhost:9001</code>. Đây là chỗ duy nhất bạn <strong>nhìn thấy</strong> tác phẩm của mình y như người dùng sẽ thấy: sửa <code>scss/</code> thì preview và bảng API cập nhật khi reload; sửa <code>site/src/content/docs/</code> thì lỗi MDX hiện ngay ở terminal; sửa <code>site/src/examples/</code> thì <code>npm run screenshots</code> cập nhật ảnh.</p>
+<p>Theo docs, site chạy bằng <strong>Astro</strong> (“Running our documentation locally requires the use of Astro”), ba bước: chạy tooling setup để cài dependencies, chạy <code>npm run docs-serve</code> từ thư mục gốc, mở <code class="st-nowrap">http://localhost:9001</code>. Đây là chỗ duy nhất bạn <strong>nhìn thấy</strong> tác phẩm của mình y như người dùng sẽ thấy: sửa <code class="st-nowrap">scss/</code> thì preview và bảng API cập nhật khi reload; sửa <code class="st-nowrap">site/src/content/docs/</code> thì lỗi MDX hiện ngay ở terminal; sửa <code class="st-nowrap">site/src/examples/</code> thì <code>npm run screenshots</code> cập nhật ảnh.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Một patch nhỏ trông ra sao khi đã áp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-12 md:col-6"&gt;
     &lt;h3 class="h6 mb-2"&gt;Trước patch&lt;/h3&gt;
@@ -531,25 +543,25 @@
 <h2 id="vì-sao-một-pr-css-nhỏ-vẫn-phải-nói-bằng-token-và-layer">Vì sao một PR CSS nhỏ vẫn phải nói bằng token và layer</h2>
 <p><code>bootstrap.css</code> của bản 6.0.0-alpha.2 khai bố thứ tự cascade ngay từ dòng đầu (đo thật, xem mục nghiệm lại):</p>
 <pre class="text"><code>@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;</code></pre>
-<p>Mười một tầng, và một rule nằm sai tầng sẽ thua một rule “yếu hơn” nằm ở tầng sau — kiểu xung đột mà <code>!important</code> không giải quyết một cách danh dự. Cộng thêm <strong>1.119</strong> token <code>--bs-*</code> trong cùng tệp, mọi patch CSS phải tự định vị trên hai trục:</p>
+<p>Mười một tầng, và một rule nằm sai tầng sẽ thua một rule “yếu hơn” nằm ở tầng sau — kiểu xung đột mà <code>!important</code> không giải quyết một cách danh dự. Cộng thêm <strong>1.119</strong> token <code class="st-nowrap">--bs-*</code> trong cùng tệp, mọi patch CSS phải tự định vị trên hai trục:</p>
 <ol type="1">
 <li><strong>Trục layer</strong>: sửa <code>reboot</code> thì ảnh hưởng mọi trang; sửa <code>utilities</code> thì ảnh hưởng mọi override của người dùng. <a href="../tien-ich/api.html">../tien-ich/api.html</a> cho thấy utilities sinh từ một API tập trung, nên thêm/xoá một utility là sửa cấu hình chứ không viết tay rule mới.</li>
-<li><strong>Trục token</strong>: giá trị nằm trong <code>--bs-*</code>, component chỉ đọc token. V6 tách hình thái khỏi bảng màu (<code>.btn-solid</code> so với <code>.theme-primary</code>, xem <a href="migration.html">migration.html</a>), nên patch “đổi màu nút” thực chất chạm vào cả một họ token.</li>
+<li><strong>Trục token</strong>: giá trị nằm trong <code class="st-nowrap">--bs-*</code>, component chỉ đọc token. V6 tách hình thái khỏi bảng màu (<code class="st-nowrap">.btn-solid</code> so với <code class="st-nowrap">.theme-primary</code>, xem <a href="migration.html">migration.html</a>), nên patch “đổi màu nút” thực chất chạm vào cả một họ token.</li>
 </ol>
 <div class="callout callout-loi">
-<p><strong>Bốn kiểu PR dễ bị từ chối nhất</strong>, theo các quy tắc có thật trong CONTRIBUTING: (1) commit kèm tệp <code>dist/</code> — vi phạm điều cấm đã nêu; (2) PR gộp nhiều chủ đề — “They should remain focused in scope and avoid containing unrelated commits”; (3) không kiểm tra chuẩn code — “Run <code>npm run test</code> before committing to ensure your changes follow our coding standards”; (4) bỏ <code>:focus</code> mặc định bằng <code>outline: none</code> mà không đưa style thay thế, điều mà mục Code guidelines nêu rõ.</p>
+<p><strong>Bốn kiểu PR dễ bị từ chối nhất</strong>, theo các quy tắc có thật trong CONTRIBUTING: (1) commit kèm tệp <code class="st-nowrap">dist/</code> — vi phạm điều cấm đã nêu; (2) PR gộp nhiều chủ đề — “They should remain focused in scope and avoid containing unrelated commits”; (3) không kiểm tra chuẩn code — “Run <code>npm run test</code> before committing to ensure your changes follow our coding standards”; (4) bỏ <code>:focus</code> mặc định bằng <code>outline: none</code> mà không đưa style thay thế, điều mà mục Code guidelines nêu rõ.</p>
 </div>
 <h2 id="quy-ước-code-và-changelog">Quy ước code và changelog</h2>
 <ul>
-<li><strong>HTML</strong>: theo <a  href="https://codeguide.co/#html" target="_blank" rel="noopener">codeguide.co</a> — thẻ hợp chuẩn HTML5, dùng CDN và HTTPS cho JS bên thứ ba (lý do nêu trong tài liệu: protocol-relative URL vỡ khi mở bằng <code>file://</code>), thêm WAI-ARIA trong ví dụ.</li>
+<li><strong>HTML</strong>: theo <a  href="https://codeguide.co/#html" target="_blank" rel="noopener">codeguide.co</a> — thẻ hợp chuẩn HTML5, dùng CDN và HTTPS cho JS bên thứ ba (lý do nêu trong tài liệu: protocol-relative URL vỡ khi mở bằng <code class="st-nowrap">file://</code>), thêm WAI-ARIA trong ví dụ.</li>
 <li><strong>CSS</strong>: theo codeguide.co, bảng màu mặc định phải đạt WCAG contrast, không bỏ <code>:focus</code>.</li>
 <li><strong>JS</strong>: không chấm phẩy ở client-side JS, 2 space không tab, strict mode, và “Attractive”.</li>
 </ul>
-<p>Về changelog: repo tự sinh release notes từ nhãn issue, nên việc của bạn là <strong>gán nhãn đúng</strong>, không viết changelog tay. <code>breaking-change</code> — “A change that breaks existing markup, Sass, or JavaScript. These are listed first in the release notes.” Các nhãn area mà mô tả PR nên chạm tới: <code>css</code>, <code>js</code>, <code>html</code>, <code>docs</code>, <code>accessibility</code>, <code>rtl</code>, <code>color-mode</code>, <code>utility-api</code>, <code>build</code>, <code>ci</code>, <code>tests</code>. Không chắc nhãn nào thì cứ ghi chính xác tệp bị sửa; trạng thái <code>needs-decision</code> tồn tại đúng cho những lúc scope còn tranh cãi.</p>
+<p>Về changelog: repo tự sinh release notes từ nhãn issue, nên việc của bạn là <strong>gán nhãn đúng</strong>, không viết changelog tay. <code class="st-nowrap">breaking-change</code> — “A change that breaks existing markup, Sass, or JavaScript. These are listed first in the release notes.” Các nhãn area mà mô tả PR nên chạm tới: <code>css</code>, <code>js</code>, <code>html</code>, <code>docs</code>, <code>accessibility</code>, <code>rtl</code>, <code class="st-nowrap">color-mode</code>, <code class="st-nowrap">utility-api</code>, <code>build</code>, <code>ci</code>, <code>tests</code>. Không chắc nhãn nào thì cứ ghi chính xác tệp bị sửa; trạng thái <code class="st-nowrap">needs-decision</code> tồn tại đúng cho những lúc scope còn tranh cãi.</p>
 <h2 id="checklist-trước-khi-mở-pr">Checklist trước khi mở PR</h2>
 <ul class="task-list">
 <li><label><input type="checkbox" />Đã tìm issue tương ứng; thay đổi lớn thì đã hỏi trước, và chỉ một chủ đề trong một PR.</label></li>
-<li><label><input type="checkbox" />Sửa <code>scss/</code> hoặc <code>js/src/</code>; không sửa <code>dist/</code>, <code>js/dist/</code>, không đụng nhánh <code>gh-pages</code>.</label></li>
+<li><label><input type="checkbox" />Sửa <code class="st-nowrap">scss/</code> hoặc <code class="st-nowrap">js/src/</code>; không sửa <code class="st-nowrap">dist/</code>, <code class="st-nowrap">js/dist/</code>, không đụng nhánh <code class="st-nowrap">gh-pages</code>.</label></li>
 <li><label><input type="checkbox" /><code>npm run dist</code> dựng sạch, không commit tệp dist nào; <code>npm test</code> xanh trên máy bạn.</label></li>
 <li><label><input type="checkbox" />Có test mới cho hành vi mới; test cũ không bị xoá để cho xanh.</label></li>
 <li><label><input type="checkbox" />Mô tả PR nêu: token nào, layer nào, plugin nào, ảnh trước/sau, liên kết issue.</label></li>
@@ -565,17 +577,17 @@ assets/bootstrap/js:   bootstrap.bundle.iife.js 268932 | bootstrap.bundle.js 396
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">&#39;sourceMappingURL&#39;</span> assets/bootstrap/js/bootstrap.bundle.min.js   <span class="co"># -&gt; 1</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-n</span> <span class="st">&#39;@layer&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">head</span> <span class="at">-1</span>            <span class="co"># -&gt; dòng 219</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="at">--</span> <span class="st">&#39;--bs-[a-zA-Z0-9-]*:&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>  <span class="co"># -&gt; 1119</span></span></code></pre></div>
-<p>Tám tệp là <strong>toàn bộ</strong> những gì dist của sổ tay ship: không <code>.scss</code>, không <code>.map</code>, dù dòng <code>//# sourceMappingURL=bootstrap.bundle.min.js.map</code> vẫn nằm trong tệp min. Muốn đọc Sass như CONTRIBUTING yêu cầu, bạn phải lấy từ repo hoặc <code>node_modules/bootstrap/scss/</code> — <code>package.json</code> khai <code>"sass": "scss/bootstrap.scss"</code> và <code>files</code> gồm <code>scss/**/*.scss</code>, chứ <code>dist/</code> thì không. Hai con số 11 tầng layer và 1119 token chính là vốn liếng để viết mô tả PR bằng ngôn ngữ maintainer dùng.</p>
+<p>Tám tệp là <strong>toàn bộ</strong> những gì dist của sổ tay ship: không <code>.scss</code>, không <code>.map</code>, dù dòng <code>//# sourceMappingURL=bootstrap.bundle.min.js.map</code> vẫn nằm trong tệp min. Muốn đọc Sass như CONTRIBUTING yêu cầu, bạn phải lấy từ repo hoặc <code>node_modules/bootstrap/scss/</code> — <code>package.json</code> khai <code>"sass": "scss/bootstrap.scss"</code> và <code>files</code> gồm <code class="st-nowrap">scss/**/*.scss</code>, chứ <code class="st-nowrap">dist/</code> thì không. Hai con số 11 tầng layer và 1119 token chính là vốn liếng để viết mô tả PR bằng ngôn ngữ maintainer dùng.</p>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <p><strong><code>npm install</code> chết giữa chừng.</strong> Docs v5.3 có nguyên mục Troubleshooting: “uninstall all previous dependency versions (global and local). Then, rerun <code>npm install</code>.” Đây là hướng dẫn duy nhất docs đưa ra cho lỗi cài đặt — đừng đoán thêm bước nào khác rồi gọi là theo docs.</p>
-<p><strong>Cổng 9001 đã có ai dùng.</strong> <code>astro-dev</code> nhận biến <code>PORT</code> (<code>--port ${PORT:-9001}</code>), nên <code>PORT=9002 npm run docs-serve</code> là đường ra ngắn nhất; docs mặc định vẫn là <code>http://localhost:9001</code>.</p>
-<p><strong>Đỏ ở máy bạn nhưng xanh ở CI, hoặc ngược lại.</strong> <code>npm run lint</code> chạy với <code>--continue-on-error</code> nên gom nhiều báo cáo một lượt: hãy đọc từng dòng thay vì chỉ nhìn mã thoát. Nếu ESLint nhắc thư mục <code>dist</code> hoặc <code>_site</code>, đó là dấu hiệu bạn đã dựng tệp ra và quên rằng chúng không được commit.</p>
+<p><strong>Cổng 9001 đã có ai dùng.</strong> <code class="st-nowrap">astro-dev</code> nhận biến <code>PORT</code> (<code>--port ${PORT:-9001}</code>), nên <code>PORT=9002 npm run docs-serve</code> là đường ra ngắn nhất; docs mặc định vẫn là <code class="st-nowrap">http://localhost:9001</code>.</p>
+<p><strong>Đỏ ở máy bạn nhưng xanh ở CI, hoặc ngược lại.</strong> <code>npm run lint</code> chạy với <code class="st-nowrap">--continue-on-error</code> nên gom nhiều báo cáo một lượt: hãy đọc từng dòng thay vì chỉ nhìn mã thoát. Nếu ESLint nhắc thư mục <code>dist</code> hoặc <code>_site</code>, đó là dấu hiệu bạn đã dựng tệp ra và quên rằng chúng không được commit.</p>
 <p><strong>Patch Sass vượt ngưỡng kích thước.</strong> <code>bundlewatch</code> so kích thước bundle với <code>.bundlewatch.config.json</code>; một sửa đổi token nhỏ vẫn làm CSS phình vì utility API sinh tổ hợp lớp theo breakpoint. Trước khi nới ngưỡng, xem <a href="../tuy-bien/optimize.html">../tuy-bien/optimize.html</a> để hiểu chỗ cắt.</p>
-<p><strong>Không biết nhắm <code>main</code> hay <code>v5-dev</code>.</strong> CONTRIBUTING: v6 trên <code>main</code>, v5 trên <code>v5-dev</code>. PR sửa lỗi v5 mở vào <code>main</code> sẽ bị đóng kèm lời giải thích, không im lặng.</p>
+<p><strong>Không biết nhắm <code>main</code> hay <code class="st-nowrap">v5-dev</code>.</strong> CONTRIBUTING: v6 trên <code>main</code>, v5 trên <code class="st-nowrap">v5-dev</code>. PR sửa lỗi v5 mở vào <code>main</code> sẽ bị đóng kèm lời giải thích, không im lặng.</p>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
 <li><strong>Viết một reduced test case</strong> cho vấn đề bạn thật sự gặp với v6 alpha: một tệp HTML, đúng bốn thẻ nạp như khung ở trên, tối đa 15 dòng markup, mô tả đủ ba mục (môi trường, bước tái hiện, kết quả mong đợi). Đối chiếu bộ nạp với <a href="quickstart.html">quickstart.html</a>.</li>
-<li><strong>Định vị ba loại lỗi vào đúng tệp</strong>: “utility <code>gap-*</code> thiếu một giá trị”, “tooltip không nhận option định vị mới”, “đoạn docs về grid thiếu ví dụ” — ghi tên tệp nguồn mà CONTRIBUTING trỏ tới và lệnh <code>npm run</code> bạn sẽ chạy để xác nhận. Giải thích vì sao không tình huống nào được sửa trong <code>dist/</code>, xem <a href="npm.html">npm.html</a> và <a href="../bat-dau/approach.html">../bat-dau/approach.html</a>.</li>
+<li><strong>Định vị ba loại lỗi vào đúng tệp</strong>: “utility <code class="st-nowrap">gap-*</code> thiếu một giá trị”, “tooltip không nhận option định vị mới”, “đoạn docs về grid thiếu ví dụ” — ghi tên tệp nguồn mà CONTRIBUTING trỏ tới và lệnh <code>npm run</code> bạn sẽ chạy để xác nhận. Giải thích vì sao không tình huống nào được sửa trong <code class="st-nowrap">dist/</code>, xem <a href="npm.html">npm.html</a> và <a href="../bat-dau/approach.html">../bat-dau/approach.html</a>.</li>
 <li><strong>Đo dist rồi viết mô tả PR như thật</strong>: chạy các khối lệnh ở mục trên, rồi viết 5 câu mô tả một patch giả định (đổi giá trị một token ở tầng <code>config</code>) kèm đúng con số bạn vừa đo, dẫn chứng từ <a href="../tuy-bien/sass.html">../tuy-bien/sass.html</a> và <a href="../tien-ich/api.html">../tien-ich/api.html</a>.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>

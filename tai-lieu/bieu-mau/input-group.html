@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn thứ phải bỏ khi rời v5.</strong> <code>.input-group-prepend</code> và <code>.input-group-append</code> = <strong>0</strong> lần trong dist — addon giờ là con trực tiếp, vị trí do thứ tự DOM quyết định. <code>.btn</code> nhét thẳng vào nhóm là lỗi: v6 thêm <strong><code>.input-group-btn</code></strong> để nút thắng ở đường khâu. Phần tử không tham gia bo góc giờ có lớp riêng: <strong><code>.input-group-ignore</code></strong>. Và danh sách loại trừ không còn <code>.dropdown-menu</code> — thành phần mới là <strong><code>.menu</code></strong>.</p>
+<p><strong>Bốn thứ phải bỏ khi rời v5.</strong> <code class="st-nowrap">.input-group-prepend</code> và <code class="st-nowrap">.input-group-append</code> = <strong>0</strong> lần trong dist — addon giờ là con trực tiếp, vị trí do thứ tự DOM quyết định. <code>.btn</code> nhét thẳng vào nhóm là lỗi: v6 thêm <strong><code class="st-nowrap">.input-group-btn</code></strong> để nút thắng ở đường khâu. Phần tử không tham gia bo góc giờ có lớp riêng: <strong><code class="st-nowrap">.input-group-ignore</code></strong>. Và danh sách loại trừ không còn <code class="st-nowrap">.dropdown-menu</code> — thành phần mới là <strong><code>.menu</code></strong>.</p>
 </div>
 <h2 id="sáu-lớp-và-bảy-token">Sáu lớp và bảy token</h2>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;\.input-group[a-z-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span>   <span class="co"># 6 tên, không hơn</span></span>
@@ -301,38 +313,38 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.input-group</code></td>
+<td><code class="st-nowrap">.input-group</code></td>
 <td>flex container, <code>align-items: stretch</code>, <code>width: 100%</code></td>
 <td>cao dải = cao của phần tử cao nhất</td>
 </tr>
 <tr>
-<td><code>.input-group-text</code></td>
+<td><code class="st-nowrap">.input-group-text</code></td>
 <td>addon chữ, nhãn, ô chứa checkbox</td>
 <td>pad 6px/12px, fs 16px, lh 24px, <code>nowrap</code></td>
 </tr>
 <tr>
-<td><code>.input-group-btn</code></td>
+<td><code class="st-nowrap">.input-group-btn</code></td>
 <td>nút đứng trong nhóm</td>
 <td><code>position: relative</code>, <code>z-index: 2</code></td>
 </tr>
 <tr>
-<td><code>.input-group-ignore</code></td>
+<td><code class="st-nowrap">.input-group-ignore</code></td>
 <td>phần tử đứng ngoài cuộc khâu góc</td>
 <td>giữ trọn 4 góc, <code>margin-inline-start: 0</code></td>
 </tr>
 <tr>
-<td><code>.input-group-sm</code></td>
+<td><code class="st-nowrap">.input-group-sm</code></td>
 <td>cỡ nhỏ cho cả dải</td>
 <td>32px, pad 4px/10px, fs 14px, bo góc 8px</td>
 </tr>
 <tr>
-<td><code>.input-group-lg</code></td>
+<td><code class="st-nowrap">.input-group-lg</code></td>
 <td>cỡ lớn cho cả dải</td>
 <td>44px, pad 8px/16px, fs 16px, bo góc 12px</td>
 </tr>
 </tbody>
 </table></div>
-<p>Bảy token <code>--bs-input-group-addon-*</code> (<code>bg</code> <code>border-color</code> <code>color</code> <code>font-size</code> <code>line-height</code> <code>padding-x</code> <code>padding-y</code>) khai báo <strong>trên chính lớp <code>.input-group</code></strong>, không ở <code>:root</code>, và mỗi cái ánh xạ xuống họ <code>--bs-btn-input-*</code> — ví dụ <code>--bs-input-group-addon-bg: var(--bs-bg-2)</code>. Chi tiết này quyết định cách tuỳ biến ở mục cuối trang.</p>
+<p>Bảy token <code class="st-nowrap">--bs-input-group-addon-*</code> (<code>bg</code> <code class="st-nowrap">border-color</code> <code>color</code> <code class="st-nowrap">font-size</code> <code class="st-nowrap">line-height</code> <code class="st-nowrap">padding-x</code> <code class="st-nowrap">padding-y</code>) khai báo <strong>trên chính lớp <code class="st-nowrap">.input-group</code></strong>, không ở <code>:root</code>, và mỗi cái ánh xạ xuống họ <code class="st-nowrap">--bs-btn-input-*</code> — ví dụ <code>--bs-input-group-addon-bg: var(--bs-bg-2)</code>. Chi tiết này quyết định cách tuỳ biến ở mục cuối trang.</p>
 <h2 id="cơ-chế-khâu-góc">Cơ chế khâu góc</h2>
 <p>Hai rule gánh hết phần bo góc; sao nguyên văn từ dist:</p>
 <pre class="text"><code>.input-group &gt; :not(:last-child, .menu-toggle-split, .menu, .input-group-ignore,
@@ -354,23 +366,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>:last-child</code></td>
+<td><code class="st-nowrap">:last-child</code></td>
 <td>phần tử cuối giữ góc phải — mặc nhiên như v5</td>
 </tr>
 <tr>
 <td><code>.menu</code></td>
-<td>khi đóng nó là <code>display: none</code> (đo <code>w=0 h=0</code>) nhưng vẫn là con thật và vẫn tính <code>:last-child</code></td>
+<td>khi đóng nó là <code>display: none</code> (đo <code>w=0 h=0</code>) nhưng vẫn là con thật và vẫn tính <code class="st-nowrap">:last-child</code></td>
 </tr>
 <tr>
-<td><code>.input-group-ignore</code></td>
+<td><code class="st-nowrap">.input-group-ignore</code></td>
 <td>phần tử cài thêm (hidden input, thẻ tracking) không được ăn margin âm</td>
 </tr>
 <tr>
-<td><code>.form-floating</code></td>
+<td><code class="st-nowrap">.form-floating</code></td>
 <td>wrapper không có viền; bo góc phải dồn xuống <code>input</code> bên trong</td>
 </tr>
 <tr>
-<td><code>.menu-toggle-split</code></td>
+<td><code class="st-nowrap">.menu-toggle-split</code></td>
 <td>nút mũi tên dính liền nút chính, không bị vuông hoá khi nằm áp chót</td>
 </tr>
 <tr>
@@ -379,7 +391,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Khoảng đè lấy từ <code>var(--bs-border-width)</code> của <strong>chính phần tử</strong> đó: đặt <code>--bs-border-width: 3px</code> lên một ô nhập thì <code>margin-inline-start</code> đo ra <code>-3px</code>, không phải <code>-1px</code>.</p>
+<p>Khoảng đè lấy từ <code class="st-nowrap">var(--bs-border-width)</code> của <strong>chính phần tử</strong> đó: đặt <code>--bs-border-width: 3px</code> lên một ô nhập thì <code class="st-nowrap">margin-inline-start</code> đo ra <code class="st-nowrap">-3px</code>, không phải <code class="st-nowrap">-1px</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Vi tri quyet dinh bo goc</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;div class="input-group"&gt;
     &lt;span class="input-group-text"&gt;Dau&lt;/span&gt;
@@ -398,7 +410,7 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">So ba dải: dau giu goc trai, cuoi giu goc phai, o giua vuong het bon goc</p></div>
 <p>Dải ba input chia bề rộng đều nhau (214px mỗi ô trong khung 640px) nhờ <code>flex: 1 1 auto; width: 1%</code> — lý do dist ghi <code>width: 1%</code> chứ không để <code>auto</code>.</p>
 <h2 id="nút-menu-và-segmented">Nút, menu và segmented</h2>
-<p><code>.form-control</code> là <code>position: relative</code>, còn nút mặc định <code>position: static</code>; hai phần tử đè nhau 1px thì nút trần <strong>luôn thua</strong>. Đo <code>document.elementFromPoint(btn.getBoundingClientRect().left + 0.5, y)</code>: nút không marker trả về <code>form-control</code> (nút bị che mất nét viền trái), nút mang <code>.input-group-btn</code> trả về chính nó. Cao, ngang, pad, bo góc của hai nút giống hệt nhau (52.92px × 38px, padX 12px) — khác biệt duy nhất là <code>z-index: 2</code>; khi nút nhận focus, <code>.input-group &gt; .input-group-btn:focus</code> đẩy lên <code>z-index: 5</code> nên vòng focus không bị ô nhập che.</p>
+<p><code class="st-nowrap">.form-control</code> là <code>position: relative</code>, còn nút mặc định <code>position: static</code>; hai phần tử đè nhau 1px thì nút trần <strong>luôn thua</strong>. Đo <code>document.elementFromPoint(btn.getBoundingClientRect().left + 0.5, y)</code>: nút không marker trả về <code class="st-nowrap">form-control</code> (nút bị che mất nét viền trái), nút mang <code class="st-nowrap">.input-group-btn</code> trả về chính nó. Cao, ngang, pad, bo góc của hai nút giống hệt nhau (52.92px × 38px, padX 12px) — khác biệt duy nhất là <code>z-index: 2</code>; khi nút nhận focus, <code>.input-group &gt; .input-group-btn:focus</code> đẩy lên <code>z-index: 5</code> nên vòng focus không bị ô nhập che.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Khong marker va co marker</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;div class="input-group"&gt;
     &lt;input type="text" class="form-control" value="btn khong marker" aria-label="Khong marker"&gt;
@@ -420,7 +432,7 @@
   &lt;/div&gt;
   &lt;input type="text" class="form-control" value="Dai van 38 px khi menu mo" aria-label="Input co menu"&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm Menu — demo chạy thật; data-bs-strategy fixed de menu khong bi khung demo cat</p></div>
-<p>Muốn nút chữ + nút mũi tên cùng mở một menu thì thêm <code>.menu-toggle-split</code> cho nút mũi tên. Mọi <code>.menu-toggle-split</code> được miễn cắt góc phải, nhưng dist chèn nhánh níu lại cho nút nằm sâu: <code>.input-group &gt; .menu-toggle-split:nth-last-child(n+3)</code>. Đo hai vị trí: split đứng thứ 2/4 cho bo góc <code>0/0/0/0</code>, split đứng áp chót ngay trước <code>.menu</code> cuối dải cho <code>0/8/0/8</code>.</p>
+<p>Muốn nút chữ + nút mũi tên cùng mở một menu thì thêm <code class="st-nowrap">.menu-toggle-split</code> cho nút mũi tên. Mọi <code class="st-nowrap">.menu-toggle-split</code> được miễn cắt góc phải, nhưng dist chèn nhánh níu lại cho nút nằm sâu: <code>.input-group &gt; .menu-toggle-split:nth-last-child(n+3)</code>. Đo hai vị trí: split đứng thứ 2/4 cho bo góc <code class="st-nowrap">0/0/0/0</code>, split đứng áp chót ngay trước <code>.menu</code> cuối dải cho <code class="st-nowrap">0/8/0/8</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Segmented button cuoi dai</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="input-group"&gt;
   &lt;input type="text" class="form-control" aria-label="Segmented"&gt;
   &lt;button type="button" class="btn btn-solid theme-secondary input-group-btn"&gt;Action&lt;/button&gt;
@@ -433,7 +445,7 @@
     &lt;a class="menu-item" href="#"&gt;Xuat CSV&lt;/a&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm mũi tên để mở menu; nut mui ten tron goc phai vi dung ngay truoc .menu</p></div>
-<h2 id="input-group-ignore"><code>.input-group-ignore</code></h2>
+<h2 id="input-group-ignore"><code class="st-nowrap">.input-group-ignore</code></h2>
 <p>Dùng khi nhét phần tử phụ vào nhóm mà không muốn nó đổi bo góc của láng giềng. Ignore được loại ở cả hai rule nên giữ trọn bốn góc, không ăn margin âm, và phần tử đứng trước nó được trả lại góc phải nhờ <code>:has(...)</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Co va khong ignore</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;div class="input-group"&gt;
@@ -447,15 +459,15 @@
     &lt;input type="hidden"&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ca hai input phu deu hidden; dai tren tron goc phai nho input-group-ignore</p></div>
-<p>Đo bốn bán kính của input chính: dải trên <code>0/8/0/8</code> (góc phải tròn 8px), dải dưới <code>0/0/0/0</code> — vuông bệ vì <code>:last-child</code> giờ thuộc về cái input ẩn. Đúng lý do lớp này tồn tại.</p>
+<p>Đo bốn bán kính của input chính: dải trên <code class="st-nowrap">0/8/0/8</code> (góc phải tròn 8px), dải dưới <code class="st-nowrap">0/0/0/0</code> — vuông bệ vì <code class="st-nowrap">:last-child</code> giờ thuộc về cái input ẩn. Đúng lý do lớp này tồn tại.</p>
 <div class="callout callout-can-bao">
-<p><code>.input-group-ignore</code> <strong>không phải</strong> lớp “tách nhóm”. Hai rule hoàn trả góc chỉ firing ở hai biên: góc trái được trả lại khi ignore là <code>:first-child</code>, góc phải khi nó là <code>:last-child</code>. Đã đo với ignore đứng ở vị trí 2/4: hai phần tử quanh nó vẫn vuông góc và vẫn đè nhau 1px.</p>
+<p><code class="st-nowrap">.input-group-ignore</code> <strong>không phải</strong> lớp “tách nhóm”. Hai rule hoàn trả góc chỉ firing ở hai biên: góc trái được trả lại khi ignore là <code class="st-nowrap">:first-child</code>, góc phải khi nó là <code class="st-nowrap">:last-child</code>. Đã đo với ignore đứng ở vị trí 2/4: hai phần tử quanh nó vẫn vuông góc và vẫn đè nhau 1px.</p>
 </div>
-<h2 id="form-floating-giữa-nhóm"><code>.form-floating</code> giữa nhóm</h2>
-<p>Wrapper <code>.form-floating</code> không có viền nên cắt góc nó vô nghĩa; v6 cắt góc <strong>input bên trong</strong> bằng hai selector riêng, còn bản thân wrapper vẫn nhận <code>margin-inline-start: -1px</code> nên dải liền mạch:</p>
+<h2 id="form-floating-giữa-nhóm"><code class="st-nowrap">.form-floating</code> giữa nhóm</h2>
+<p>Wrapper <code class="st-nowrap">.form-floating</code> không có viền nên cắt góc nó vô nghĩa; v6 cắt góc <strong>input bên trong</strong> bằng hai selector riêng, còn bản thân wrapper vẫn nhận <code>margin-inline-start: -1px</code> nên dải liền mạch:</p>
 <pre class="text"><code>.input-group &gt; .form-floating:not(:last-child) &gt; .form-control { goc phai = 0 }
 .input-group &gt; .form-floating:not(:first-child) &gt; .form-control { goc trai = 0 }</code></pre>
-<p>Đo ba vị trí: floating đầu dải cho input <code>8/0/8/0</code>, giữa <code>0/0/0/0</code>, cuối <code>0/8/0/8</code>; cao dải theo floating (62px) chứ không theo addon (38px).</p>
+<p>Đo ba vị trí: floating đầu dải cho input <code class="st-nowrap">8/0/8/0</code>, giữa <code class="st-nowrap">0/0/0/0</code>, cuối <code class="st-nowrap">0/8/0/8</code>; cao dải theo floating (62px) chứ không theo addon (38px).</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Floating label o giua dai</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="input-group"&gt;
   &lt;span class="input-group-text"&gt;https://&lt;/span&gt;
   &lt;div class="form-floating"&gt;
@@ -465,7 +477,7 @@
   &lt;span class="input-group-text"&gt;.com&lt;/span&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Gõ vào ô — nhãn nổi lên; cao cả dải 62px vi floating cao hon addon</p></div>
 <h2 id="kích-thước">Kích thước</h2>
-<p>Cỡ đặt trên <strong>chính <code>.input-group</code></strong>: dist chỉ có hai rule phủ cỡ, mỗi rule chọn <code>.form-control, .input-group-text, .btn</code> làm con trực tiếp.</p>
+<p>Cỡ đặt trên <strong>chính <code class="st-nowrap">.input-group</code></strong>: dist chỉ có hai rule phủ cỡ, mỗi rule chọn <code>.form-control, .input-group-text, .btn</code> làm con trực tiếp.</p>
 <div class="st-table-wrap"><table style="width:100%;">
 <colgroup>
 <col style="width: 14%" />
@@ -489,7 +501,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.input-group-sm</code></td>
+<td><code class="st-nowrap">.input-group-sm</code></td>
 <td>32px</td>
 <td>4px / 10px</td>
 <td>14px</td>
@@ -507,7 +519,7 @@
 <td><code>--bs-btn-input-min-height: 2.375rem</code></td>
 </tr>
 <tr>
-<td><code>.input-group-lg</code></td>
+<td><code class="st-nowrap">.input-group-lg</code></td>
 <td>44px</td>
 <td>8px / 16px</td>
 <td>16px</td>
@@ -534,14 +546,14 @@
     &lt;button class="btn btn-outline theme-secondary input-group-btn" type="button"&gt;Go&lt;/button&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">input-group-sm co bo goc bang mac dinh (8px); chi input-group-lg dang 12px</p></div>
-<p>Không cần ghi <code>.form-control-sm</code>/<code>.btn-sm</code> cho từng đứa. Ngược lại, ghi <strong>thiếu</strong> cỡ trên nhóm rồi đặt cỡ lên từng phần tử thì hỏng: <code>.form-control-sm</code> trong nhóm mặc định đo ra cao vẫn <strong>38px</strong> (<code>align-items: stretch</code>) trong khi pad đã thành 4px/10px và font 14px — chữ teo, ô không teo.</p>
+<p>Không cần ghi <code class="st-nowrap">.form-control-sm</code>/<code class="st-nowrap">.btn-sm</code> cho từng đứa. Ngược lại, ghi <strong>thiếu</strong> cỡ trên nhóm rồi đặt cỡ lên từng phần tử thì hỏng: <code class="st-nowrap">.form-control-sm</code> trong nhóm mặc định đo ra cao vẫn <strong>38px</strong> (<code>align-items: stretch</code>) trong khi pad đã thành 4px/10px và font 14px — chữ teo, ô không teo.</p>
 <h2 id="validation">Validation</h2>
-<p>Bốn rule validation chạm tới nhóm input <strong>chỉ đổi <code>z-index</code></strong>, không đổi bán kính góc:</p>
+<p>Bốn rule validation chạm tới nhóm input <strong>chỉ đổi <code class="st-nowrap">z-index</code></strong>, không đổi bán kính góc:</p>
 <pre class="text"><code>.input-group &gt; .form-control:not(:focus).is-invalid,
 .input-group &gt; .form-floating:not(:focus-within).is-invalid { z-index: 4; }
 .input-group &gt; .form-control:not(:focus).is-valid,
 .input-group &gt; .form-floating:not(:focus-within).is-valid { z-index: 3; }</code></pre>
-<p>Bậc thang đã đo: addon <code>auto</code>, <code>.input-group-btn</code> 2, <code>.is-valid</code> 3, <code>.is-invalid</code> 4, phần tử đang focus 5. Vì các phần tử đè nhau 1px, <code>z-index</code> cao hơn nghĩa là viền đỏ vẽ <strong>lên trên</strong> mép láng giềng thay vì bị cắt mất một nửa. Đường <code>[data-bs-validate]</code> với <code>:user-invalid</code> cho kết quả y hệt mà không cần JS của bạn.</p>
+<p>Bậc thang đã đo: addon <code>auto</code>, <code class="st-nowrap">.input-group-btn</code> 2, <code class="st-nowrap">.is-valid</code> 3, <code class="st-nowrap">.is-invalid</code> 4, phần tử đang focus 5. Vì các phần tử đè nhau 1px, <code class="st-nowrap">z-index</code> cao hơn nghĩa là viền đỏ vẽ <strong>lên trên</strong> mép láng giềng thay vì bị cắt mất một nửa. Đường <code class="st-nowrap">[data-bs-validate]</code> với <code class="st-nowrap">:user-invalid</code> cho kết quả y hệt mà không cần JS của bạn.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Vien do khong doi bo goc</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
   &lt;label class="form-label" for="ig-user"&gt;Ten dang nhap&lt;/label&gt;
   &lt;div class="input-group"&gt;
@@ -551,9 +563,9 @@
   &lt;/div&gt;
   &lt;div class="invalid-feedback"&gt;Ten dang nhap khong duoc chua khoang trang.&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Feedback nam NGOAI input-group, trong form-field — rule :has() cua dist hien no</p></div>
-<p>Đo ngay trên demo: <code>z-index</code> của input là <code>4</code>, bốn bán kính vẫn <code>0/0/0/0</code> như lúc chưa lỗi, <code>.invalid-feedback</code> là <code>display: block</code>; bỏ <code>is-invalid</code> ra thì nó về <code>none</code> — nhờ rule <code>.form-field:has(.input-group .form-control.is-invalid) .invalid-feedback</code>.</p>
+<p>Đo ngay trên demo: <code class="st-nowrap">z-index</code> của input là <code>4</code>, bốn bán kính vẫn <code class="st-nowrap">0/0/0/0</code> như lúc chưa lỗi, <code class="st-nowrap">.invalid-feedback</code> là <code>display: block</code>; bỏ <code class="st-nowrap">is-invalid</code> ra thì nó về <code>none</code> — nhờ rule <code>.form-field:has(.input-group .form-control.is-invalid) .invalid-feedback</code>.</p>
 <div class="callout callout-loi">
-<p>v5 có hẳn một loạt rule <code>:not(:focus).is-invalid</code> cắt lại border-radius, nên nhiều người chờ “góc đổi khi có viền đỏ”. <strong>v6.0.0-alpha.2 không sinh rule nào như vậy</strong>: trong 21 rule chứa <code>input-group</code>, bốn rule validation chỉ ghi <code>z-index</code>. Nếu thiết kế cần bo góc theo trạng thái, tự đè <code>--bs-btn-input-border-radius</code> — đừng đi tìm lớp.</p>
+<p>v5 có hẳn một loạt rule <code class="st-nowrap">:not(:focus).is-invalid</code> cắt lại border-radius, nên nhiều người chờ “góc đổi khi có viền đỏ”. <strong>v6.0.0-alpha.2 không sinh rule nào như vậy</strong>: trong 21 rule chứa <code class="st-nowrap">input-group</code>, bốn rule validation chỉ ghi <code class="st-nowrap">z-index</code>. Nếu thiết kế cần bo góc theo trạng thái, tự đè <code>--bs-btn-input-border-radius</code> — đừng đi tìm lớp.</p>
 </div>
 <h2 id="bảng-chuyển-v5-v6">Bảng chuyển v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -569,37 +581,37 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.input-group-prepend</code> / <code>.input-group-append</code></td>
+<td><code class="st-nowrap">.input-group-prepend</code> / <code class="st-nowrap">.input-group-append</code></td>
 <td>bỏ hẳn — addon là con trực tiếp, theo thứ tự DOM</td>
 </tr>
 <tr>
 <td><code>.btn</code> trần trong nhóm</td>
-<td>thêm <code>.input-group-btn</code> (v5 không có lớp này)</td>
+<td>thêm <code class="st-nowrap">.input-group-btn</code> (v5 không có lớp này)</td>
 </tr>
 <tr>
 <td>không có lớp “ngoài cuộc”</td>
-<td><code>.input-group-ignore</code></td>
+<td><code class="st-nowrap">.input-group-ignore</code></td>
 </tr>
 <tr>
-<td>bọc <code>.form-select</code></td>
-<td><code>select.form-control</code> (họ <code>.form-select</code> = 0 kết quả)</td>
+<td>bọc <code class="st-nowrap">.form-select</code></td>
+<td><code class="st-nowrap">select.form-control</code> (họ <code class="st-nowrap">.form-select</code> = 0 kết quả)</td>
 </tr>
 <tr>
-<td><code>.was-validated</code> cho cả form</td>
-<td><code>is-invalid</code>/<code>is-valid</code> hoặc <code>[data-bs-validate]</code></td>
+<td><code class="st-nowrap">.was-validated</code> cho cả form</td>
+<td><code class="st-nowrap">is-invalid</code>/<code class="st-nowrap">is-valid</code> hoặc <code class="st-nowrap">[data-bs-validate]</code></td>
 </tr>
 <tr>
-<td>loại trừ <code>.dropdown-menu</code>, <code>.valid-feedback</code></td>
-<td>loại trừ <code>.menu</code>, <code>.input-group-ignore</code>, <code>.form-floating</code>, <code>.menu-toggle-split</code></td>
+<td>loại trừ <code class="st-nowrap">.dropdown-menu</code>, <code class="st-nowrap">.valid-feedback</code></td>
+<td>loại trừ <code>.menu</code>, <code class="st-nowrap">.input-group-ignore</code>, <code class="st-nowrap">.form-floating</code>, <code class="st-nowrap">.menu-toggle-split</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="đè-token-addon">Đè token addon</h2>
-<p>Ba cách đặt token, ba kết quả (đo <code>padding-inline-start</code> của <code>.input-group-text</code>, mặc định 12px):</p>
+<p>Ba cách đặt token, ba kết quả (đo <code class="st-nowrap">padding-inline-start</code> của <code class="st-nowrap">.input-group-text</code>, mặc định 12px):</p>
 <ul>
-<li><code>--bs-input-group-addon-padding-x: 1.25rem</code> trên phần tử <code>.input-group</code> → 20px, <strong>chạy</strong>.</li>
-<li>token ấy trên phần tử <strong>cha</strong> của <code>.input-group</code> → vẫn 12px, <strong>không ăn</strong>, vì <code>.input-group</code> tự khai lại bảy token và ghi đè giá trị kế thừa.</li>
-<li><code>--bs-btn-input-padding-x: 3rem</code> trên cha → addon <strong>và</strong> ô nhập đều 48px, vì bảy token trỏ xuống đúng họ mà <code>.form-control</code> dùng.</li>
+<li><code>--bs-input-group-addon-padding-x: 1.25rem</code> trên phần tử <code class="st-nowrap">.input-group</code> → 20px, <strong>chạy</strong>.</li>
+<li>token ấy trên phần tử <strong>cha</strong> của <code class="st-nowrap">.input-group</code> → vẫn 12px, <strong>không ăn</strong>, vì <code class="st-nowrap">.input-group</code> tự khai lại bảy token và ghi đè giá trị kế thừa.</li>
+<li><code>--bs-btn-input-padding-x: 3rem</code> trên cha → addon <strong>và</strong> ô nhập đều 48px, vì bảy token trỏ xuống đúng họ mà <code class="st-nowrap">.form-control</code> dùng.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Doi nen va padding addon</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="input-group" style="--bs-input-group-addon-bg: var(--bs-bg-3); --bs-input-group-addon-padding-x: 1.25rem; --bs-input-group-addon-color: var(--bs-fg-2)"&gt;
   &lt;span class="input-group-text"&gt;VND&lt;/span&gt;
@@ -608,17 +620,17 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Token dat inline tren chinh input-group — dat o bao ben ngoai thi khong chay</p></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ol type="1">
-<li><strong>Giữ <code>.input-group-prepend</code>/<code>-append</code></strong>: dist = 0 kết quả; addon vẫn hiện nhờ <code>.input-group-text</code> nhưng mọi rule sizing và khâu góc đều tính theo ngôi thứ con trực tiếp.</li>
-<li><strong>Bọc nút trong <code>.input-group-text</code></strong>: nút mất <code>.input-group-btn</code> nên thua đường khâu và mất nét viền. Addon chữ và nút là hai việc khác nhau.</li>
-<li><strong>Quên <code>id</code> cho addon và <code>aria-describedby</code> cho input</strong>: <code>.input-group-text</code> là <code>&lt;span&gt;</code>, không kết nối được với ô nhập.</li>
-<li><strong>Đặt <code>.form-label</code> bên trong nhóm</strong>: nhãn thuộc grid của <code>.form-field</code>, phải nằm ngoài <code>.input-group</code>.</li>
-<li><strong>Đổi <code>--bs-control-border-radius</code> để ô tròn hơn</strong>: rule hoàn trả góc trong nhóm dùng <code>--bs-btn-input-border-radius</code> — hai token khác họ. Đã đo: ô đặt radius 0 vẫn bị trả lại góc trái 8px khi đứng sau một <code>.input-group-ignore</code> đầu dải.</li>
+<li><strong>Giữ <code class="st-nowrap">.input-group-prepend</code>/<code class="st-nowrap">-append</code></strong>: dist = 0 kết quả; addon vẫn hiện nhờ <code class="st-nowrap">.input-group-text</code> nhưng mọi rule sizing và khâu góc đều tính theo ngôi thứ con trực tiếp.</li>
+<li><strong>Bọc nút trong <code class="st-nowrap">.input-group-text</code></strong>: nút mất <code class="st-nowrap">.input-group-btn</code> nên thua đường khâu và mất nét viền. Addon chữ và nút là hai việc khác nhau.</li>
+<li><strong>Quên <code>id</code> cho addon và <code class="st-nowrap">aria-describedby</code> cho input</strong>: <code class="st-nowrap">.input-group-text</code> là <code>&lt;span&gt;</code>, không kết nối được với ô nhập.</li>
+<li><strong>Đặt <code class="st-nowrap">.form-label</code> bên trong nhóm</strong>: nhãn thuộc grid của <code class="st-nowrap">.form-field</code>, phải nằm ngoài <code class="st-nowrap">.input-group</code>.</li>
+<li><strong>Đổi <code>--bs-control-border-radius</code> để ô tròn hơn</strong>: rule hoàn trả góc trong nhóm dùng <code>--bs-btn-input-border-radius</code> — hai token khác họ. Đã đo: ô đặt radius 0 vẫn bị trả lại góc trái 8px khi đứng sau một <code class="st-nowrap">.input-group-ignore</code> đầu dải.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bieu-mau/form-control.html">Ô nhập (Form control)</a> — <code>.form-control</code>, <code>select.form-control</code> và họ token <code>--bs-control-*</code>.</li>
-<li><a href="../bieu-mau/floating-labels.html">Nhãn nổi</a> — <code>.form-floating</code> khi đứng một mình và khi đứng giữa nhóm input.</li>
-<li><a href="../thanh-phan/menu.html">Menu</a> — <code>.menu</code>, <code>.menu-item</code>, <code>.menu-toggle-split</code> và engine Floating UI.</li>
+<li><a href="../bieu-mau/form-control.html">Ô nhập (Form control)</a> — <code class="st-nowrap">.form-control</code>, <code class="st-nowrap">select.form-control</code> và họ token <code class="st-nowrap">--bs-control-*</code>.</li>
+<li><a href="../bieu-mau/floating-labels.html">Nhãn nổi</a> — <code class="st-nowrap">.form-floating</code> khi đứng một mình và khi đứng giữa nhóm input.</li>
+<li><a href="../thanh-phan/menu.html">Menu</a> — <code>.menu</code>, <code class="st-nowrap">.menu-item</code>, <code class="st-nowrap">.menu-toggle-split</code> và engine Floating UI.</li>
 <li><a href="../bieu-mau/form-adorn.html">Trang trí ô nhập (Form adorn)</a> — hướng thay thế khi bạn chỉ cần một icon áp vào ô nhập.</li>
 </ul>
 

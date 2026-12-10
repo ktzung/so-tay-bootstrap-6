@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba điều phải nhớ khi migrate.</strong> (1) Vẫn là HAI phần tử: <code>.progress</code> bọc ngoài khai báo max, <code>.progress-bar</code> nằm trong để hiển thị mức — dist 6.0.0-alpha.2 không đổi sang một lớp. (2) Cách tô màu đổi: rule <code>.progress-bar</code> đọc <code>background-color: var(--bs-theme-bg, var(--bs-progress-bar-bg))</code> và <code>color: var(--bs-theme-contrast, …)</code>, nên <code>.theme-success</code> lo cả nền lẫn nhãn; <code>.bg-success</code> vẫn tồn tại nhưng không đụng màu chữ. (3) v6 <strong>không có plugin Progress</strong> — <code>grep -c Progress bootstrap.bundle.js</code> ra 0; mọi cập nhật giá trị là JS của bạn.</p>
+<p><strong>Ba điều phải nhớ khi migrate.</strong> (1) Vẫn là HAI phần tử: <code>.progress</code> bọc ngoài khai báo max, <code class="st-nowrap">.progress-bar</code> nằm trong để hiển thị mức — dist 6.0.0-alpha.2 không đổi sang một lớp. (2) Cách tô màu đổi: rule <code class="st-nowrap">.progress-bar</code> đọc <code>background-color: var(--bs-theme-bg, var(--bs-progress-bar-bg))</code> và <code>color: var(--bs-theme-contrast, …)</code>, nên <code class="st-nowrap">.theme-success</code> lo cả nền lẫn nhãn; <code class="st-nowrap">.bg-success</code> vẫn tồn tại nhưng không đụng màu chữ. (3) v6 <strong>không có plugin Progress</strong> — <code>grep -c Progress bootstrap.bundle.js</code> ra 0; mọi cập nhật giá trị là JS của bạn.</p>
 </div>
 <h2 id="cấu-trúc-hai-phần-tử">Cấu trúc hai phần tử</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn mức, hai cách đặt width</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
@@ -296,12 +308,12 @@
     &lt;div class="progress-bar" style="width: 100%"&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Dòng 3 dùng .w-75, các dòng khác inline style</p></div>
-<p><code>role="progressbar"</code> và bộ <code>aria-*</code> đặt trên <code>.progress</code> — phần tử mang giá trị max — chứ không đặt trên <code>.progress-bar</code>. Lý do tồn tại hai lớp: <code>.progress</code> lo nền ray, bo góc, <code>overflow: hidden</code>; <code>.progress-bar</code> lo bề rộng, màu và nhãn. dist cũng <strong>không có styling thành phần cho thẻ <code>&lt;progress&gt;</code></strong> của HTML5 (reboot chỉ ghi <code>vertical-align: baseline</code>), nên bạn mới xếp nhiều đoạn chồng nhau và đặt chữ đè lên được.</p>
+<p><code>role="progressbar"</code> và bộ <code class="st-nowrap">aria-*</code> đặt trên <code>.progress</code> — phần tử mang giá trị max — chứ không đặt trên <code class="st-nowrap">.progress-bar</code>. Lý do tồn tại hai lớp: <code>.progress</code> lo nền ray, bo góc, <code>overflow: hidden</code>; <code class="st-nowrap">.progress-bar</code> lo bề rộng, màu và nhãn. dist cũng <strong>không có styling thành phần cho thẻ <code>&lt;progress&gt;</code></strong> của HTML5 (reboot chỉ ghi <code>vertical-align: baseline</code>), nên bạn mới xếp nhiều đoạn chồng nhau và đặt chữ đè lên được.</p>
 <h2 id="đặt-giá-trị-inline-width-tiện-ích-hay-biến-css">Đặt giá trị: inline width, tiện ích hay biến CSS?</h2>
 <div class="callout callout-ghi-chu">
-<p><strong>Dist không có <code>--bs-progress-bar-width</code>.</strong> Liệt kê token thật bằng <code>grep -oE -- '--bs-progress[a-z0-9-]*' bootstrap.css</code> ra đúng 9 biến, không có biến width. Giá trị do đó chỉ đặt được bằng ba cách: <code>style="width: 45%"</code>, lớp tiện ích <code>.w-25/.w-50/.w-75/.w-100</code>, hoặc CSS của bạn. Muốn đổi width bằng biến thì tự khai báo: <code>.progress-bar { width: var(--tw, 0%) }</code>.</p>
+<p><strong>Dist không có <code class="st-nowrap">--bs-progress-bar-width</code>.</strong> Liệt kê token thật bằng <code>grep -oE -- '--bs-progress[a-z0-9-]*' bootstrap.css</code> ra đúng 9 biến, không có biến width. Giá trị do đó chỉ đặt được bằng ba cách: <code>style="width: 45%"</code>, lớp tiện ích <code class="st-nowrap">.w-25/.w-50/.w-75/.w-100</code>, hoặc CSS của bạn. Muốn đổi width bằng biến thì tự khai báo: <code>.progress-bar { width: var(--tw, 0%) }</code>.</p>
 </div>
-<p>Chọn theo tình huống: inline style cho JS (một dòng gán <code>bar.style.width</code>), <code>.w-*</code> cho mockup tĩnh, CSS riêng khi cần width theo điều kiện. <strong>Bẫy thật</strong>: <code>.w-1 … .w-12</code> trong dist là <strong>rem cố định</strong> chứ không phải % — <code>.w-3</code> cho ra <code>3rem</code> (~48 px), không phải 3%. Chỉ bốn mức <code>25/50/75/100</code> là %. Họ <code>.w-*</code> cũng chưa sinh prefix điểm ngắt: <code>.md:w-75</code> cho <code>grep -cF</code> ra 0 (điều khiển <code>.md:d-block</code> ra 1), nên width đáp ứng phải viết tay.</p>
+<p>Chọn theo tình huống: inline style cho JS (một dòng gán <code>bar.style.width</code>), <code class="st-nowrap">.w-*</code> cho mockup tĩnh, CSS riêng khi cần width theo điều kiện. <strong>Bẫy thật</strong>: <code>.w-1 … .w-12</code> trong dist là <strong>rem cố định</strong> chứ không phải % — <code class="st-nowrap">.w-3</code> cho ra <code>3rem</code> (~48 px), không phải 3%. Chỉ bốn mức <code class="st-nowrap">25/50/75/100</code> là %. Họ <code class="st-nowrap">.w-*</code> cũng chưa sinh prefix điểm ngắt: <code class="st-nowrap">.md:w-75</code> cho <code>grep -cF</code> ra 0 (điều khiển <code class="st-nowrap">.md:d-block</code> ra 1), nên width đáp ứng phải viết tay.</p>
 <h2 id="kích-thước-height-và-bảng-token">Kích thước: height và bảng token</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hai chiều cao</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;div class="progress" role="progressbar" aria-label="Dày 4 pixel" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="--bs-progress-height: 4px"&gt;
@@ -311,7 +323,7 @@
     &lt;div class="progress-bar theme-success" style="width: 60%"&gt;60%&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Đổi --bs-progress-height trên .progress, bar tự theo</p></div>
-<p>Chỉ khai báo chiều cao trên <code>.progress</code>; <code>.progress-bar</code> không có <code>height</code> nên tự đầy theo. Đừng thử <code>.progress-sm</code>: dist chỉ sinh đúng năm lớp <code>progress*</code>, không có biến thể kích thước nào. Chín token khai báo ngay trên <code>.progress</code> và <code>.progress-stacked</code>:</p>
+<p>Chỉ khai báo chiều cao trên <code>.progress</code>; <code class="st-nowrap">.progress-bar</code> không có <code>height</code> nên tự đầy theo. Đừng thử <code class="st-nowrap">.progress-sm</code>: dist chỉ sinh đúng năm lớp <code>progress*</code>, không có biến thể kích thước nào. Chín token khai báo ngay trên <code>.progress</code> và <code class="st-nowrap">.progress-stacked</code>:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -325,32 +337,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-progress-height</code></td>
+<td><code class="st-nowrap">--bs-progress-height</code></td>
 <td><code>1rem</code></td>
 </tr>
 <tr>
-<td><code>--bs-progress-font-size</code></td>
-<td><code>var(--bs-font-size-sm)</code> = <code>0.875rem</code></td>
+<td><code class="st-nowrap">--bs-progress-font-size</code></td>
+<td><code class="st-nowrap">var(--bs-font-size-sm)</code> = <code>0.875rem</code></td>
 </tr>
 <tr>
-<td><code>--bs-progress-bg</code></td>
-<td><code>var(--bs-bg-2)</code> — nền ray theo color mode</td>
+<td><code class="st-nowrap">--bs-progress-bg</code></td>
+<td><code class="st-nowrap">var(--bs-bg-2)</code> — nền ray theo color mode</td>
 </tr>
 <tr>
 <td><code>--bs-progress-border-radius</code></td>
-<td><code>var(--bs-radius-5)</code></td>
+<td><code class="st-nowrap">var(--bs-radius-5)</code></td>
 </tr>
 <tr>
-<td><code>--bs-progress-box-shadow</code></td>
+<td><code class="st-nowrap">--bs-progress-box-shadow</code></td>
 <td><code>var(--bs-box-shadow-inset)</code></td>
 </tr>
 <tr>
-<td><code>--bs-progress-bar-color</code></td>
-<td><code>var(--bs-white)</code> — chỉ dùng khi không có <code>.theme-*</code></td>
+<td><code class="st-nowrap">--bs-progress-bar-color</code></td>
+<td><code class="st-nowrap">var(--bs-white)</code> — chỉ dùng khi không có <code class="st-nowrap">.theme-*</code></td>
 </tr>
 <tr>
-<td><code>--bs-progress-bar-bg</code></td>
-<td><code>var(--bs-primary-bg)</code> = <code>--bs-blue-500</code></td>
+<td><code class="st-nowrap">--bs-progress-bar-bg</code></td>
+<td><code class="st-nowrap">var(--bs-primary-bg)</code> = <code class="st-nowrap">--bs-blue-500</code></td>
 </tr>
 <tr>
 <td><code>--bs-progress-bar-transition</code></td>
@@ -377,11 +389,11 @@
     &lt;div class="progress-bar theme-danger" style="width: 100%"&gt;Lỗi&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Nhãn tự đổi màu theo --bs-theme-contrast</p></div>
-<p><code>.theme-*</code> gán cả <code>--bs-theme-bg</code> lẫn <code>--bs-theme-contrast</code>, và <code>.progress-bar</code> dùng biến sau cho <code>color</code> — đó là lý do docs 6.0 khuyên theme helper thay vì background utility. Đọc kỹ hai dòng token: <code>--bs-warning-contrast: var(--bs-gray-900)</code> và <code>--bs-info-contrast: var(--bs-gray-900)</code>, trong khi <code>--bs-success-contrast</code>/<code>--bs-danger-contrast</code> là <code>--bs-white</code>.</p>
+<p><code class="st-nowrap">.theme-*</code> gán cả <code class="st-nowrap">--bs-theme-bg</code> lẫn <code class="st-nowrap">--bs-theme-contrast</code>, và <code class="st-nowrap">.progress-bar</code> dùng biến sau cho <code>color</code> — đó là lý do docs 6.0 khuyên theme helper thay vì background utility. Đọc kỹ hai dòng token: <code>--bs-warning-contrast: var(--bs-gray-900)</code> và <code>--bs-info-contrast: var(--bs-gray-900)</code>, trong khi <code class="st-nowrap">--bs-success-contrast</code>/<code class="st-nowrap">--bs-danger-contrast</code> là <code class="st-nowrap">--bs-white</code>.</p>
 <div class="callout callout-can-bao">
-<p>Dùng <code>.bg-warning</code> hay <code>.bg-info</code> trên <code>.progress-bar</code> thì <strong>nhãn vẫn màu trắng</strong>: <code>.bg-*</code> chỉ set <code>background-color</code>, không đụng <code>--bs-theme-contrast</code>, nên <code>color</code> rơi về <code>--bs-progress-bar-color: var(--bs-white)</code>. Nền vàng/cyan rất sáng nên chữ trắng không đạt ngưỡng AA 4.5:1 — mà <code>--bs-progress-font-size</code> lại là <code>0.875rem</code> (chữ nhỏ, bắt buộc 4.5:1). Chính dist phải đặt contrast của hai màu này thành <code>gray-900</code>. Nếu buộc dùng <code>.bg-*</code> (ví dụ giữ nguyên markup v5), kèm <code>.fg-contrast-warning</code> trên cùng phần tử. Kiểm chứng ngay trong demo trên: nhãn hai dòng <code>theme-warning</code>/<code>theme-info</code> màu tối, nhãn hai dòng <code>theme-success</code>/<code>theme-danger</code> màu trắng — đúng bằng giá trị token. Xem ngưỡng tương phản ở <a href="../tien-ich/colors.html">trang màu</a>.</p>
+<p>Dùng <code class="st-nowrap">.bg-warning</code> hay <code class="st-nowrap">.bg-info</code> trên <code class="st-nowrap">.progress-bar</code> thì <strong>nhãn vẫn màu trắng</strong>: <code class="st-nowrap">.bg-*</code> chỉ set <code class="st-nowrap">background-color</code>, không đụng <code class="st-nowrap">--bs-theme-contrast</code>, nên <code>color</code> rơi về <code>--bs-progress-bar-color: var(--bs-white)</code>. Nền vàng/cyan rất sáng nên chữ trắng không đạt ngưỡng AA 4.5:1 — mà <code class="st-nowrap">--bs-progress-font-size</code> lại là <code>0.875rem</code> (chữ nhỏ, bắt buộc 4.5:1). Chính dist phải đặt contrast của hai màu này thành <code class="st-nowrap">gray-900</code>. Nếu buộc dùng <code class="st-nowrap">.bg-*</code> (ví dụ giữ nguyên markup v5), kèm <code class="st-nowrap">.fg-contrast-warning</code> trên cùng phần tử. Kiểm chứng ngay trong demo trên: nhãn hai dòng <code class="st-nowrap">theme-warning</code>/<code class="st-nowrap">theme-info</code> màu tối, nhãn hai dòng <code class="st-nowrap">theme-success</code>/<code class="st-nowrap">theme-danger</code> màu trắng — đúng bằng giá trị token. Xem ngưỡng tương phản ở <a href="../tien-ich/colors.html">trang màu</a>.</p>
 </div>
-<p><code>.progress-bar</code> có <code>overflow: hidden</code> và <code>white-space: nowrap</code>: nhãn dài hơn thanh sẽ bị cắt chứ không tràn ra ngoài. Thêm <code>.overflow-visible</code> thì hết cắt, nhưng nhãn nằm đè lên nền ray và phải đủ tương phản với <strong>cả hai</strong> màu — docs 6.0 cũng cảnh báo và khuyên đưa nhãn ra ngoài. Với mức nhỏ như 3%, cách an toàn nhất là để nhãn bên cạnh:</p>
+<p><code class="st-nowrap">.progress-bar</code> có <code>overflow: hidden</code> và <code>white-space: nowrap</code>: nhãn dài hơn thanh sẽ bị cắt chứ không tràn ra ngoài. Thêm <code class="st-nowrap">.overflow-visible</code> thì hết cắt, nhưng nhãn nằm đè lên nền ray và phải đủ tương phản với <strong>cả hai</strong> màu — docs 6.0 cũng cảnh báo và khuyên đưa nhãn ra ngoài. Với mức nhỏ như 3%, cách an toàn nhất là để nhãn bên cạnh:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nhãn ngoài thanh khi giá trị nhỏ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="progress" role="progressbar" aria-label="Đang khởi tạo" aria-valuenow="3" aria-valuemin="0" aria-valuemax="100" style="--bs-progress-height: 6px"&gt;
   &lt;div class="progress-bar theme-primary" style="width: 3%"&gt;&lt;/div&gt;
 &lt;/div&gt;
@@ -398,9 +410,9 @@
     &lt;div class="progress-bar progress-bar-striped progress-bar-animated theme-primary" style="width: 75%"&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bật giảm chuyển động của hệ thống để thấy animation tắt</p></div>
-<p>Cả hai lớp vẫn còn trong dist. Sọc là <code>linear-gradient(45deg, …)</code> với <code>background-size: var(--bs-progress-height) var(--bs-progress-height)</code> — đổi <code>--bs-progress-height</code> thì mắt sọc đổi theo, không bị méo. Hoạt ảnh dùng <code>@keyframes progress-bar-stripes</code> (định nghĩa ngay trong <code>@layer components</code>), khung duy nhất <code>0% { background-position-x: var(--bs-progress-height) }</code> nên sọc chạy từ phải sang trái.</p>
-<p>Giảm chuyển động (reduced motion) được dist xử lý sẵn, bạn không phải viết gì: <code>transition</code> của bar bọc trong <code>@media (prefers-reduced-motion: no-preference)</code>, còn <code>.progress-bar-animated { animation: none }</code> nằm trong <code>@media (prefers-reduced-motion: reduce)</code>. Dist cũng có <code>@media (forced-colors: active)</code>: <code>.progress</code> nhận <code>outline: 1px solid transparent</code>, bar chuyển sang <code>Highlight</code>/<code>HighlightText</code>. Chưa có tiện ích <code>motion-*</code> hay lớp tắt riêng từng thanh — muốn kiểm soát chi tiết thì theo <a href="../tien-ich/effects.html">trang hiệu ứng</a>.</p>
-<h2 id="nhiều-đoạn-.progress-stacked">Nhiều đoạn: <code>.progress-stacked</code></h2>
+<p>Cả hai lớp vẫn còn trong dist. Sọc là <code>linear-gradient(45deg, …)</code> với <code>background-size: var(--bs-progress-height) var(--bs-progress-height)</code> — đổi <code class="st-nowrap">--bs-progress-height</code> thì mắt sọc đổi theo, không bị méo. Hoạt ảnh dùng <code>@keyframes progress-bar-stripes</code> (định nghĩa ngay trong <code>@layer components</code>), khung duy nhất <code>0% { background-position-x: var(--bs-progress-height) }</code> nên sọc chạy từ phải sang trái.</p>
+<p>Giảm chuyển động (reduced motion) được dist xử lý sẵn, bạn không phải viết gì: <code>transition</code> của bar bọc trong <code>@media (prefers-reduced-motion: no-preference)</code>, còn <code>.progress-bar-animated { animation: none }</code> nằm trong <code>@media (prefers-reduced-motion: reduce)</code>. Dist cũng có <code>@media (forced-colors: active)</code>: <code>.progress</code> nhận <code>outline: 1px solid transparent</code>, bar chuyển sang <code>Highlight</code>/<code>HighlightText</code>. Chưa có tiện ích <code class="st-nowrap">motion-*</code> hay lớp tắt riêng từng thanh — muốn kiểm soát chi tiết thì theo <a href="../tien-ich/effects.html">trang hiệu ứng</a>.</p>
+<h2 id="nhiều-đoạn-.progress-stacked">Nhiều đoạn: <code class="st-nowrap">.progress-stacked</code></h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bar nhiều đoạn, có và không có khe hở</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;div class="progress-stacked" role="group" aria-label="Phân vùng ổ đĩa"&gt;
     &lt;div class="progress" role="progressbar" aria-label="Hệ thống" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" style="width: 15%"&gt;
@@ -425,7 +437,7 @@
 <pre class="text"><code>.progress-stacked      flex, height 1rem, overflow:hidden, radius  (không có gap)
 ├─ .progress w:15%     overflow:visible  ← dist nới riêng trong stacked
 │   └─ .progress-bar   width:100%  ← dist ép, nên w-* đặt ở đây vô nghĩa</code></pre>
-<p>Điểm hay sai khi migrate: width đặt trên <code>.progress</code>, không đặt trên <code>.progress-bar</code>. dist ép <code>.progress-stacked &gt; .progress &gt; .progress-bar { width: 100% }</code> (layer <code>components</code>) để bar luôn lấp đầy đoạn cha — ghi width lên <code>.progress-bar</code> vẫn có tác dụng (inline style thắng mọi layer, <code>.w-*</code> thuộc layer <code>utilities</code> xếp sau <code>components</code>), nhưng kết quả là thanh con lửng lơ trong đoạn, để hở nền ray. Dist cũng không đặt <code>gap</code> cho stacked — dòng thứ hai trong demo thêm <code>gap: 3px</code> inline; vì <code>gap</code> ăn vào content box, tổng width các đoạn nên dưới 100% để không tràn.</p>
+<p>Điểm hay sai khi migrate: width đặt trên <code>.progress</code>, không đặt trên <code class="st-nowrap">.progress-bar</code>. dist ép <code>.progress-stacked &gt; .progress &gt; .progress-bar { width: 100% }</code> (layer <code>components</code>) để bar luôn lấp đầy đoạn cha — ghi width lên <code class="st-nowrap">.progress-bar</code> vẫn có tác dụng (inline style thắng mọi layer, <code class="st-nowrap">.w-*</code> thuộc layer <code>utilities</code> xếp sau <code>components</code>), nhưng kết quả là thanh con lửng lơ trong đoạn, để hở nền ray. Dist cũng không đặt <code>gap</code> cho stacked — dòng thứ hai trong demo thêm <code>gap: 3px</code> inline; vì <code>gap</code> ăn vào content box, tổng width các đoạn nên dưới 100% để không tràn.</p>
 <h2 id="javascript-cập-nhật-giá-trị-và-aria">JavaScript: cập nhật giá trị và ARIA</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> box <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;#tail .progress&#39;</span>)<span class="op">;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> bar <span class="op">=</span> box<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;.progress-bar&#39;</span>)<span class="op">;</span></span>
@@ -438,7 +450,7 @@
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  bar<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">width</span> <span class="op">=</span> moi <span class="op">+</span> <span class="st">&#39;%&#39;</span><span class="op">;</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  bar<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> moi <span class="op">&gt;</span> <span class="dv">8</span> <span class="op">?</span> chu <span class="op">||</span> moi <span class="op">+</span> <span class="st">&#39;%&#39;</span> <span class="op">:</span> <span class="st">&#39;&#39;</span><span class="op">;</span>        <span class="co">// nhãn trong bar chỉ khi còn chỗ</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p><code>aria-valuenow</code> là giá trị screen reader đọc; nếu chỉ đổi <code>style.width</code> thì người dùng không biết gì. Luôn đổi cả hai trong một hàm. Dùng <code>aria-valuemin</code>/<code>aria-valuemax</code> cho thang thật (ví dụ 0–250 tệp) và <code>aria-valuetext</code> để dịch sang chữ có nghĩa — “Đang tải 38/250 tệp”. Khi xong hẳn, đặt <code>aria-valuenow</code> bằng max rồi xoá <code>role="progressbar"</code> hoặc đổi sang <code>role="status"</code> để báo hoàn tất.</p>
+<p><code class="st-nowrap">aria-valuenow</code> là giá trị screen reader đọc; nếu chỉ đổi <code>style.width</code> thì người dùng không biết gì. Luôn đổi cả hai trong một hàm. Dùng <code class="st-nowrap">aria-valuemin</code>/<code class="st-nowrap">aria-valuemax</code> cho thang thật (ví dụ 0–250 tệp) và <code class="st-nowrap">aria-valuetext</code> để dịch sang chữ có nghĩa — “Đang tải 38/250 tệp”. Khi xong hẳn, đặt <code class="st-nowrap">aria-valuenow</code> bằng max rồi xoá <code>role="progressbar"</code> hoặc đổi sang <code>role="status"</code> để báo hoàn tất.</p>
 <h2 id="tiến-trình-thật-upload-và-tải-xuống">Tiến trình thật: upload và tải xuống</h2>
 <div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> xhr <span class="op">=</span> <span class="kw">new</span> <span class="bu">XMLHttpRequest</span>()<span class="op">;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>xhr<span class="op">.</span><span class="at">upload</span><span class="op">.</span><span class="at">onprogress</span> <span class="op">=</span> (e) <span class="kw">=&gt;</span> {</span>
@@ -458,7 +470,7 @@
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (tong) <span class="fu">datTienTrinh</span>(n <span class="op">/</span> tong <span class="op">*</span> <span class="dv">100</span>)<span class="op">;</span>   <span class="co">// không có Content-Length thì bỏ qua %</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <div class="callout callout-kinh-nghiem">
-<p>Đừng hoạt ảnh hoá một thanh không có số liệu. Thanh chạy đều 0→100 trong 3 giây khi backend mất 20 giây còn tệ hơn không có gì: người dùng mất niềm tin vào mọi con số của bạn. Nếu thực sự không đo được thời lượng, dùng <a href="../thanh-phan/spinner.html">Spinner</a> kèm dòng chữ “Đang xử lý…”; chỉ dùng progress khi có <code>content-length</code>, <code>Content-Range</code>, hoặc server trả % thật. Cũng đừng tô thanh bằng <code>width</code> chuyển tiếp qua <code>transition: width 0.6s ease</code> khi giá trị nhảy mỗi 100 ms — chuyển <code>--bs-progress-bar-transition</code> về <code>none</code> để đỡ giật.</p>
+<p>Đừng hoạt ảnh hoá một thanh không có số liệu. Thanh chạy đều 0→100 trong 3 giây khi backend mất 20 giây còn tệ hơn không có gì: người dùng mất niềm tin vào mọi con số của bạn. Nếu thực sự không đo được thời lượng, dùng <a href="../thanh-phan/spinner.html">Spinner</a> kèm dòng chữ “Đang xử lý…”; chỉ dùng progress khi có <code class="st-nowrap">content-length</code>, <code class="st-nowrap">Content-Range</code>, hoặc server trả % thật. Cũng đừng tô thanh bằng <code>width</code> chuyển tiếp qua <code>transition: width 0.6s ease</code> khi giá trị nhảy mỗi 100 ms — chuyển <code>--bs-progress-bar-transition</code> về <code>none</code> để đỡ giật.</p>
 </div>
 <h2 id="v5-v6-bảng-đối-chiếu">v5 → v6: bảng đối chiếu</h2>
 <div class="st-table-wrap"><table>
@@ -476,34 +488,34 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.progress</code> &gt; <code>.progress-bar</code></td>
+<td><code>.progress</code> &gt; <code class="st-nowrap">.progress-bar</code></td>
 <td>giữ nguyên</td>
 <td>dist không đổi sang một phần tử</td>
 </tr>
 <tr>
 <td><code>.progress-bar bg-success</code></td>
 <td><code>.progress-bar theme-success</code></td>
-<td><code>.theme-*</code> set cả nền lẫn nhãn; nền mặc định lấy <code>--bs-primary-bg</code></td>
+<td><code class="st-nowrap">.theme-*</code> set cả nền lẫn nhãn; nền mặc định lấy <code class="st-nowrap">--bs-primary-bg</code></td>
 </tr>
 <tr>
 <td><code>style="width: N%"</code></td>
-<td>giữ, thêm <code>.w-25/50/75/100</code></td>
-<td>không có token width; <code>.w-3</code> là 3rem</td>
+<td>giữ, thêm <code class="st-nowrap">.w-25/50/75/100</code></td>
+<td>không có token width; <code class="st-nowrap">.w-3</code> là 3rem</td>
 </tr>
 <tr>
-<td><code>.progress-bar-animated</code> + <code>@keyframes progress-bar-stripes</code></td>
+<td><code class="st-nowrap">.progress-bar-animated</code> + <code>@keyframes progress-bar-stripes</code></td>
 <td>giữ cả hai</td>
 <td>keyframes chỉ có <code>0% { background-position-x: var(--bs-progress-height) }</code></td>
 </tr>
 <tr>
-<td><code>.progress-stacked</code></td>
+<td><code class="st-nowrap">.progress-stacked</code></td>
 <td>giữ</td>
 <td>width vẫn đặt trên <code>.progress</code></td>
 </tr>
 <tr>
-<td><code>.text-bg-success</code> trên bar</td>
+<td><code class="st-nowrap">.text-bg-success</code> trên bar</td>
 <td><strong>đã bỏ</strong></td>
-<td>thay bằng <code>.theme-*</code> hoặc <code>bg-* + fg-contrast-*</code></td>
+<td>thay bằng <code class="st-nowrap">.theme-*</code> hoặc <code>bg-* + fg-contrast-*</code></td>
 </tr>
 <tr>
 <td>thẻ <code>&lt;progress&gt;</code> mặc định</td>
@@ -515,9 +527,9 @@
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../thanh-phan/spinner.html">Spinner</a> — lựa chọn đúng khi không đo được thời lượng.</li>
-<li><a href="../tien-ich/colors.html">Màu: text, nền, link</a> — họ <code>.theme-*</code>, <code>.fg-contrast-*</code> và ngưỡng tương phản.</li>
+<li><a href="../tien-ich/colors.html">Màu: text, nền, link</a> — họ <code class="st-nowrap">.theme-*</code>, <code class="st-nowrap">.fg-contrast-*</code> và ngưỡng tương phản.</li>
 <li><a href="../tien-ich/effects.html">Hiệu ứng</a> — opacity, shadow và cách dist tôn trọng reduced motion.</li>
-<li><a href="../tien-ich/sizing.html">Sizing</a> — họ <code>.w-*</code> rem versus %, các biến height, <code>accent-color</code> trên điều khiển native.</li>
+<li><a href="../tien-ich/sizing.html">Sizing</a> — họ <code class="st-nowrap">.w-*</code> rem versus %, các biến height, <code class="st-nowrap">accent-color</code> trên điều khiển native.</li>
 </ul>
 
       </article>

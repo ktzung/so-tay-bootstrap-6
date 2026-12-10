@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><code>grep -o '\.theme-[a-z-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> trả về đúng <strong>13</strong> cái tên: <code>theme-accent</code>, <code>theme-border</code>, <code>theme-contrast</code>, <code>theme-danger</code>, <code>theme-info</code>, <code>theme-inverse</code>, <code>theme-muted</code>, <code>theme-primary</code>, <code>theme-reset</code>, <code>theme-secondary</code>, <code>theme-subtle</code>, <code>theme-success</code>, <code>theme-warning</code>. Không có <code>.theme-light</code>, không có <code>.theme-dark</code>, không có <code>.theme-&lt;màu&gt;-subtle</code>. Muốn dùng lớp khác 13 tên này là bạn tự đặt tên lớp vô nghĩa — CSS dist không biết đến nó.</p>
+<p><code>grep -o '\.theme-[a-z-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> trả về đúng <strong>13</strong> cái tên: <code class="st-nowrap">theme-accent</code>, <code class="st-nowrap">theme-border</code>, <code class="st-nowrap">theme-contrast</code>, <code class="st-nowrap">theme-danger</code>, <code class="st-nowrap">theme-info</code>, <code class="st-nowrap">theme-inverse</code>, <code class="st-nowrap">theme-muted</code>, <code class="st-nowrap">theme-primary</code>, <code class="st-nowrap">theme-reset</code>, <code class="st-nowrap">theme-secondary</code>, <code class="st-nowrap">theme-subtle</code>, <code class="st-nowrap">theme-success</code>, <code class="st-nowrap">theme-warning</code>. Không có <code class="st-nowrap">.theme-light</code>, không có <code class="st-nowrap">.theme-dark</code>, không có <code>.theme-&lt;màu&gt;-subtle</code>. Muốn dùng lớp khác 13 tên này là bạn tự đặt tên lớp vô nghĩa — CSS dist không biết đến nó.</p>
 </div>
 <h2 id="cơ-chế-một-họ-gián-tiếp">Cơ chế: một họ gián tiếp</h2>
 <p>Dist khai báo <strong>9</strong> họ màu theo cùng một khuôn <code>-base -bg -bg-muted -bg-subtle -border -contrast -fg -fg-emphasis -focus-ring</code>: <code>accent danger info inverse primary secondary success theme warning</code>. Tám họ đầu là <strong>nguồn</strong>; họ <code>theme</code> là <strong>khe cắm</strong>. Mỗi lớp trong nhóm đầy đủ gán nguyên họ <code>theme</code> sang một họ nguồn:</p>
@@ -291,10 +303,10 @@
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-theme-contrast</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-danger-contrast</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="co">/* … còn -fg-emphasis, -bg-subtle, -bg-muted, -border, -focus-ring, cùng trỏ về họ danger */</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Chiều ngược lại nằm ở các thành phần. Dist đọc <code>var(--bs-theme-…)</code> <strong>201 lần</strong>, và đa số có fallback: <code>--bs-theme-bg</code> được đọc 57 lần thì <strong>35</strong> lần mang dạng <code>var(--bs-theme-bg, var(--bs-…))</code>. Tức là:</p>
+<p>Chiều ngược lại nằm ở các thành phần. Dist đọc <code class="st-nowrap">var(--bs-theme-…)</code> <strong>201 lần</strong>, và đa số có fallback: <code class="st-nowrap">--bs-theme-bg</code> được đọc 57 lần thì <strong>35</strong> lần mang dạng <code>var(--bs-theme-bg, var(--bs-…))</code>. Tức là:</p>
 <ul>
-<li>Không có <code>.theme-*</code> nào quanh, <code>--bs-theme-bg</code> chưa được gán → thành phần dùng fallback của chính nó.</li>
-<li>Gắn <code>.theme-danger</code> lên một tổ tiên → token có giá trị → <strong>mọi</strong> thành phần trong nhánh đó đổi theo, kể cả thành phần bạn không chạm tới, kể cả plugin không có lớp màu riêng.</li>
+<li>Không có <code class="st-nowrap">.theme-*</code> nào quanh, <code class="st-nowrap">--bs-theme-bg</code> chưa được gán → thành phần dùng fallback của chính nó.</li>
+<li>Gắn <code class="st-nowrap">.theme-danger</code> lên một tổ tiên → token có giá trị → <strong>mọi</strong> thành phần trong nhánh đó đổi theo, kể cả thành phần bạn không chạm tới, kể cả plugin không có lớp màu riêng.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một nút, hai nhánh theme</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="hstack gap-3"&gt;
   &lt;button type="button" class="btn btn-solid"&gt;Ngoài theme&lt;/button&gt;
@@ -305,14 +317,14 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Gõ vào ô input để thấy focus-ring và border cũng đổi theo</p></div>
 <div class="callout callout-ghi-chu">
-<p>Bẫy lớn nhất khi mới đọc cơ chế này: <strong><code>.btn</code> trần không nằm trong phe đổi màu</strong>. Rule nền của nút khai báo <code>background-color: var(--bs-btn-bg, var(--bs-bg-2))</code> — không hề nhắc <code>--bs-theme-*</code>. Ba lớp biến thể <code>.btn-solid</code>, <code>.btn-outline</code>, <code>.btn-subtle</code> mới là chỗ gán <code>--bs-btn-bg: var(--bs-theme-bg)</code>. Nên demo ở trên phải viết <code>class="btn btn-solid"</code>; viết <code>class="btn"</code> rồi đoán nút sẽ đỏ là sai ngay từ đầu.</p>
+<p>Bẫy lớn nhất khi mới đọc cơ chế này: <strong><code>.btn</code> trần không nằm trong phe đổi màu</strong>. Rule nền của nút khai báo <code>background-color: var(--bs-btn-bg, var(--bs-bg-2))</code> — không hề nhắc <code class="st-nowrap">--bs-theme-*</code>. Ba lớp biến thể <code class="st-nowrap">.btn-solid</code>, <code class="st-nowrap">.btn-outline</code>, <code class="st-nowrap">.btn-subtle</code> mới là chỗ gán <code>--bs-btn-bg: var(--bs-theme-bg)</code>. Nên demo ở trên phải viết <code>class="btn btn-solid"</code>; viết <code>class="btn"</code> rồi đoán nút sẽ đỏ là sai ngay từ đầu.</p>
 </div>
 <p>Hai sự thật nữa đo được từ chính file, trái với trực giác:</p>
 <ol type="1">
-<li><strong><code>[data-bs-theme]</code> không gán token theme.</strong> Bảy selector <code>data-bs-theme</code> trong dist chỉ động tới <code>--bs-shadow-strength</code> và <code>color-scheme</code>; <strong>0</strong> lần gán <code>--bs-theme-*</code>. Chế độ tối chạy ở tầng dưới: các họ nguồn tự định nghĩa bằng <code>light-dark()</code> (ví dụ <code>--bs-primary-fg: light-dark(var(--bs-blue-600), var(--bs-blue-400))</code>), nên khi mode đổi, họ <code>theme</code> <strong>tự</strong> đổi giá trị theo. Đây là điểm nối giữa trang này và <code>color-modes.html</code>.</li>
-<li><strong><code>--bs-theme-base</code> là token một chiều.</strong> <code>grep -o 'var(--bs-theme-base' bootstrap.css</code> = <strong>0</strong>. Nó được gán đủ trong 9 rule để bạn đọc/composition, nhưng không một thành phần nào trong dist tiêu thụ nó.</li>
+<li><strong><code class="st-nowrap">[data-bs-theme]</code> không gán token theme.</strong> Bảy selector <code class="st-nowrap">data-bs-theme</code> trong dist chỉ động tới <code class="st-nowrap">--bs-shadow-strength</code> và <code class="st-nowrap">color-scheme</code>; <strong>0</strong> lần gán <code class="st-nowrap">--bs-theme-*</code>. Chế độ tối chạy ở tầng dưới: các họ nguồn tự định nghĩa bằng <code class="st-nowrap">light-dark()</code> (ví dụ <code>--bs-primary-fg: light-dark(var(--bs-blue-600), var(--bs-blue-400))</code>), nên khi mode đổi, họ <code>theme</code> <strong>tự</strong> đổi giá trị theo. Đây là điểm nối giữa trang này và <code class="st-nowrap">color-modes.html</code>.</li>
+<li><strong><code class="st-nowrap">--bs-theme-base</code> là token một chiều.</strong> <code>grep -o 'var(--bs-theme-base' bootstrap.css</code> = <strong>0</strong>. Nó được gán đủ trong 9 rule để bạn đọc/composition, nhưng không một thành phần nào trong dist tiêu thụ nó.</li>
 </ol>
-<p>Vì cả 11 rule gán token đều nằm trong <code>@layer helpers</code> và có cùng specificity, nhét hai lớp cùng nhóm vào một phần tử thì <strong>thứ tự trong file quyết thắng, không phải thứ tự trong <code>class</code></strong>: <code>.theme-secondary</code> (dòng 11342) đè <code>.theme-primary</code> (dòng 11265).</p>
+<p>Vì cả 11 rule gán token đều nằm trong <code>@layer helpers</code> và có cùng specificity, nhét hai lớp cùng nhóm vào một phần tử thì <strong>thứ tự trong file quyết thắng, không phải thứ tự trong <code>class</code></strong>: <code class="st-nowrap">.theme-secondary</code> (dòng 11342) đè <code class="st-nowrap">.theme-primary</code> (dòng 11265).</p>
 <h2 id="mười-ba-lớp-ba-nhóm-việc">Mười ba lớp, ba nhóm việc</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -329,67 +341,67 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.theme-primary</code></td>
+<td><code class="st-nowrap">.theme-primary</code></td>
 <td>đủ 9</td>
 <td>Nhánh màu chủ đạo của ứng dụng</td>
 </tr>
 <tr>
-<td><code>.theme-accent</code></td>
+<td><code class="st-nowrap">.theme-accent</code></td>
 <td>đủ 9</td>
 <td>Điểm nhấn khác brand, không đụng họ primary</td>
 </tr>
 <tr>
-<td><code>.theme-secondary</code></td>
+<td><code class="st-nowrap">.theme-secondary</code></td>
 <td>đủ 9</td>
-<td>Nhánh phụ, mặc định là <code>gray-200</code></td>
+<td>Nhánh phụ, mặc định là <code class="st-nowrap">gray-200</code></td>
 </tr>
 <tr>
-<td><code>.theme-success</code></td>
+<td><code class="st-nowrap">.theme-success</code></td>
 <td>đủ 9</td>
 <td>Vùng trạng thái “đã xong”</td>
 </tr>
 <tr>
-<td><code>.theme-danger</code></td>
+<td><code class="st-nowrap">.theme-danger</code></td>
 <td>đủ 9</td>
 <td>Vùng huỷ/xoá, báo lỗi</td>
 </tr>
 <tr>
-<td><code>.theme-warning</code></td>
+<td><code class="st-nowrap">.theme-warning</code></td>
 <td>đủ 9</td>
 <td>Vùng cần chú ý</td>
 </tr>
 <tr>
-<td><code>.theme-info</code></td>
+<td><code class="st-nowrap">.theme-info</code></td>
 <td>đủ 9</td>
 <td>Vùng diễn giải</td>
 </tr>
 <tr>
-<td><code>.theme-inverse</code></td>
+<td><code class="st-nowrap">.theme-inverse</code></td>
 <td>đủ 9</td>
-<td>Đảo ngược sang <code>gray-900</code> cho mảng tương phản</td>
+<td>Đảo ngược sang <code class="st-nowrap">gray-900</code> cho mảng tương phản</td>
 </tr>
 <tr>
-<td><code>.theme-reset</code></td>
+<td><code class="st-nowrap">.theme-reset</code></td>
 <td>9 token = <code>initial</code></td>
 <td><strong>Tắt</strong> một theme đang thừa kế trong subtree</td>
 </tr>
 <tr>
-<td><code>.theme-contrast</code></td>
-<td><code>--bs-theme-fg</code>, <code>--bs-theme-fg-emphasis</code> ← <code>--bs-theme-contrast</code>; <strong>và</strong> vẽ <code>background-color: var(--bs-theme-bg)</code></td>
+<td><code class="st-nowrap">.theme-contrast</code></td>
+<td><code class="st-nowrap">--bs-theme-fg</code>, <code class="st-nowrap">--bs-theme-fg-emphasis</code> ← <code class="st-nowrap">--bs-theme-contrast</code>; <strong>và</strong> vẽ <code>background-color: var(--bs-theme-bg)</code></td>
 <td>Nền đặc, chữ tương phản cao</td>
 </tr>
 <tr>
-<td><code>.theme-muted</code></td>
-<td><code>--bs-theme-fg</code> ← <code>--bs-theme-fg-emphasis</code>; <strong>và</strong> vẽ <code>background-color: var(--bs-theme-bg-muted)</code></td>
+<td><code class="st-nowrap">.theme-muted</code></td>
+<td><code class="st-nowrap">--bs-theme-fg</code> ← <code class="st-nowrap">--bs-theme-fg-emphasis</code>; <strong>và</strong> vẽ <code>background-color: var(--bs-theme-bg-muted)</code></td>
 <td>Nền đục nhẹ, phần chữ phụ</td>
 </tr>
 <tr>
-<td><code>.theme-subtle</code></td>
+<td><code class="st-nowrap">.theme-subtle</code></td>
 <td><strong>0 token</strong> — chỉ vẽ <code>background-color: var(--bs-theme-bg-subtle)</code></td>
 <td>Dải nền mờ, không đổi họ token</td>
 </tr>
 <tr>
-<td><code>.theme-border</code></td>
+<td><code class="st-nowrap">.theme-border</code></td>
 <td><strong>0 token</strong> — chỉ vẽ <code>border: var(--bs-border-width) solid var(--bs-theme-border)</code></td>
 <td>Viền ăn theo theme của nhánh</td>
 </tr>
@@ -405,8 +417,8 @@
   &lt;div class="card theme-inverse"&gt;&lt;div class="card-header"&gt;inverse&lt;/div&gt;&lt;div class="card-body"&gt;&lt;span class="badge"&gt;nhánh&lt;/span&gt; &lt;button type="button" class="btn btn-solid"&gt;Hành động&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class="card theme-secondary"&gt;&lt;div class="card-header"&gt;secondary&lt;/div&gt;&lt;div class="card-body"&gt;&lt;span class="badge"&gt;nhánh&lt;/span&gt; &lt;button type="button" class="btn btn-solid"&gt;Hành động&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Card không tự đổi màu: màu đến từ card-header, badge và nút bên trong đọc token theme</p></div>
-<h3 id="theme-reset-cứu-một-phần-tử-khỏi-theme-của-cây-cha"><code>.theme-reset</code>: cứu một phần tử khỏi theme của cây cha</h3>
-<p><code>initial</code> với custom property nghĩa là <em>guaranteed-invalid</em>: <code>var(--bs-theme-bg, X)</code> quay về fallback <code>X</code>. Vì vậy <code>.theme-reset</code> không “set màu trắng”, nó <strong>thu hồi lời gán</strong> để nhánh con dùng lại mặc định của dist.</p>
+<h3 id="theme-reset-cứu-một-phần-tử-khỏi-theme-của-cây-cha"><code class="st-nowrap">.theme-reset</code>: cứu một phần tử khỏi theme của cây cha</h3>
+<p><code>initial</code> với custom property nghĩa là <em>guaranteed-invalid</em>: <code>var(--bs-theme-bg, X)</code> quay về fallback <code>X</code>. Vì vậy <code class="st-nowrap">.theme-reset</code> không “set màu trắng”, nó <strong>thu hồi lời gán</strong> để nhánh con dùng lại mặc định của dist.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Vùng nguy hiểm nhưng nút bên trong phải trung lập</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card theme-danger"&gt;
   &lt;div class="card-header"&gt;Vùng .theme-danger&lt;/div&gt;
   &lt;div class="card-body d-flex flex-wrap gap-3"&gt;
@@ -417,7 +429,7 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Nút in đậm giữ màu đỏ, nút reset rơi về nền bg-2 mặc định</p></div>
-<h3 id="toolbar-.theme--là-ngữ-nghĩa-không-phải-palette">Toolbar: <code>.theme-*</code> là ngữ nghĩa, không phải palette</h3>
+<h3 id="toolbar-.theme--là-ngữ-nghĩa-không-phải-palette">Toolbar: <code class="st-nowrap">.theme-*</code> là ngữ nghĩa, không phải palette</h3>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thanh công cụ mượn accent theo ngữ cảnh</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-3"&gt;
   &lt;div class="btn-group theme-primary" role="group" aria-label="Chế độ xem"&gt;
     &lt;button type="button" class="btn btn-subtle"&gt;Xem&lt;/button&gt;
@@ -432,7 +444,7 @@
     &lt;span class="badge"&gt;2 cảnh báo&lt;/span&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chỉ một lớp theme thêm vào div chứa; cả badge lẫn nút nối bước theo</p></div>
-<h3 id="giá-trị---bs-theme-base-mà-từng-lớp-đặt-vào">Giá trị <code>--bs-theme-base</code> mà từng lớp đặt vào</h3>
+<h3 id="giá-trị---bs-theme-base-mà-từng-lớp-đặt-vào">Giá trị <code class="st-nowrap">--bs-theme-base</code> mà từng lớp đặt vào</h3>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -442,58 +454,58 @@
 <thead>
 <tr>
 <th>Lớp</th>
-<th><code>--bs-theme-base</code> trỏ tới</th>
+<th><code class="st-nowrap">--bs-theme-base</code> trỏ tới</th>
 <th>Giá trị gốc trong dist</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>.theme-primary</code></td>
-<td><code>--bs-blue-500</code></td>
+<td><code class="st-nowrap">.theme-primary</code></td>
+<td><code class="st-nowrap">--bs-blue-500</code></td>
 <td><code>oklch(60% 0.24 240deg)</code></td>
 </tr>
 <tr>
-<td><code>.theme-accent</code></td>
-<td><code>--bs-indigo-500</code></td>
+<td><code class="st-nowrap">.theme-accent</code></td>
+<td><code class="st-nowrap">--bs-indigo-500</code></td>
 <td><code>oklch(56% 0.26 288deg)</code></td>
 </tr>
 <tr>
-<td><code>.theme-success</code></td>
-<td><code>--bs-green-500</code></td>
+<td><code class="st-nowrap">.theme-success</code></td>
+<td><code class="st-nowrap">--bs-green-500</code></td>
 <td><code>oklch(64% 0.22 160deg)</code></td>
 </tr>
 <tr>
-<td><code>.theme-danger</code></td>
-<td><code>--bs-red-500</code></td>
+<td><code class="st-nowrap">.theme-danger</code></td>
+<td><code class="st-nowrap">--bs-red-500</code></td>
 <td><code>oklch(60% 0.22 20deg)</code></td>
 </tr>
 <tr>
-<td><code>.theme-warning</code></td>
-<td><code>--bs-yellow-500</code></td>
+<td><code class="st-nowrap">.theme-warning</code></td>
+<td><code class="st-nowrap">--bs-yellow-500</code></td>
 <td><code>oklch(88% 0.24 88deg)</code></td>
 </tr>
 <tr>
-<td><code>.theme-info</code></td>
-<td><code>--bs-cyan-500</code></td>
+<td><code class="st-nowrap">.theme-info</code></td>
+<td><code class="st-nowrap">--bs-cyan-500</code></td>
 <td><code>oklch(69% 0.22 220deg)</code></td>
 </tr>
 <tr>
-<td><code>.theme-inverse</code></td>
-<td><code>--bs-gray-900</code></td>
+<td><code class="st-nowrap">.theme-inverse</code></td>
+<td><code class="st-nowrap">--bs-gray-900</code></td>
 <td><code>color-mix(in oklch, var(--bs-black) 64%, oklch(60% 0.02 245deg))</code></td>
 </tr>
 <tr>
-<td><code>.theme-secondary</code></td>
-<td><code>--bs-gray-200</code></td>
+<td><code class="st-nowrap">.theme-secondary</code></td>
+<td><code class="st-nowrap">--bs-gray-200</code></td>
 <td><code>color-mix(in oklch, var(--bs-white) 60%, oklch(60% 0.02 245deg))</code></td>
 </tr>
 <tr>
-<td><code>.theme-reset</code></td>
+<td><code class="st-nowrap">.theme-reset</code></td>
 <td>—</td>
 <td><code>initial</code></td>
 </tr>
 <tr>
-<td><code>.theme-contrast</code> / <code>.theme-muted</code> / <code>.theme-subtle</code> / <code>.theme-border</code></td>
+<td><code class="st-nowrap">.theme-contrast</code> / <code class="st-nowrap">.theme-muted</code> / <code class="st-nowrap">.theme-subtle</code> / <code class="st-nowrap">.theme-border</code></td>
 <td>—</td>
 <td>không gán <code>base</code>, dùng <code>base</code> của nhánh cha</td>
 </tr>
@@ -501,7 +513,7 @@
 </table></div>
 <h2 id="theme--không-phải-lớp-màu">theme-* không phải lớp màu</h2>
 <div class="callout callout-loi">
-<p>Đừng viết <code>&lt;div class="card theme-danger"&gt;</code> rồi mong <strong>cái thẻ</strong> đỏ. Chặn <code>.theme-danger</code> trong dist chứa đúng 9 khai báo và cả 9 là custom property: <strong>0</strong> khai báo <code>background-color</code>, <strong>0</strong> <code>color</code>, <strong>0</strong> <code>border</code>. Nên <code>getComputedStyle</code> trên chính phần tử đó trả về nền <strong>giống hệt</strong> phần tử không có lớp; khác biệt chỉ xuất hiện ở con cháu. Muốn tô ngay phần tử đang mang lớp, hãy dùng một trong bốn lớp vẽ: <code>.theme-contrast</code>, <code>.theme-subtle</code>, <code>.theme-muted</code>, <code>.theme-border</code>.</p>
+<p>Đừng viết <code>&lt;div class="card theme-danger"&gt;</code> rồi mong <strong>cái thẻ</strong> đỏ. Chặn <code class="st-nowrap">.theme-danger</code> trong dist chứa đúng 9 khai báo và cả 9 là custom property: <strong>0</strong> khai báo <code class="st-nowrap">background-color</code>, <strong>0</strong> <code>color</code>, <strong>0</strong> <code>border</code>. Nên <code>getComputedStyle</code> trên chính phần tử đó trả về nền <strong>giống hệt</strong> phần tử không có lớp; khác biệt chỉ xuất hiện ở con cháu. Muốn tô ngay phần tử đang mang lớp, hãy dùng một trong bốn lớp vẽ: <code class="st-nowrap">.theme-contrast</code>, <code class="st-nowrap">.theme-subtle</code>, <code class="st-nowrap">.theme-muted</code>, <code class="st-nowrap">.theme-border</code>.</p>
 </div>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Lớp gán token vs lớp vẽ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-3"&gt;
   &lt;div class="card theme-danger"&gt;&lt;div class="card-body"&gt;.theme-danger — chỉ gán token, thẻ không đỏ&lt;/div&gt;&lt;/div&gt;
@@ -511,7 +523,7 @@
   &lt;div class="card theme-danger theme-contrast"&gt;&lt;div class="card-body"&gt;+ .theme-contrast&lt;/div&gt;&lt;/div&gt;
   &lt;div class="card theme-info theme-border"&gt;&lt;div class="card-body"&gt;+ .theme-border&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Hai thẻ đầu có nền mặc định như nhau; chỉ nhóm dưới tự vẽ</p></div>
-<p>Ba lớp cuối của demo trên là cách ghép đúng: lớp <strong>nhánh</strong> chọn bảng màu, lớp <strong>vẽ</strong> quyết định phần tử này mặc áo gì. <code>.theme-contrast</code> đứng một mình cũng chạy, nhưng nó đọc <code>--bs-theme-bg</code> chưa được gán → rơi về giá trị vô định; luôn kèm một lớp nhánh phía trước.</p>
+<p>Ba lớp cuối của demo trên là cách ghép đúng: lớp <strong>nhánh</strong> chọn bảng màu, lớp <strong>vẽ</strong> quyết định phần tử này mặc áo gì. <code class="st-nowrap">.theme-contrast</code> đứng một mình cũng chạy, nhưng nó đọc <code class="st-nowrap">--bs-theme-bg</code> chưa được gán → rơi về giá trị vô định; luôn kèm một lớp nhánh phía trước.</p>
 <h2 id="tự-đổi-bảng-màu-cho-cả-ứng-dụng">Tự đổi bảng màu cho cả ứng dụng</h2>
 <p>Vì thành phần chỉ đọc họ <code>theme</code>, bạn có thể điều hướng cả app mà không đụng một lớp màu nào:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Unlayered nên thắng @layer helpers — không cần !important */</span></span>
@@ -520,7 +532,7 @@
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-theme-contrast</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-white</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-theme-fg</span><span class="ch">:</span> <span class="fu">oklch(</span><span class="dv">45</span><span class="dt">%</span> <span class="dv">0.17</span> <span class="dv">265</span><span class="dt">deg</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Gán ở <code>:root</code> thì mọi nhánh <code>.theme-*</code> phía sau <strong>đè lại</strong> (chúng cụ thể hơn ở tầng kế thừa DOM). Nếu muốn một nhánh vĩnh viễn khác, gán thẳng trên lớp của nó: <code>.theme-danger { --bs-theme-bg: … }</code>.</p>
+<p>Gán ở <code>:root</code> thì mọi nhánh <code class="st-nowrap">.theme-*</code> phía sau <strong>đè lại</strong> (chúng cụ thể hơn ở tầng kế thừa DOM). Nếu muốn một nhánh vĩnh viễn khác, gán thẳng trên lớp của nó: <code>.theme-danger { --bs-theme-bg: … }</code>.</p>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -537,32 +549,32 @@
 </thead>
 <tbody>
 <tr>
-<td>Không có họ <code>.theme-*</code></td>
+<td>Không có họ <code class="st-nowrap">.theme-*</code></td>
 <td>13 lớp, 84 lần gán token</td>
 <td>Học lại từ đầu; đây là cơ chế mới</td>
 </tr>
 <tr>
-<td><code>.btn-primary</code> (màu đóng gói trong một lớp)</td>
-<td><strong>0 kết quả</strong>; <code>.btn</code> + <code>.btn-solid</code> + <code>.theme-primary</code></td>
+<td><code class="st-nowrap">.btn-primary</code> (màu đóng gói trong một lớp)</td>
+<td><strong>0 kết quả</strong>; <code>.btn</code> + <code class="st-nowrap">.btn-solid</code> + <code class="st-nowrap">.theme-primary</code></td>
 <td>Tách lớp: hành vi / biến thể / nhánh</td>
 </tr>
 <tr>
-<td><code>.text-primary</code>, <code>.bg-primary</code>, <code>.border-primary</code></td>
-<td><code>.fg-*</code> (43 biến thể) và <code>.bg-*</code> (44 biến thể) đọc token, hoặc <code>.theme-*</code> cho cả cụm</td>
+<td><code class="st-nowrap">.text-primary</code>, <code class="st-nowrap">.bg-primary</code>, <code class="st-nowrap">.border-primary</code></td>
+<td><code class="st-nowrap">.fg-*</code> (43 biến thể) và <code class="st-nowrap">.bg-*</code> (44 biến thể) đọc token, hoặc <code class="st-nowrap">.theme-*</code> cho cả cụm</td>
 <td>Đếm biến thể rồi hãy viết</td>
 </tr>
 <tr>
-<td><code>.bg-light</code> / <code>.text-dark</code></td>
-<td><strong>0 kết quả</strong> — dist không có <code>--bs-light-*</code> lẫn <code>--bs-dark-*</code></td>
-<td>Dùng <code>.theme-secondary</code>, <code>.theme-inverse</code></td>
+<td><code class="st-nowrap">.bg-light</code> / <code class="st-nowrap">.text-dark</code></td>
+<td><strong>0 kết quả</strong> — dist không có <code class="st-nowrap">--bs-light-*</code> lẫn <code class="st-nowrap">--bs-dark-*</code></td>
+<td>Dùng <code class="st-nowrap">.theme-secondary</code>, <code class="st-nowrap">.theme-inverse</code></td>
 </tr>
 <tr>
-<td><code>.badge.bg-danger</code></td>
-<td><code>.badge</code> trong <code>.theme-danger</code></td>
+<td><code class="st-nowrap">.badge.bg-danger</code></td>
+<td><code>.badge</code> trong <code class="st-nowrap">.theme-danger</code></td>
 <td>Bớt một lớp, thêm một lớp nhánh</td>
 </tr>
 <tr>
-<td>SCSS <code>$theme-colors</code></td>
+<td>SCSS <code class="st-nowrap">$theme-colors</code></td>
 <td>không có <code>.scss</code> trong dist</td>
 <td>Đè token, hoặc tự build từ repo</td>
 </tr>
@@ -577,24 +589,24 @@
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">&#39;\.btn-primary&#39;</span> assets/bootstrap/css/bootstrap.css                        <span class="co"># 0 — lớp v5 đã chết</span></span></code></pre></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Dùng <code>.theme-*</code> như lớp màu.</strong> Nó gán token cho subtree; bản thân phần tử không đổi nền. Xem callout ở mục trên để biết bốn lớp ngoại lệ có vẽ.</li>
-<li><strong>Quên lớp biến thể trên nút.</strong> <code>.btn</code> một mình không đọc họ theme — phải <code>.btn-solid</code> / <code>.btn-outline</code> / <code>.btn-subtle</code>.</li>
-<li><strong>Viết <code>.theme-brand</code>, <code>.theme-light</code>, <code>.theme-dark</code>.</strong> Cả ba đều không tồn tại; dist chỉ có 13 tên đã liệt kê.</li>
+<li><strong>Dùng <code class="st-nowrap">.theme-*</code> như lớp màu.</strong> Nó gán token cho subtree; bản thân phần tử không đổi nền. Xem callout ở mục trên để biết bốn lớp ngoại lệ có vẽ.</li>
+<li><strong>Quên lớp biến thể trên nút.</strong> <code>.btn</code> một mình không đọc họ theme — phải <code class="st-nowrap">.btn-solid</code> / <code class="st-nowrap">.btn-outline</code> / <code class="st-nowrap">.btn-subtle</code>.</li>
+<li><strong>Viết <code class="st-nowrap">.theme-brand</code>, <code class="st-nowrap">.theme-light</code>, <code class="st-nowrap">.theme-dark</code>.</strong> Cả ba đều không tồn tại; dist chỉ có 13 tên đã liệt kê.</li>
 <li><strong>Xếp hai lớp nhánh một chỗ.</strong> <code>.theme-primary theme-warning</code> cho kết quả theo <strong>thứ tự trong file</strong> (warning thắng), không theo thứ tự bạn gõ — muốn chắc chắn thì tách thành hai phần tử cha/con.</li>
-<li><strong>Đòi <code>.theme-reset</code> trả về “màu nền trang”.</strong> Nó trả về <em>fallback của token</em>, tức mặc định dist, vốn có thể khác với những gì bạn đã tự đè ở <code>:root</code>.</li>
-<li><strong>Sửa <code>--bs-theme-base</code> rồi chờ giao diện đổi.</strong> 0 rule đọc token đó; hãy sửa <code>-bg</code>, <code>-fg</code>, <code>-contrast</code>, <code>-border</code>.</li>
+<li><strong>Đòi <code class="st-nowrap">.theme-reset</code> trả về “màu nền trang”.</strong> Nó trả về <em>fallback của token</em>, tức mặc định dist, vốn có thể khác với những gì bạn đã tự đè ở <code>:root</code>.</li>
+<li><strong>Sửa <code class="st-nowrap">--bs-theme-base</code> rồi chờ giao diện đổi.</strong> 0 rule đọc token đó; hãy sửa <code class="st-nowrap">-bg</code>, <code class="st-nowrap">-fg</code>, <code class="st-nowrap">-contrast</code>, <code class="st-nowrap">-border</code>.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Đổi nền của cả khối <code>.card</code> trong demo “Tám nhánh, tám thẻ” mà không viết thêm một khai báo <code>background</code> nào: thêm <code>.theme-subtle</code> vào mỗi thẻ và giải thích token nào đang thực sự vẽ.</li>
-<li>Dựng một panel cài đặt nằm trong <code>.theme-danger</code> nhưng có một nút “Hủy bỏ” trông trung lập. Kiểm chứng bằng <code>getComputedStyle(nút).backgroundColor</code> trước và sau khi thêm <code>.theme-reset</code>.</li>
-<li>Khai báo một họ màu riêng (<code>--bs-brand-*</code> đủ 9 cái) rồi làm cho <code>.theme-primary</code> trỏ sang nó bằng đúng 9 dòng CSS. Bật/tắt <code>data-bs-theme="dark"</code> để xem nhánh của bạn có tự đổi theo không và giải thích vì sao.</li>
+<li>Đổi nền của cả khối <code>.card</code> trong demo “Tám nhánh, tám thẻ” mà không viết thêm một khai báo <code>background</code> nào: thêm <code class="st-nowrap">.theme-subtle</code> vào mỗi thẻ và giải thích token nào đang thực sự vẽ.</li>
+<li>Dựng một panel cài đặt nằm trong <code class="st-nowrap">.theme-danger</code> nhưng có một nút “Hủy bỏ” trông trung lập. Kiểm chứng bằng <code>getComputedStyle(nút).backgroundColor</code> trước và sau khi thêm <code class="st-nowrap">.theme-reset</code>.</li>
+<li>Khai báo một họ màu riêng (<code class="st-nowrap">--bs-brand-*</code> đủ 9 cái) rồi làm cho <code class="st-nowrap">.theme-primary</code> trỏ sang nó bằng đúng 9 dòng CSS. Bật/tắt <code class="st-nowrap">data-bs-theme="dark"</code> để xem nhánh của bạn có tự đổi theo không và giải thích vì sao.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="color.html">Hệ thống màu</a>: nơi tám họ nguồn <code>--bs-&lt;màu&gt;-*</code> được khai báo và 44 biến thể <code>.bg-*</code> / 43 <code>.fg-*</code>.</li>
-<li><a href="color-modes.html">Chế độ sáng / tối</a>: <code>data-bs-theme</code>, <code>prefers-color-scheme</code>, <code>light-dark()</code> — tầng nằm dưới họ theme.</li>
-<li><a href="../bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a>: <code>@layer</code>, khai báo token ngoài mọi layer, và quy tắc cascade khi đè <code>.theme-*</code>.</li>
+<li><a href="color.html">Hệ thống màu</a>: nơi tám họ nguồn <code>--bs-&lt;màu&gt;-*</code> được khai báo và 44 biến thể <code class="st-nowrap">.bg-*</code> / 43 <code class="st-nowrap">.fg-*</code>.</li>
+<li><a href="color-modes.html">Chế độ sáng / tối</a>: <code class="st-nowrap">data-bs-theme</code>, <code class="st-nowrap">prefers-color-scheme</code>, <code class="st-nowrap">light-dark()</code> — tầng nằm dưới họ theme.</li>
+<li><a href="../bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a>: <code>@layer</code>, khai báo token ngoài mọi layer, và quy tắc cascade khi đè <code class="st-nowrap">.theme-*</code>.</li>
 </ul>
 
       </article>

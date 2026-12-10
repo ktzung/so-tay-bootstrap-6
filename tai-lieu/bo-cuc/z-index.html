@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,10 +293,10 @@
 <div class="callout callout-quan-trong">
 <p><strong>Đổi tên hàng loạt từ v5 sang v6</strong> (đã nghiệm thu trong <code>bootstrap.css</code> của dist):</p>
 <ul>
-<li>Sass: <code>$zindex-dropdown</code> → <code>$zindex-menu</code>, <code>$zindex-offcanvas</code> → <code>$zindex-drawer</code> (khớp rename dropdown → Menu, offcanvas → Drawer).</li>
-<li>Biến CSS: v5 dùng <code>--bs-zindex-*</code>; <strong>v6 không còn biến nào tên <code>--bs-zindex-*</code></strong> — thay bằng <code>--bs-z-*</code> (<code>--bs-z-menu</code>, <code>--bs-z-toast</code>…).</li>
-<li>Lớp tiện ích: <code>.zindex-0</code>, <code>.zindex-n1</code>… → <code>.z-0</code>, <code>.z-n1</code>…</li>
-<li>v6 bỏ hẳn <code>.modal-backdrop</code> / <code>.offcanvas-backdrop</code>: Dialog và Drawer modal dùng phần tử <code>&lt;dialog&gt;</code> native, lớp nền vẽ bằng <code>::backdrop</code> và nằm ở <strong>top layer</strong> của trình duyệt.</li>
+<li>Sass: <code class="st-nowrap">$zindex-dropdown</code> → <code class="st-nowrap">$zindex-menu</code>, <code class="st-nowrap">$zindex-offcanvas</code> → <code class="st-nowrap">$zindex-drawer</code> (khớp rename dropdown → Menu, offcanvas → Drawer).</li>
+<li>Biến CSS: v5 dùng <code class="st-nowrap">--bs-zindex-*</code>; <strong>v6 không còn biến nào tên <code class="st-nowrap">--bs-zindex-*</code></strong> — thay bằng <code class="st-nowrap">--bs-z-*</code> (<code class="st-nowrap">--bs-z-menu</code>, <code class="st-nowrap">--bs-z-toast</code>…).</li>
+<li>Lớp tiện ích: <code class="st-nowrap">.zindex-0</code>, <code class="st-nowrap">.zindex-n1</code>… → <code class="st-nowrap">.z-0</code>, <code class="st-nowrap">.z-n1</code>…</li>
+<li>v6 bỏ hẳn <code class="st-nowrap">.modal-backdrop</code> / <code class="st-nowrap">.offcanvas-backdrop</code>: Dialog và Drawer modal dùng phần tử <code>&lt;dialog&gt;</code> native, lớp nền vẽ bằng <code>::backdrop</code> và nằm ở <strong>top layer</strong> của trình duyệt.</li>
 </ul>
 </div>
 <h2 id="hai-thang-z-index-của-v6">Hai thang z-index của v6</h2>
@@ -298,7 +310,7 @@
 </ul>
 <p><strong>Thang overlay (từ 1000)</strong> cho các thành phần nổi trên trang. Docs chọn số khởi điểm tùy ý nhưng đủ cao để tách khỏi style của bạn, và <strong>không khuyến khích chỉnh lẻ tẻ</strong> — sửa một bậc thường phải sửa cả thang.</p>
 <h2 id="bảng-token-trong-dist">Bảng token trong dist</h2>
-<p>Đúng 13 biến <code>--bs-z-*</code> tồn tại trong <code>bootstrap.css</code> của v6.0.0-alpha.2:</p>
+<p>Đúng 13 biến <code class="st-nowrap">--bs-z-*</code> tồn tại trong <code>bootstrap.css</code> của v6.0.0-alpha.2:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -314,60 +326,60 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-z-n1</code></td>
-<td><code>-1</code></td>
-<td>chỉ lớp <code>.z-n1</code></td>
+<td><code class="st-nowrap">--bs-z-n1</code></td>
+<td><code class="st-nowrap">-1</code></td>
+<td>chỉ lớp <code class="st-nowrap">.z-n1</code></td>
 </tr>
 <tr>
-<td><code>--bs-z-0</code> … <code>--bs-z-3</code></td>
+<td><code class="st-nowrap">--bs-z-0</code> … <code class="st-nowrap">--bs-z-3</code></td>
 <td><code>0</code> … <code>3</code></td>
-<td>lớp <code>.z-0</code>…<code>.z-3</code>, viền chồng trong input group</td>
+<td>lớp <code class="st-nowrap">.z-0</code>…<code class="st-nowrap">.z-3</code>, viền chồng trong input group</td>
 </tr>
 <tr>
-<td><code>--bs-z-menu</code></td>
+<td><code class="st-nowrap">--bs-z-menu</code></td>
 <td><code>1000</code></td>
-<td>popup <code>.menu</code> (qua alias <code>--bs-menu-zindex</code>), datepicker</td>
+<td>popup <code>.menu</code> (qua alias <code class="st-nowrap">--bs-menu-zindex</code>), datepicker</td>
 </tr>
 <tr>
-<td><code>--bs-z-sticky</code></td>
+<td><code class="st-nowrap">--bs-z-sticky</code></td>
 <td><code>1010</code></td>
-<td><code>.sticky-top</code>, <code>.sticky-bottom</code></td>
+<td><code class="st-nowrap">.sticky-top</code>, <code class="st-nowrap">.sticky-bottom</code></td>
 </tr>
 <tr>
-<td><code>--bs-z-fixed</code></td>
+<td><code class="st-nowrap">--bs-z-fixed</code></td>
 <td><code>1020</code></td>
-<td><code>.fixed-top</code>, <code>.fixed-bottom</code></td>
+<td><code class="st-nowrap">.fixed-top</code>, <code class="st-nowrap">.fixed-bottom</code></td>
 </tr>
 <tr>
-<td><code>--bs-z-drawer</code></td>
+<td><code class="st-nowrap">--bs-z-drawer</code></td>
 <td><code>1030</code></td>
-<td>Drawer (qua alias <code>--bs-drawer-zindex</code>)</td>
+<td>Drawer (qua alias <code class="st-nowrap">--bs-drawer-zindex</code>)</td>
 </tr>
 <tr>
-<td><code>--bs-z-dialog</code></td>
+<td><code class="st-nowrap">--bs-z-dialog</code></td>
 <td><code>1040</code></td>
-<td><code>.dialog-nonmodal</code> (dialog modal thì top layer thắng mọi z)</td>
+<td><code class="st-nowrap">.dialog-nonmodal</code> (dialog modal thì top layer thắng mọi z)</td>
 </tr>
 <tr>
-<td><code>--bs-z-popover</code></td>
+<td><code class="st-nowrap">--bs-z-popover</code></td>
 <td><code>1050</code></td>
-<td>Popover (qua alias <code>--bs-popover-zindex</code>)</td>
+<td>Popover (qua alias <code class="st-nowrap">--bs-popover-zindex</code>)</td>
 </tr>
 <tr>
-<td><code>--bs-z-tooltip</code></td>
+<td><code class="st-nowrap">--bs-z-tooltip</code></td>
 <td><code>1060</code></td>
-<td>Tooltip (qua alias <code>--bs-tooltip-zindex</code>)</td>
+<td>Tooltip (qua alias <code class="st-nowrap">--bs-tooltip-zindex</code>)</td>
 </tr>
 <tr>
-<td><code>--bs-z-toast</code></td>
+<td><code class="st-nowrap">--bs-z-toast</code></td>
 <td><code>1070</code></td>
-<td><code>.toast-container</code> (qua alias <code>--bs-toast-zindex</code>)</td>
+<td><code class="st-nowrap">.toast-container</code> (qua alias <code class="st-nowrap">--bs-toast-zindex</code>)</td>
 </tr>
 </tbody>
 </table></div>
 <p>Thứ tự overlay phản ánh nguyên tắc UI: menu xếp dưới sticky/fixed, popover trên dialog, tooltip cao thứ hai, toast cao nhất — vì toast là thông báo phải thấy dù gì đang mở.</p>
 <h2 id="lớp-tiện-ích-.z-">Lớp tiện ích .z-*</h2>
-<p>Mỗi token sinh một lớp cùng tên, pattern <code>.z-&lt;key&gt;</code> ↔︎ <code>--bs-z-&lt;key&gt;</code>:</p>
+<p>Mỗi token sinh một lớp cùng tên, pattern <code class="st-nowrap">.z-&lt;key&gt;</code> ↔︎ <code class="st-nowrap">--bs-z-&lt;key&gt;</code>:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thang thấp: -1 đè 0 đè 1 đè 2 đè 3</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="position-relative z-0 st-cell" style="height: 11rem;"&gt;
   &lt;div class="alert theme-secondary z-n1 position-absolute rounded-3" style="top: 0.5rem; left: 0.5rem;"&gt;z-n1 = -1&lt;/div&gt;
   &lt;div class="alert theme-primary z-0 position-absolute rounded-3" style="top: 1.8rem; left: 1.8rem;"&gt;z-0 = 0&lt;/div&gt;
@@ -375,12 +387,12 @@
   &lt;div class="alert theme-danger z-2 position-absolute rounded-3" style="top: 4.4rem; left: 4.4rem;"&gt;z-2 = 2&lt;/div&gt;
   &lt;div class="alert theme-success z-3 position-absolute rounded-3" style="top: 5.7rem; left: 5.7rem;"&gt;z-3 = 3&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cần position khác static; wrapper z-0 để nhốt z-n1</p></div>
-<p>Chú ý hai điều: <strong>dist không sinh biến thể có prefix tầng</strong> — <code>grep ':z-' bootstrap.css</code> trả về 0 kết quả, nên không tồn tại <code>md:z-2</code>; và thang overlay cũng có lớp riêng (<code>.z-menu</code>, <code>.z-toast</code>…) để bạn xếp lớp thủ công mà không gõ số.</p>
+<p>Chú ý hai điều: <strong>dist không sinh biến thể có prefix tầng</strong> — <code>grep ':z-' bootstrap.css</code> trả về 0 kết quả, nên không tồn tại <code class="st-nowrap">md:z-2</code>; và thang overlay cũng có lớp riêng (<code class="st-nowrap">.z-menu</code>, <code class="st-nowrap">.z-toast</code>…) để bạn xếp lớp thủ công mà không gõ số.</p>
 <p>Cách tự nghiệm thu trên máy của bạn:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="at">-E</span> <span class="at">--</span> <span class="st">&quot;--bs-z-[a-z0-9]+: [^;]+&quot;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-t-</span> <span class="at">-k4</span> <span class="at">-n</span></span></code></pre></div>
 <h2 id="bẫy-stacking-context-z-index-cao-vẫn-chìm">Bẫy stacking context: z-index cao vẫn chìm</h2>
-<p><code>z-index</code> chỉ so sánh <strong>trong cùng một stacking context</strong>. Nếu phần tử cha của bạn tình cờ tạo context mới, toàn bộ con cháu bị nhốt vào đó và so sánh với anh em của <em>cha</em>, không phải với nội dung trang. Đây là lỗi gặp nhiều nhất khi dropdown/tray bị “chui” dưới các khối khác dù z là 1000+.</p>
-<p>Demo dưới dựng hai cột giống hệt nhau: phần tử cha (khung nét đứt) chứa con <code>z-menu</code> = 1000; một khối xanh <code>z-1</code> nằm cạnh. Cột trái không có gì đặc biệt — con 1000 thắng. Cột phải chỉ thêm <code>transform</code> vào cha — khối <code>z-1</code> chèn lên ngay:</p>
+<p><code class="st-nowrap">z-index</code> chỉ so sánh <strong>trong cùng một stacking context</strong>. Nếu phần tử cha của bạn tình cờ tạo context mới, toàn bộ con cháu bị nhốt vào đó và so sánh với anh em của <em>cha</em>, không phải với nội dung trang. Đây là lỗi gặp nhiều nhất khi dropdown/tray bị “chui” dưới các khối khác dù z là 1000+.</p>
+<p>Demo dưới dựng hai cột giống hệt nhau: phần tử cha (khung nét đứt) chứa con <code class="st-nowrap">z-menu</code> = 1000; một khối xanh <code class="st-nowrap">z-1</code> nằm cạnh. Cột trái không có gì đặc biệt — con 1000 thắng. Cột phải chỉ thêm <code>transform</code> vào cha — khối <code class="st-nowrap">z-1</code> chèn lên ngay:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng con z-menu (1000), khác số phận</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="md:col-6"&gt;
     &lt;p class="small fw-bold"&gt;Cha trần — con 1000 thắng&lt;/p&gt;
@@ -408,23 +420,23 @@ isolation: isolate · position: fixed/sticky · position + z-index ≠ auto · b
 <p>Bao bọc card bằng <code>overflow: hidden</code> hoặc hiệu ứng hover <code>transform: translateY(-2px)</code> là hai nguồn gây chìm dropdown phổ biến nhất. Sửa đúng: gỡ context thừa, hoặc đưa phần tử nổi ra <strong>cùng context</strong> với đối thủ (portal/teleport), chứ không tăng số.</p>
 </div>
 <h2 id="xung-đột-thực-tế-và-cách-sửa-đúng">Xung đột thực tế và cách sửa đúng</h2>
-<p><strong>Sticky header vs menu.</strong> <code>--bs-z-sticky</code> = 1010 <strong>lớn hơn</strong> <code>--bs-z-menu</code> = 1000. Nếu thanh sticky nằm ngoài context của menu (menu render ở gốc body qua portal), header chèn lên menu đang mở:</p>
+<p><strong>Sticky header vs menu.</strong> <code class="st-nowrap">--bs-z-sticky</code> = 1010 <strong>lớn hơn</strong> <code class="st-nowrap">--bs-z-menu</code> = 1000. Nếu thanh sticky nằm ngoài context của menu (menu render ở gốc body qua portal), header chèn lên menu đang mở:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thanh 1010 chèn lên menu 1000</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="position-relative z-0 st-cell" style="height: 9rem;"&gt;
   &lt;div class="alert theme-inverse z-menu position-absolute rounded-2" style="top: 1.5rem; left: 1rem; width: 12rem;"&gt;Menu đang mở (1000)&lt;/div&gt;
   &lt;div class="alert theme-warning z-sticky position-absolute rounded-2" style="top: 3.5rem; left: 6rem; width: 11rem;"&gt;Sticky header (1010)&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo thanh trượt dọc để soi vùng giao nhau</p></div>
-<p>Cách sửa theo thứ tự ưu tiên: (1) giữ <code>.menu</code> là <strong>con DOM</strong> của header để nó thừa hưởng context của header; (2) nâng alias của đúng thành phần: <code>.menu { --bs-menu-zindex: 1080; }</code>; (3) hiếm khi — nâng cả token <code>--bs-z-menu</code> ở <code>:root</code>. Đừng hạ header xuống <code>z-menu</code>: hai bên bằng số thì thắng thua phụ thuộc thứ tự DOM, mong manh.</p>
-<p><strong>Backdrop của dialog.</strong> Dialog/Drawer modal dùng <code>::backdrop</code> native ở top layer — <strong>không có token z-index nào cho backdrop nữa</strong> (v5 có <code>$zindex-modal-backdrop</code> = 1040 và div <code>.modal-backdrop</code>; v6 bỏ cả hai).</p>
+<p>Cách sửa theo thứ tự ưu tiên: (1) giữ <code>.menu</code> là <strong>con DOM</strong> của header để nó thừa hưởng context của header; (2) nâng alias của đúng thành phần: <code>.menu { --bs-menu-zindex: 1080; }</code>; (3) hiếm khi — nâng cả token <code class="st-nowrap">--bs-z-menu</code> ở <code>:root</code>. Đừng hạ header xuống <code class="st-nowrap">z-menu</code>: hai bên bằng số thì thắng thua phụ thuộc thứ tự DOM, mong manh.</p>
+<p><strong>Backdrop của dialog.</strong> Dialog/Drawer modal dùng <code>::backdrop</code> native ở top layer — <strong>không có token z-index nào cho backdrop nữa</strong> (v5 có <code class="st-nowrap">$zindex-modal-backdrop</code> = 1040 và div <code class="st-nowrap">.modal-backdrop</code>; v6 bỏ cả hai).</p>
 <div class="callout callout-can-bao">
-<p>Top layer nằm <strong>trên mọi z-index</strong>. Docs v6 nói thẳng: “Increasing the toast z-index cannot bring a page-level toast above the top layer.” Muốn toast/tooltip hiện khi dialog mở, đặt <code>.toast-container</code> vào <strong>bên trong</strong> dialog/drawer đang mở; tooltip và popover mặc định đã dùng dialog đang mở làm <code>container</code>.</p>
+<p>Top layer nằm <strong>trên mọi z-index</strong>. Docs v6 nói thẳng: “Increasing the toast z-index cannot bring a page-level toast above the top layer.” Muốn toast/tooltip hiện khi dialog mở, đặt <code class="st-nowrap">.toast-container</code> vào <strong>bên trong</strong> dialog/drawer đang mở; tooltip và popover mặc định đã dùng dialog đang mở làm <code>container</code>.</p>
 </div>
-<p><strong>Viền chồng trong input group.</strong> Đây là nơi thang thấp làm việc, bạn không phải chỉnh gì: hover/active/focus của input và button nâng <code>z-1/2/3</code> nội bộ để viền không bị nhân đôi.</p>
+<p><strong>Viền chồng trong input group.</strong> Đây là nơi thang thấp làm việc, bạn không phải chỉnh gì: hover/active/focus của input và button nâng <code class="st-nowrap">z-1/2/3</code> nội bộ để viền không bị nhân đôi.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thang thấp phục vụ viền chồng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="input-group"&gt;
   &lt;input type="text" class="form-control" placeholder="Mã đơn hàng" aria-label="Mã đơn hàng"&gt;
   &lt;button type="button" class="btn btn-solid theme-primary"&gt;Tìm&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Tab qua lại để xem :focus = z-3 thắng</p></div>
 <h2 id="override-trong-dự-án">Override trong dự án</h2>
-<p>v6 quản thang overlay bằng map Sass <code>$zindexes</code> trong <code>scss/_config.scss</code>; utilities API (<code>utils-zindex</code> trong <code>scss/_utilities.scss</code>) duyệt map này để sinh cả biến CSS lẫn lớp <code>.z-*</code>. Thêm key là thêm cả hai theo pattern <code>menu → .z-menu → --bs-z-menu</code>:</p>
+<p>v6 quản thang overlay bằng map Sass <code>$zindexes</code> trong <code class="st-nowrap">scss/_config.scss</code>; utilities API (<code class="st-nowrap">utils-zindex</code> trong <code class="st-nowrap">scss/_utilities.scss</code>) duyệt map này để sinh cả biến CSS lẫn lớp <code class="st-nowrap">.z-*</code>. Thêm key là thêm cả hai theo pattern <code>menu → .z-menu → --bs-z-menu</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// KHAI BÁO TRƯỚC @use &quot;bootstrap&quot; — thêm bậc riêng cho app</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="va">$zindexes</span><span class="ch">:</span> (</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">&quot;n1&quot;</span>: <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="st">&quot;0&quot;</span>: <span class="dv">0</span><span class="op">,</span> <span class="st">&quot;1&quot;</span>: <span class="dv">1</span><span class="op">,</span> <span class="st">&quot;2&quot;</span>: <span class="dv">2</span><span class="op">,</span> <span class="st">&quot;3&quot;</span>: <span class="dv">3</span><span class="op">,</span></span>
@@ -445,9 +457,9 @@ isolation: isolate · position: fixed/sticky · position + z-index ≠ auto · b
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../tro-giup/position.html">Position utilities</a> — z-index vô nghĩa nếu quên <code>position</code>.</li>
-<li><a href="../thanh-phan/menu.html">Menu</a> — chủ nhân token <code>--bs-z-menu</code>.</li>
+<li><a href="../thanh-phan/menu.html">Menu</a> — chủ nhân token <code class="st-nowrap">--bs-z-menu</code>.</li>
 <li><a href="../thanh-phan/dialog.html">Dialog</a> — top layer, <code>::backdrop</code> và toast bên trong.</li>
-<li><a href="../thanh-phan/toasts.html">Toasts</a> — vì sao <code>.toast-container</code> cần <code>--bs-z-toast</code>.</li>
+<li><a href="../thanh-phan/toasts.html">Toasts</a> — vì sao <code class="st-nowrap">.toast-container</code> cần <code class="st-nowrap">--bs-z-toast</code>.</li>
 <li><a href="../tien-ich/api.html">Utilities API</a> — khai báo lớp z-index của riêng bạn.</li>
 </ul>
 

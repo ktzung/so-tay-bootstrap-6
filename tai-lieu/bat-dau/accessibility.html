@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,14 +291,14 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p>Đọc trang này kèm hai trang chuyên đề, đừng gộp lại: <a href="../tro-giup/focus-ring.html">Focus ring</a> nói nét tiêu điểm, <a href="../tro-giup/visually-hidden.html">visually-hidden</a> nói kỹ thuật ẩn khỏi mắt nhưng giữ trong cây khả năng tiếp cận. Ở đây ta chỉ bàn <strong>ai đặt cái gì lên DOM</strong>. Trả lời ngắn: <code>bootstrap.css</code> chỉ đọc đúng <strong>một</strong> thuộc tính ARIA (<code>aria-disabled</code>, 6 lần, tất cả nằm trong nhóm selector <code>.chip</code>); toàn bộ ARIA còn lại do <code>bootstrap.bundle.js</code> ghi, và <strong>không có fallback nào</strong> nếu bạn tự viết JS bật/tắt lớp thủ công.</p>
+<p>Đọc trang này kèm hai trang chuyên đề, đừng gộp lại: <a href="../tro-giup/focus-ring.html">Focus ring</a> nói nét tiêu điểm, <a href="../tro-giup/visually-hidden.html">visually-hidden</a> nói kỹ thuật ẩn khỏi mắt nhưng giữ trong cây khả năng tiếp cận. Ở đây ta chỉ bàn <strong>ai đặt cái gì lên DOM</strong>. Trả lời ngắn: <code>bootstrap.css</code> chỉ đọc đúng <strong>một</strong> thuộc tính ARIA (<code class="st-nowrap">aria-disabled</code>, 6 lần, tất cả nằm trong nhóm selector <code>.chip</code>); toàn bộ ARIA còn lại do <code>bootstrap.bundle.js</code> ghi, và <strong>không có fallback nào</strong> nếu bạn tự viết JS bật/tắt lớp thủ công.</p>
 </div>
 <h2 id="bootstrap-lo-sẵn-những-gì">Bootstrap lo sẵn những gì</h2>
 <p>Bốn thứ sau có thật trong dist và bạn được hưởng miễn phí, miễn là dùng đúng lớp.</p>
-<p><strong>Trọng tâm bàn phím.</strong> <code>:focus-visible</code> xuất hiện <strong>72</strong> lần trong <code>bootstrap.css</code> — từ <code>.btn-solid:focus-visible</code>, <code>.form-control:focus-visible</code>, <code>.page-link:focus-visible</code> tới <code>.accordion-header:focus-visible</code>. Đây là mặc định của hệ thống chứ không phải tuỳ chọn. Phần tử bạn tự dựng thì phải tự xin vòng bằng <code>.focus-ring</code>.</p>
-<p><strong>Giảm chuyển động — chỗ mọi người hay hiểu sai.</strong> <code>prefers-reduced-motion</code> xuất hiện <strong>65</strong> lần, nhưng <strong>60</strong> là nhánh <code>no-preference</code> và chỉ <strong>5</strong> là nhánh <code>reduce</code>. Dist viết theo kiểu <strong>opt-in</strong>: hoạt ảnh mặc định <em>không chạy</em> trừ khi trình duyệt báo người dùng không cần giảm. Năm khối <code>reduce</code> chỉ đụng <code>placeholder-pulse</code>/<code>placeholder-glow</code>, <code>placeholder-wave</code>, <code>.progress-bar-animated</code>, tốc độ <code>.spinner-border</code>/<code>.spinner-grow</code> (hạ xuống <code>1.5s</code>) và <code>animation-shake</code>/<code>animation-pop</code>. <code>scroll-behavior: smooth</code> xuất hiện đúng <strong>1</strong> lần, cho <code>.carousel-inner</code>, nằm gọn trong khối <code>no-preference</code>.</p>
-<p><strong><code>visually-hidden</code></strong> có trong dist (<strong>6</strong> lần tên xuất hiện, gồm cả biến thể focusable), và chính plugin dùng nó: Combobox cùng Datepicker tự chèn <code>&lt;span class="visually-hidden" role="status"&gt;</code> vào DOM — xem bảng dưới.</p>
-<p><strong><code>forced-colors</code></strong> — <strong>34</strong> khối <code>@media (forced-colors: active)</code>; Windows High Contrast được dist đối xử nghiêm túc. Chi tiết kỹ thuật nằm ở <a href="../tro-giup/focus-ring.html">Focus ring</a>.</p>
+<p><strong>Trọng tâm bàn phím.</strong> <code class="st-nowrap">:focus-visible</code> xuất hiện <strong>72</strong> lần trong <code>bootstrap.css</code> — từ <code class="st-nowrap">.btn-solid:focus-visible</code>, <code>.form-control:focus-visible</code>, <code class="st-nowrap">.page-link:focus-visible</code> tới <code>.accordion-header:focus-visible</code>. Đây là mặc định của hệ thống chứ không phải tuỳ chọn. Phần tử bạn tự dựng thì phải tự xin vòng bằng <code class="st-nowrap">.focus-ring</code>.</p>
+<p><strong>Giảm chuyển động — chỗ mọi người hay hiểu sai.</strong> <code class="st-nowrap">prefers-reduced-motion</code> xuất hiện <strong>65</strong> lần, nhưng <strong>60</strong> là nhánh <code class="st-nowrap">no-preference</code> và chỉ <strong>5</strong> là nhánh <code>reduce</code>. Dist viết theo kiểu <strong>opt-in</strong>: hoạt ảnh mặc định <em>không chạy</em> trừ khi trình duyệt báo người dùng không cần giảm. Năm khối <code>reduce</code> chỉ đụng <code class="st-nowrap">placeholder-pulse</code>/<code class="st-nowrap">placeholder-glow</code>, <code class="st-nowrap">placeholder-wave</code>, <code class="st-nowrap">.progress-bar-animated</code>, tốc độ <code class="st-nowrap">.spinner-border</code>/<code class="st-nowrap">.spinner-grow</code> (hạ xuống <code>1.5s</code>) và <code class="st-nowrap">animation-shake</code>/<code class="st-nowrap">animation-pop</code>. <code>scroll-behavior: smooth</code> xuất hiện đúng <strong>1</strong> lần, cho <code class="st-nowrap">.carousel-inner</code>, nằm gọn trong khối <code class="st-nowrap">no-preference</code>.</p>
+<p><strong><code class="st-nowrap">visually-hidden</code></strong> có trong dist (<strong>6</strong> lần tên xuất hiện, gồm cả biến thể focusable), và chính plugin dùng nó: Combobox cùng Datepicker tự chèn <code>&lt;span class="visually-hidden" role="status"&gt;</code> vào DOM — xem bảng dưới.</p>
+<p><strong><code class="st-nowrap">forced-colors</code></strong> — <strong>34</strong> khối <code>@media (forced-colors: active)</code>; Windows High Contrast được dist đối xử nghiêm túc. Chi tiết kỹ thuật nằm ở <a href="../tro-giup/focus-ring.html">Focus ring</a>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Giảm chuyển động: bốn thứ dist tự tắt</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col md:col-6"&gt;
     &lt;div class="placeholder-glow"&gt;&lt;span class="placeholder col-12"&gt;&lt;/span&gt;&lt;span class="placeholder col-7"&gt;&lt;/span&gt;&lt;/div&gt;
@@ -299,7 +311,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">DevTools → Rendering → Emulate prefers-reduced-motion: reduce. Bật lên thì hai khối đầu đứng yên, spinner quay chậm hơn.</p></div>
 <h2 id="plugin-nào-đặt-aria-gì-bảng-dựng-từ-bundle">Plugin nào đặt aria gì — bảng dựng từ bundle</h2>
-<p>Đếm chuỗi <code>aria-*</code> trong <code>assets/bootstrap/js/bootstrap.bundle.js</code>, rồi dò dòng khai báo để tìm thủ phạm. Giá trị trong ngoặc là <strong>số lần xuất hiện</strong>, không phải số plugin.</p>
+<p>Đếm chuỗi <code class="st-nowrap">aria-*</code> trong <code>assets/bootstrap/js/bootstrap.bundle.js</code>, rồi dò dòng khai báo để tìm thủ phạm. Giá trị trong ngoặc là <strong>số lần xuất hiện</strong>, không phải số plugin.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -317,115 +329,115 @@
 </thead>
 <tbody>
 <tr>
-<td><code>aria-expanded</code></td>
+<td><code class="st-nowrap">aria-expanded</code></td>
 <td>23</td>
 <td>Collapse (1368), Menu (2823–3236), Datepicker (6075–6400), NavOverflow (7653–7809), Tab (10120)</td>
 <td>Không gì — nếu bật bằng data API</td>
 </tr>
 <tr>
-<td><code>aria-label</code></td>
+<td><code class="st-nowrap">aria-label</code></td>
 <td>17</td>
-<td>Carousel nút play/pause (1162, đọc <code>data-bs-play-label</code>/<code>data-bs-pause-label</code>), Chip Combobox (3902–3905), Tooltip (9275), NavOverflow (7654)</td>
+<td>Carousel nút play/pause (1162, đọc <code class="st-nowrap">data-bs-play-label</code>/<code class="st-nowrap">data-bs-pause-label</code>), Chip Combobox (3902–3905), Tooltip (9275), NavOverflow (7654)</td>
 <td>Nút icon <strong>không</strong> có nhãn tự động</td>
 </tr>
 <tr>
-<td><code>aria-selected</code></td>
+<td><code class="st-nowrap">aria-selected</code></td>
 <td>13</td>
 <td>Combobox (3600–4283), Tab (10040–10101), vanilla-calendar (4909)</td>
 <td>Tự đặt cho mục bạn tự vẽ</td>
 </tr>
 <tr>
-<td><code>aria-haspopup</code></td>
+<td><code class="st-nowrap">aria-haspopup</code></td>
 <td>9</td>
 <td>Menu (3190–3197, giá trị <code>true</code>), Combobox (<code>listbox</code>, 3825), Datepicker (<code>dialog</code>, 6220–6224), NavOverflow (7781)</td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>aria-hidden</code></td>
+<td><code class="st-nowrap">aria-hidden</code></td>
 <td>8</td>
 <td>Carousel bản sao vô hạn (1002, kèm <code>.inert = true</code>), OtpInput (8474), Range bubble/ticks (9581, 9610), ScrollSpy sentinel (9788)</td>
 <td>Ảnh/icon trang trí của bạn</td>
 </tr>
 <tr>
-<td><code>aria-describedby</code></td>
+<td><code class="st-nowrap">aria-describedby</code></td>
 <td>8</td>
 <td>Tooltip nối id của tip vào trigger (8970, gỡ ở 9005), Datepicker nối id khối lỗi (6811)</td>
 <td>Liên kết <code>label</code>↔︎<code>input</code> vẫn là việc bạn</td>
 </tr>
 <tr>
-<td><code>aria-disabled</code></td>
+<td><code class="st-nowrap">aria-disabled</code></td>
 <td>7</td>
 <td>Combobox chip (3908–3911) + phần còn lại thuộc vendor</td>
 <td>Đây là ARIA <strong>duy nhất</strong> CSS đọc</td>
 </tr>
 <tr>
-<td><code>aria-controls</code></td>
+<td><code class="st-nowrap">aria-controls</code></td>
 <td>6</td>
 <td>Combobox (3824, 3840), Datepicker (6208–6225)</td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>aria-multiselectable</code></td>
+<td><code class="st-nowrap">aria-multiselectable</code></td>
 <td>4</td>
 <td>Combobox khi <code>multiple</code> (3827, 3845), vendor (5068)</td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>aria-labelledby</code></td>
+<td><code class="st-nowrap">aria-labelledby</code></td>
 <td>4</td>
 <td>Tab gán id tab lên panel (10111); Drawer lưu/hồi phục khi inline (8011)</td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>aria-invalid</code></td>
+<td><code class="st-nowrap">aria-invalid</code></td>
 <td>4</td>
 <td>Datepicker lỗi nhập (6809, khôi phục 6794)</td>
 <td>Form thường: bạn tự đặt</td>
 </tr>
 <tr>
-<td><code>aria-activedescendant</code></td>
+<td><code class="st-nowrap">aria-activedescendant</code></td>
 <td>4</td>
 <td>Combobox editor (3842–3921)</td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>aria-pressed</code></td>
+<td><code class="st-nowrap">aria-pressed</code></td>
 <td>3</td>
-<td>Button trên <code>.btn-check</code> (693, 705)</td>
+<td>Button trên <code class="st-nowrap">.btn-check</code> (693, 705)</td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>aria-current</code></td>
+<td><code class="st-nowrap">aria-current</code></td>
 <td>3</td>
 <td>Carousel indicators (1091–1096), vendor <code>="date"</code> (4907)</td>
 <td><strong>Pagination không có ai đặt</strong></td>
 </tr>
 <tr>
-<td><code>aria-live</code></td>
+<td><code class="st-nowrap">aria-live</code></td>
 <td>2</td>
 <td>Chỉ hai template của vanilla-calendar (4827, 5751)</td>
 <td>Alert/Toast: <strong>bạn</strong> tự tạo vùng live</td>
 </tr>
 <tr>
-<td><code>aria-description</code></td>
+<td><code class="st-nowrap">aria-description</code></td>
 <td>2</td>
 <td>Combobox chip đã chọn (3758)</td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>aria-atomic</code></td>
+<td><code class="st-nowrap">aria-atomic</code></td>
 <td>2</td>
 <td>vanilla-calendar header</td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>aria-modal</code></td>
+<td><code class="st-nowrap">aria-modal</code></td>
 <td>1</td>
 <td>Nằm trong danh sách attribute Drawer gỡ ra rồi khôi phục (8013)</td>
 <td>Dialog không cần: xem dưới</td>
 </tr>
 <tr>
-<td><code>aria-autocomplete</code></td>
+<td><code class="st-nowrap">aria-autocomplete</code></td>
 <td>1</td>
 <td>Combobox editor = <code>list</code> (3838)</td>
 <td>—</td>
@@ -438,7 +450,7 @@
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 option  1 row  1 tab  1 tablist  1 tabpanel</span></span></code></pre></div>
 <p>Ghép với vị trí dòng: <strong>Tab</strong> dựng cả cụm <code>tablist</code>/<code>tab</code>/<code>tabpanel</code>/<code>presentation</code> (10094–10110); <strong>Combobox</strong> dựng <code>combobox</code>/<code>listbox</code>/<code>option</code>/<code>status</code>/<code>group</code> (3826–3848); <strong>Tooltip và Popover</strong> mang <code>role="tooltip"</code> ngay trong chuỗi template (8878, 9392); <code>row</code> và một nửa <code>status</code> còn lại là của lịch. NavOverflow đổi liên kết menu con thành <code>role="button"</code> kèm <code>tabindex="0"</code> khi nó clone phần tử (7784–7785).</p>
 <h2 id="dialog-trình-duyệt-làm-hộ-phần-khó-nhất">Dialog: trình duyệt làm hộ phần khó nhất</h2>
-<p><code>grep -c 'focus-trap' bootstrap.bundle.js</code> → <strong>0</strong>. Bootstrap 6 không tự bẫy focus, vì không cần: Dialog và Drawer là thẻ <code>&lt;dialog&gt;</code> gốc và plugin gọi thẳng <code>showModal()</code> (dòng 7093). Lệnh đó cho bạn miễn phí những thứ mọi bản Modal tự viết của v5 đều làm sai — focus bị nhốt trong hộp khi Tab, nền sau không nhận click, phím <code>Esc</code> kích hoạt sự kiện <code>cancel</code>. Chính vì thế <code>aria-modal</code> chỉ xuất hiện <strong>1</strong> lần trong bundle, và nằm ở nơi <em>gỡ thuộc tính ra</em>: Drawer ở chế độ inline đổi <code>role</code> thành <code>presentation</code> rồi xoá tạm <code>aria-modal</code> (8004–8024), vì một khối không chặn người dùng thì không được nhận là modal. Chi tiết markup ở <a href="../thanh-phan/dialog.html">Dialog</a>.</p>
+<p><code>grep -c 'focus-trap' bootstrap.bundle.js</code> → <strong>0</strong>. Bootstrap 6 không tự bẫy focus, vì không cần: Dialog và Drawer là thẻ <code>&lt;dialog&gt;</code> gốc và plugin gọi thẳng <code>showModal()</code> (dòng 7093). Lệnh đó cho bạn miễn phí những thứ mọi bản Modal tự viết của v5 đều làm sai — focus bị nhốt trong hộp khi Tab, nền sau không nhận click, phím <code>Esc</code> kích hoạt sự kiện <code>cancel</code>. Chính vì thế <code class="st-nowrap">aria-modal</code> chỉ xuất hiện <strong>1</strong> lần trong bundle, và nằm ở nơi <em>gỡ thuộc tính ra</em>: Drawer ở chế độ inline đổi <code>role</code> thành <code>presentation</code> rồi xoá tạm <code class="st-nowrap">aria-modal</code> (8004–8024), vì một khối không chặn người dùng thì không được nhận là modal. Chi tiết markup ở <a href="../thanh-phan/dialog.html">Dialog</a>.</p>
 <h2 id="mười-việc-không-ai-làm-thay-bạn">Mười việc không ai làm thay bạn</h2>
 <p>Docs 6.0 nói thẳng: overall accessibility <em>“depends in large part on the author’s markup”</em>. Đây là phần tác giả, và đo được là dist <strong>không</strong> có cơ chế nào cho nó.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nút icon: hai cách đặt nhãn, đều chạy</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card"&gt;&lt;div class="card-body d-flex flex-wrap gap-3 align-items-center"&gt;
@@ -460,14 +472,14 @@
 <p>Thứ tự còn lại, ngắn gọn:</p>
 <ol type="1">
 <li><strong><code>alt</code> cho ảnh nội dung.</strong> <code>grep -c 'role="img"' bootstrap.css</code> → <strong>0</strong>: dist không có helper nào cho ảnh. Ảnh trang trí thì <code>alt=""</code>, ảnh mang thông tin thì <code>alt</code> nói hết thông tin đó.</li>
-<li><strong><code>aria-label</code> cho nút chỉ có icon.</strong> Carousel tự đặt nhãn cho nút play/pause, nhưng <strong>từ vựng tiếng Anh nằm trong bundle</strong> — bạn phải dịch qua <code>data-bs-play-label</code> / <code>data-bs-pause-label</code> hoặc tự ghi <code>aria-label</code>.</li>
-<li><strong><code>aria-current</code> cho pagination.</strong> Plugin đặt <code>aria-current="true"</code> cho indicator của carousel, nhưng không có plugin nào cho pagination. Tự viết <code>aria-current="page"</code> — xem <a href="../thanh-phan/pagination.html">Pagination</a>.</li>
-<li><strong><code>aria-live</code> / <code>role="status"</code> cho nội dung đổi tại chỗ.</strong> Alert và Toast <strong>không</strong> tự tạo vùng live. Không có nó, trình đọc im lặng khi bạn xoá một khối alert.</li>
+<li><strong><code class="st-nowrap">aria-label</code> cho nút chỉ có icon.</strong> Carousel tự đặt nhãn cho nút play/pause, nhưng <strong>từ vựng tiếng Anh nằm trong bundle</strong> — bạn phải dịch qua <code class="st-nowrap">data-bs-play-label</code> / <code class="st-nowrap">data-bs-pause-label</code> hoặc tự ghi <code class="st-nowrap">aria-label</code>.</li>
+<li><strong><code class="st-nowrap">aria-current</code> cho pagination.</strong> Plugin đặt <code class="st-nowrap">aria-current="true"</code> cho indicator của carousel, nhưng không có plugin nào cho pagination. Tự viết <code class="st-nowrap">aria-current="page"</code> — xem <a href="../thanh-phan/pagination.html">Pagination</a>.</li>
+<li><strong><code class="st-nowrap">aria-live</code> / <code>role="status"</code> cho nội dung đổi tại chỗ.</strong> Alert và Toast <strong>không</strong> tự tạo vùng live. Không có nó, trình đọc im lặng khi bạn xoá một khối alert.</li>
 <li><strong><code>&lt;caption&gt;</code> cho bảng dữ liệu.</strong> Dist không sinh gì giúp bạn ở đây. Xem ví dụ caption ẩn trong <a href="../tro-giup/visually-hidden.html">visually-hidden</a>.</li>
-<li><strong><code>aria-hidden="true"</code> cho SVG trang trí</strong>, kèm <code>focusable="false"</code> cho IE-era và <code>aria-hidden</code> cho mọi bản sao carousel nếu bạn tự clone.</li>
-<li><strong>Thứ tự Tab.</strong> <code>tabindex</code> dương làm hỏng cả trang; chỉ dùng <code>0</code> và <code>-1</code>. Quy tắc đầy đủ ở <a href="../tro-giup/focus-ring.html">Focus ring</a>.</li>
-<li><strong>Nhãn cho nhóm.</strong> <code>&lt;fieldset&gt;/&lt;legend&gt;</code> hoặc <code>role="group"</code> + <code>aria-labelledby</code>. Dist chỉ có 1 lệnh gán <code>role="group"</code> và nó thuộc vendor.</li>
-<li><strong>Caption/mô tả cho carousel tự chạy.</strong> v6 bỏ <code>data-bs-ride</code>, carousel chạy bằng <code>data-bs-autoplay="true"</code> — nội dung trượt mà không có nút dừng thì hỏng WCAG 2.2.2.</li>
+<li><strong><code class="st-nowrap">aria-hidden="true"</code> cho SVG trang trí</strong>, kèm <code>focusable="false"</code> cho IE-era và <code class="st-nowrap">aria-hidden</code> cho mọi bản sao carousel nếu bạn tự clone.</li>
+<li><strong>Thứ tự Tab.</strong> <code>tabindex</code> dương làm hỏng cả trang; chỉ dùng <code>0</code> và <code class="st-nowrap">-1</code>. Quy tắc đầy đủ ở <a href="../tro-giup/focus-ring.html">Focus ring</a>.</li>
+<li><strong>Nhãn cho nhóm.</strong> <code class="st-nowrap">&lt;fieldset&gt;/&lt;legend&gt;</code> hoặc <code>role="group"</code> + <code class="st-nowrap">aria-labelledby</code>. Dist chỉ có 1 lệnh gán <code>role="group"</code> và nó thuộc vendor.</li>
+<li><strong>Caption/mô tả cho carousel tự chạy.</strong> v6 bỏ <code class="st-nowrap">data-bs-ride</code>, carousel chạy bằng <code class="st-nowrap">data-bs-autoplay="true"</code> — nội dung trượt mà không có nút dừng thì hỏng WCAG 2.2.2.</li>
 <li><strong>Ngôn ngữ trang và đổi ngôn ngữ cục bộ</strong>: <code>lang="vi"</code> trên <code>&lt;html&gt;</code>, <code>lang="en"</code> cho thuật ngữ. Không có plugin nào làm việc này.</li>
 </ol>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Vùng thông báo động: 0 JS Bootstrap, 1 thuộc tính của bạn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card"&gt;&lt;div class="card-body"&gt;
@@ -488,9 +500,9 @@
 <h2 id="tương-phản-chính-docs-thừa-nhận-chưa-đạt">Tương phản: chính docs thừa nhận chưa đạt</h2>
 <p>Nguyên văn docs 6.0: <em>“Some combinations of colors … may lead to insufficient color contrast”</em>, và khuyên tác giả <strong>tự kiểm</strong>. Trang này không chạy công cụ trợ năng nào, nên cũng không tuyên bố con số tương phản nào. Điều đo được thì khác:</p>
 <ul>
-<li>Bảng màu dựng bằng <code>oklch()</code> + <code>color-mix()</code> + <code>light-dark()</code> (<strong>85</strong> lời gọi <code>light-dark()</code>). Cặp sáng/tối tự lật theo <code>color-scheme</code>, nhưng <strong>tương phản không tự động đạt</strong> — hai nhánh của một <code>light-dark()</code> là hai màu độc lập, không có ràng buộc tỉ lệ nào giữa chúng.</li>
-<li><code>prefers-contrast</code> xuất hiện <strong>0</strong> lần trong dist: không có chế độ tương phản cao nào được viết sẵn. Chế độ màu cưỡng bức (<code>forced-colors</code>, <strong>34</strong> khối) là chuyện khác — nó đổi <em>màu hệ thống</em>, không đổi <em>tỉ lệ</em>.</li>
-<li><strong><code>@supports</code> chỉ có đúng 1</strong> khối trong cả <code>bootstrap.css</code> (<code>-webkit-touch-callout</code>). Dist không viết fallback cho <code>oklch</code>/<code>color-mix</code>/<code>light-dark</code>, nên trình duyệt cũ không “hiển thị xấu” mà <strong>mất luôn màu</strong>, kéo theo mất cả tín dụng tương phản. Xem <a href="browsers-devices.html">Trình duyệt và thiết bị</a>.</li>
+<li>Bảng màu dựng bằng <code>oklch()</code> + <code class="st-nowrap">color-mix()</code> + <code class="st-nowrap">light-dark()</code> (<strong>85</strong> lời gọi <code class="st-nowrap">light-dark()</code>). Cặp sáng/tối tự lật theo <code class="st-nowrap">color-scheme</code>, nhưng <strong>tương phản không tự động đạt</strong> — hai nhánh của một <code class="st-nowrap">light-dark()</code> là hai màu độc lập, không có ràng buộc tỉ lệ nào giữa chúng.</li>
+<li><code class="st-nowrap">prefers-contrast</code> xuất hiện <strong>0</strong> lần trong dist: không có chế độ tương phản cao nào được viết sẵn. Chế độ màu cưỡng bức (<code class="st-nowrap">forced-colors</code>, <strong>34</strong> khối) là chuyện khác — nó đổi <em>màu hệ thống</em>, không đổi <em>tỉ lệ</em>.</li>
+<li><strong><code>@supports</code> chỉ có đúng 1</strong> khối trong cả <code>bootstrap.css</code> (<code class="st-nowrap">-webkit-touch-callout</code>). Dist không viết fallback cho <code>oklch</code>/<code class="st-nowrap">color-mix</code>/<code class="st-nowrap">light-dark</code>, nên trình duyệt cũ không “hiển thị xấu” mà <strong>mất luôn màu</strong>, kéo theo mất cả tín dụng tương phản. Xem <a href="browsers-devices.html">Trình duyệt và thiết bị</a>.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba cặp màu nên đo trước khi lên production</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col md:col-6"&gt;&lt;div class="p-3 rounded-2 bg-warning"&gt;&lt;p class="mb-0"&gt;Chữ tối trên nền warning&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
@@ -555,8 +567,8 @@
 </tr>
 <tr>
 <td>9</td>
-<td>Bấm từng <code>data-bs-toggle</code> rồi Inspect</td>
-<td><code>aria-expanded</code> đổi theo trạng thái thật</td>
+<td>Bấm từng <code class="st-nowrap">data-bs-toggle</code> rồi Inspect</td>
+<td><code class="st-nowrap">aria-expanded</code> đổi theo trạng thái thật</td>
 </tr>
 <tr>
 <td>10</td>
@@ -569,7 +581,7 @@
 <p><strong>Đừng ghi “Bootstrap đạt WCAG” vào tài liệu bàn giao.</strong> Docs chỉ nói <em>có thể</em> đạt WCAG 2.2 A/AA/AAA và Section 508 nếu markup, style và script của bạn đúng. Cam kết trung thực nhất: “Thành phần dùng qua data API được plugin đồng bộ ARIA; phần còn lại đã kiểm bằng bảng trên, ngày …, công cụ …”. Dòng đó cứu bạn khi có đoàn thanh tra, còn câu kia thì không.</p>
 </div>
 <div class="callout callout-can-bao">
-<p>Lỗi trợ năng đắt nhất ở v6 là <strong>mang thói quen v5 sang</strong>. <code>data-bs-dismiss="modal"</code>, <code>.dropdown-toggle</code>, <code>.form-check</code> đều đã chết (0 kết quả trong dist) — trang chết thì thấy ngay, còn nút đóng im lặng không báo gì thì chỉ người dùng bàn phím phát hiện. Danh sách 23 lớp v5 đã chết nằm ở <a href="../huong-dan/migration.html">Di trú từ v5</a>.</p>
+<p>Lỗi trợ năng đắt nhất ở v6 là <strong>mang thói quen v5 sang</strong>. <code class="st-nowrap">data-bs-dismiss="modal"</code>, <code class="st-nowrap">.dropdown-toggle</code>, <code class="st-nowrap">.form-check</code> đều đã chết (0 kết quả trong dist) — trang chết thì thấy ngay, còn nút đóng im lặng không báo gì thì chỉ người dùng bàn phím phát hiện. Danh sách 23 lớp v5 đã chết nằm ở <a href="../huong-dan/migration.html">Di trú từ v5</a>.</p>
 </div>
 <h2 id="nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CSS: trọng tâm bàn phím và giảm chuyển động</span></span>
@@ -597,26 +609,26 @@
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;\.sr-only[a-z-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>        <span class="co"># 0</span></span></code></pre></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ol type="1">
-<li><strong>Tự viết JS bật/tắt lớp rồi quên <code>aria-expanded</code>.</strong> Nút vẫn mở khối nội dung và trông vẫn ổn, nhưng với trình đọc nó mãi báo “đóng”. Sửa: dùng <code>data-bs-toggle</code>, hoặc cập nhật thuộc tính ngay trong handler của bạn.</li>
-<li><strong>Hiểu “65 chỗ giảm chuyển động” là 65 chỗ tắt animation.</strong> 60 trong số đó là nhánh <code>no-preference</code> — chúng <strong>bật</strong> hiệu ứng khi người dùng <em>không</em> phản đối.</li>
+<li><strong>Tự viết JS bật/tắt lớp rồi quên <code class="st-nowrap">aria-expanded</code>.</strong> Nút vẫn mở khối nội dung và trông vẫn ổn, nhưng với trình đọc nó mãi báo “đóng”. Sửa: dùng <code class="st-nowrap">data-bs-toggle</code>, hoặc cập nhật thuộc tính ngay trong handler của bạn.</li>
+<li><strong>Hiểu “65 chỗ giảm chuyển động” là 65 chỗ tắt animation.</strong> 60 trong số đó là nhánh <code class="st-nowrap">no-preference</code> — chúng <strong>bật</strong> hiệu ứng khi người dùng <em>không</em> phản đối.</li>
 <li><strong>Dựa vào <code>grep -o 'role="[a-z]*"'</code> để liệt kê role Bootstrap gán.</strong> Bốn trên năm kết quả là của vanilla-calendar. Đếm lệnh gán, không đếm chuỗi xuất hiện.</li>
 <li><strong>Dùng <code>placeholder</code> làm nhãn.</strong> Dist nối nhãn bằng <code>.form-field &gt; label</code>; không có cơ chế nào biến placeholder thành accessible name.</li>
-<li><strong>Cho rằng nút đóng của Dialog tự có nhãn.</strong> Dialog dùng <code>.btn-close</code> — một nút icon <strong>không</strong> có <code>aria-label</code> sẵn; bạn phải thêm hoặc bọc nhãn ẩn.</li>
-<li><strong>Đặt <code>aria-hidden="true"</code> lên khối đang cần cho máy đọc.</strong> Hai ý định loại trừ nhau; giải thích kỹ ở <a href="../tro-giup/visually-hidden.html">visually-hidden</a>.</li>
+<li><strong>Cho rằng nút đóng của Dialog tự có nhãn.</strong> Dialog dùng <code class="st-nowrap">.btn-close</code> — một nút icon <strong>không</strong> có <code class="st-nowrap">aria-label</code> sẵn; bạn phải thêm hoặc bọc nhãn ẩn.</li>
+<li><strong>Đặt <code class="st-nowrap">aria-hidden="true"</code> lên khối đang cần cho máy đọc.</strong> Hai ý định loại trừ nhau; giải thích kỹ ở <a href="../tro-giup/visually-hidden.html">visually-hidden</a>.</li>
 </ol>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Dựng lại bảng “Plugin nào đặt aria gì” bằng lệnh của riêng bạn: với mỗi tên <code>aria-*</code> đếm được, chạy <code>grep -n</code> để tìm dòng gán rồi đối chiếu dòng đó thuộc lớp nào (<code>grep -n 'class .* extends BaseComponent'</code>). Ghi lại hai chỗ bạn đoán sai.</li>
-<li>Mở <a href="../thanh-phan/menu.html">Menu</a> và <a href="../thanh-phan/tab.html">Tab</a>, với mỗi trang: bấm một lượt, rồi ghi đúng chuỗi <code>aria-*</code>/<code>role</code> mà plugin thay đổi trên DOM. Sau đó viết phiên bản JS thuần (không plugin) làm y hệt và tự kiểm bằng dòng 9 của bảng kiểm.</li>
+<li>Dựng lại bảng “Plugin nào đặt aria gì” bằng lệnh của riêng bạn: với mỗi tên <code class="st-nowrap">aria-*</code> đếm được, chạy <code>grep -n</code> để tìm dòng gán rồi đối chiếu dòng đó thuộc lớp nào (<code>grep -n 'class .* extends BaseComponent'</code>). Ghi lại hai chỗ bạn đoán sai.</li>
+<li>Mở <a href="../thanh-phan/menu.html">Menu</a> và <a href="../thanh-phan/tab.html">Tab</a>, với mỗi trang: bấm một lượt, rồi ghi đúng chuỗi <code class="st-nowrap">aria-*</code>/<code>role</code> mà plugin thay đổi trên DOM. Sau đó viết phiên bản JS thuần (không plugin) làm y hệt và tự kiểm bằng dòng 9 của bảng kiểm.</li>
 <li>Chọn một trang thật của bạn, chạy bảng kiểm mười dòng, và dịch ba thông điệp tiếng Anh còn sót trong bundle (<code>invalidDateMessage</code>, <code>rangeEndMessage</code>, nhãn play/pause của Carousel) sang tiếng Việt. Ghi lại tỉ lệ tương phản của ba cặp màu bạn đo.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../tro-giup/visually-hidden.html">visually-hidden</a> — ẩn cho mắt, giữ cho máy đọc; skip link.</li>
-<li><a href="../tro-giup/focus-ring.html">Focus ring</a> — <code>:focus-visible</code>, forced-colors và bốn lý do vòng biến mất.</li>
+<li><a href="../tro-giup/focus-ring.html">Focus ring</a> — <code class="st-nowrap">:focus-visible</code>, forced-colors và bốn lý do vòng biến mất.</li>
 <li><a href="install.html">Cài đặt Bootstrap 6</a> — nạp bản CSS/JS nào để những gì đo ở trên có trên máy bạn.</li>
 <li><a href="javascript.html">JavaScript</a> — 19 plugin và data API, tức bên thật sự ghi ARIA.</li>
-<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a> — nơi <code>aria-invalid</code>/<code>aria-describedby</code> cần bạn can thiệp.</li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a> — nơi <code class="st-nowrap">aria-invalid</code>/<code class="st-nowrap">aria-describedby</code> cần bạn can thiệp.</li>
 <li><a href="browsers-devices.html">Trình duyệt và thiết bị</a> — vì sao <code>@supports</code> = 1 liên quan tới tương phản.</li>
 </ul>
 

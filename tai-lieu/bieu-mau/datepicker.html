@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Lịch này là thư viện được bọc, và nó không có họ lớp riêng.</strong> Trong <code>assets/bootstrap/css/bootstrap.css</code> của 6.0.0-alpha.2, <code>grep -c '\.datepicker-'</code> trả <strong>0</strong>, <code>grep -c '\.vc-'</code> cũng <strong>0</strong>. Toàn bộ giao diện nằm trong <code>@layer components</code> và nhắm <strong>thuộc tính</strong>: <code>[data-vc=calendar]</code> (15 bộ chọn), <code>[data-vc-date]</code>, <code>[data-vc-date-btn]</code>, <code>[data-vc-arrow]</code> — <code>grep -o '\[data-vc' | wc -l</code> đếm <strong>123</strong> lần trên <strong>22</strong> tên thuộc tính; <code>--bs-datepicker-*</code> có đúng <strong>21</strong> khoá, tất cả khai báo ngay trên <code>[data-vc=calendar]</code> (dòng 5249–5289). Mỗi khẳng định dưới đây trace về một dòng CSS hoặc một dòng bundle.</p>
+<p><strong>Lịch này là thư viện được bọc, và nó không có họ lớp riêng.</strong> Trong <code>assets/bootstrap/css/bootstrap.css</code> của 6.0.0-alpha.2, <code>grep -c '\.datepicker-'</code> trả <strong>0</strong>, <code>grep -c '\.vc-'</code> cũng <strong>0</strong>. Toàn bộ giao diện nằm trong <code>@layer components</code> và nhắm <strong>thuộc tính</strong>: <code class="st-nowrap">[data-vc=calendar]</code> (15 bộ chọn), <code class="st-nowrap">[data-vc-date]</code>, <code class="st-nowrap">[data-vc-date-btn]</code>, <code class="st-nowrap">[data-vc-arrow]</code> — <code>grep -o '\[data-vc' | wc -l</code> đếm <strong>123</strong> lần trên <strong>22</strong> tên thuộc tính; <code class="st-nowrap">--bs-datepicker-*</code> có đúng <strong>21</strong> khoá, tất cả khai báo ngay trên <code class="st-nowrap">[data-vc=calendar]</code> (dòng 5249–5289). Mỗi khẳng định dưới đây trace về một dòng CSS hoặc một dòng bundle.</p>
 </div>
 <h2 id="ba-đường-mở-lịch">Ba đường mở lịch</h2>
 <p><code>data-bs-toggle="datepicker"</code> có <strong>12</strong> giá trị hợp lệ (<code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code>), và cái quyết định hành vi là <strong>phần tử mang thuộc tính</strong>: nút, ô nhập, hay ô nhập kèm nút riêng.</p>
@@ -292,7 +304,7 @@
   &lt;label class="form-label" for="dpInput"&gt;Ngày hẹn&lt;/label&gt;
   &lt;input type="text" class="form-control w-12" id="dpInput" name="ngayHen" autocomplete="off" placeholder="dd/mm/yyyy" data-bs-toggle="datepicker" data-bs-locale="vi" data-bs-date-format='{"day":"2-digit","month":"2-digit","year":"numeric"}'&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào ô rồi nhìn markup: popup được gắn vào body, không nằm trong khối này</p></div>
-<p><strong>Ba — ô nhập có nút riêng</strong>, qua <code>data-bs-toggle-element</code>. Đây là chỗ người học v5 ngã nhiều nhất: nút <strong>phải là phần tử khác</strong> ô nhập. Constructor so <code>this._toggleElement === this._element</code> (dòng 6204) và ném <code>TypeError("The Datepicker toggle must be separate from its input")</code> — plugin chết ngay lúc dựng.</p>
+<p><strong>Ba — ô nhập có nút riêng</strong>, qua <code class="st-nowrap">data-bs-toggle-element</code>. Đây là chỗ người học v5 ngã nhiều nhất: nút <strong>phải là phần tử khác</strong> ô nhập. Constructor so <code>this._toggleElement === this._element</code> (dòng 6204) và ném <code>TypeError("The Datepicker toggle must be separate from its input")</code> — plugin chết ngay lúc dựng.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nút terpisah (đúng) và nút trỏ lại chính input (sai)</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-12 md:col-6"&gt;&lt;label class="form-label" for="dpDung"&gt;Đúng — nút là phần tử khác&lt;/label&gt;
     &lt;div class="form-control form-adorn"&gt;
@@ -307,16 +319,16 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô trái mở lịch; ô phải ném TypeError ở console. onpointerdown chỉ để khung demo khởi tạo tay — trang thật bundle tự làm</p></div>
-<p>Vì sao ô trái cần <code>onpointerdown</code> còn trang thật thì không? Vòng khởi tạo của Data API chạy một lần tại <code>DOMContentLoaded</code> và chỉ quét bốn nhóm (dòng 6863–6870): <code>inline</code>, <code>selected-dates</code>, <code>input[value]</code>, <code>input[data-bs-toggle-element]</code>. Markup khung demo nạp <strong>sau</strong> thời điểm đó nên chưa có instance.</p>
+<p>Vì sao ô trái cần <code>onpointerdown</code> còn trang thật thì không? Vòng khởi tạo của Data API chạy một lần tại <code>DOMContentLoaded</code> và chỉ quét bốn nhóm (dòng 6863–6870): <code>inline</code>, <code class="st-nowrap">selected-dates</code>, <code>input[value]</code>, <code>input[data-bs-toggle-element]</code>. Markup khung demo nạp <strong>sau</strong> thời điểm đó nên chưa có instance.</p>
 <div class="callout callout-loi">
 <p><strong><code>data-bs-toggle="datepicker"</code> gắn lên cả nút lẫn ô nhập = hai lịch.</strong> Mỗi phần tử mang thuộc tính là một <strong>gốc</strong> riêng (<code>getOrCreateInstance(this)</code>), mỗi gốc dựng một popup của riêng nó. Đúng một gốc duy nhất mang thuộc tính; nút chỉ mang <code>id</code> để ô nhập trỏ tới.</p>
 </div>
 <h2 id="một-ngày-nhiều-ngày-một-khoảng">Một ngày, nhiều ngày, một khoảng</h2>
-<p><code>selectionMode</code> có ba giá trị, và logic sau cú click (dòng 6743–6751) quyết luôn popup đóng hay ở lại: <code>single</code> đóng ngay sau ngày đầu, <code>multiple-ranged</code> đóng khi đủ hai ngày, <strong><code>multiple</code> không bao giờ tự đóng</strong> — phải bấm ra ngoài hoặc Esc.</p>
+<p><code>selectionMode</code> có ba giá trị, và logic sau cú click (dòng 6743–6751) quyết luôn popup đóng hay ở lại: <code>single</code> đóng ngay sau ngày đầu, <code class="st-nowrap">multiple-ranged</code> đóng khi đủ hai ngày, <strong><code>multiple</code> không bao giờ tự đóng</strong> — phải bấm ra ngoài hoặc Esc.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">multiple: chọn nhiều ngày rời, popup ở lại</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-outline theme-secondary justify-content-start" style="inline-size: 20rem" id="dpNhieu" data-bs-toggle="datepicker" data-bs-locale="vi" data-bs-selection-mode="multiple" data-bs-display-months-count="2" data-bs-date-format='{"day":"2-digit","month":"short"}'&gt;
   &lt;span data-bs-datepicker-display&gt;Chọn các ngày trực…&lt;/span&gt;
 &lt;/button&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn ba ngày liên tiếp — popup vẫn mở, nhãn nối bằng dấu phẩy</p></div>
-<p>Khoảng dùng <code>multiple-ranged</code>. CSS có nhánh riêng cho nó: <code>[data-bs-selection-mode=multiple-ranged] &gt; [data-bs-datepicker-display]</code> (dòng 5236) bỏ <code>white-space: nowrap</code>, và <code>@media (width &lt; 576px)</code> (dòng 5240–5248) thu chữ về <code>--bs-font-size-sm</code>. <strong>JS không viết hai thuộc tính đó</strong> — bộ đếm <code>data-bs-selection-mode</code> trong bundle là <strong>0</strong>, chính tay bạn khai trên gốc. Nhãn chờ cho vế sau đọc từ <code>dataset.bsDatepickerEndPlaceholder</code> trên <strong>chỗ in ngày</strong> (dòng 6433), không phải trên gốc.</p>
+<p>Khoảng dùng <code class="st-nowrap">multiple-ranged</code>. CSS có nhánh riêng cho nó: <code>[data-bs-selection-mode=multiple-ranged] &gt; [data-bs-datepicker-display]</code> (dòng 5236) bỏ <code>white-space: nowrap</code>, và <code>@media (width &lt; 576px)</code> (dòng 5240–5248) thu chữ về <code class="st-nowrap">--bs-font-size-sm</code>. <strong>JS không viết hai thuộc tính đó</strong> — bộ đếm <code class="st-nowrap">data-bs-selection-mode</code> trong bundle là <strong>0</strong>, chính tay bạn khai trên gốc. Nhãn chờ cho vế sau đọc từ <code>dataset.bsDatepickerEndPlaceholder</code> trên <strong>chỗ in ngày</strong> (dòng 6433), không phải trên gốc.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">multiple-ranged, có nhãn chờ tiếng Việt</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-outline theme-secondary justify-content-start" style="inline-size: 21rem" id="dpKhoang" data-bs-toggle="datepicker" data-bs-locale="vi" data-bs-selection-mode="multiple-ranged" data-bs-range-end-message="Chọn ngày về." data-bs-date-format='{"day":"2-digit","month":"2-digit","year":"numeric"}'&gt;
   &lt;span data-bs-datepicker-display data-bs-datepicker-end-placeholder="ngày về"&gt;DD/MM/YYYY – ngày về&lt;/span&gt;
 &lt;/button&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn ngày đi rồi ngày về. Bấm ra ngoài khi mới chọn một ngày = hủy, khoảng cũ quay lại</p></div>
@@ -325,10 +337,10 @@
   &lt;span data-bs-datepicker-display&gt;Chọn ngày trong 2026…&lt;/span&gt;
 &lt;/button&gt;</textarea></div></div></div><p class="st-demo__hint">Ngày ngoài 01/01–31/12/2026 mờ đi và không bấm được; tiêu đề tháng cũng không vượt nổi biên</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Dưới 576 px, <code>displayMonthsCount</code> bị ép về 1 — và ô chọn bề rộng của khung demo không đổi được nó.</strong> <code>_getDisplayMonths()</code> (dòng 6369–6372) hỏi <code>window.matchMedia("(width &lt; 576px)")</code> tức <strong>cửa sổ trình duyệt</strong>, không hỏi khối chứa popup; kéo ô “375 px · xs” chỉ hạ <code>max-width</code> của khung xem nên lịch vẫn hai cột. Muốn thấy hành vi thật phải co cửa sổ. Lịch <code>inline</code> miễn nhiễm: hàm này chỉ áp cho popup (<code>!this._isInline</code>).</p>
+<p><strong>Dưới 576 px, <code>displayMonthsCount</code> bị ép về 1 — và ô chọn bề rộng của khung demo không đổi được nó.</strong> <code>_getDisplayMonths()</code> (dòng 6369–6372) hỏi <code>window.matchMedia("(width &lt; 576px)")</code> tức <strong>cửa sổ trình duyệt</strong>, không hỏi khối chứa popup; kéo ô “375 px · xs” chỉ hạ <code class="st-nowrap">max-width</code> của khung xem nên lịch vẫn hai cột. Muốn thấy hành vi thật phải co cửa sổ. Lịch <code>inline</code> miễn nhiễm: hàm này chỉ áp cho popup (<code>!this._isInline</code>).</p>
 </div>
 <h2 id="lịch-inline-gắn-thẳng-lên-trang-và-cái-bẫy-khởi-tạo">Lịch inline: gắn thẳng lên trang, và cái bẫy khởi tạo</h2>
-<p><code>inline: true</code> dựng lịch <strong>bên trong</strong> phần tử gốc (<code>this._element.append(this._popup)</code>, dòng 6216) và CSS bỏ hết áo khoác popup: <code>[data-vc=calendar]:not([data-vc-input])</code> trả <code>position: relative; padding: 0; border: 0; box-shadow: none</code> (dòng 5345). Hệ quả ít ai nói: <code>show()</code>/<code>hide()</code> return sớm khi inline (dòng 6062, 6089), nên <strong>inline không phát <code>show/hide/shown/hidden</code></strong> — chỉ có <code>change.bs.datepicker</code>.</p>
+<p><code>inline: true</code> dựng lịch <strong>bên trong</strong> phần tử gốc (<code>this._element.append(this._popup)</code>, dòng 6216) và CSS bỏ hết áo khoác popup: <code>[data-vc=calendar]:not([data-vc-input])</code> trả <code>position: relative; padding: 0; border: 0; box-shadow: none</code> (dòng 5345). Hệ quả ít ai nói: <code>show()</code>/<code>hide()</code> return sớm khi inline (dòng 6062, 6089), nên <strong>inline không phát <code class="st-nowrap">show/hide/shown/hidden</code></strong> — chỉ có <code>change.bs.datepicker</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Lịch inline có nơi chứa giá trị để nộp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary mb-2" onpointerdown="bootstrap.Datepicker.getOrCreateInstance(document.getElementById('dpInline')); this.remove()"&gt;Dựng lịch&lt;/button&gt;
 &lt;div id="dpInline" class="bg-1 rounded-3 p-2" data-bs-toggle="datepicker" data-bs-inline="true" data-bs-locale="vi" data-bs-selection-mode="multiple" data-bs-display-months-count="2"&gt;
   &lt;input type="hidden" name="ngay_nghi"&gt;
@@ -359,14 +371,14 @@
 <td><code>toLocaleDateString(undefined)</code></td>
 </tr>
 <tr>
-<td><code>data-bs-locale="vi"</code></td>
+<td><code class="st-nowrap">data-bs-locale="vi"</code></td>
 <td><code>CN T2 T3 T4 T5 T6 T7</code> (xoay theo <code>firstWeekday</code>)</td>
-<td><code>15/6/1990</code></td>
+<td><code class="st-nowrap">15/6/1990</code></td>
 </tr>
 <tr>
 <td><code>vi</code> + <code>data-bs-date-format='{"day":"2-digit","month":"2-digit","year":"numeric"}'</code></td>
 <td>như trên</td>
-<td><code>15/06/1990</code></td>
+<td><code class="st-nowrap">15/06/1990</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -375,9 +387,9 @@
   &lt;input type="text" class="form-control w-12" id="dpVi" autocomplete="off" value="1990-06-15" data-bs-toggle="datepicker" data-bs-locale="vi" data-bs-first-weekday="0" data-bs-date-format='{"day":"2-digit","month":"2-digit","year":"numeric"}' data-bs-date-min="1900-01-01" data-bs-invalid-date-message="Ngày chưa hợp lệ, hãy chọn trong lịch."&gt;
   &lt;div class="form-text"&gt;Gõ sai rồi bấm ra ngoài để thấy `invalidDateMessage`.&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn 15/06/1990 bằng lịch rồi gõ tay 17/05/2026 — cả hai đường về cùng một ISO</p></div>
-<p>Gõ tay không bị bỏ rơi: <code>_parseInputValue</code> (dòng 6813–6833) lấy <code>formatToParts</code> của <strong>chính locale/dateFormat bạn khai</strong> để suy thứ tự ngày–tháng–năm. Sai thì plugin gọi <code>setCustomValidity(invalidDateMessage)</code> và khi blur chèn <code>&lt;div class="form-text fg-danger" role="status"&gt;</code> <strong>ngay sau</strong> <code>_positionElement</code> (dòng 6799–6811) — không phải <code>.invalid-feedback</code>, nên đừng trông chờ <code>data-bs-validate</code> tô đỏ hộ; xem <a href="../bieu-mau/validation.html">Validation</a>.</p>
-<h2 id="mười-tám-khoá-default-mỗi-khoá-là-một-data-bs-">Mười tám khoá <code>Default</code>, mỗi khoá là một <code>data-bs-*</code></h2>
-<p><code>Default</code> và <code>DefaultType</code> của Datepicker đều có <strong>đúng 18 khoá</strong> (dòng 5930–5969). Tên thuộc tính sinh lúc chạy bằng cách bỏ tiền tố <code>bs</code> và hạ chữ đầu về thường — nên <code>data-bs-selection-mode</code> nằm literal trong bundle <strong>0</strong> lần mà vẫn hoạt động. <code>normalizeData</code> (dòng 244–254) ép <code>"true"</code>/<code>"false"</code> thành boolean, số thành number, JSON hợp lệ thành object/array.</p>
+<p>Gõ tay không bị bỏ rơi: <code>_parseInputValue</code> (dòng 6813–6833) lấy <code>formatToParts</code> của <strong>chính locale/dateFormat bạn khai</strong> để suy thứ tự ngày–tháng–năm. Sai thì plugin gọi <code>setCustomValidity(invalidDateMessage)</code> và khi blur chèn <code>&lt;div class="form-text fg-danger" role="status"&gt;</code> <strong>ngay sau</strong> <code>_positionElement</code> (dòng 6799–6811) — không phải <code class="st-nowrap">.invalid-feedback</code>, nên đừng trông chờ <code class="st-nowrap">data-bs-validate</code> tô đỏ hộ; xem <a href="../bieu-mau/validation.html">Validation</a>.</p>
+<h2 id="mười-tám-khoá-default-mỗi-khoá-là-một-data-bs-">Mười tám khoá <code>Default</code>, mỗi khoá là một <code class="st-nowrap">data-bs-*</code></h2>
+<p><code>Default</code> và <code>DefaultType</code> của Datepicker đều có <strong>đúng 18 khoá</strong> (dòng 5930–5969). Tên thuộc tính sinh lúc chạy bằng cách bỏ tiền tố <code>bs</code> và hạ chữ đầu về thường — nên <code class="st-nowrap">data-bs-selection-mode</code> nằm literal trong bundle <strong>0</strong> lần mà vẫn hoạt động. <code>normalizeData</code> (dòng 244–254) ép <code>"true"</code>/<code>"false"</code> thành boolean, số thành number, JSON hợp lệ thành object/array.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -396,55 +408,55 @@
 <tbody>
 <tr>
 <td><code>selectionMode</code> / <code>selectedDates</code></td>
-<td><code>data-bs-selection-mode</code> / <code>-selected-dates</code></td>
+<td><code class="st-nowrap">data-bs-selection-mode</code> / <code class="st-nowrap">-selected-dates</code></td>
 <td><code>"single"</code> / <code>[]</code></td>
 <td>string / array (JSON trong HTML)</td>
 </tr>
 <tr>
 <td><code>dateMin</code> / <code>dateMax</code></td>
-<td><code>data-bs-date-min</code> / <code>-max</code></td>
+<td><code class="st-nowrap">data-bs-date-min</code> / <code class="st-nowrap">-max</code></td>
 <td><code>null</code></td>
 <td>null|string|number|object</td>
 </tr>
 <tr>
 <td><code>dateFormat</code></td>
-<td><code>data-bs-date-format</code></td>
+<td><code class="st-nowrap">data-bs-date-format</code></td>
 <td><code>null</code></td>
 <td>null|object|function</td>
 </tr>
 <tr>
 <td><code>locale</code></td>
-<td><code>data-bs-locale</code></td>
+<td><code class="st-nowrap">data-bs-locale</code></td>
 <td><code>"default"</code></td>
 <td>string</td>
 </tr>
 <tr>
 <td><code>firstWeekday</code> / <code>displayMonthsCount</code></td>
-<td><code>data-bs-first-weekday</code> / <code>-display-months-count</code></td>
+<td><code class="st-nowrap">data-bs-first-weekday</code> / <code class="st-nowrap">-display-months-count</code></td>
 <td><strong><code>1</code></strong> / <code>1</code></td>
 <td>number</td>
 </tr>
 <tr>
 <td><code>inline</code> / <code>showOnFocus</code></td>
-<td><code>data-bs-inline</code> / <code>data-bs-show-on-focus</code></td>
+<td><code class="st-nowrap">data-bs-inline</code> / <code class="st-nowrap">data-bs-show-on-focus</code></td>
 <td><code>false</code> / <code>true</code></td>
 <td>boolean</td>
 </tr>
 <tr>
 <td><code>toggleElement</code> / <code>displayElement</code> / <code>positionElement</code></td>
-<td><code>data-bs-toggle-element</code> / <code>-display-element</code> / <code>-position-element</code></td>
+<td><code class="st-nowrap">data-bs-toggle-element</code> / <code class="st-nowrap">-display-element</code> / <code class="st-nowrap">-position-element</code></td>
 <td><code>null</code></td>
 <td>null|string|element</td>
 </tr>
 <tr>
 <td><code>placement</code> / <code>datepickerTheme</code></td>
-<td><code>data-bs-placement</code> / <code>data-bs-datepicker-theme</code></td>
+<td><code class="st-nowrap">data-bs-placement</code> / <code class="st-nowrap">data-bs-datepicker-theme</code></td>
 <td><code>"left"</code> / <code>null</code></td>
 <td>string / null|string</td>
 </tr>
 <tr>
 <td><code>invalidDateMessage</code> / <code>rangeEndMessage</code></td>
-<td><code>data-bs-invalid-date-message</code> / <code>-range-end-message</code></td>
+<td><code>data-bs-invalid-date-message</code> / <code class="st-nowrap">-range-end-message</code></td>
 <td><code>"Enter a valid date available in the calendar."</code> / <code>"Choose an end date."</code></td>
 <td>string</td>
 </tr>
@@ -456,28 +468,28 @@
 </tr>
 </tbody>
 </table></div>
-<p>Hai mặc định cần dịch sang tiếng Việt: <code>invalidDateMessage</code> và <code>rangeEndMessage</code> là chữ người dùng <strong>nhìn thấy</strong> và máy đọc màn hình <strong>nghe thấy</strong> (<code>rangeEndMessage</code> đổ vào <code>&lt;span class="visually-hidden" role="status"&gt;</code>, dòng 6403–6407). <code>placement</code> hay bị hiểu nhầm: <code>_updatePosition</code> (dòng 6327–6331) chỉ dựng <code>bottom-start</code> / <code>bottom-end</code> / <code>bottom</code> từ <code>left</code> · <code>right</code> · <code>center</code> — định vị là <strong>dưới rồi mới flip</strong>.</p>
+<p>Hai mặc định cần dịch sang tiếng Việt: <code>invalidDateMessage</code> và <code>rangeEndMessage</code> là chữ người dùng <strong>nhìn thấy</strong> và máy đọc màn hình <strong>nghe thấy</strong> (<code>rangeEndMessage</code> đổ vào <code>&lt;span class="visually-hidden" role="status"&gt;</code>, dòng 6403–6407). <code>placement</code> hay bị hiểu nhầm: <code>_updatePosition</code> (dòng 6327–6331) chỉ dựng <code class="st-nowrap">bottom-start</code> / <code class="st-nowrap">bottom-end</code> / <code>bottom</code> từ <code>left</code> · <code>right</code> · <code>center</code> — định vị là <strong>dưới rồi mới flip</strong>.</p>
 <h2 id="vcpoptions-cửa-sổ-sang-vanilla-calendar-pro-chỉ-từ-javascript"><code>vcpOptions</code>: cửa sổ sang Vanilla Calendar Pro, chỉ từ JavaScript</h2>
 <div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>bootstrap<span class="op">.</span><span class="at">Datepicker</span><span class="op">.</span><span class="fu">getOrCreateInstance</span>(<span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;#dpVi&#39;</span>)<span class="op">,</span> {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">vcpOptions</span><span class="op">:</span> { <span class="dt">disableWeekdays</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> <span class="dt">disableDates</span><span class="op">:</span> [<span class="st">&#39;2026-05-01&#39;</span><span class="op">,</span> <span class="st">&#39;2026-09-02&#39;</span>] }</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
-<p><code>data-bs-vcp-options='{"disableWeekdays":[0,6]}'</code> <strong>không chạy</strong>, và lý do nằm trong <code>_getConfig</code> (dòng 6178–6183): plugin gọi <code>super._getConfig({ vcpOptions: Default.vcpOptions, ...config })</code> — <code>{}</code> rỗng được nhồi vào <strong>sau</strong> khi <code>data-bs-*</code> đã trộn nên đè sạch giá trị trong HTML. Đây là khoá duy nhất mất đường thuộc tính. Vào được JS rồi cũng không toàn năng: <code>_buildCalendarOptions</code> trải <code>vcpOptions</code> ra trước rồi ghi đè <strong>14</strong> khoá của riêng nó (<code>extensions</code>, <code>inputMode</code>, <code>positionToInput</code>, <code>firstWeekday</code>, <code>locale</code>, <code>selectionDatesMode</code>, <code>selectedDates</code>, <code>displayMonthsCount</code>, <code>type</code>, <code>selectedTheme</code>, <code>themeAttrDetect</code>, <code>onClickDate</code>, <code>onInit</code>, <code>onUpdate</code> — dòng 6679–6695). Bootstrap cũng chỉ nạp extension <code>months</code> (dòng 6681), nên tuỳ chọn thuộc extension khác — <code>animation</code>, <code>enableSwipe</code>, <code>selectionTimeMode</code>, <code>popups</code>, <code>enableWeekNumbers</code> — bị vanilla-calendar ném <code>Error</code>. An toàn nhất: <code>disableDates</code>, <code>enableDates</code>, <code>disableDatesPast</code>, <code>disableWeekdays</code>, <code>displayDatesOutside</code>, <code>labels</code>.</p>
-<h2 id="token---bs-datepicker--đè-ở-đâu-cho-ăn">21 token <code>--bs-datepicker-*</code>: đè ở đâu cho ăn</h2>
-<p>Muốn đổi màu ngày đang chọn, câu trả lời <strong>không phải</strong> <code>:root</code>. Cả 21 token khai báo <strong>ngay trên</strong> <code>[data-vc=calendar]</code> (dòng 5250–5270), và khai báo trên chính phần tử thắng kế thừa — nên biến đặt ở <code>:root</code> hay trên <code>&lt;input&gt;</code> không bao giờ tới được popup, vì popup nằm ở <code>document.body</code>. Có đúng hai đường hợp lệ.</p>
+<p><code>data-bs-vcp-options='{"disableWeekdays":[0,6]}'</code> <strong>không chạy</strong>, và lý do nằm trong <code>_getConfig</code> (dòng 6178–6183): plugin gọi <code>super._getConfig({ vcpOptions: Default.vcpOptions, ...config })</code> — <code>{}</code> rỗng được nhồi vào <strong>sau</strong> khi <code class="st-nowrap">data-bs-*</code> đã trộn nên đè sạch giá trị trong HTML. Đây là khoá duy nhất mất đường thuộc tính. Vào được JS rồi cũng không toàn năng: <code>_buildCalendarOptions</code> trải <code>vcpOptions</code> ra trước rồi ghi đè <strong>14</strong> khoá của riêng nó (<code>extensions</code>, <code>inputMode</code>, <code>positionToInput</code>, <code>firstWeekday</code>, <code>locale</code>, <code>selectionDatesMode</code>, <code>selectedDates</code>, <code>displayMonthsCount</code>, <code>type</code>, <code>selectedTheme</code>, <code>themeAttrDetect</code>, <code>onClickDate</code>, <code>onInit</code>, <code>onUpdate</code> — dòng 6679–6695). Bootstrap cũng chỉ nạp extension <code>months</code> (dòng 6681), nên tuỳ chọn thuộc extension khác — <code>animation</code>, <code>enableSwipe</code>, <code>selectionTimeMode</code>, <code>popups</code>, <code>enableWeekNumbers</code> — bị vanilla-calendar ném <code>Error</code>. An toàn nhất: <code>disableDates</code>, <code>enableDates</code>, <code>disableDatesPast</code>, <code>disableWeekdays</code>, <code>displayDatesOutside</code>, <code>labels</code>.</p>
+<h2 id="token---bs-datepicker--đè-ở-đâu-cho-ăn">21 token <code class="st-nowrap">--bs-datepicker-*</code>: đè ở đâu cho ăn</h2>
+<p>Muốn đổi màu ngày đang chọn, câu trả lời <strong>không phải</strong> <code>:root</code>. Cả 21 token khai báo <strong>ngay trên</strong> <code class="st-nowrap">[data-vc=calendar]</code> (dòng 5250–5270), và khai báo trên chính phần tử thắng kế thừa — nên biến đặt ở <code>:root</code> hay trên <code>&lt;input&gt;</code> không bao giờ tới được popup, vì popup nằm ở <code>document.body</code>. Có đúng hai đường hợp lệ.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đường 1: để lịch đọc màu của chính trường nhập</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-12 md:col-6"&gt;&lt;label class="form-label" for="dpDo"&gt;Ca khẩn cấp&lt;/label&gt;
     &lt;input type="text" class="form-control theme-danger" id="dpDo" autocomplete="off" placeholder="dd/mm/yyyy" data-bs-toggle="datepicker" data-bs-locale="vi"&gt;&lt;/div&gt;
   &lt;div class="col-12 md:col-6"&gt;&lt;label class="form-label" for="dpToi"&gt;Ca trực đêm&lt;/label&gt;
     &lt;input type="text" class="form-control" id="dpToi" autocomplete="off" placeholder="dd/mm/yyyy" data-bs-toggle="datepicker" data-bs-locale="vi" data-bs-datepicker-theme="dark"&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn ngày ở mỗi ô — ô trái tô sáng đỏ, ô phải là lịch nền tối. Không cần một dòng CSS nào</p></div>
-<p>Lịch không phải con của ô nhập, nên <code>_syncThemeAttribute</code> <strong>chép thủ công</strong> sang popup: lấy <code>getComputedStyle(input)</code> rồi sao từng khoá <code>--theme-*</code> và <code>--bs-theme-*</code> qua chín vai trò <code>base bg bg-subtle bg-muted fg fg-emphasis contrast border focus-ring</code> (dòng 6468–6483). Vì token mặc định là <code>--bs-datepicker-day-selected-bg: var(--bs-theme-bg, var(--bs-primary-bg))</code>, chỉ cần <code>.theme-danger</code> trên trường là ngày chọn đổi màu; đổi hẳn sáng/tối thì <code>data-bs-datepicker-theme="light" | "dark" | "auto"</code> (dòng 6466).</p>
+<p>Lịch không phải con của ô nhập, nên <code>_syncThemeAttribute</code> <strong>chép thủ công</strong> sang popup: lấy <code>getComputedStyle(input)</code> rồi sao từng khoá <code class="st-nowrap">--theme-*</code> và <code class="st-nowrap">--bs-theme-*</code> qua chín vai trò <code>base bg bg-subtle bg-muted fg fg-emphasis contrast border focus-ring</code> (dòng 6468–6483). Vì token mặc định là <code>--bs-datepicker-day-selected-bg: var(--bs-theme-bg, var(--bs-primary-bg))</code>, chỉ cần <code class="st-nowrap">.theme-danger</code> trên trường là ngày chọn đổi màu; đổi hẳn sáng/tối thì <code>data-bs-datepicker-theme="light" | "dark" | "auto"</code> (dòng 6466).</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Đường 2: nhắm thẳng phần tử lịch */</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">@layer</span> custom {</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">[</span><span class="ss">data-vc</span><span class="op">=</span><span class="st">calendar</span><span class="ex">]</span> { <span class="va">--bs-datepicker-padding</span><span class="ch">:</span> <span class="dv">0.5</span><span class="dt">rem</span><span class="op">;</span> <span class="va">--bs-datepicker-min-width</span><span class="ch">:</span> <span class="dv">240</span><span class="dt">px</span> }</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="ex">[</span><span class="ss">data-vc-date</span><span class="ex">][</span><span class="ss">data-vc-date-selected</span><span class="op">=</span><span class="st">middle</span><span class="ex">]</span> <span class="ex">[</span><span class="ss">data-vc-date-btn</span><span class="ex">]</span> { <span class="kw">background-color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-success-bg-subtle</span><span class="fu">)</span> }</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <div class="callout callout-meo">
-<p><strong>Trạng thái của một ô ngày nằm ở giá trị thuộc tính, không ở lớp.</strong> <code>[data-vc-date-today]</code> (hôm nay), <code>[data-vc-date-selected]</code> với bốn giá trị <code>first</code> · <code>middle</code> · <code>last</code> · <code>first-and-last</code> (dòng 5619–5640), <code>[data-vc-date-disabled]</code>, <code>[data-vc-date-month=prev|next]</code>, <code>[data-vc-date-hover]</code>. Chẳng có <code>.datepicker-day</code> nào để mà viết cả.</p>
+<p><strong>Trạng thái của một ô ngày nằm ở giá trị thuộc tính, không ở lớp.</strong> <code class="st-nowrap">[data-vc-date-today]</code> (hôm nay), <code class="st-nowrap">[data-vc-date-selected]</code> với bốn giá trị <code>first</code> · <code>middle</code> · <code>last</code> · <code class="st-nowrap">first-and-last</code> (dòng 5619–5640), <code class="st-nowrap">[data-vc-date-disabled]</code>, <code>[data-vc-date-month=prev|next]</code>, <code class="st-nowrap">[data-vc-date-hover]</code>. Chẳng có <code class="st-nowrap">.datepicker-day</code> nào để mà viết cả.</p>
 </div>
 <h2 id="phương-thức-sự-kiện-và-thứ-gửi-đi-thật">Phương thức, sự kiện, và thứ gửi đi thật</h2>
 <div class="st-table-wrap"><table>
@@ -517,7 +529,7 @@
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>dp<span class="op">.</span><span class="fu">getSelectedDates</span>()          <span class="co">// bản sao mảng — sửa không ảnh hưởng lịch</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>dp<span class="op">.</span><span class="fu">setSelectedDates</span>([<span class="st">&#39;2026-12-20&#39;</span>]) <span class="co">// đòi /^YYYY-MM-DD\//, sai là TypeError(&quot;Invalid ISO date&quot;); KHÔNG phát change</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>dp<span class="op">.</span><span class="fu">dispose</span>()                   <span class="co">// ARIA cũ được khôi phục, input ẩn bị xoá, name trở lại ô nhập</span></span></code></pre></div>
-<p>Chuyện <code>name</code> là chỗ dễ ngã nhất khi nộp form. Với gốc là <code>&lt;input&gt;</code> có <code>name</code>, plugin <strong>gỡ <code>name</code> khỏi ô nhập</strong>, chuyển sang input ẩn tự sinh id <code>bs-datepicker-&lt;số&gt;</code> (dòng 6247–6257), rồi đăng ký handler <code>formdata</code> để thay khoá đó bằng <code>[tênGốc, chuỗiISO]</code> (dòng 6292–6295): server nhận <code>2026-12-05</code>, người dùng thấy <code>05/12/2026</code>. Ba hệ quả thật — gốc <code>&lt;button&gt;</code>/<code>&lt;div&gt;</code> thì <strong>không có input ẩn</strong>; <code>dispose()</code> giữa chừng trả <code>name</code> về ô nhập nên form gửi <strong>văn bản hiển thị</strong>; gốc inline chỉ nộp được khi bạn đặt sẵn input ẩn có <code>name</code> bên trong.</p>
+<p>Chuyện <code>name</code> là chỗ dễ ngã nhất khi nộp form. Với gốc là <code>&lt;input&gt;</code> có <code>name</code>, plugin <strong>gỡ <code>name</code> khỏi ô nhập</strong>, chuyển sang input ẩn tự sinh id <code class="st-nowrap">bs-datepicker-&lt;số&gt;</code> (dòng 6247–6257), rồi đăng ký handler <code>formdata</code> để thay khoá đó bằng <code>[tênGốc, chuỗiISO]</code> (dòng 6292–6295): server nhận <code class="st-nowrap">2026-12-05</code>, người dùng thấy <code class="st-nowrap">05/12/2026</code>. Ba hệ quả thật — gốc <code>&lt;button&gt;</code>/<code>&lt;div&gt;</code> thì <strong>không có input ẩn</strong>; <code>dispose()</code> giữa chừng trả <code>name</code> về ô nhập nên form gửi <strong>văn bản hiển thị</strong>; gốc inline chỉ nộp được khi bạn đặt sẵn input ẩn có <code>name</code> bên trong.</p>
 <h2 id="từ-v5-chuyển-sang">Từ v5 chuyển sang</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -536,12 +548,12 @@
 <tr>
 <td>không có lịch; phải cài flatpickr / Pikaday / jQuery UI</td>
 <td><code>bootstrap.Datepicker</code> trong bundle, bọc Vanilla Calendar Pro 3.4.0</td>
-<td>Không thêm dependency; 0 lớp <code>.datepicker-*</code></td>
+<td>Không thêm dependency; 0 lớp <code class="st-nowrap">.datepicker-*</code></td>
 </tr>
 <tr>
-<td>thư viện tự quyết định lớp (<code>.flatpickr-calendar</code>), tự đặt z-index và focus</td>
-<td>style bằng thuộc tính <code>[data-vc…]</code>, <code>--bs-datepicker-*</code> thay cho ghi đè lớp; <code>popover="manual"</code> → top layer; <code>FOCUSABLE</code> (dòng 5929) + <code>Tab</code>/<code>Escape</code> do plugin viết</td>
-<td><code>--bs-datepicker-zindex</code> = <code>var(--bs-z-menu)</code> = 1000</td>
+<td>thư viện tự quyết định lớp (<code class="st-nowrap">.flatpickr-calendar</code>), tự đặt z-index và focus</td>
+<td>style bằng thuộc tính <code class="st-nowrap">[data-vc…]</code>, <code class="st-nowrap">--bs-datepicker-*</code> thay cho ghi đè lớp; <code>popover="manual"</code> → top layer; <code>FOCUSABLE</code> (dòng 5929) + <code>Tab</code>/<code>Escape</code> do plugin viết</td>
+<td><code class="st-nowrap">--bs-datepicker-zindex</code> = <code class="st-nowrap">var(--bs-z-menu)</code> = 1000</td>
 </tr>
 <tr>
 <td><code>data-bs-toggle="dropdown"</code> + plugin ngoài gắn lên menu</td>
@@ -555,30 +567,30 @@
 </tr>
 <tr>
 <td><code>input[type="date"]</code> lẫn với thư viện</td>
-<td><code>type="text"</code> + <code>data-bs-date-format</code> object Intl</td>
-<td>Không có chuỗi mẫu <code>DD/MM/YYYY</code></td>
+<td><code>type="text"</code> + <code class="st-nowrap">data-bs-date-format</code> object Intl</td>
+<td>Không có chuỗi mẫu <code class="st-nowrap">DD/MM/YYYY</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Viết CSS nhắm <code>.datepicker-day</code>, <code>.datepicker-header</code>, <code>.vc-day</code></strong> — cả ba đều 0 bộ chọn. Nhắm <code>[data-vc=…]</code> hoặc đè token trên <code>[data-vc=calendar]</code>.</li>
-<li><strong>Đặt <code>--bs-datepicker-*</code> trên <code>:root</code> hoặc trên <code>&lt;input&gt;</code></strong> rồi kết luận “token không ăn”: khai báo trên chính <code>[data-vc=calendar]</code> thắng kế thừa. Đi đường <code>.theme-*</code> / <code>data-bs-datepicker-theme</code> hoặc viết rule riêng.</li>
-<li><strong><code>data-bs-toggle-element</code> trỏ lại chính ô nhập</strong> → <code>TypeError</code> ngay constructor; <strong>gắn <code>data-bs-toggle</code> lên cả nút lẫn ô</strong> → hai instance, hai lịch, nhãn không đồng bộ.</li>
-<li><strong><code>data-bs-date-format="dd/MM/yyyy"</code></strong> → <code>DefaultType</code> khai <code>(null|object|function)</code>, <code>_typeCheckConfig</code> ném <code>TypeError</code> trước khi lịch kịp dựng. Muốn <code>17/05/2026</code> thì viết object Intl.</li>
+<li><strong>Viết CSS nhắm <code class="st-nowrap">.datepicker-day</code>, <code class="st-nowrap">.datepicker-header</code>, <code class="st-nowrap">.vc-day</code></strong> — cả ba đều 0 bộ chọn. Nhắm <code class="st-nowrap">[data-vc=…]</code> hoặc đè token trên <code class="st-nowrap">[data-vc=calendar]</code>.</li>
+<li><strong>Đặt <code class="st-nowrap">--bs-datepicker-*</code> trên <code>:root</code> hoặc trên <code>&lt;input&gt;</code></strong> rồi kết luận “token không ăn”: khai báo trên chính <code class="st-nowrap">[data-vc=calendar]</code> thắng kế thừa. Đi đường <code class="st-nowrap">.theme-*</code> / <code class="st-nowrap">data-bs-datepicker-theme</code> hoặc viết rule riêng.</li>
+<li><strong><code class="st-nowrap">data-bs-toggle-element</code> trỏ lại chính ô nhập</strong> → <code>TypeError</code> ngay constructor; <strong>gắn <code class="st-nowrap">data-bs-toggle</code> lên cả nút lẫn ô</strong> → hai instance, hai lịch, nhãn không đồng bộ.</li>
+<li><strong><code>data-bs-date-format="dd/MM/yyyy"</code></strong> → <code>DefaultType</code> khai <code>(null|object|function)</code>, <code>_typeCheckConfig</code> ném <code>TypeError</code> trước khi lịch kịp dựng. Muốn <code class="st-nowrap">17/05/2026</code> thì viết object Intl.</li>
 <li><strong>Đưa ngày không ISO vào API</strong>: <code>setSelectedDates(['17/05/2026'])</code> ném <code>TypeError("Invalid ISO date")</code>; <code>data-bs-selected-dates="17/05/2026"</code> cũng vậy.</li>
-<li><strong>Trông chờ <code>locale</code> tự làm hết</strong>: không đặt <code>data-bs-locale</code> thì tên thứ/tháng theo trình duyệt — trang tiếng Việt có lúc hiện <code>December</code> cạnh nhãn “Tháng 12”. Kèm theo là quên dịch <code>invalidDateMessage</code> / <code>rangeEndMessage</code>.</li>
+<li><strong>Trông chờ <code>locale</code> tự làm hết</strong>: không đặt <code class="st-nowrap">data-bs-locale</code> thì tên thứ/tháng theo trình duyệt — trang tiếng Việt có lúc hiện <code>December</code> cạnh nhãn “Tháng 12”. Kèm theo là quên dịch <code>invalidDateMessage</code> / <code>rangeEndMessage</code>.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Ô “Ngày khám bệnh”: bắt đầu Thứ Hai, tên tháng tiếng Việt, hiện <code>dd/mm/yyyy</code>, không chọn được ngày quá khứ. Kiểm bằng cách gõ tay <code>17/05/2019</code> rồi bấm ra ngoài — phải thấy khối <code>.form-text.fg-danger</code>.</li>
-<li>Khối đặt phòng: một <code>multiple-ranged</code> hai tháng cho ngày nhận/trả và một <code>multiple</code> cho các ngày dọn dẹp, cùng trong <code>.form-field</code>. Nộp form rồi giải thích vì sao giá trị ngăn nhau bằng dấu phẩy chứ không phải dấu <code>–</code>.</li>
+<li>Ô “Ngày khám bệnh”: bắt đầu Thứ Hai, tên tháng tiếng Việt, hiện <code class="st-nowrap">dd/mm/yyyy</code>, không chọn được ngày quá khứ. Kiểm bằng cách gõ tay <code class="st-nowrap">17/05/2019</code> rồi bấm ra ngoài — phải thấy khối <code class="st-nowrap">.form-text.fg-danger</code>.</li>
+<li>Khối đặt phòng: một <code class="st-nowrap">multiple-ranged</code> hai tháng cho ngày nhận/trả và một <code>multiple</code> cho các ngày dọn dẹp, cùng trong <code class="st-nowrap">.form-field</code>. Nộp form rồi giải thích vì sao giá trị ngăn nhau bằng dấu phẩy chứ không phải dấu <code>–</code>.</li>
 <li>Thêm nút “Xóa ngày đã chọn” chạy <code>dp.setSelectedDates([])</code>, rồi gọi <code>dp.dispose()</code> và nộp form lần nữa; ghi lại khác biệt trong payload.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../bieu-mau/form-adorn.html">Form adorn — trang trí trong ô nhập</a></li>
-<li><a href="../bieu-mau/field.html">Field — khối biểu mẫu chuẩn <code>.form-field</code></a></li>
+<li><a href="../bieu-mau/field.html">Field — khối biểu mẫu chuẩn <code class="st-nowrap">.form-field</code></a></li>
 <li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu (validation)</a></li>
 <li><a href="../bat-dau/javascript.html">JavaScript của Bootstrap 6: data API và plugin</a></li>
 </ul>

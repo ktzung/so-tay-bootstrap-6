@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,10 +291,10 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><code>.prose</code> là thành phần MỚI hoàn toàn so với v5 — ở v5 bạn phải tự viết CSS hoặc dùng plugin Tailwind typography. Trong dist alpha, đi kèm <code>.prose</code> CHỈ có <code>.not-prose</code>: không tồn tại <code>.prose-sm</code>, <code>.prose-lg</code>, <code>.prose-invert</code> hay <code>.prose-max-w</code>. Mọi hướng dẫn liệt kê các lớp đó đang tả lớp bằng cú pháp của Tailwind, không phải Bootstrap.</p>
+<p><code>.prose</code> là thành phần MỚI hoàn toàn so với v5 — ở v5 bạn phải tự viết CSS hoặc dùng plugin Tailwind typography. Trong dist alpha, đi kèm <code>.prose</code> CHỈ có <code class="st-nowrap">.not-prose</code>: không tồn tại <code class="st-nowrap">.prose-sm</code>, <code class="st-nowrap">.prose-lg</code>, <code class="st-nowrap">.prose-invert</code> hay <code class="st-nowrap">.prose-max-w</code>. Mọi hướng dẫn liệt kê các lớp đó đang tả lớp bằng cú pháp của Tailwind, không phải Bootstrap.</p>
 </div>
 <h2 id="prose-giải-quyết-việc-mà-reboot-và-typography-chưa-làm"><code>.prose</code> giải quyết việc mà reboot và typography chưa làm</h2>
-<p><code>content/typography</code> và bản chuẩn hoá HTML (xem <a href="../noi-dung/reboot.html">Reboot</a>) cho bạn heading, list, blockquote ĐẸP — nhưng chỉ khi bạn tự tay gắn lớp. Bài viết dịch từ Markdown, nội dung trả về từ CMS, hay văn bản do WYSIWYG xuất ra KHÔNG kiểm soát được từng thẻ: trình soạn thảo chỉ nhả <code>&lt;p&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;table&gt;</code> trần. <code>typography</code> của Bootstrap 5 (nay là <a href="../noi-dung/typography.html">Kiểu chữ</a>) định cỡ theo lớp <code>.h1–.h6</code> và <code>.display-*</code> tách khỏi ngữ cảnh, chứ không tự co giãn khoảng cách GIỮA các khối theo cỡ chữ.</p>
+<p><code class="st-nowrap">content/typography</code> và bản chuẩn hoá HTML (xem <a href="../noi-dung/reboot.html">Reboot</a>) cho bạn heading, list, blockquote ĐẸP — nhưng chỉ khi bạn tự tay gắn lớp. Bài viết dịch từ Markdown, nội dung trả về từ CMS, hay văn bản do WYSIWYG xuất ra KHÔNG kiểm soát được từng thẻ: trình soạn thảo chỉ nhả <code>&lt;p&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;table&gt;</code> trần. <code>typography</code> của Bootstrap 5 (nay là <a href="../noi-dung/typography.html">Kiểu chữ</a>) định cỡ theo lớp <code>.h1–.h6</code> và <code class="st-nowrap">.display-*</code> tách khỏi ngữ cảnh, chứ không tự co giãn khoảng cách GIỮA các khối theo cỡ chữ.</p>
 <p><code>.prose</code> giải quyết đúng chỗ trống đó. Đặt MỘT lớp lên khối cha, nó biến toàn bộ con cháu thành văn bản dài có nhịp điệu: cỡ chữ và dòng chạy theo biến, khoảng cách giữa các khối tính bằng <code>gap</code> của flex column (không phải margin từng thẻ — nên không có bệnh “margin sập giữa hai khối”), heading thu nhỏ khoảng dưới bằng margin âm để bám sát đoạn ngay sau nó.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bài dịch từ Markdown — một lớp duy nhất</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="prose"&gt;
   &lt;h2&gt;Thiết kế hệ thống file cho ứng dụng Web&lt;/h2&gt;
@@ -304,11 +316,11 @@
   &lt;hr /&gt;
   &lt;p&gt;Ai quen TypeScript sẽ nhận ra quy tắc 2: nó chính là &lt;strong&gt;module boundary&lt;/strong&gt; đội lại mũ DevOps.&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn/hạ bề rộng cửa sổ: nhịp spacing tự co theo cỡ chữ</p></div>
-<h2 id="nội-thất-where-layer-và-.not-prose">Nội thất: <code>:where()</code>, <code>@layer</code>, và <code>.not-prose</code></h2>
+<h2 id="nội-thất-where-layer-và-.not-prose">Nội thất: <code>:where()</code>, <code>@layer</code>, và <code class="st-nowrap">.not-prose</code></h2>
 <p>Mọi quy tắc trong dist đều có dạng <code>.prose :where(thẻ):not(:where(.not-prose, .not-prose *))</code>. Hai hệ quả đáng tiền:</p>
 <ul>
 <li><strong>Đặc tính gần như bằng không.</strong> Phần trong <code>:where()</code> không cộng điểm, và cả khối nằm trong <code>@layer content</code>. CSS trần KHÔNG nằm trong layer của bạn — dù chỉ một rule theo thẻ — luôn thắng. Muốn sửa, cứ sửa, đừng viết <code>!important</code>.</li>
-<li><strong><code>.not-prose</code> là cầu dao ngoại lệ.</strong> Gắn lên phần tử nào, toàn bộ cây con của nó thoát khỏi typography của prose — dùng cho khối code có style riêng, widget, hoặc ví dụ.</li>
+<li><strong><code class="st-nowrap">.not-prose</code> là cầu dao ngoại lệ.</strong> Gắn lên phần tử nào, toàn bộ cây con của nó thoát khỏi typography của prose — dùng cho khối code có style riêng, widget, hoặc ví dụ.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đảo phong cách với .not-prose</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="prose" style="--bs-content-font-size:.9375rem"&gt;
   &lt;p&gt;Đoạn này nhận cỡ chữ, line-height và khoảng cách khối từ `.prose`.&lt;/p&gt;
@@ -319,7 +331,7 @@
   &lt;p&gt;Quay lại mạch đọc, prose tiếp tục nhịp của nó từ đây.&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Đoạn ngoài follow nhịp của prose; khối .not-prose tự lo typography của nó</p></div>
 <h2 id="ba-biến-css-và-một-biến-màu-điều-khiển-toàn-bộ">Ba biến CSS (và một biến màu) điều khiển toàn bộ</h2>
-<p>Không có <code>--bs-prose-*</code>. Dist đặt tên họ biến theo hướng khái quát hơn — đọc trực tiếp từ <code>.prose</code> trong <code>bootstrap.css</code>:</p>
+<p>Không có <code class="st-nowrap">--bs-prose-*</code>. Dist đặt tên họ biến theo hướng khái quát hơn — đọc trực tiếp từ <code>.prose</code> trong <code>bootstrap.css</code>:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -335,22 +347,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-content-font-size</code></td>
+<td><code class="st-nowrap">--bs-content-font-size</code></td>
 <td><code>1rem</code> (mọi bề rộng — xem ghi chú dưới)</td>
 <td>Cỡ chữ gốc; mọi heading định cỡ bằng <code>em</code> nên đổi biến này là cả khối co giãn tỉ lệ</td>
 </tr>
 <tr>
-<td><code>--bs-content-line-height</code></td>
+<td><code class="st-nowrap">--bs-content-line-height</code></td>
 <td><code>1.5</code>; lên <code>1.625</code> tại <code>width ≥ 1024px</code></td>
 <td>Dòng chạy của đoạn văn; heading bị ép về <code>1.25</code> (h1: <code>1.1</code>)</td>
 </tr>
 <tr>
-<td><code>--bs-content-gap</code></td>
+<td><code class="st-nowrap">--bs-content-gap</code></td>
 <td><code>calc(var(--bs-content-font-size) * var(--bs-content-line-height))</code></td>
 <td>Khoảng giữa các khối CON, cấp phát bằng <code>gap</code> của flex column — tự nhảy khi bạn đổi hai biến trên</td>
 </tr>
 <tr>
-<td><code>--bs-heading-color</code></td>
+<td><code class="st-nowrap">--bs-heading-color</code></td>
 <td><code>light-dark(var(--bs-gray-900), var(--bs-white))</code></td>
 <td>Màu chữ heading, đặt ngay trên <code>.prose</code></td>
 </tr>
@@ -372,7 +384,7 @@
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Hoặc gọn trong class của bạn — vì prose đọc biến kế thừa:</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">.doc-longform</span> { <span class="va">--bs-content-gap</span><span class="ch">:</span> <span class="dv">1.8</span><span class="dt">rem</span><span class="op">;</span> }</span></code></pre></div>
-<h2 id="kiểm-kê-dist-.prose-và-.not-prose-hết">Kiểm kê dist: <code>.prose</code> và <code>.not-prose</code>, hết</h2>
+<h2 id="kiểm-kê-dist-.prose-và-.not-prose-hết">Kiểm kê dist: <code>.prose</code> và <code class="st-nowrap">.not-prose</code>, hết</h2>
 <p>Nghiệm bằng đúng hai lệnh trên bản <code>bootstrap.css</code> alpha.2 trong repo:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;\.prose[a-z0-9-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;\.not-prose[a-z0-9-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span></span></code></pre></div>
@@ -380,10 +392,10 @@
 .not-prose</code></pre>
 <p>Không một biến thể kích cỡ, đảo màu hay giới hạn bề rộng nào được sinh.</p>
 <div class="callout callout-loi">
-<p>Docs 6.0 mô tả <code>.prose</code> đổi <code>--bs-content-font-size</code> tại breakpoint <code>lg</code> thành <code>var(--bs-font-size-md)</code> — nghe như “chữ to hơn trên màn rộng”, nhưng dist đặt <code>--bs-font-size-md: 1rem</code>, BẰNG đúng giá trị gốc. Thực tế breakpoint <code>≥1024px</code> chỉ đổi line-height từ <code>1.5</code> lên <code>1.625</code>. Đừng thiết kế giao diện dựa vào giả định cỡ chữ tăng.</p>
+<p>Docs 6.0 mô tả <code>.prose</code> đổi <code class="st-nowrap">--bs-content-font-size</code> tại breakpoint <code>lg</code> thành <code class="st-nowrap">var(--bs-font-size-md)</code> — nghe như “chữ to hơn trên màn rộng”, nhưng dist đặt <code>--bs-font-size-md: 1rem</code>, BẰNG đúng giá trị gốc. Thực tế breakpoint <code>≥1024px</code> chỉ đổi line-height từ <code>1.5</code> lên <code>1.625</code>. Đừng thiết kế giao diện dựa vào giả định cỡ chữ tăng.</p>
 </div>
 <h2 id="giao-diện-tối-token-làm-thay-lớp-invert">Giao diện tối: token làm thay lớp “invert”</h2>
-<p>ĐỌC TRÊN DIST, không có <code>.prose-invert</code>, và bạn cũng không cần nó: <code>.prose</code> không lấy màu từ hằng số nào. Heading đọc <code>--bs-heading-color</code> khai báo bằng <code>light-dark()</code>; link không lớp lấy <code>--bs-link-color</code> với gạch chân pha 25% <code>color-mix()</code>; blockquote viền <code>--bs-border-color</code>; bảng không lớp lấy cùng biến. Tất cả là token ngữ nghĩa nên chỉ cần bật scheme tối trên khối cha — dist hỗ trợ <code>[data-bs-theme="dark"]</code> — cả bài viết lật sang tối sạch sẽ, link vẫn đọc được, không một lớp thủ công nào.</p>
+<p>ĐỌC TRÊN DIST, không có <code class="st-nowrap">.prose-invert</code>, và bạn cũng không cần nó: <code>.prose</code> không lấy màu từ hằng số nào. Heading đọc <code class="st-nowrap">--bs-heading-color</code> khai báo bằng <code class="st-nowrap">light-dark()</code>; link không lớp lấy <code class="st-nowrap">--bs-link-color</code> với gạch chân pha 25% <code class="st-nowrap">color-mix()</code>; blockquote viền <code class="st-nowrap">--bs-border-color</code>; bảng không lớp lấy cùng biến. Tất cả là token ngữ nghĩa nên chỉ cần bật scheme tối trên khối cha — dist hỗ trợ <code class="st-nowrap">[data-bs-theme="dark"]</code> — cả bài viết lật sang tối sạch sẽ, link vẫn đọc được, không một lớp thủ công nào.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một prose trong scheme tối</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="bg-body rounded-3 p-4" data-bs-theme="dark"&gt;
   &lt;div class="prose" style="max-width: 34rem"&gt;
     &lt;h3&gt;Thông báo bảo mật — CVE-2026-31244&lt;/h3&gt;
@@ -391,16 +403,16 @@
     &lt;blockquote&gt;&lt;p&gt;Ai chạy CDN chung cho ba miền đều bị ảnh hưởng.&lt;/p&gt;&lt;/blockquote&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">data-bs-theme=dark trên khối cha đổi color-scheme; mọi màu bên trong theo token</p></div>
-<p>Lý do sâu: palette v6 xây trên <code>oklch()</code> + <code>light-dark()</code>, một token hai giá trị sáng/tối. Nếu bạn muốn prose tối nằm cạnh nền sáng trong cùng trang, bọc nó trong khối <code>[data-bs-theme="dark"]</code> như demo — đừng chế lớp màu riêng.</p>
+<p>Lý do sâu: palette v6 xây trên <code>oklch()</code> + <code class="st-nowrap">light-dark()</code>, một token hai giá trị sáng/tối. Nếu bạn muốn prose tối nằm cạnh nền sáng trong cùng trang, bọc nó trong khối <code class="st-nowrap">[data-bs-theme="dark"]</code> như demo — đừng chế lớp màu riêng.</p>
 <div class="callout callout-meo">
-<p>Ảnh trong <code>.prose</code> nhận <code>max-width: 100%; height: auto</code>, và ảnh là con TRỰC TIẾP của <code>.prose</code> còn được <code>align-self: flex-start</code> — ảnh nhỏ giữ nguyên bề rộng gốc thay vì bị kéo căng, ảnh lớn tự co theo nội dung. Không cần <code>.img-fluid</code>; nhưng nếu muốn bo góc hay figure-caption, hãy dùng <a href="../noi-dung/images.html">Hình ảnh</a> thật đầy đủ.</p>
+<p>Ảnh trong <code>.prose</code> nhận <code>max-width: 100%; height: auto</code>, và ảnh là con TRỰC TIẾP của <code>.prose</code> còn được <code>align-self: flex-start</code> — ảnh nhỏ giữ nguyên bề rộng gốc thay vì bị kéo căng, ảnh lớn tự co theo nội dung. Không cần <code class="st-nowrap">.img-fluid</code>; nhưng nếu muốn bo góc hay figure-caption, hãy dùng <a href="../noi-dung/images.html">Hình ảnh</a> thật đầy đủ.</p>
 </div>
 <h2 id="vì-sao-bảng-code-block-đối-xử-khác-nhau">Vì sao bảng, code block đối xử khác nhau</h2>
 <p>Markdown không gắn được lớp, nên <code>.prose</code> định kiểu theo THẺ và tự nhường khi thấy lớp người dùng đã chọn:</p>
 <ul>
-<li>Bảng KHÔNG lớp nhận <code>width: 100%</code>, <code>border-collapse</code>, ô <code>6px 12px</code> viền <code>--bs-border-color</code> — bảng đủ dùng giữa bài. Bảng CÓ lớp (<code>.table</code>, <code>.table-striped</code>) chỉ nhận width; phần còn lại do <a href="../noi-dung/tables.html">Bảng</a> lo, vì prose biết bạn đã có chủ đích thiết kế.</li>
+<li>Bảng KHÔNG lớp nhận <code>width: 100%</code>, <code class="st-nowrap">border-collapse</code>, ô <code>6px 12px</code> viền <code class="st-nowrap">--bs-border-color</code> — bảng đủ dùng giữa bài. Bảng CÓ lớp (<code>.table</code>, <code class="st-nowrap">.table-striped</code>) chỉ nhận width; phần còn lại do <a href="../noi-dung/tables.html">Bảng</a> lo, vì prose biết bạn đã có chủ đích thiết kế.</li>
 <li><code>&lt;pre&gt;</code> về margin-block (gap lo phần khoảng cách) nhưng KHÔNG được prose trang trí — style code block là việc của các rule element trong reboot/utilities, để khối code không bị nuốt màu khi đặt cạnh syntax highlighter.</li>
-<li>Link CÓ lớp không bị prose gạch chân — mặc <code>.link-*</code> của bạn thắng sạch.</li>
+<li>Link CÓ lớp không bị prose gạch chân — mặc <code class="st-nowrap">.link-*</code> của bạn thắng sạch.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bảng trần do .prose lo, bảng có lớp do .table lo</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="prose" style="max-width: 40rem"&gt;
   &lt;p&gt;Markdown bảng thuần:&lt;/p&gt;
@@ -415,7 +427,7 @@
   &lt;/table&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cùng một thẻ table; khác nhau ở đúng thuộc tính class</p></div>
 <h2 id="prose-trong-card-và-tiếng-việt-có-dấu-thanh">Prose trong card, và tiếng Việt có dấu thanh</h2>
-<p><code>../thanh-phan/card.html</code> không định kiểu cho văn bản dài bên trong — đặt <code>.prose</code> vào <code>card-body</code> và heading/list/blockquote trong thẻ tự vào nhịp:</p>
+<p><code class="st-nowrap">../thanh-phan/card.html</code> không định kiểu cho văn bản dài bên trong — đặt <code>.prose</code> vào <code class="st-nowrap">card-body</code> và heading/list/blockquote trong thẻ tự vào nhịp:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Card chứa bài viết dài</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card" style="max-width: 36rem"&gt;
   &lt;div class="card-header"&gt;Nhật ký kỹ thuật&lt;/div&gt;
   &lt;div class="card-body"&gt;
@@ -429,9 +441,9 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">card lo khung và nền; prose lo typography bên trong</p></div>
-<p>Về dấu thanh tiếng Việt: các nguyên âm tổ hợp như <code>ề</code>, <code>ữ</code>, <code>ộ</code> chiếm khoảng thẳng đứng lớn hơn latin trần, và font hệ thống thu gọn ascender/descender khi dòng chặt. line-height <code>1.5</code> cho đoạn văn thường là MỨC TỐI THIẾU đọc thoải mái với văn bản dài; <code>1.625</code> như dist đặt cho màn ≥1024px là lựa chọn đáng giữ nguyên. Riêng heading trong prose bị ép về <code>1.25</code> (h1: <code>1.1</code>) — chấp nhận được vì heading ngắn, nhưng nếu bạn viết heading CHỮ HOA có dấu (<code>KỸ THUẬT</code>), hãy hạ cỡ hoặc nới <code>line-height</code> cục bộ, kẻo dấu hỏi ngã bị dòng trên che.</p>
+<p>Về dấu thanh tiếng Việt: các nguyên âm tổ hợp như <code>ề</code>, <code>ữ</code>, <code>ộ</code> chiếm khoảng thẳng đứng lớn hơn latin trần, và font hệ thống thu gọn ascender/descender khi dòng chặt. line-height <code>1.5</code> cho đoạn văn thường là MỨC TỐI THIẾU đọc thoải mái với văn bản dài; <code>1.625</code> như dist đặt cho màn ≥1024px là lựa chọn đáng giữ nguyên. Riêng heading trong prose bị ép về <code>1.25</code> (h1: <code>1.1</code>) — chấp nhận được vì heading ngắn, nhưng nếu bạn viết heading CHỮ HOA có dấu (<code>KỸ THUẬT</code>), hãy hạ cỡ hoặc nới <code class="st-nowrap">line-height</code> cục bộ, kẻo dấu hỏi ngã bị dòng trên che.</p>
 <div class="callout callout-kinh-nghiem">
-<p>Khi nào KHÔNG cần <code>.prose</code>: trang dựng tay bằng classes Bootstrap sẵn (<code>lead</code> thay thế bằng <code>.fs-*</code>? — alpha chưa sinh họ này; dùng heading + utilities), một đoạn mô tả vài dòng, hay nội dung đã đi trong thành phần có nhịp riêng. Khi nào NÊN: văn bản sinh từ Markdown/CMS dài hơn một màn hình, cần đọc trên mobile, và bạn không kiểm soát được thẻ con. So với Tailwind typography: cùng tinh thần <code>.prose</code>/<code>.not-prose</code>, nhưng Bootstrap buộc bạn đọc dist từng phiên bản alpha — biến thể của họ có thể chưa sinh như ở trên.</p>
+<p>Khi nào KHÔNG cần <code>.prose</code>: trang dựng tay bằng classes Bootstrap sẵn (<code>lead</code> thay thế bằng <code class="st-nowrap">.fs-*</code>? — alpha chưa sinh họ này; dùng heading + utilities), một đoạn mô tả vài dòng, hay nội dung đã đi trong thành phần có nhịp riêng. Khi nào NÊN: văn bản sinh từ Markdown/CMS dài hơn một màn hình, cần đọc trên mobile, và bạn không kiểm soát được thẻ con. So với Tailwind typography: cùng tinh thần <code>.prose</code>/<code class="st-nowrap">.not-prose</code>, nhưng Bootstrap buộc bạn đọc dist từng phiên bản alpha — biến thể của họ có thể chưa sinh như ở trên.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>

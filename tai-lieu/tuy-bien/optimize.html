@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -288,10 +300,10 @@ assets/bootstrap/js/bootstrap.bundle.js        396.623 B
 assets/bootstrap/js/bootstrap.bundle.min.js    268.398 B
 assets/bootstrap/js/bootstrap.bundle.iife.js   268.932 B
 assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
-<p><code>find assets/bootstrap -name '*.scss' | wc -l</code> → <strong>0</strong>. Không có SCSS, không có điểm nhập CSS theo module, không có tệp <code>bootstrap-reboot.css</code> riêng. Muốn “chỉ nạp thứ dùng đến” thì phải tự build từ repo nguồn, không phải cấu hình ở phía bạn.</p>
+<p><code>find assets/bootstrap -name '*.scss' | wc -l</code> → <strong>0</strong>. Không có SCSS, không có điểm nhập CSS theo module, không có tệp <code class="st-nowrap">bootstrap-reboot.css</code> riêng. Muốn “chỉ nạp thứ dùng đến” thì phải tự build từ repo nguồn, không phải cấu hình ở phía bạn.</p>
 </div>
 <h2 id="bảng-chi-phí-thật">Bảng chi phí thật</h2>
-<p>Đo trên chính thư mục <code>assets/</code> của sổ tay (<code>gzip -c -9</code>, <code>brotli -q 11</code>). Ba cột là <strong>số byte truyền đi thực tế</strong>, không phải dung lượng đĩa.</p>
+<p>Đo trên chính thư mục <code class="st-nowrap">assets/</code> của sổ tay (<code>gzip -c -9</code>, <code>brotli -q 11</code>). Ba cột là <strong>số byte truyền đi thực tế</strong>, không phải dung lượng đĩa.</p>
 <div class="st-table-wrap"><table>
 <thead>
 <tr>
@@ -325,7 +337,7 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
 <td>−85,9%</td>
 </tr>
 <tr>
-<td><code>bootstrap-grid.min.css</code></td>
+<td><code class="st-nowrap">bootstrap-grid.min.css</code></td>
 <td>99.489</td>
 <td>12.201</td>
 <td>6.377</td>
@@ -353,7 +365,7 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
 <td>−74,9%</td>
 </tr>
 <tr>
-<td><code>assets/css/so-tay.css</code></td>
+<td><code class="st-nowrap">assets/css/so-tay.css</code></td>
 <td>43.210</td>
 <td>9.362</td>
 <td>8.139</td>
@@ -361,7 +373,7 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>Tệp mà một trang tĩnh như sổ tay này thật sự nạp là <code>bootstrap.min.css</code> + <code>bootstrap.bundle.iife.js</code> + <code>so-tay.css</code>: <strong>418 + 269 + 43 KB trên đĩa</strong>, nhưng chỉ <strong>~109 KB brotli</strong> trên mạng.</p>
+<p>Tệp mà một trang tĩnh như sổ tay này thật sự nạp là <code>bootstrap.min.css</code> + <code>bootstrap.bundle.iife.js</code> + <code class="st-nowrap">so-tay.css</code>: <strong>418 + 269 + 43 KB trên đĩa</strong>, nhưng chỉ <strong>~109 KB brotli</strong> trên mạng.</p>
 <h2 id="cái-gì-làm-css-phình-lên">Cái gì làm CSS phình lên</h2>
 <p>Đếm khối theo tầng bằng <code>grep -oE '@layer [a-z]+ *\{' bootstrap.css | sort | uniq -c</code> (mở ngoặc <code>{</code> để loại dòng khai báo tầng đứng một mình):</p>
 <div class="st-table-wrap"><table>
@@ -391,7 +403,7 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
 <tr>
 <td><code>helpers</code></td>
 <td>10</td>
-<td><code>.stretched-link</code>, <code>.text-truncate</code>, <code>.position-*</code></td>
+<td><code class="st-nowrap">.stretched-link</code>, <code class="st-nowrap">.text-truncate</code>, <code class="st-nowrap">.position-*</code></td>
 </tr>
 <tr>
 <td><code>content</code></td>
@@ -415,9 +427,9 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
 </tr>
 </tbody>
 </table></div>
-<p>Token: <code>bootstrap.css</code> khai báo <strong>1.165 tên <code>--bs-*</code> khác nhau</strong>, được gán <strong>1.954 lần</strong>. Riêng họ màu đã chiếm hàng trăm dòng vì mỗi họ có 9 khoá (<code>-base -bg -bg-muted -border -contrast -fg -fg-emphasis -focus-ring</code>, …).</p>
+<p>Token: <code>bootstrap.css</code> khai báo <strong>1.165 tên <code class="st-nowrap">--bs-*</code> khác nhau</strong>, được gán <strong>1.954 lần</strong>. Riêng họ màu đã chiếm hàng trăm dòng vì mỗi họ có 9 khoá (<code>-base -bg -bg-muted -border -contrast -fg -fg-emphasis -focus-ring</code>, …).</p>
 <div class="callout callout-meo">
-<p><strong>Nghịch lý đáng nhớ: CSS càng nhiều token thì nén càng tốt.</strong> Tên biến lặp lại hàng nghìn lần nên <code>bootstrap.min.css</code> mất <strong>86,8%</strong> dung lượng khi gzip và <strong>90,7%</strong> khi brotli — trong khi <code>so-tay.css</code> viết tay, câu lệnh rải rác, chỉ nén được 78,3%. Đừng so sánh hai tệp bằng cột “Gốc”; hãy so bằng cột Brotli. Sai số giữa “418 KB” và “39 KB” là thứ khiến người ta bỏ Bootstrap chỉ vì đọc con số đầu.</p>
+<p><strong>Nghịch lý đáng nhớ: CSS càng nhiều token thì nén càng tốt.</strong> Tên biến lặp lại hàng nghìn lần nên <code>bootstrap.min.css</code> mất <strong>86,8%</strong> dung lượng khi gzip và <strong>90,7%</strong> khi brotli — trong khi <code class="st-nowrap">so-tay.css</code> viết tay, câu lệnh rải rác, chỉ nén được 78,3%. Đừng so sánh hai tệp bằng cột “Gốc”; hãy so bằng cột Brotli. Sai số giữa “418 KB” và “39 KB” là thứ khiến người ta bỏ Bootstrap chỉ vì đọc con số đầu.</p>
 </div>
 <p>Hệ quả thực dụng: dùng <code>bootstrap.css</code> thay <code>.min.css</code> “cho dễ debug” chỉ tốn thêm <strong>3.786 B gzip / 1.822 B brotli</strong> cho mỗi lượt tải — rẻ hơn nhiều so với con số 544 KB × 418 KB mà cột “Gốc” gợi ra, nhưng vẫn là thứ nên bỏ ở production.</p>
 <h2 id="javascript-nạp-cho-đúng">JavaScript: nạp cho đúng</h2>
@@ -425,7 +437,7 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
 <p><strong>1. <code>bootstrap.bundle.js</code> là ES module thật.</strong> Dòng cuối của tệp:</p>
 <pre class="text"><code>export { Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu,
   NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip };</code></pre>
-<p>Thẻ <code>&lt;script src="bootstrap.bundle.min.js"&gt;</code> không kèm <code>type="module"</code> sẽ báo <code>Unexpected token 'export'</code> và <strong><code>window.bootstrap</code> không tồn tại</strong> — mọi <code>data-bs-toggle</code> vẫn chạy vì Data API được đăng ký ngay trong module, nhưng code gọi <code>new bootstrap.Tooltip(...)</code> của bạn thì chết.</p>
+<p>Thẻ <code>&lt;script src="bootstrap.bundle.min.js"&gt;</code> không kèm <code>type="module"</code> sẽ báo <code>Unexpected token 'export'</code> và <strong><code>window.bootstrap</code> không tồn tại</strong> — mọi <code class="st-nowrap">data-bs-toggle</code> vẫn chạy vì Data API được đăng ký ngay trong module, nhưng code gọi <code>new bootstrap.Tooltip(...)</code> của bạn thì chết.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba cách nạp JS, chọn đúng một</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card"&gt;
   &lt;div class="card-body"&gt;
     &lt;p class="fw-bold mb-0"&gt;HTTP + bundler (khuyến nghị)&lt;/p&gt;
@@ -436,9 +448,9 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
     &lt;pre class="small mb-0"&gt;&lt;code&gt;&amp;lt;script src="../../assets/bootstrap/js/bootstrap.bundle.iife.js" defer&amp;gt;&amp;lt;/script&amp;gt;&lt;/code&gt;&lt;/pre&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Dán nguyên văn; dòng cuối là đường dẫn IIFE mà sổ tay này dùng.</p></div>
-<p><strong>2. Bản bundle không kèm Popper — nó kèm Floating UI.</strong> <code>grep -o 'createPopper' bootstrap.bundle.js | wc -l</code> → <strong>0</strong>; <code>computePosition</code> (lõi Floating UI) → <strong>8</strong>; chuỗi <code>vanilla-calendar</code> → <strong>4</strong>; <code>grep -oi 'popper'</code> trên cả bốn tệp JS → <strong>0</strong>. Popper là chuyện của v5. Ai còn chép <code>&lt;script src="@popperjs/core"&gt;</code> trước Bootstrap 6 đang nạp thêm một thư viện không ai gọi. Lưu ý khi trích số: trên <code>bootstrap.bundle.min.js</code> hai con số đầu là <strong>6</strong> và <strong>3</strong> — số lần xuất hiện một cái tên không bảo toàn qua bước minify, nên mỗi con số phải kèm đúng tên tệp.</p>
+<p><strong>2. Bản bundle không kèm Popper — nó kèm Floating UI.</strong> <code>grep -o 'createPopper' bootstrap.bundle.js | wc -l</code> → <strong>0</strong>; <code>computePosition</code> (lõi Floating UI) → <strong>8</strong>; chuỗi <code class="st-nowrap">vanilla-calendar</code> → <strong>4</strong>; <code>grep -oi 'popper'</code> trên cả bốn tệp JS → <strong>0</strong>. Popper là chuyện của v5. Ai còn chép <code>&lt;script src="@popperjs/core"&gt;</code> trước Bootstrap 6 đang nạp thêm một thư viện không ai gọi. Lưu ý khi trích số: trên <code>bootstrap.bundle.min.js</code> hai con số đầu là <strong>6</strong> và <strong>3</strong> — số lần xuất hiện một cái tên không bảo toàn qua bước minify, nên mỗi con số phải kèm đúng tên tệp.</p>
 <p><strong>3. <code>bootstrap.min.js</code> và bản bundle expose cùng 19 lớp plugin</strong> — phép đếm <code>grep -o 'export{[^}]*}' | tr ',' '\n' | wc -l</code> cho <strong>19</strong> ở cả hai tệp. Khác biệt duy nhất là phần nhân: bundle nặng hơn <strong>79.895 B</strong> gốc (42,4%), tương đương <strong>~21 KB brotli</strong>, đúng bằng chi phí Floating UI + Vanilla Calendar Pro đội vào. Nếu trang không dùng Tooltip/Popover/Dropdown/Datepicker, bản không bundle là đủ — nhưng khi cần thì bạn phải tự khai báo import map cho hai thư viện kia.</p>
-<p><strong>4. Component thuần Data API không cần bạn viết JS.</strong> Collapse, Tab, Offcanvas/Drawer, Toast dismiss kích hoạt bằng <code>data-bs-*</code>, nên nạp script với <code>defer</code> là an toàn và không làm chặn hiển thị.</p>
+<p><strong>4. Component thuần Data API không cần bạn viết JS.</strong> Collapse, Tab, Offcanvas/Drawer, Toast dismiss kích hoạt bằng <code class="st-nowrap">data-bs-*</code>, nên nạp script với <code>defer</code> là an toàn và không làm chặn hiển thị.</p>
 <div class="callout callout-can-bao">
 <p><strong><code>defer</code> và <code>type="module"</code> khác nhau ở chỗ nào.</strong> Module mặc định đã là deferred, nhưng nó thực thi <strong>theo thứ tự module</strong> và chờ cả cây import. Nếu bạn có thêm <code>&lt;script type="module"&gt;</code> của riêng mình gọi <code>import ... from "bootstrap"</code>, trình duyệt phải giải được đường đó — qua import map, qua bundler, hoặc bằng URL tuyệt đối. Thiếu một trong ba là lỗi <code>Failed to resolve module specifier</code> chứ không phải lỗi của Bootstrap.</p>
 </div>
@@ -446,11 +458,11 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
 <p>Trên một trang tĩnh phục vụ qua HTTP, ba việc đáng làm nhất:</p>
 <ol type="1">
 <li><strong>Băm tên tệp</strong>: <code>bootstrap.min.7f3a.css</code> — mỗi lần đổi nội dung là đổi tên, không lo cache cũ.</li>
-<li><strong><code>Cache-Control: public, max-age=31536000, immutable</code></strong> cho thư mục <code>assets/bootstrap/</code>. Bản dựng của một phiên bản không bao giờ đổi nội dung.</li>
+<li><strong><code>Cache-Control: public, max-age=31536000, immutable</code></strong> cho thư mục <code class="st-nowrap">assets/bootstrap/</code>. Bản dựng của một phiên bản không bao giờ đổi nội dung.</li>
 <li><strong>Ưu tiên brotli trước gzip</strong>: chênh lệch trên <code>bootstrap.min.css</code> là 16.395 B, trên <code>bootstrap.bundle.min.js</code> là 10.938 B. CDN hiện đại tự làm việc này; server tự quản thì phải bật.</li>
 </ol>
 <div class="callout callout-ghi-chu">
-<p>Sổ tay này dùng <strong>đường dẫn tương đối</strong> (<code>../../assets/bootstrap/...</code>) để mở được bằng <code>file://</code>. Ở giao thức đó <strong>không có HTTP cache header</strong>: trình duyệt đọc thẳng từ đĩa, đổi tên tệp là đổi luôn liên kết. Vì vậy trang này không fingerprint tên tệp — đây là lựa chọn có ý thức, không phải thiếu sót. Dự án của bạn phục vụ qua HTTP thì làm ngược lại.</p>
+<p>Sổ tay này dùng <strong>đường dẫn tương đối</strong> (<code>../../assets/bootstrap/...</code>) để mở được bằng <code class="st-nowrap">file://</code>. Ở giao thức đó <strong>không có HTTP cache header</strong>: trình duyệt đọc thẳng từ đĩa, đổi tên tệp là đổi luôn liên kết. Vì vậy trang này không fingerprint tên tệp — đây là lựa chọn có ý thức, không phải thiếu sót. Dự án của bạn phục vụ qua HTTP thì làm ngược lại.</p>
 </div>
 <h2 id="khi-nào-thực-sự-cần-tự-build">Khi nào thực sự cần tự build</h2>
 <div class="st-table-wrap"><table>
@@ -525,19 +537,19 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
 <span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">&#39;@supports&#39;</span> assets/bootstrap/css/bootstrap.css      <span class="co"># 1</span></span>
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> assets/bootstrap <span class="at">-name</span> <span class="st">&#39;*rtl*&#39;</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                 <span class="co"># 0</span></span></code></pre></div>
 <div class="callout callout-note">
-<p><code>brotli</code> ở đây là binary CLI của Homebrew (<code>/opt/homebrew/bin/brotli</code>) với <code>-q 11</code>, mức nén cao nhất; trình duyệt mặc định dùng chất lượng thấp hơn nên số thực tế bạn thấy trong DevTools có thể nhỉnh hơn vài phần trăm. Nếu máy không có <code>brotli</code>, bỏ cột Brotli và so bằng gzip — <strong>đừng đoán số</strong>.</p>
+<p><code>brotli</code> ở đây là binary CLI của Homebrew (<code class="st-nowrap">/opt/homebrew/bin/brotli</code>) với <code>-q 11</code>, mức nén cao nhất; trình duyệt mặc định dùng chất lượng thấp hơn nên số thực tế bạn thấy trong DevTools có thể nhỉnh hơn vài phần trăm. Nếu máy không có <code>brotli</code>, bỏ cột Brotli và so bằng gzip — <strong>đừng đoán số</strong>.</p>
 </div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ol type="1">
 <li><strong>Nhìn cột “Gốc” rồi quyết định.</strong> <code>bootstrap.min.css</code> 418 KB nghe rất đáng sợ nhưng brotli còn 39 KB — ngang một tấm ảnh JPEG trung bình.</li>
-<li><strong>Nạp cả bundle lẫn <code>@popperjs/core</code>.</strong> Không ai trong số đó gọi Popper ở v6; bạn chỉ tổ thêm request.</li>
+<li><strong>Nạp cả bundle lẫn <code class="st-nowrap">@popperjs/core</code>.</strong> Không ai trong số đó gọi Popper ở v6; bạn chỉ tổ thêm request.</li>
 <li><strong>Dùng <code>&lt;script src&gt;</code> trần cho bản bundle.</strong> Không có <code>type="module"</code> thì không có <code>window.bootstrap</code>.</li>
-<li><strong>Đặt CSS/JS bằng đường dẫn tuyệt đối <code>/assets/...</code> rồi mở bằng <code>file://</code>.</strong> Trang trắng. Sổ tay dùng đường dẫn tương đối vì lý do này.</li>
+<li><strong>Đặt CSS/JS bằng đường dẫn tuyệt đối <code class="st-nowrap">/assets/...</code> rồi mở bằng <code class="st-nowrap">file://</code>.</strong> Trang trắng. Sổ tay dùng đường dẫn tương đối vì lý do này.</li>
 <li><strong>Kỳ vọng đổi import map là “tree-shaking CSS”.</strong> Tree-shaking chỉ áp dụng cho JavaScript module; CSS của Bootstrap 6 vẫn là một tệp duy nhất.</li>
 </ol>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Chạy lại bảng “Chi phí thật” trên máy bạn và tính tỷ lệ nén brotli của <code>assets/css/so-tay.css</code> so với <code>bootstrap.min.css</code>. Rút ra kết luận: tệp nào “đáng sợ” hơn trên mạng?</li>
+<li>Chạy lại bảng “Chi phí thật” trên máy bạn và tính tỷ lệ nén brotli của <code class="st-nowrap">assets/css/so-tay.css</code> so với <code>bootstrap.min.css</code>. Rút ra kết luận: tệp nào “đáng sợ” hơn trên mạng?</li>
 <li>Đổi trang demo sang <code>bootstrap.bundle.min.js</code> với <code>type="module"</code> rồi sang <code>&lt;script src&gt;</code> thường. Ghi lại chính xác thông báo lỗi và giá trị của <code>window.bootstrap</code> trong từng trường hợp.</li>
 <li>Tắt hoàn toàn JS (DevTools → Network → No JavaScript /disable JS) và liệt kê những thành phần trên trang <a href="../thanh-phan/dialog.html">Dialog</a> còn dùng được nhờ Data API, cái nào mất hẳn.</li>
 </ol>
@@ -545,7 +557,7 @@ assets/bootstrap/js/bootstrap.min.js           188.503 B</code></pre>
 <ul>
 <li><a href="../bat-dau/install.html">Cài đặt Bootstrap 6</a> — bốn đường vào dự án và SRI.</li>
 <li><a href="sass.html">Tuỳ biến bằng Sass</a> — con đường duy nhất để có CSS nhỏ hơn bản dựng.</li>
-<li><a href="../tien-ich/colors.html">Hệ màu và token</a> — nơi phần lớn 1.165 token <code>--bs-*</code> sinh ra, và cách cắt bớt khi tự build.</li>
+<li><a href="../tien-ich/colors.html">Hệ màu và token</a> — nơi phần lớn 1.165 token <code class="st-nowrap">--bs-*</code> sinh ra, và cách cắt bớt khi tự build.</li>
 </ul>
 
       </article>

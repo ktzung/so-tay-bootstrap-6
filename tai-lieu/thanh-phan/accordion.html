@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn thay đổi phải nhớ trước khi gõ.</strong> (1) <code>.accordion-button</code> và <code>.accordion-collapse</code> <strong>đã bị xoá</strong> khỏi dist — <code>grep -oE '\.accordion-(button|collapse)' assets/bootstrap/css/bootstrap.css</code> trả về 0. (2) <code>.accordion-item</code> giờ là <code>&lt;details&gt;</code>, <code>.accordion-header</code> là <code>&lt;summary&gt;</code>. (3) Hành vi “chỉ một mục mở” do thuộc tính HTML <code>name</code> đảm nhiệm, không phải <code>data-bs-parent</code>. (4) Không có plugin Accordion: bundle v6 chứa 0 lần chuỗi “accordion”; mở/đóng không cần JavaScript.</p>
+<p><strong>Bốn thay đổi phải nhớ trước khi gõ.</strong> (1) <code class="st-nowrap">.accordion-button</code> và <code class="st-nowrap">.accordion-collapse</code> <strong>đã bị xoá</strong> khỏi dist — <code>grep -oE '\.accordion-(button|collapse)' assets/bootstrap/css/bootstrap.css</code> trả về 0. (2) <code class="st-nowrap">.accordion-item</code> giờ là <code>&lt;details&gt;</code>, <code class="st-nowrap">.accordion-header</code> là <code>&lt;summary&gt;</code>. (3) Hành vi “chỉ một mục mở” do thuộc tính HTML <code>name</code> đảm nhiệm, không phải <code class="st-nowrap">data-bs-parent</code>. (4) Không có plugin Accordion: bundle v6 chứa 0 lần chuỗi “accordion”; mở/đóng không cần JavaScript.</p>
 </div>
 <h2 id="bộ-lớp-thật-đọc-từ-dist">Bộ lớp thật, đọc từ dist</h2>
 <p>Lệnh <code>grep -oE '\.accordion[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> trên bản 6.0.0-alpha.2 trả về đúng tám lớp:</p>
@@ -300,55 +312,55 @@
 <tr>
 <td><code>.accordion</code></td>
 <td>CÓ</td>
-<td>Chỉ khai báo họ biến <code>--bs-accordion-*</code>, không đặt <code>display</code></td>
+<td>Chỉ khai báo họ biến <code class="st-nowrap">--bs-accordion-*</code>, không đặt <code>display</code></td>
 </tr>
 <tr>
-<td><code>.accordion-item</code></td>
+<td><code class="st-nowrap">.accordion-item</code></td>
 <td>CÓ</td>
 <td>Gán lên <code>&lt;details&gt;</code>; vẽ viền, bo góc, nền</td>
 </tr>
 <tr>
-<td><code>.accordion-header</code></td>
+<td><code class="st-nowrap">.accordion-header</code></td>
 <td>CÓ</td>
-<td>Gán lên <code>&lt;summary&gt;</code>; <code>display:flex</code>, <code>cursor:pointer</code>, <code>list-style:none</code></td>
+<td>Gán lên <code>&lt;summary&gt;</code>; <code>display:flex</code>, <code>cursor:pointer</code>, <code class="st-nowrap">list-style:none</code></td>
 </tr>
 <tr>
-<td><code>.accordion-body</code></td>
+<td><code class="st-nowrap">.accordion-body</code></td>
 <td>CÓ</td>
-<td>Khối nội dung, chỉ có <code>padding</code> + <code>font-size</code></td>
+<td>Khối nội dung, chỉ có <code>padding</code> + <code class="st-nowrap">font-size</code></td>
 </tr>
 <tr>
-<td><code>.accordion-icon</code></td>
+<td><code class="st-nowrap">.accordion-icon</code></td>
 <td>CÓ</td>
-<td>SVG mũi tên, <code>margin-inline-start:auto</code> để dính mép cuối</td>
+<td>SVG mũi tên, <code class="st-nowrap">margin-inline-start:auto</code> để dính mép cuối</td>
 </tr>
 <tr>
-<td><code>.accordion-flush</code></td>
+<td><code class="st-nowrap">.accordion-flush</code></td>
 <td>CÓ</td>
 <td>Bỏ viền dọc và bo góc để áp sát thành phần cha</td>
 </tr>
 <tr>
-<td><code>.accordion-gap</code></td>
+<td><code class="st-nowrap">.accordion-gap</code></td>
 <td>CÓ</td>
 <td><code>display:flex</code> + <code>gap</code>, mỗi mục là một thẻ bo tròn độc lập</td>
 </tr>
 <tr>
-<td><code>.accordion-sm</code></td>
+<td><code class="st-nowrap">.accordion-sm</code></td>
 <td>CÓ</td>
-<td>Nén padding, <code>--bs-radius-5</code>, cỡ chữ nhỏ</td>
+<td>Nén padding, <code class="st-nowrap">--bs-radius-5</code>, cỡ chữ nhỏ</td>
 </tr>
 <tr>
-<td><code>.accordion-button</code></td>
+<td><code class="st-nowrap">.accordion-button</code></td>
 <td>KHÔNG</td>
 <td>Đã xoá — không còn <code>&lt;button&gt;</code> nào trong accordion</td>
 </tr>
 <tr>
-<td><code>.accordion-collapse</code></td>
+<td><code class="st-nowrap">.accordion-collapse</code></td>
 <td>KHÔNG</td>
-<td>Đã xoá — panel là <code>::details-content</code> của trình duyệt</td>
+<td>Đã xoá — panel là <code class="st-nowrap">::details-content</code> của trình duyệt</td>
 </tr>
 <tr>
-<td><code>.accordion-always-open</code></td>
+<td><code class="st-nowrap">.accordion-always-open</code></td>
 <td>KHÔNG</td>
 <td>Luôn-open = <strong>bỏ</strong> thuộc tính <code>name</code>, không có lớp riêng</td>
 </tr>
@@ -365,7 +377,7 @@
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">.accordion-item</span><span class="ex">[</span><span class="ss">open</span><span class="ex">]</span> <span class="op">&gt;</span> <span class="fu">.accordion-header</span> <span class="fu">.accordion-icon</span> {</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">transform</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-accordion-btn-icon-transform</span><span class="fu">)</span><span class="op">;</span> <span class="co">/* rotate(-180deg) */</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Mũi tên không phải <code>background-image</code> lẫn với mask như v5 — nó là <code>&lt;svg class="accordion-icon"&gt;</code> bạn tự chèn vào summary, và <code>.accordion-icon</code> có <code>transition: var(--bs-accordion-btn-icon-transition)</code> (mặc định <code>transform .2s ease-in-out</code>). Muốn mũi tên quay chiều khác, đổi <code>--bs-accordion-btn-icon-transform</code>.</p>
+<p>Mũi tên không phải <code class="st-nowrap">background-image</code> lẫn với mask như v5 — nó là <code>&lt;svg class="accordion-icon"&gt;</code> bạn tự chèn vào summary, và <code class="st-nowrap">.accordion-icon</code> có <code>transition: var(--bs-accordion-btn-icon-transition)</code> (mặc định <code>transform .2s ease-in-out</code>). Muốn mũi tên quay chiều khác, đổi <code>--bs-accordion-btn-icon-transform</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cơ bản — nhóm độc quyền</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="accordion"&gt;
   &lt;details class="accordion-item" name="cb1" open&gt;
     &lt;summary class="accordion-header"&gt;Học phí học kỳ 1&lt;svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"&gt;&lt;path d="m2 5 6 6 6-6"/&gt;&lt;/svg&gt;&lt;/summary&gt;
@@ -392,7 +404,7 @@
   &lt;/details&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bỏ name — mở cả ba cùng lúc</p></div>
 <div class="callout callout-can-bao">
-<p><code>name</code> có phạm vi <strong>cả tài liệu</strong>, không phải cả khối <code>.accordion</code>. Hai accordion riêng biệt tình cờ trùng <code>name</code> sẽ đá nhau: mở bên này đóng bên kia. Đặt tên theo thành phần (<code>name="faq-hoc-phi"</code>), hoặc sinh tên động khi render danh sách.</p>
+<p><code>name</code> có phạm vi <strong>cả tài liệu</strong>, không phải cả khối <code>.accordion</code>. Hai accordion riêng biệt tình cờ trùng <code>name</code> sẽ đá nhau: mở bên này đóng bên kia. Đặt tên theo thành phần (<code class="st-nowrap">name="faq-hoc-phi"</code>), hoặc sinh tên động khi render danh sách.</p>
 </div>
 <h2 id="flush-gap-nhỏ-và-đổi-màu">Flush, gap, nhỏ và đổi màu</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Flush — áp sát mép</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="accordion accordion-flush"&gt;
@@ -445,8 +457,8 @@
   &lt;/details&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Mở mục 1 rồi bấm tiếp mục lồng bên trong</p></div>
 <p>Hai cấp dùng <code>name</code> khác nhau (<code>nt1</code> và <code>nt1con</code>) — dùng trùng thì mở mục lồng sẽ đóng cả mục cha.</p>
-<h2 id="khi-nào-vẫn-cần-id-data-bs-target-và-plugin-collapse">Khi nào vẫn cần <code>id</code>, <code>data-bs-target</code> và plugin Collapse</h2>
-<p>Accordion v6 <strong>không</strong> cần <code>id</code> lẫn <code>data-bs-target</code>: <code>&lt;summary&gt;</code> và panel nằm trong cùng một <code>&lt;details&gt;</code> nên không có gì để liên kết. Hai thuộc tính đó chỉ xuất hiện trở lại cùng plugin Collapse, vì nút bấm và khối nội dung khi đó là hai phần tử rời nhau — plugin đọc <code>data-bs-target</code> rồi mới tra ra phần tử cần co giãn (<code>SelectorEngine.getMultipleElementsFromSelector</code>), còn <code>id</code> chính là địa chỉ để chuỗi selector kia tìm trúng. Bỏ một trong hai, nút bấm im lặng không làm gì.</p>
+<h2 id="khi-nào-vẫn-cần-id-data-bs-target-và-plugin-collapse">Khi nào vẫn cần <code>id</code>, <code class="st-nowrap">data-bs-target</code> và plugin Collapse</h2>
+<p>Accordion v6 <strong>không</strong> cần <code>id</code> lẫn <code class="st-nowrap">data-bs-target</code>: <code>&lt;summary&gt;</code> và panel nằm trong cùng một <code>&lt;details&gt;</code> nên không có gì để liên kết. Hai thuộc tính đó chỉ xuất hiện trở lại cùng plugin Collapse, vì nút bấm và khối nội dung khi đó là hai phần tử rời nhau — plugin đọc <code class="st-nowrap">data-bs-target</code> rồi mới tra ra phần tử cần co giãn (<code>SelectorEngine.getMultipleElementsFromSelector</code>), còn <code>id</code> chính là địa chỉ để chuỗi selector kia tìm trúng. Bỏ một trong hai, nút bấm im lặng không làm gì.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Collapse + data-bs-parent</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div id="nhomCo"&gt;
   &lt;button class="btn-subtle btn-sm theme-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#coMot" aria-expanded="true" aria-controls="coMot"&gt;Mục một&lt;/button&gt;
   &lt;div class="collapse show" id="coMot" data-bs-parent="#nhomCo"&gt;
@@ -457,10 +469,10 @@
     &lt;div class="p-2"&gt;Muốn mở cả hai, bỏ &lt;code&gt;data-bs-parent&lt;/code&gt;.&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm hai nút: mở cái này đóng cái kia — demo chạy JS thật</p></div>
-<p><code>data-bs-parent</code> <strong>vẫn còn tác dụng</strong> nhưng không còn là hằng số cứng trong bundle: <code>grep -c 'data-bs-parent' assets/bootstrap/js/bootstrap.bundle.min.js</code> ra 0, trong khi <code>Default$16={parent:null}</code> và <code>_configAfterMerge(e){e.parent=getElement(e.parent)}</code> cho thấy plugin đọc mọi <code>data-bs-*</code> qua <code>Manipulator.getDataAttributes</code> rồi biến chuỗi selector thành phần tử. Nó là API của Collapse, <strong>không liên quan gì tới accordion</strong> — đừng dán nó vào <code>&lt;details&gt;</code>.</p>
-<p>Về ARIA: với Collapse, Bootstrap tự viết <code>aria-expanded</code> trên các nút kích hoạt (<code>_setAriaExpanded</code> gọi <code>setAriaAttribute(n,"aria-expanded",...)</code> lúc khởi tạo và khi đổi trạng thái), nhưng nó <strong>không</strong> đụng tới <code>aria-controls</code> — bạn phải tự ghi. Với accordion <code>&lt;details&gt;</code>, cả hai thuộc tính đều thừa: ngữ nghĩa sẵn có của thẻ đã mô tả trạng thái bật/tắt.</p>
+<p><code class="st-nowrap">data-bs-parent</code> <strong>vẫn còn tác dụng</strong> nhưng không còn là hằng số cứng trong bundle: <code>grep -c 'data-bs-parent' assets/bootstrap/js/bootstrap.bundle.min.js</code> ra 0, trong khi <code>Default$16={parent:null}</code> và <code>_configAfterMerge(e){e.parent=getElement(e.parent)}</code> cho thấy plugin đọc mọi <code class="st-nowrap">data-bs-*</code> qua <code>Manipulator.getDataAttributes</code> rồi biến chuỗi selector thành phần tử. Nó là API của Collapse, <strong>không liên quan gì tới accordion</strong> — đừng dán nó vào <code>&lt;details&gt;</code>.</p>
+<p>Về ARIA: với Collapse, Bootstrap tự viết <code class="st-nowrap">aria-expanded</code> trên các nút kích hoạt (<code>_setAriaExpanded</code> gọi <code>setAriaAttribute(n,"aria-expanded",...)</code> lúc khởi tạo và khi đổi trạng thái), nhưng nó <strong>không</strong> đụng tới <code class="st-nowrap">aria-controls</code> — bạn phải tự ghi. Với accordion <code>&lt;details&gt;</code>, cả hai thuộc tính đều thừa: ngữ nghĩa sẵn có của thẻ đã mô tả trạng thái bật/tắt.</p>
 <div class="callout callout-kinh-nghiem">
-<p>Chuyển từ v5 sang, phần dễ sót nhất là <strong>trạng thái mở ban đầu</strong>. v5 viết <code>class="accordion-collapse collapse show"</code>; v6 chỉ cần thêm <code>open</code> vào <code>&lt;details&gt;</code>. Quên mất <code>open</code>, panel đầu tiên đóng; thừa lớp <code>show</code>, không sao cả vì dist không còn rule nào cho <code>.accordion-collapse</code>.</p>
+<p>Chuyển từ v5 sang, phần dễ sót nhất là <strong>trạng thái mở ban đầu</strong>. v5 viết <code>class="accordion-collapse collapse show"</code>; v6 chỉ cần thêm <code>open</code> vào <code>&lt;details&gt;</code>. Quên mất <code>open</code>, panel đầu tiên đóng; thừa lớp <code>show</code>, không sao cả vì dist không còn rule nào cho <code class="st-nowrap">.accordion-collapse</code>.</p>
 </div>
 <h2 id="accessibility-thẻ-gốc-lo-gì-bạn-lo-gì">Accessibility: thẻ gốc lo gì, bạn lo gì</h2>
 <ul>
@@ -468,12 +480,12 @@
 <li>Đừng bê khuôn v5 “heading bọc nút” (<code>&lt;h2 class="accordion-header"&gt;&lt;button class="accordion-button"&gt;</code>) sang v6: <code>&lt;summary&gt;</code> phải là con trực tiếp của <code>&lt;details&gt;</code> và bản thân nó đã là điều khiển, nhét <code>&lt;button&gt;</code> vào trong sẽ tạo hai điểm focus cho một mục.</li>
 <li>Muốn mục góp mặt trong danh sách heading của trang, thêm <code>role="heading" aria-level="3"</code> vào <code>&lt;summary&gt;</code>. Đây là kỹ thuật accessibility bổ sung, không phải thứ Bootstrap docs hứa.</li>
 </ul>
-<p>Panel đóng của accordion <strong>không</strong> bị gỡ khỏi cây tài liệu: nó là con thật của <code>&lt;details&gt;</code>, chỉ bị trình duyệt chặn render qua pseudo-element <code>::details-content</code>. Dist khai thác điều đó bằng hai rule:</p>
+<p>Panel đóng của accordion <strong>không</strong> bị gỡ khỏi cây tài liệu: nó là con thật của <code>&lt;details&gt;</code>, chỉ bị trình duyệt chặn render qua pseudo-element <code class="st-nowrap">::details-content</code>. Dist khai thác điều đó bằng hai rule:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.accordion-item</span><span class="in">::details-content</span> { <span class="kw">block-size</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span> <span class="kw">overflow-y</span><span class="ch">:</span> <span class="dv">clip</span><span class="op">;</span> }</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.accordion-item</span><span class="ex">[</span><span class="ss">open</span><span class="ex">]</span><span class="in">::details-content</span> { <span class="kw">block-size</span><span class="ch">:</span> <span class="bu">auto</span><span class="op">;</span> }</span></code></pre></div>
 <p>Vì nội dung còn trong DOM, <code>document.querySelector('.accordion-body')</code> luôn lấy được văn bản để tìm kiếm, đánh chỉ mục hay điền biểu mẫu. Khác biệt với <code>hidden</code>: reboot của v6 đặt <code>[hidden] { display: none !important }</code>, nên thuộc tính này ẩn tức thì và không transition được; <code>&lt;details&gt;</code> thì tách “có trong DOM” khỏi “có được render”. Hệ quả thực dụng: liên kết hoặc phần tử focus bên trong panel đóng nằm ngoài thứ tự Tab, và người dùng bàn phím phải mở mục đó trước.</p>
 <div class="callout callout-meo">
-<p>Muốn animation co giãn mượt, dist dựa <code>interpolate-size: allow-keywords</code> (đặt trong <code>@media (prefers-reduced-motion: no-preference)</code>) để chuyển từ <code>block-size:0</code> sang <code>auto</code>. Trình duyệt chưa hỗ trợ vẫn mở/đóng đúng nhưng <strong>nhảy cóc</strong>, không chạy. Toàn bộ transition của accordion nằm trong cùng một media query — bật “giảm chuyển động” trong hệ điều hành là accordion đứng im, bạn không cần tự viết gì.</p>
+<p>Muốn animation co giãn mượt, dist dựa <code>interpolate-size: allow-keywords</code> (đặt trong <code>@media (prefers-reduced-motion: no-preference)</code>) để chuyển từ <code class="st-nowrap">block-size:0</code> sang <code>auto</code>. Trình duyệt chưa hỗ trợ vẫn mở/đóng đúng nhưng <strong>nhảy cóc</strong>, không chạy. Toàn bộ transition của accordion nằm trong cùng một media query — bật “giảm chuyển động” trong hệ điều hành là accordion đứng im, bạn không cần tự viết gì.</p>
 </div>
 <h2 id="token-tuỳ-biến">Token tuỳ biến</h2>
 <p><code>.accordion</code> khai báo <strong>21 biến</strong> trong khối <code>@layer components</code>; sáu biến nữa chỉ được <em>đọc</em> để bạn ghi đè. Danh sách có thật:</p>
@@ -516,7 +528,7 @@ Chỉ đọc (bạn đặt tuỳ ý): --bs-accordion-btn-padding-x/-y · -body-p
 <tr>
 <td><code>&lt;div class="accordion-collapse collapse" id="collapseOne"&gt;</code></td>
 <td><code>&lt;div class="accordion-body"&gt;</code></td>
-<td>Bỏ <code>id</code>, <code>data-bs-parent</code>, lớp <code>collapse</code></td>
+<td>Bỏ <code>id</code>, <code class="st-nowrap">data-bs-parent</code>, lớp <code>collapse</code></td>
 </tr>
 <tr>
 <td><code>data-bs-parent="#accordion"</code></td>
@@ -525,34 +537,34 @@ Chỉ đọc (bạn đặt tuỳ ý): --bs-accordion-btn-padding-x/-y · -body-p
 </tr>
 <tr>
 <td><code>.accordion-button.collapsed</code></td>
-<td><code>.accordion-item[open]</code></td>
+<td><code class="st-nowrap">.accordion-item[open]</code></td>
 <td>CSS tự viết phải đổi selector</td>
 </tr>
 <tr>
-<td>Mũi tên <code>background-image</code> trên nút</td>
+<td>Mũi tên <code class="st-nowrap">background-image</code> trên nút</td>
 <td><code>&lt;svg class="accordion-icon"&gt;</code></td>
 <td>Dán SVG vào trong summary</td>
 </tr>
 <tr>
-<td><code>.accordion-flush</code></td>
-<td><code>.accordion-flush</code></td>
+<td><code class="st-nowrap">.accordion-flush</code></td>
+<td><code class="st-nowrap">.accordion-flush</code></td>
 <td>Giữ nguyên, áp dụng cho <code>&lt;details&gt;</code></td>
 </tr>
 <tr>
 <td>(không có)</td>
-<td><code>.accordion-sm</code>, <code>.accordion-gap</code>, <code>.theme-*</code></td>
+<td><code class="st-nowrap">.accordion-sm</code>, <code class="st-nowrap">.accordion-gap</code>, <code class="st-nowrap">.theme-*</code></td>
 <td>Biến thể mới của v6</td>
 </tr>
 </tbody>
 </table></div>
 <div class="callout callout-loi">
-<p>Trang docs 6.0 hướng dẫn “override <code>--accordion-gap</code>”. Tên chạy thật trong dist là <strong><code>--bs-accordion-gap</code></strong> — biến không có prefix <code>bs-</code> không tồn tại (<code>grep -o -- '--accordion-[a-z-]*' assets/bootstrap/css/bootstrap.css</code> trả về rỗng). Luôn kiểm bằng <code>grep</code> trên tệp CSS đã build trước khi ghi token vào stylesheet của bạn.</p>
+<p>Trang docs 6.0 hướng dẫn “override <code class="st-nowrap">--accordion-gap</code>”. Tên chạy thật trong dist là <strong><code class="st-nowrap">--bs-accordion-gap</code></strong> — biến không có prefix <code class="st-nowrap">bs-</code> không tồn tại (<code>grep -o -- '--accordion-[a-z-]*' assets/bootstrap/css/bootstrap.css</code> trả về rỗng). Luôn kiểm bằng <code>grep</code> trên tệp CSS đã build trước khi ghi token vào stylesheet của bạn.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../thanh-phan/collapse.html">Collapse</a> — plugin mà accordion v5 dựa vào; ở v6 nó vẫn lo hiệu ứng co giãn cho các khối thường.</li>
-<li><a href="../thanh-phan/card.html">Card</a> — nơi accordion lồng phổ biến nhất, và lý do cần <code>.accordion-flush</code>.</li>
-<li><a href="../tuy-bien/theme.html">Hệ thống theme</a> — cách <code>.theme-*</code> cấp biến <code>--bs-theme-*</code> cho phần tử bật.</li>
+<li><a href="../thanh-phan/card.html">Card</a> — nơi accordion lồng phổ biến nhất, và lý do cần <code class="st-nowrap">.accordion-flush</code>.</li>
+<li><a href="../tuy-bien/theme.html">Hệ thống theme</a> — cách <code class="st-nowrap">.theme-*</code> cấp biến <code class="st-nowrap">--bs-theme-*</code> cho phần tử bật.</li>
 <li><a href="../tro-giup/focus-ring.html">Focus ring</a> — viền nét khi Tab vào <code>&lt;summary&gt;</code>.</li>
 <li><a href="../huong-dan/migration.html">Hướng dẫn di trú</a> — mục khai tử accordion dựng trên Collapse.</li>
 </ul>

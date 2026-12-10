@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -282,7 +294,7 @@
 <p>Ba câu hỏi sau quyết định gần như toàn bộ:</p>
 <ol type="1">
 <li><strong>Bạn có cần tuỳ biến màu, khoảng đệm, tên lớp không?</strong> Có → cài qua gói (npm) để biên dịch Sass. Không → CDN.</li>
-<li><strong>Dự án chạy trên máy không có mạng, hay trong môi trường bị chặn CDN?</strong> Có → tải bản dựng về thư mục <code>assets/</code>.</li>
+<li><strong>Dự án chạy trên máy không có mạng, hay trong môi trường bị chặn CDN?</strong> Có → tải bản dựng về thư mục <code class="st-nowrap">assets/</code>.</li>
 <li><strong>Bạn dùng .NET, Rails hay PHP?</strong> → vẫn nên dùng npm; bản RubyGems/NuGet tụt hậu hơn bản npm về tốc độ phát hành.</li>
 </ol>
 <div class="callout callout-ghi-chu">
@@ -294,7 +306,7 @@
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pnpm</span> add bootstrap</span></code></pre></div>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">yarn</span> add bootstrap</span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bun</span> add bootstrap</span></code></pre></div>
-<p>Bản cài qua gói <strong>không kèm</strong> tài liệu hướng dẫn và script build của chính Bootstrap — chỉ có thư mục <code>dist/</code> và mã nguồn <code>scss/</code>, <code>js/</code>.</p>
+<p>Bản cài qua gói <strong>không kèm</strong> tài liệu hướng dẫn và script build của chính Bootstrap — chỉ có thư mục <code class="st-nowrap">dist/</code> và mã nguồn <code class="st-nowrap">scss/</code>, <code class="st-nowrap">js/</code>.</p>
 <p>Sau khi cài, điểm nhập mặc định nằm ở:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -312,17 +324,17 @@
 <tbody>
 <tr>
 <td><code>sass</code></td>
-<td><code>scss/bootstrap.scss</code></td>
+<td><code class="st-nowrap">scss/bootstrap.scss</code></td>
 <td>Bạn biên dịch Sass để tuỳ biến</td>
 </tr>
 <tr>
 <td><code>style</code></td>
-<td><code>dist/css/bootstrap.css</code></td>
+<td><code class="st-nowrap">dist/css/bootstrap.css</code></td>
 <td>Bạn chỉ nạp CSS dựng sẵn</td>
 </tr>
 <tr>
 <td><code>main</code>/<code>module</code></td>
-<td><code>dist/js/bootstrap.js</code></td>
+<td><code class="st-nowrap">dist/js/bootstrap.js</code></td>
 <td>Bundler nạp JavaScript của Bootstrap</td>
 </tr>
 </tbody>
@@ -334,12 +346,12 @@
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Chỉ nạp thứ cần dùng — bundler sẽ chặt bỏ phần thừa (tree shaking)</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { Tooltip<span class="op">,</span> Toast<span class="op">,</span> Popover } <span class="im">from</span> <span class="st">&quot;bootstrap&quot;</span><span class="op">;</span></span></code></pre></div>
-<p>Có thể nạp thẳng từng tệp trong <code>js/dist/*.js</code> nếu bạn muốn kiểm soát tuyệt đối.</p>
+<p>Có thể nạp thẳng từng tệp trong <code class="st-nowrap">js/dist/*.js</code> nếu bạn muốn kiểm soát tuyệt đối.</p>
 <div class="callout callout-kinh-nghiem">
 <p><strong>Kinh nghiệm lớp học:</strong> với bài tập nhỏ, đừng bắt sinh viên dựng pipeline ngay. Cho dùng CDN ở tuần đầu, sang tuần tuỳ biến mới chuyển sang npm. Đổi đường cài về sau chỉ mất vài phút vì tên lớp không đổi.</p>
 </div>
 <h2 id="cài-bằng-cdn">Cài bằng CDN</h2>
-<p>Nhanh nhất và không cần công cụ gì. Dán hai thẻ vào trang, ngay trước <code>&lt;/head&gt;</code> và trước <code>&lt;/body&gt;</code>:</p>
+<p>Nhanh nhất và không cần công cụ gì. Dán hai thẻ vào trang, ngay trước <code class="st-nowrap">&lt;/head&gt;</code> và trước <code class="st-nowrap">&lt;/body&gt;</code>:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ot">  href</span><span class="op">=</span><span class="st">&quot;https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css&quot;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ot">  rel</span><span class="op">=</span><span class="st">&quot;stylesheet&quot;</span></span>
@@ -359,7 +371,7 @@
 <li>Bản <strong>bundle</strong> đã kèm theo Floating UI và Vanilla Calendar Pro (hai thư viện định vị và chọn ngày của v6).</li>
 </ul>
 <div class="callout callout-ghi-chu">
-<p><strong>Vì sao sổ tay này lại nạp một tệp <code>.iife.js</code> khác tên.</strong> Trình duyệt coi mọi tệp mở bằng <code>file://</code> là <em>origin khác nhau</em>, nên <code>import</code>/<code>&lt;script type="module"&gt;</code> bị chặn — trang bài giảng chép về thả vào thư mục sẽ không chạy được JavaScript. Ở đây thay bản bundle bằng bản shim tương đương (cắt câu <code>export</code> cuối tệp, gói vào hàm, gán các lớp lên <code>window.bootstrap</code>) để học offline không cần server. <strong>Dự án của bạn phục vụ qua HTTP thì dùng đúng bản <code>bootstrap.bundle.min.js</code> + <code>type="module"</code> như mã ở trên.</strong></p>
+<p><strong>Vì sao sổ tay này lại nạp một tệp <code>.iife.js</code> khác tên.</strong> Trình duyệt coi mọi tệp mở bằng <code class="st-nowrap">file://</code> là <em>origin khác nhau</em>, nên <code>import</code>/<code>&lt;script type="module"&gt;</code> bị chặn — trang bài giảng chép về thả vào thư mục sẽ không chạy được JavaScript. Ở đây thay bản bundle bằng bản shim tương đương (cắt câu <code>export</code> cuối tệp, gói vào hàm, gán các lớp lên <code>window.bootstrap</code>) để học offline không cần server. <strong>Dự án của bạn phục vụ qua HTTP thì dùng đúng bản <code>bootstrap.bundle.min.js</code> + <code>type="module"</code> như mã ở trên.</strong></p>
 </div>
 <p>Nếu muốn tự quản lý phụ thuộc thay vì dùng bundle, khai báo <em>import map</em> rồi nạp bản không bundle:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> type=</span><span class="st">&quot;importmap&quot;</span><span class="dt">&gt;</span></span>
@@ -447,7 +459,7 @@
     ├── bootstrap.js             không kèm phụ thuộc
     └── *.min.js                 bản thu gọn của các tệp trên</code></pre>
 <div class="callout callout-meo">
-<p>Dung lượng chỉ cần cho một trang thường dùng: <code>bootstrap.min.css</code> (~408 KB, gzip còn ~50 KB) và <code>bootstrap.bundle.min.js</code> (~262 KB). Nếu chỉ cần lưới, <code>bootstrap-grid.min.css</code> nhỏ hơn nhiều.</p>
+<p>Dung lượng chỉ cần cho một trang thường dùng: <code>bootstrap.min.css</code> (~408 KB, gzip còn ~50 KB) và <code>bootstrap.bundle.min.js</code> (~262 KB). Nếu chỉ cần lưới, <code class="st-nowrap">bootstrap-grid.min.css</code> nhỏ hơn nhiều.</p>
 </div>
 <h2 id="gói-cho-hệ-sinh-thái-khác">Gói cho hệ sinh thái khác</h2>
 <div class="st-table-wrap"><table>
@@ -496,7 +508,7 @@
 <ol type="1">
 <li><strong>Quên thẻ <code>&lt;meta name="viewport"&gt;</code></strong> — lưới sẽ không đổi theo màn điện thoại.</li>
 <li><strong>Đặt script ở <code>&lt;head&gt;</code> mà thiếu <code>type="module"</code></strong> — module chỉ chạy sau khi tài liệu sẵn sàng, nhưng nếu bạn gọi API của Bootstrap từ script thường thì nó chưa kịp nạp.</li>
-<li><strong>Trình duyệt quá cũ</strong> — Bootstrap 6 dùng <code>oklch()</code>, <code>color-mix()</code> và <code>light-dark()</code>. Chrome dưới 111, Safari dưới 16.4 sẽ hiển thị sai màu. Xem <a href="../bat-dau/browsers-devices.html">Trình duyệt &amp; thiết bị</a>.</li>
+<li><strong>Trình duyệt quá cũ</strong> — Bootstrap 6 dùng <code>oklch()</code>, <code class="st-nowrap">color-mix()</code> và <code class="st-nowrap">light-dark()</code>. Chrome dưới 111, Safari dưới 16.4 sẽ hiển thị sai màu. Xem <a href="../bat-dau/browsers-devices.html">Trình duyệt &amp; thiết bị</a>.</li>
 </ol>
 <h2 id="dành-cho-công-cụ-ai">Dành cho công cụ AI</h2>
 <p>Bootstrap phát hành toàn bộ docs ở dạng máy đọc được và kèm bộ <em>agent skills</em> cho công cụ viết mã bằng AI:</p>

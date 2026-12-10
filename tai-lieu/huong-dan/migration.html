@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,11 +293,11 @@
 <div class="callout callout-quan-trong">
 <p><strong>Ba thay đổi làm hỏng trang im lặng</strong>, theo đúng nghĩa không có một dòng lỗi nào:</p>
 <ol type="1">
-<li><code>.bg-light</code> và <code>.text-dark</code> <strong>không còn rule nào</strong> (đo: 0 và 0). Nền sáng/tối không biến mất khỏi thiết kế — nó chuyển sang token và <code>light-dark()</code>, nên khối cũ chỉ đơn giản là không còn ai áp style.</li>
-<li><code>.btn-primary</code> <strong>= 0</strong>. v6 tách kiểu khỏi màu: <code>.btn-solid</code> quyết định hình thái, <code>.theme-primary</code> quyết định bảng màu. Thiếu một trong hai, nút vẫn là phần tử hợp lệ và vẫn có padding — chỉ là không màu.</li>
+<li><code class="st-nowrap">.bg-light</code> và <code class="st-nowrap">.text-dark</code> <strong>không còn rule nào</strong> (đo: 0 và 0). Nền sáng/tối không biến mất khỏi thiết kế — nó chuyển sang token và <code class="st-nowrap">light-dark()</code>, nên khối cũ chỉ đơn giản là không còn ai áp style.</li>
+<li><code class="st-nowrap">.btn-primary</code> <strong>= 0</strong>. v6 tách kiểu khỏi màu: <code class="st-nowrap">.btn-solid</code> quyết định hình thái, <code class="st-nowrap">.theme-primary</code> quyết định bảng màu. Thiếu một trong hai, nút vẫn là phần tử hợp lệ và vẫn có padding — chỉ là không màu.</li>
 <li>Popper <strong>không còn được nạp</strong>. <code>Popper</code> = 0, <code>createPopper</code> = 0, <code>computePosition</code> = 8 trong bundle: engine đã đổi sang Floating UI. <code>popperConfig</code> (đo: 0) vì thế bị bỏ qua chứ không báo lỗi — menu và popover vẫn mở, chỉ là mọi tinh chỉnh định vị của bạn chết im lặng.</li>
 </ol>
-<p>Ba dạng hỏng cần phân biệt để khỏi đoán mò: <strong>chết im lặng</strong> (lớp bị xoá hẳn như <code>.modal-*</code>, <code>.dropdown-*</code>, <code>.form-check*</code> → phần tử trả về style mặc định), <strong>chết có thông báo</strong> (<code>destroy()</code> → <code>dispose()</code>, mất global <code>bootstrap</code>), và <strong>chết nửa vời</strong> (option cũ bị bỏ qua, token cũ không còn ai đọc). Chỉ dạng thứ hai nhắc bạn, nên đừng migrate bằng console.</p>
+<p>Ba dạng hỏng cần phân biệt để khỏi đoán mò: <strong>chết im lặng</strong> (lớp bị xoá hẳn như <code class="st-nowrap">.modal-*</code>, <code class="st-nowrap">.dropdown-*</code>, <code class="st-nowrap">.form-check*</code> → phần tử trả về style mặc định), <strong>chết có thông báo</strong> (<code>destroy()</code> → <code>dispose()</code>, mất global <code>bootstrap</code>), và <strong>chết nửa vời</strong> (option cũ bị bỏ qua, token cũ không còn ai đọc). Chỉ dạng thứ hai nhắc bạn, nên đừng migrate bằng console.</p>
 </div>
 <h2 id="đối-chiếu-lớp-css-theo-nhóm">Đối chiếu lớp CSS theo nhóm</h2>
 <h3 id="màu-và-nền">Màu và nền</h3>
@@ -305,43 +317,43 @@
 <tbody>
 <tr>
 <td>8 màu theme, có <code>light</code> và <code>dark</code></td>
-<td>9 họ token <code>--bs-&lt;họ&gt;-base</code>: <code>accent, danger, info, inverse, primary, secondary, success, theme, warning</code></td>
-<td><code>--bs-*-base</code> = <strong>9</strong>; <code>--bs-light-</code> = <strong>0</strong>, <code>--bs-dark-</code> = <strong>0</strong></td>
+<td>9 họ token <code class="st-nowrap">--bs-&lt;họ&gt;-base</code>: <code>accent, danger, info, inverse, primary, secondary, success, theme, warning</code></td>
+<td><code class="st-nowrap">--bs-*-base</code> = <strong>9</strong>; <code class="st-nowrap">--bs-light-</code> = <strong>0</strong>, <code class="st-nowrap">--bs-dark-</code> = <strong>0</strong></td>
 </tr>
 <tr>
-<td><code>.bg-light</code>, <code>.bg-dark</code></td>
-<td><code>.bg-body</code>, <code>.bg-subtle-&lt;họ&gt;</code>, <code>.bg-muted-&lt;họ&gt;</code>, <code>.bg-1 … .bg-4</code></td>
-<td><code>.bg-light</code> = <strong>0</strong>; <code>.bg-subtle-*</code> = 8 tên, <code>.bg-muted-*</code> = 8 tên, <code>.bg-1..4</code> mỗi lớp 1 rule</td>
+<td><code class="st-nowrap">.bg-light</code>, <code class="st-nowrap">.bg-dark</code></td>
+<td><code class="st-nowrap">.bg-body</code>, <code class="st-nowrap">.bg-subtle-&lt;họ&gt;</code>, <code class="st-nowrap">.bg-muted-&lt;họ&gt;</code>, <code>.bg-1 … .bg-4</code></td>
+<td><code class="st-nowrap">.bg-light</code> = <strong>0</strong>; <code class="st-nowrap">.bg-subtle-*</code> = 8 tên, <code class="st-nowrap">.bg-muted-*</code> = 8 tên, <code class="st-nowrap">.bg-1..4</code> mỗi lớp 1 rule</td>
 </tr>
 <tr>
-<td><code>.text-dark</code>, <code>.text-light</code></td>
-<td><code>.fg-inverse</code>, <code>.fg-emphasis-*</code>, <code>.fg-contrast-*</code>, <code>.fg-1 … .fg-4</code></td>
-<td><code>.text-dark</code> = <strong>0</strong>; <code>.fg-emphasis-*</code> = 8, <code>.fg-contrast-*</code> = 8</td>
+<td><code class="st-nowrap">.text-dark</code>, <code class="st-nowrap">.text-light</code></td>
+<td><code class="st-nowrap">.fg-inverse</code>, <code class="st-nowrap">.fg-emphasis-*</code>, <code class="st-nowrap">.fg-contrast-*</code>, <code>.fg-1 … .fg-4</code></td>
+<td><code class="st-nowrap">.text-dark</code> = <strong>0</strong>; <code class="st-nowrap">.fg-emphasis-*</code> = 8, <code class="st-nowrap">.fg-contrast-*</code> = 8</td>
 </tr>
 <tr>
-<td><code>.text-primary</code> (màu chữ)</td>
-<td><code>.fg-primary</code></td>
-<td>họ <code>fg-*</code> thay hẳn họ <code>text-&lt;màu&gt;</code></td>
+<td><code class="st-nowrap">.text-primary</code> (màu chữ)</td>
+<td><code class="st-nowrap">.fg-primary</code></td>
+<td>họ <code class="st-nowrap">fg-*</code> thay hẳn họ <code>text-&lt;màu&gt;</code></td>
 </tr>
 <tr>
-<td><code>.text-primary-emphasis</code></td>
-<td><code>.fg-emphasis-primary</code></td>
-<td><code>.text-*-emphasis</code> = <strong>0</strong></td>
+<td><code class="st-nowrap">.text-primary-emphasis</code></td>
+<td><code class="st-nowrap">.fg-emphasis-primary</code></td>
+<td><code class="st-nowrap">.text-*-emphasis</code> = <strong>0</strong></td>
 </tr>
 <tr>
-<td><code>.text-bg-primary</code> (nền + chữ tự chọn)</td>
-<td><code>.bg-subtle-primary</code> + <code>.fg-emphasis-primary</code></td>
-<td><code>.text-bg-*</code> = <strong>0</strong></td>
+<td><code class="st-nowrap">.text-bg-primary</code> (nền + chữ tự chọn)</td>
+<td><code class="st-nowrap">.bg-subtle-primary</code> + <code class="st-nowrap">.fg-emphasis-primary</code></td>
+<td><code class="st-nowrap">.text-bg-*</code> = <strong>0</strong></td>
 </tr>
 <tr>
 <td><code>--bs-bg-opacity: 1</code> + <code>rgba()</code></td>
-<td><code>.bg-opacity-&lt;n&gt;</code> sinh bằng <code>color-mix()</code></td>
-<td><code>--bs-bg-opacity</code> = <strong>0</strong>; <code>.bg-opacity-&lt;n&gt;</code> = 10 lớp</td>
+<td><code class="st-nowrap">.bg-opacity-&lt;n&gt;</code> sinh bằng <code class="st-nowrap">color-mix()</code></td>
+<td><code class="st-nowrap">--bs-bg-opacity</code> = <strong>0</strong>; <code class="st-nowrap">.bg-opacity-&lt;n&gt;</code> = 10 lớp</td>
 </tr>
 <tr>
 <td>bảng màu hex + tint/shade Sass</td>
-<td><code>oklch()</code> + <code>color-mix()</code> + <code>light-dark()</code></td>
-<td><code>oklch(</code> = <strong>262</strong>, <code>color-mix(</code> = <strong>311</strong>, <code>light-dark(</code> = <strong>85</strong>, hex = <strong>5</strong></td>
+<td><code>oklch()</code> + <code class="st-nowrap">color-mix()</code> + <code class="st-nowrap">light-dark()</code></td>
+<td><code>oklch(</code> = <strong>262</strong>, <code class="st-nowrap">color-mix(</code> = <strong>311</strong>, <code class="st-nowrap">light-dark(</code> = <strong>85</strong>, hex = <strong>5</strong></td>
 </tr>
 </tbody>
 </table></div>
@@ -369,36 +381,36 @@
 <tr>
 <td><code>.btn .btn-primary</code></td>
 <td><code>.btn-solid .theme-primary</code></td>
-<td><code>.btn-primary</code> = <strong>0</strong>, <code>.btn-solid</code> = 20</td>
+<td><code class="st-nowrap">.btn-primary</code> = <strong>0</strong>, <code class="st-nowrap">.btn-solid</code> = 20</td>
 </tr>
 <tr>
-<td><code>.btn-outline-primary</code></td>
+<td><code class="st-nowrap">.btn-outline-primary</code></td>
 <td><code>.btn-outline .theme-primary</code></td>
-<td><code>.btn-outline</code> = 20</td>
+<td><code class="st-nowrap">.btn-outline</code> = 20</td>
 </tr>
 <tr>
-<td><code>.btn-link</code></td>
-<td><code>.btn-link</code> (giữ tên, đổi cơ chế màu)</td>
-<td><code>.btn-link</code> = 14</td>
+<td><code class="st-nowrap">.btn-link</code></td>
+<td><code class="st-nowrap">.btn-link</code> (giữ tên, đổi cơ chế màu)</td>
+<td><code class="st-nowrap">.btn-link</code> = 14</td>
 </tr>
 <tr>
-<td><code>.btn-close</code></td>
-<td><code>.btn-close</code></td>
-<td><code>.btn-close</code> = 10</td>
+<td><code class="st-nowrap">.btn-close</code></td>
+<td><code class="st-nowrap">.btn-close</code></td>
+<td><code class="st-nowrap">.btn-close</code> = 10</td>
 </tr>
 <tr>
-<td><code>.btn-sm</code>, <code>.btn-lg</code></td>
+<td><code class="st-nowrap">.btn-sm</code>, <code class="st-nowrap">.btn-lg</code></td>
 <td>giữ nguyên</td>
 <td>mỗi lớp 1 rule</td>
 </tr>
 <tr>
 <td>(v5 không có)</td>
-<td><code>.btn-subtle</code>, <code>.btn-icon</code>, <code>.btn-group</code></td>
-<td><code>.btn-subtle</code> = 20, <code>.btn-icon</code> = 13, <code>.btn-group</code> = 47</td>
+<td><code class="st-nowrap">.btn-subtle</code>, <code class="st-nowrap">.btn-icon</code>, <code class="st-nowrap">.btn-group</code></td>
+<td><code class="st-nowrap">.btn-subtle</code> = 20, <code class="st-nowrap">.btn-icon</code> = 13, <code class="st-nowrap">.btn-group</code> = 47</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>theme-*</code> hợp lệ ở alpha.2 có <strong>13</strong> tên: <code>primary secondary success danger warning info accent muted inverse contrast border subtle reset</code>, xuất hiện <strong>15</strong> lần và <strong>toàn bộ nằm trong <code>@layer helpers</code></strong>. Mỗi lớp gán 9 token (<code>--bs-theme-base/-fg/-fg-emphasis/-bg/-bg-subtle/…</code>), tức muốn đổi màu một thành phần thì đổi lớp, không đổi rule của thành phần.</p>
+<p><code class="st-nowrap">theme-*</code> hợp lệ ở alpha.2 có <strong>13</strong> tên: <code>primary secondary success danger warning info accent muted inverse contrast border subtle reset</code>, xuất hiện <strong>15</strong> lần và <strong>toàn bộ nằm trong <code>@layer helpers</code></strong>. Mỗi lớp gán 9 token (<code>--bs-theme-base/-fg/-fg-emphasis/-bg/-bg-subtle/…</code>), tức muốn đổi màu một thành phần thì đổi lớp, không đổi rule của thành phần.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Kiểu và màu là hai lớp độc lập</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col d-flex flex-wrap gap-2"&gt;
     &lt;button type="button" class="btn-solid theme-primary"&gt;Lưu&lt;/button&gt;
@@ -427,28 +439,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.form-check</code>, <code>.form-check-input</code>, <code>.form-check-label</code></td>
+<td><code class="st-nowrap">.form-check</code>, <code class="st-nowrap">.form-check-input</code>, <code class="st-nowrap">.form-check-label</code></td>
 <td>markup mới theo <code>field</code>/<code>switch</code>/<code>radio</code></td>
-<td>chuỗi <code>form-check</code> = <strong>0</strong></td>
+<td>chuỗi <code class="st-nowrap">form-check</code> = <strong>0</strong></td>
 </tr>
 <tr>
-<td><code>.form-select</code></td>
+<td><code class="st-nowrap">.form-select</code></td>
 <td>Combobox</td>
-<td>chuỗi <code>form-select</code> = <strong>0</strong>; <code>.combobox</code> = 51, <code>.combobox-control</code> = 36</td>
+<td>chuỗi <code class="st-nowrap">form-select</code> = <strong>0</strong>; <code>.combobox</code> = 51, <code class="st-nowrap">.combobox-control</code> = 36</td>
 </tr>
 <tr>
-<td><code>.form-label</code></td>
-<td><code>.form-label</code> + khối <code>.form-field</code></td>
-<td><code>.form-label</code> = 9, <code>.form-field</code> = 59</td>
+<td><code class="st-nowrap">.form-label</code></td>
+<td><code class="st-nowrap">.form-label</code> + khối <code class="st-nowrap">.form-field</code></td>
+<td><code class="st-nowrap">.form-label</code> = 9, <code class="st-nowrap">.form-field</code> = 59</td>
 </tr>
 <tr>
-<td><code>.form-control</code>, <code>.input-group</code>, <code>.form-floating</code></td>
+<td><code class="st-nowrap">.form-control</code>, <code class="st-nowrap">.input-group</code>, <code class="st-nowrap">.form-floating</code></td>
 <td>giữ nguyên</td>
 <td>112 · 46 · có mặt</td>
 </tr>
 <tr>
-<td><code>.invalid-feedback</code>, <code>$form-validation-states</code></td>
-<td>token suy từ theme, map đổi tên <code>$validation-states</code></td>
+<td><code class="st-nowrap">.invalid-feedback</code>, <code class="st-nowrap">$form-validation-states</code></td>
+<td>token suy từ theme, map đổi tên <code class="st-nowrap">$validation-states</code></td>
 <td>docs 6.0 mục Forms/validation</td>
 </tr>
 </tbody>
@@ -469,33 +481,33 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.modal</code>, <code>.modal-dialog</code>, <code>.modal-content</code>, <code>.modal-backdrop</code>, <code>.modal-header/-body/-footer</code></td>
-<td><code>&lt;dialog&gt;</code> gốc + <code>.dialog</code>, <code>.dialog-header</code>, <code>.dialog-body</code>, <code>.dialog-footer</code></td>
+<td><code>.modal</code>, <code class="st-nowrap">.modal-dialog</code>, <code class="st-nowrap">.modal-content</code>, <code class="st-nowrap">.modal-backdrop</code>, <code>.modal-header/-body/-footer</code></td>
+<td><code>&lt;dialog&gt;</code> gốc + <code>.dialog</code>, <code class="st-nowrap">.dialog-header</code>, <code class="st-nowrap">.dialog-body</code>, <code class="st-nowrap">.dialog-footer</code></td>
 <td><code>.modal</code> = <strong>0</strong>; họ <code>.dialog*</code> = 58 lần xuất hiện</td>
 </tr>
 <tr>
-<td><code>.dropdown</code>, <code>.dropdown-menu</code>, <code>.dropdown-item</code>, <code>.dropdown-toggle</code>, <code>.dropup/-start/-end</code></td>
-<td><code>.menu</code>, <code>.menu-item</code>, <code>.menu-divider</code>, <code>.menu-header</code>; hướng đặt qua option, không cần wrapper</td>
+<td><code>.dropdown</code>, <code class="st-nowrap">.dropdown-menu</code>, <code class="st-nowrap">.dropdown-item</code>, <code class="st-nowrap">.dropdown-toggle</code>, <code class="st-nowrap">.dropup/-start/-end</code></td>
+<td><code>.menu</code>, <code class="st-nowrap">.menu-item</code>, <code class="st-nowrap">.menu-divider</code>, <code class="st-nowrap">.menu-header</code>; hướng đặt qua option, không cần wrapper</td>
 <td><code>.dropdown</code> = <strong>0</strong>; họ <code>.menu*</code> = 82</td>
 </tr>
 <tr>
-<td><code>.offcanvas</code>, <code>.offcanvas-body</code></td>
-<td><code>.drawer</code>, <code>.drawer-body</code></td>
+<td><code>.offcanvas</code>, <code class="st-nowrap">.offcanvas-body</code></td>
+<td><code>.drawer</code>, <code class="st-nowrap">.drawer-body</code></td>
 <td><code>.offcanvas</code> = <strong>0</strong>; họ <code>.drawer*</code> = 198</td>
 </tr>
 <tr>
 <td><code>.fade</code>, <code>.collapsing</code></td>
-<td><code>.collapse</code> + <code>.collapse-instant</code>; <code>@keyframes</code> cho step</td>
+<td><code>.collapse</code> + <code class="st-nowrap">.collapse-instant</code>; <code>@keyframes</code> cho step</td>
 <td><code>.fade</code> = 3, <code>.collapsing</code> = <strong>0</strong></td>
 </tr>
 <tr>
-<td><code>.carousel</code> + <code>data-bs-ride="carousel"</code></td>
-<td><code>data-bs-autoplay="true"</code></td>
+<td><code>.carousel</code> + <code class="st-nowrap">data-bs-ride="carousel"</code></td>
+<td><code class="st-nowrap">data-bs-autoplay="true"</code></td>
 <td>docs mục Carousel</td>
 </tr>
 </tbody>
 </table></div>
-<p>Thành phần hoàn toàn mới so với v5 (mỗi cái có trang riêng trong sổ tay): <code>accordion</code>, <code>avatar</code>, <code>carousel</code> viết lại, <code>chips</code>, <code>combobox</code>, <code>datepicker</code>, <code>field</code>, <code>form-adorn</code>, <code>hover-lift</code>, <code>icon-link</code>, <code>nav-overflow</code>, <code>otp-input</code>, <code>password-strength</code>, <code>prose</code>, <code>range</code>, <code>scrollspy</code>, <code>stepper</code>, <code>toggler</code>, <code>vertical-rule</code>.</p>
+<p>Thành phần hoàn toàn mới so với v5 (mỗi cái có trang riêng trong sổ tay): <code>accordion</code>, <code>avatar</code>, <code>carousel</code> viết lại, <code>chips</code>, <code>combobox</code>, <code>datepicker</code>, <code>field</code>, <code class="st-nowrap">form-adorn</code>, <code class="st-nowrap">hover-lift</code>, <code class="st-nowrap">icon-link</code>, <code class="st-nowrap">nav-overflow</code>, <code class="st-nowrap">otp-input</code>, <code class="st-nowrap">password-strength</code>, <code>prose</code>, <code>range</code>, <code>scrollspy</code>, <code>stepper</code>, <code>toggler</code>, <code class="st-nowrap">vertical-rule</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">modal → dialog: cùng ý nghĩa, khác cả element lẫn attribute</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#v6-dialog-demo"&gt;Mở dialog&lt;/button&gt;
 &lt;dialog id="v6-dialog-demo" class="dialog"&gt;
   &lt;div class="dialog-header"&gt;Xác nhận xóa đơn #1024&lt;/div&gt;
@@ -526,8 +538,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.col-md-6</code>, <code>.offset-lg-2</code>, <code>.d-xl-flex</code></td>
-<td><code>.md:col-6</code>, <code>.lg:offset-2</code>, <code>.xl:d-flex</code></td>
+<td><code class="st-nowrap">.col-md-6</code>, <code class="st-nowrap">.offset-lg-2</code>, <code class="st-nowrap">.d-xl-flex</code></td>
+<td><code class="st-nowrap">.md:col-6</code>, <code class="st-nowrap">.lg:offset-2</code>, <code class="st-nowrap">.xl:d-flex</code></td>
 <td>prefix <code>2xl:</code> xuất hiện <strong>543</strong> lần (viết escape <code>\32 xl\:</code>)</td>
 </tr>
 <tr>
@@ -536,18 +548,18 @@
 <td>tầng sáu tên <code>2xl</code>, không phải <code>xxl</code></td>
 </tr>
 <tr>
-<td><code>.container-sm</code></td>
+<td><code class="st-nowrap">.container-sm</code></td>
 <td><code>.sm:container</code></td>
 <td><code>.sm\:container</code> = 7 rule</td>
 </tr>
 <tr>
-<td><code>.navbar-expand-md</code></td>
-<td><code>.md:navbar-expand</code></td>
-<td><code>navbar-expand</code> = 43</td>
+<td><code class="st-nowrap">.navbar-expand-md</code></td>
+<td><code class="st-nowrap">.md:navbar-expand</code></td>
+<td><code class="st-nowrap">navbar-expand</code> = 43</td>
 </tr>
 <tr>
-<td><code>.table-responsive-md</code></td>
-<td><code>.md:table-responsive</code></td>
+<td><code class="st-nowrap">.table-responsive-md</code></td>
+<td><code class="st-nowrap">.md:table-responsive</code></td>
 <td>đủ sáu tầng</td>
 </tr>
 <tr>
@@ -560,7 +572,7 @@
 <p>Hai cái bẫy khi migrate phần này:</p>
 <ul>
 <li><strong>Grep thường sẽ báo 0 giả.</strong> dist escape lớp bắt đầu bằng chữ số thành <code>.\32 xl\:col-6</code>, nên <code>grep '\.2xl\\:'</code> không bao giờ khớp. Phải giải mã escape trước (lệnh ở mục Nghiệm lại).</li>
-<li><strong>Prefix không nói loại query.</strong> Đo trên dist: <strong>150</strong> khối <code>@media</code> và <strong>36</strong> khối <code>@container</code>. Stack, <code>.grid</code>, <code>.card-group</code>, <code>.list-group-*</code>, <code>.stepper-overflow</code>, <code>.table-stacked</code> bám <strong>khối cha</strong>; lưới, offset, <code>.d-*</code>, <code>.sticky-top</code>, container bám <strong>cửa sổ</strong>. Đổi bề rộng khung demo không làm đổi nhóm thứ hai.</li>
+<li><strong>Prefix không nói loại query.</strong> Đo trên dist: <strong>150</strong> khối <code>@media</code> và <strong>36</strong> khối <code>@container</code>. Stack, <code>.grid</code>, <code class="st-nowrap">.card-group</code>, <code class="st-nowrap">.list-group-*</code>, <code class="st-nowrap">.stepper-overflow</code>, <code class="st-nowrap">.table-stacked</code> bám <strong>khối cha</strong>; lưới, offset, <code class="st-nowrap">.d-*</code>, <code class="st-nowrap">.sticky-top</code>, container bám <strong>cửa sổ</strong>. Đổi bề rộng khung demo không làm đổi nhóm thứ hai.</li>
 </ul>
 <h3 id="helper-và-utility">Helper và utility</h3>
 <div class="st-table-wrap"><table>
@@ -578,19 +590,19 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.mw-100</code>, <code>.mh-100</code></td>
-<td><code>.max-w-100</code>, <code>.max-h-100</code></td>
+<td><code class="st-nowrap">.mw-100</code>, <code class="st-nowrap">.mh-100</code></td>
+<td><code class="st-nowrap">.max-w-100</code>, <code class="st-nowrap">.max-h-100</code></td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>.mt-n3</code>, <code>.me-n2</code></td>
+<td><code class="st-nowrap">.mt-n3</code>, <code class="st-nowrap">.me-n2</code></td>
 <td><code>ms--1 ms--2 me--1 me--2</code> (âm, hai bậc)</td>
 <td>bản đầy đủ như v5 không còn</td>
 </tr>
 <tr>
 <td><code>$spacers</code> 6 bậc</td>
-<td>13 bậc, <strong>giá trị đổi</strong>: <code>.p-3</code> = <code>0.5rem</code> (v5 là <code>1rem</code>), <code>.p-5</code> = <code>1rem</code>, <code>.p-7</code> = <code>1.5rem</code></td>
-<td>đo trực tiếp rule <code>.p-3</code></td>
+<td>13 bậc, <strong>giá trị đổi</strong>: <code class="st-nowrap">.p-3</code> = <code>0.5rem</code> (v5 là <code>1rem</code>), <code class="st-nowrap">.p-5</code> = <code>1rem</code>, <code class="st-nowrap">.p-7</code> = <code>1.5rem</code></td>
+<td>đo trực tiếp rule <code class="st-nowrap">.p-3</code></td>
 </tr>
 <tr>
 <td><code>.row</code> margin âm + padding cột</td>
@@ -598,19 +610,19 @@
 <td><code>.row</code> = 165 lần xuất hiện</td>
 </tr>
 <tr>
-<td><code>.d-print-none</code></td>
-<td><code>.print:d-none</code> theo docs — <strong>dist chưa sinh</strong> prefix <code>print:</code></td>
-<td><code>print\:</code> = <strong>0</strong>, <code>hover:</code> trên utility màu = 28 lớp <code>hover:link-&lt;n&gt;</code></td>
+<td><code class="st-nowrap">.d-print-none</code></td>
+<td><code class="st-nowrap">.print:d-none</code> theo docs — <strong>dist chưa sinh</strong> prefix <code>print:</code></td>
+<td><code>print\:</code> = <strong>0</strong>, <code>hover:</code> trên utility màu = 28 lớp <code class="st-nowrap">hover:link-&lt;n&gt;</code></td>
 </tr>
 <tr>
-<td><code>.carousel-dark</code></td>
-<td><code>data-bs-theme="dark"</code></td>
+<td><code class="st-nowrap">.carousel-dark</code></td>
+<td><code class="st-nowrap">data-bs-theme="dark"</code></td>
 <td>docs mục Carousel</td>
 </tr>
 <tr>
 <td><code>bootstrap.rtl.css</code></td>
 <td>không có tệp RTL; dist dùng logical property</td>
-<td><code>find assets/bootstrap -iname '*rtl*'</code> = <strong>0</strong>; <code>.mt-3</code> dùng <code>margin-block-start</code></td>
+<td><code>find assets/bootstrap -iname '*rtl*'</code> = <strong>0</strong>; <code class="st-nowrap">.mt-3</code> dùng <code class="st-nowrap">margin-block-start</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -640,7 +652,7 @@
 <tr>
 <td>Data API</td>
 <td>tự chạy</td>
-<td>vẫn tự chạy, nhưng <code>data-bs-toggle</code> chỉ nhận 12 giá trị: <code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code></td>
+<td>vẫn tự chạy, nhưng <code class="st-nowrap">data-bs-toggle</code> chỉ nhận 12 giá trị: <code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code></td>
 <td>không còn <code>modal</code>, <code>dropdown</code>, <code>pill</code>, <code>ride</code></td>
 </tr>
 <tr>
@@ -656,9 +668,9 @@
 <td><code>setDefaults</code> = <strong>0</strong></td>
 </tr>
 <tr>
-<td><code>data-bs-config</code></td>
+<td><code class="st-nowrap">data-bs-config</code></td>
 <td>đọc JSON từ attribute</td>
-<td>Tooltip/Popover gọi <code>_mergeConfigObj(config)</code> <strong>thiếu element</strong>, nên data attribute bị bỏ qua; chuỗi <code>data-bs-config</code> cũng = 0</td>
+<td>Tooltip/Popover gọi <code>_mergeConfigObj(config)</code> <strong>thiếu element</strong>, nên data attribute bị bỏ qua; chuỗi <code class="st-nowrap">data-bs-config</code> cũng = 0</td>
 <td><code>_mergeConfigObj</code> = 4</td>
 </tr>
 <tr>
@@ -715,27 +727,27 @@
 </tr>
 <tr>
 <td><code>$theme-colors: (primary: #0d6efd, …)</code></td>
-<td>9 họ token <code>--bs-&lt;họ&gt;-base</code> + map merge <strong>sâu</strong> qua <code>defaults()</code></td>
+<td>9 họ token <code class="st-nowrap">--bs-&lt;họ&gt;-base</code> + map merge <strong>sâu</strong> qua <code>defaults()</code></td>
 <td>ghi key khác là đủ, không phải thay cả map; <code>$utilities</code> vẫn merge <strong>nông</strong></td>
 </tr>
 <tr>
-<td><code>_variables.scss</code>, <code>_variables-dark.scss</code>, <code>_maps.scss</code></td>
+<td><code>_variables.scss</code>, <code class="st-nowrap">_variables-dark.scss</code>, <code>_maps.scss</code></td>
 <td><code>_config.scss</code>, <code>_colors.scss</code>, <code>_theme.scss</code></td>
 <td>docs mục Sass</td>
 </tr>
 <tr>
-<td><code>$grid-breakpoints</code>, <code>breakpoint-infix()</code></td>
-<td><code>$breakpoints</code>, <code>breakpoint-prefix()</code> trả <code>"md\:"</code></td>
+<td><code class="st-nowrap">$grid-breakpoints</code>, <code class="st-nowrap">breakpoint-infix()</code></td>
+<td><code>$breakpoints</code>, <code class="st-nowrap">breakpoint-prefix()</code> trả <code>"md\:"</code></td>
 <td>mixin loop exposes <code>$prefix</code></td>
 </tr>
 <tr>
-<td><code>$enable-dark-mode</code>, <code>$enable-caret</code>, <code>$enable-negative-margins</code>, <code>$prefix</code></td>
+<td><code class="st-nowrap">$enable-dark-mode</code>, <code class="st-nowrap">$enable-caret</code>, <code class="st-nowrap">$enable-negative-margins</code>, <code>$prefix</code></td>
 <td>bỏ cả bốn</td>
-<td>màu tối đến từ <code>light-dark()</code>; caret phải tự thêm icon</td>
+<td>màu tối đến từ <code class="st-nowrap">light-dark()</code>; caret phải tự thêm icon</td>
 </tr>
 <tr>
-<td><code>$*-rgb</code>, <code>rgba()</code></td>
-<td>bỏ, chuyển sang <code>oklch()</code>/<code>color-mix()</code></td>
+<td><code class="st-nowrap">$*-rgb</code>, <code>rgba()</code></td>
+<td>bỏ, chuyển sang <code>oklch()</code>/<code class="st-nowrap">color-mix()</code></td>
 <td>hex chỉ còn 5 lần trong CSS biên dịch</td>
 </tr>
 <tr>
@@ -744,19 +756,19 @@
 <td>typography dùng <code>rem</code> + <code>clamp()</code></td>
 </tr>
 <tr>
-<td><code>*-focus-box-shadow</code></td>
-<td>mixin <code>focus-ring()</code> + token <code>--bs-focus-ring-*</code></td>
+<td><code class="st-nowrap">*-focus-box-shadow</code></td>
+<td>mixin <code class="st-nowrap">focus-ring()</code> + token <code class="st-nowrap">--bs-focus-ring-*</code></td>
 <td>docs mục Sass</td>
 </tr>
 <tr>
 <td>Nạp Sass từ dự án</td>
 <td>dist <strong>không ship SCSS</strong></td>
-<td><code>find assets/bootstrap -name '*.scss'</code> = <strong>0</strong> — mọi <code>$enable-*</code> chỉ ăn nếu bạn tự build</td>
+<td><code>find assets/bootstrap -name '*.scss'</code> = <strong>0</strong> — mọi <code class="st-nowrap">$enable-*</code> chỉ ăn nếu bạn tự build</td>
 </tr>
 </tbody>
 </table></div>
 <div class="callout callout-can-bao">
-<p><strong>Cascade cũng đổi luật.</strong> Statement <code>@layer</code> khai <strong>11</strong> tên theo trật tự <code>colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities</code>. Token <code>:root</code> nằm <strong>ngoài mọi layer</strong>, và phép kiểm brace-aware trên dist bản này đếm được đúng <strong>24</strong> rule block unlayered (4 block <code>:root, :host</code>, 2 <code>[data-bs-theme]</code>, 3 <code>.fade</code>, 7 <code>.collapse</code>, 8 block <code>@keyframes</code>). Vì block ngoài layer thắng mọi block trong layer, <code>@layer custom</code> của bạn <strong>thua</strong> cả 24 block đó: đè <code>.collapse</code> hay token nền bằng một layer riêng sẽ không ăn — ghi đè ngoài layer hoặc tăng đặc tính selector.</p>
+<p><strong>Cascade cũng đổi luật.</strong> Statement <code>@layer</code> khai <strong>11</strong> tên theo trật tự <code>colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities</code>. Token <code>:root</code> nằm <strong>ngoài mọi layer</strong>, và phép kiểm brace-aware trên dist bản này đếm được đúng <strong>24</strong> rule block unlayered (4 block <code>:root, :host</code>, 2 <code class="st-nowrap">[data-bs-theme]</code>, 3 <code>.fade</code>, 7 <code>.collapse</code>, 8 block <code>@keyframes</code>). Vì block ngoài layer thắng mọi block trong layer, <code>@layer custom</code> của bạn <strong>thua</strong> cả 24 block đó: đè <code>.collapse</code> hay token nền bằng một layer riêng sẽ không ăn — ghi đè ngoài layer hoặc tăng đặc tính selector.</p>
 </div>
 <h2 id="quy-trình-migrate-sáu-bước">Quy trình migrate sáu bước</h2>
 <p><strong>(1) Quét lớp chết trước khi sửa bất cứ gì.</strong> Đây là bước duy nhất bắt được kiểu hỏng im lặng. Chạy đoạn JS sau trong Console — trên dự án cũ, hoặc ngay trên trang sổ tay này để tự nghiệm (kết quả phải là bảng rỗng vì trang chỉ dùng lớp có thật). Bootstrap cũng ship một agent skill riêng cho việc migrate — <a  href="https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-v5-v6-migration" target="_blank" rel="noopener"><code>skills/bootstrap-v5-v6-migration</code></a>, cài bằng <code>npx skills add twbs/bootstrap</code> — nhưng nó thay bạn làm bước (1), không thay bạn đọc bảng ở trên:</p>
@@ -789,11 +801,11 @@
 <p><strong>(2) Quét JS API cũ.</strong> Lệnh này bắt các chỗ sẽ <em>ném</em> lỗi, khác bước (1):</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rnE</span> <span class="st">&#39;bootstrap\.[A-Z][A-Za-z]+|\.destroy\(|popperConfig|bootstrap\.defaults|window\.bootstrap&#39;</span> src/ <span class="kw">|</span> <span class="fu">head</span> <span class="at">-40</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rnE</span> <span class="st">&#39;(show|hide|toggle)\(([^)]*)\)\.|addEventListener\(.[a-z]+\.bs\.&#39;</span> src/ <span class="kw">|</span> <span class="fu">head</span> <span class="at">-20</span></span></code></pre></div>
-<p>Đổi global → <code>import { Tooltip } from "bootstrap"</code>, <code>destroy()</code> → <code>dispose()</code>, <code>popperConfig</code> → <code>floatingConfig</code>, và thay <code>data-bs-toggle="modal"/"dropdown"</code> bằng <code>"dialog"/"menu"</code>.</p>
-<p><strong>(3) Đổi nền và màu sang token.</strong> Thay mọi <code>.bg-light</code>/<code>.bg-dark</code>/<code>.text-dark</code> theo bảng ở trên. Nếu bạn từng đè <code>--bs-bg-opacity</code>, bỏ đi: lớp <code>.bg-opacity-&lt;n&gt;</code> giờ tự tính bằng <code>color-mix()</code>. Đừng quên <code>data-bs-theme</code> <strong>không gán màu</strong> — nó chỉ đặt <code>color-scheme</code> và <code>--bs-shadow-strength</code>; chế độ tối đến từ các cặp <code>light-dark()</code>.</p>
-<p><strong>(4) <code>modal</code> → <code>dialog</code>.</strong> Đổi element sang <code>&lt;dialog class="dialog"&gt;</code>, backdrop/focus trap/scroll lock do trình duyệt và plugin lo, nên bỏ hết JS tự khóa scroll của v5. <code>show()</code> trả Promise: <code>await dialog.show()</code> thay cho nghe <code>shown.bs.modal</code>. Muốn tắt hoạt ảnh: <code>.dialog-instant</code>.</p>
-<p><strong>(5) <code>dropdown</code> → <code>menu</code>.</strong> Bỏ wrapper <code>.dropdown</code> và lớp <code>.dropdown-toggle</code>; toggle và <code>.menu</code> là hai anh em cùng cấp. Hướng mở đặt bằng <code>data-bs-placement</code>. Nếu menu bị khung cha cắt, dùng <code>data-bs-strategy="fixed"</code>.</p>
-<p><strong>(6) Bật <code>dir</code> nếu dự án cần RTL.</strong> Không có tệp RTL nào để nạp (đo: 0). Những gì bạn phải làm là đặt <code>dir="rtl"</code> trên <code>&lt;html&gt;</code> — dist dùng logical property nên margin/padding đảo đúng — rồi soát lại ba thứ tự viết tay: icon có hướng, <code>text-align</code> cứng, và <code>border-left/right</code> (đổi sang <code>border-inline-*</code>).</p>
+<p>Đổi global → <code>import { Tooltip } from "bootstrap"</code>, <code>destroy()</code> → <code>dispose()</code>, <code>popperConfig</code> → <code>floatingConfig</code>, và thay <code>data-bs-toggle="modal"/"dropdown"</code> bằng <code class="st-nowrap">"dialog"/"menu"</code>.</p>
+<p><strong>(3) Đổi nền và màu sang token.</strong> Thay mọi <code class="st-nowrap">.bg-light</code>/<code class="st-nowrap">.bg-dark</code>/<code class="st-nowrap">.text-dark</code> theo bảng ở trên. Nếu bạn từng đè <code class="st-nowrap">--bs-bg-opacity</code>, bỏ đi: lớp <code class="st-nowrap">.bg-opacity-&lt;n&gt;</code> giờ tự tính bằng <code class="st-nowrap">color-mix()</code>. Đừng quên <code class="st-nowrap">data-bs-theme</code> <strong>không gán màu</strong> — nó chỉ đặt <code class="st-nowrap">color-scheme</code> và <code class="st-nowrap">--bs-shadow-strength</code>; chế độ tối đến từ các cặp <code class="st-nowrap">light-dark()</code>.</p>
+<p><strong>(4) <code>modal</code> → <code>dialog</code>.</strong> Đổi element sang <code>&lt;dialog class="dialog"&gt;</code>, backdrop/focus trap/scroll lock do trình duyệt và plugin lo, nên bỏ hết JS tự khóa scroll của v5. <code>show()</code> trả Promise: <code>await dialog.show()</code> thay cho nghe <code>shown.bs.modal</code>. Muốn tắt hoạt ảnh: <code class="st-nowrap">.dialog-instant</code>.</p>
+<p><strong>(5) <code>dropdown</code> → <code>menu</code>.</strong> Bỏ wrapper <code>.dropdown</code> và lớp <code class="st-nowrap">.dropdown-toggle</code>; toggle và <code>.menu</code> là hai anh em cùng cấp. Hướng mở đặt bằng <code class="st-nowrap">data-bs-placement</code>. Nếu menu bị khung cha cắt, dùng <code class="st-nowrap">data-bs-strategy="fixed"</code>.</p>
+<p><strong>(6) Bật <code>dir</code> nếu dự án cần RTL.</strong> Không có tệp RTL nào để nạp (đo: 0). Những gì bạn phải làm là đặt <code>dir="rtl"</code> trên <code>&lt;html&gt;</code> — dist dùng logical property nên margin/padding đảo đúng — rồi soát lại ba thứ tự viết tay: icon có hướng, <code class="st-nowrap">text-align</code> cứng, và <code class="st-nowrap">border-left/right</code> (đổi sang <code class="st-nowrap">border-inline-*</code>).</p>
 <h2 id="nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</h2>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">CSS</span><span class="op">=</span>assets/bootstrap/css/bootstrap.css</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">JS</span><span class="op">=</span>assets/bootstrap/js/bootstrap.bundle.js</span>
@@ -828,27 +840,27 @@
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Đổi <code>.btn-primary</code> thành <code>.btn .btn-primary</code> rồi than nút mất màu.</strong> Thiếu <code>.theme-*</code> thì nút solid không có bảng màu; thiếu <code>.btn-solid</code> thì <code>.theme-primary</code> chỉ gán token không ai đọc.</li>
-<li><strong>Dán <code>.modal.fade.show</code> nguyên si từ v5.</strong> Cả <code>.modal</code> lẫn <code>.collapsing</code> đều 0 rule; plugin v6 cũng không nghe toggle <code>"modal"</code>. Phải sang <code>&lt;dialog&gt;</code> + <code>data-bs-toggle="dialog"</code>.</li>
+<li><strong>Đổi <code class="st-nowrap">.btn-primary</code> thành <code>.btn .btn-primary</code> rồi than nút mất màu.</strong> Thiếu <code class="st-nowrap">.theme-*</code> thì nút solid không có bảng màu; thiếu <code class="st-nowrap">.btn-solid</code> thì <code class="st-nowrap">.theme-primary</code> chỉ gán token không ai đọc.</li>
+<li><strong>Dán <code>.modal.fade.show</code> nguyên si từ v5.</strong> Cả <code>.modal</code> lẫn <code>.collapsing</code> đều 0 rule; plugin v6 cũng không nghe toggle <code>"modal"</code>. Phải sang <code>&lt;dialog&gt;</code> + <code class="st-nowrap">data-bs-toggle="dialog"</code>.</li>
 <li><strong>Tin <code>grep '\.2xl\\:'</code> ra 0 rồi kết luận v6 không có tầng sáu.</strong> dist escape <code>\32</code> — dùng lệnh giải mã ở trên.</li>
 <li><strong>Giữ <code>popperConfig</code>.</strong> Không lỗi, không warning, chỉ là mọi tùy chỉnh offset/flip biến mất.</li>
-<li><strong>Kỳ vọng <code>data-bs-config</code> trên tooltip chạy như v5.</strong> Hai plugin này bỏ qua nó.</li>
+<li><strong>Kỳ vọng <code class="st-nowrap">data-bs-config</code> trên tooltip chạy như v5.</strong> Hai plugin này bỏ qua nó.</li>
 <li><strong>Nạp bundle mà quên <code>type="module"</code>.</strong> ESM-only, không còn UMD, không còn global — triệu chứng là <code>ReferenceError: bootstrap is not defined</code> trong khi data API vẫn chạy (nó tự khởi động).</li>
-<li><strong>Đè style trong <code>@layer custom</code>.</strong> 27 khối dist mở ở cấp cao nhất ngoài mọi layer (<code>:root,</code>, <code>[data-bs-theme=…]</code>, <code>.fade</code>, <code>.collapse</code>, <code>@property</code>, <code>@keyframes</code>) thắng bạn; ghi ngoài layer.</li>
+<li><strong>Đè style trong <code>@layer custom</code>.</strong> 27 khối dist mở ở cấp cao nhất ngoài mọi layer (<code>:root,</code>, <code class="st-nowrap">[data-bs-theme=…]</code>, <code>.fade</code>, <code>.collapse</code>, <code>@property</code>, <code>@keyframes</code>) thắng bạn; ghi ngoài layer.</li>
 <li><strong>Giữ <code>.row { margin-inline: -var(--bs-gutter-x) }</code> tự chế từ v5.</strong> v6 dùng <code>gap</code> gốc, margin âm thừa sẽ lệch lưới cả cột.</li>
-<li><strong>Dựa vào <code>@supports</code> để fallback trình duyệt cũ.</strong> Dist chỉ có <strong>1</strong> khối <code>@supports</code> và không có fallback cho <code>oklch</code>/<code>color-mix</code>/<code>light-dark</code>; mốc hỗ trợ là Chrome/Edge 138, Firefox 147, Safari 26 (docs chính thức).</li>
+<li><strong>Dựa vào <code>@supports</code> để fallback trình duyệt cũ.</strong> Dist chỉ có <strong>1</strong> khối <code>@supports</code> và không có fallback cho <code>oklch</code>/<code class="st-nowrap">color-mix</code>/<code class="st-nowrap">light-dark</code>; mốc hỗ trợ là Chrome/Edge 138, Firefox 147, Safari 26 (docs chính thức).</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
 <li>Lấy một trang bất kỳ trong dự án v5 của bạn, chạy đoạn JS ở bước (1), rồi đối chiếu bảng kết quả với các mục Màu/Nút/Form ở trên. Với mỗi lớp chết, ghi lại lớp thay thế và số đo trong dist mà bạn tin là bằng chứng.</li>
-<li>Viết lại một dropdown v5 (<code>.dropdown</code> + <code>.dropdown-menu</code> + <code>.dropdown-item</code> + <code>popperConfig</code>) thành menu v6, sau đó chứng minh bằng grep rằng tệp của bạn không còn chuỗi <code>dropdown</code> và <code>popperConfig</code> nào.</li>
-<li>Chuyển một modal v5 sang <code>&lt;dialog class="dialog"&gt;</code>, dùng <code>await dialog.show()</code> thay cho nghe <code>shown.bs.modal</code>, và thêm <code>.dialog-instant</code> để so sánh cảm giác hoạt ảnh.</li>
+<li>Viết lại một dropdown v5 (<code>.dropdown</code> + <code class="st-nowrap">.dropdown-menu</code> + <code class="st-nowrap">.dropdown-item</code> + <code>popperConfig</code>) thành menu v6, sau đó chứng minh bằng grep rằng tệp của bạn không còn chuỗi <code>dropdown</code> và <code>popperConfig</code> nào.</li>
+<li>Chuyển một modal v5 sang <code>&lt;dialog class="dialog"&gt;</code>, dùng <code>await dialog.show()</code> thay cho nghe <code>shown.bs.modal</code>, và thêm <code class="st-nowrap">.dialog-instant</code> để so sánh cảm giác hoạt ảnh.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../tuy-bien/color.html">Hệ thống màu</a> — cách 9 họ token và <code>light-dark()</code> thay bảng màu hex.</li>
+<li><a href="../tuy-bien/color.html">Hệ thống màu</a> — cách 9 họ token và <code class="st-nowrap">light-dark()</code> thay bảng màu hex.</li>
 <li><a href="../thanh-phan/dialog.html">Dialog</a> và <a href="../thanh-phan/menu.html">Menu</a> — hai component đổi tên nhiều nhất.</li>
-<li><a href="../tuy-bien/sass.html">Sass</a> — <code>@use</code>, <code>defaults()</code>, và những <code>$enable-*</code> không còn.</li>
+<li><a href="../tuy-bien/sass.html">Sass</a> — <code>@use</code>, <code>defaults()</code>, và những <code class="st-nowrap">$enable-*</code> không còn.</li>
 <li><a href="../tien-ich/api.html">API JavaScript</a> — 19 plugin, instance, <code>dispose()</code>.</li>
 <li><a href="../bo-cuc/breakpoints.html">Breakpoint</a> — sm/md/lg/xl/2xl và container mới.</li>
 </ul>

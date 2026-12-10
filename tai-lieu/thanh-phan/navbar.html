@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -295,34 +307,34 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.navbar-expand-md</code></td>
-<td><code>.md:navbar-expand</code></td>
+<td><code class="st-nowrap">.navbar-expand-md</code></td>
+<td><code class="st-nowrap">.md:navbar-expand</code></td>
 <td>Đưa điểm ngắt ra <strong>trước</strong>, thêm <code>:</code></td>
 </tr>
 <tr>
-<td><code>data-bs-toggle="collapse"</code> + <code>.navbar-collapse</code></td>
-<td><code>data-bs-toggle="drawer"</code> + <code>&lt;dialog class="drawer"&gt;</code></td>
-<td><code>.navbar-collapse</code> <strong>đã bị xoá khỏi dist</strong></td>
+<td><code>data-bs-toggle="collapse"</code> + <code class="st-nowrap">.navbar-collapse</code></td>
+<td><code class="st-nowrap">data-bs-toggle="drawer"</code> + <code>&lt;dialog class="drawer"&gt;</code></td>
+<td><code class="st-nowrap">.navbar-collapse</code> <strong>đã bị xoá khỏi dist</strong></td>
 </tr>
 <tr>
-<td><code>.navbar-light</code> / <code>.navbar-dark</code></td>
-<td><code>data-bs-theme="dark"</code> + <code>.bg-*</code></td>
+<td><code class="st-nowrap">.navbar-light</code> / <code class="st-nowrap">.navbar-dark</code></td>
+<td><code class="st-nowrap">data-bs-theme="dark"</code> + <code class="st-nowrap">.bg-*</code></td>
 <td>Lớp màu scheme không còn</td>
 </tr>
 <tr>
 <td><code>data-bs-toggle="dropdown"</code></td>
-<td><code>data-bs-toggle="menu"</code></td>
+<td><code class="st-nowrap">data-bs-toggle="menu"</code></td>
 <td>Xem <a href="../thanh-phan/menu.html">Menu</a></td>
 </tr>
 </tbody>
 </table></div>
 </div>
-<h2 id="cú-pháp-tầng-.bpnavbar-expand-và-nó-là-container-query">Cú pháp tầng: <code>.{bp}:navbar-expand</code>, và nó là container query</h2>
-<p>Nghiệm trực tiếp trên <code>assets/bootstrap/css/bootstrap.css</code> của bản dựng 6.0.0-alpha.2: dist chỉ sinh <strong>mười</strong> lớp họ <code>navbar-*</code> —</p>
+<h2 id="cú-pháp-tầng-.bpnavbar-expand-và-nó-là-container-query">Cú pháp tầng: <code class="st-nowrap">.{bp}:navbar-expand</code>, và nó là container query</h2>
+<p>Nghiệm trực tiếp trên <code>assets/bootstrap/css/bootstrap.css</code> của bản dựng 6.0.0-alpha.2: dist chỉ sinh <strong>mười</strong> lớp họ <code class="st-nowrap">navbar-*</code> —</p>
 <pre class="text"><code>.navbar  .navbar-brand  .navbar-expand  .navbar-nav  .navbar-text
 .navbar-toggler  .navbar-toggler-icon  .navbar-translucent
 + tiers .sm/.md/.lg/.xl/.2xl:navbar-expand (không có xs)</code></pre>
-<p>Không có <code>.navbar-collapse</code>, không có <code>.navbar-scroll</code>, không có <code>.navbar-light/-dark</code>. Tầng <code>xs</code> cũng không tồn tại.</p>
+<p>Không có <code class="st-nowrap">.navbar-collapse</code>, không có <code class="st-nowrap">.navbar-scroll</code>, không có <code class="st-nowrap">.navbar-light/-dark</code>. Tầng <code>xs</code> cũng không tồn tại.</p>
 <p>Điểm khác biệt lớn nhất nằm ở <strong>loại query</strong>. Rule <code>.navbar</code> khai báo <code>container-type: inline-size</code>, còn các block tầng bọc trong <code>@container (width &gt;= N)</code> chứ <strong>không phải</strong> <code>@media</code>:</p>
 <div class="st-table-wrap"><table>
 <thead>
@@ -333,23 +345,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.sm:navbar-expand</code></td>
+<td><code class="st-nowrap">.sm:navbar-expand</code></td>
 <td>≥ 576 px</td>
 </tr>
 <tr>
-<td><code>.md:navbar-expand</code></td>
+<td><code class="st-nowrap">.md:navbar-expand</code></td>
 <td>≥ 768 px</td>
 </tr>
 <tr>
-<td><code>.lg:navbar-expand</code></td>
+<td><code class="st-nowrap">.lg:navbar-expand</code></td>
 <td>≥ 1024 px</td>
 </tr>
 <tr>
-<td><code>.xl:navbar-expand</code></td>
+<td><code class="st-nowrap">.xl:navbar-expand</code></td>
 <td>≥ 1280 px</td>
 </tr>
 <tr>
-<td><code>.2xl:navbar-expand</code></td>
+<td><code class="st-nowrap">.2xl:navbar-expand</code></td>
 <td>≥ 1536 px</td>
 </tr>
 </tbody>
@@ -357,7 +369,7 @@
 <p>Tức là thanh nav phản ứng theo <strong>bề rộng khối chứa nó</strong>, không theo cửa sổ trình duyệt. Nhúng navbar vào cột sidebar 300 px thì dù màn hình 2560 px nó vẫn thu gọn. Đây cũng là thành phần hiếm hoi mà <strong>ô chọn bề rộng trên thanh công cụ khung demo có tác dụng thật</strong> — kéo ô đó xuống dưới 768 px để xem navbar đổi trạng thái ngay dưới đây.</p>
 <p>Mặc định khi không ghi tầng nào: <code>.navbar</code> chỉ là flexbox <code>flex-wrap: wrap</code> cao tối thiểu 3.5rem, nav nằm trong drawer, hamburger hiện — tức “luôn thu gọn”.</p>
 <h2 id="navbar-desktop-không-bao-giờ-gập">Navbar desktop không bao giờ gập</h2>
-<p>Muốn chắc chắn inline bất kể bề rộng khối chứa, dùng <code>.navbar-expand</code> <strong>trần</strong> (không prefix tầng):</p>
+<p>Muốn chắc chắn inline bất kể bề rộng khối chứa, dùng <code class="st-nowrap">.navbar-expand</code> <strong>trần</strong> (không prefix tầng):</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">navbar-expand trần — luôn trải ngang</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav class="navbar navbar-expand bg-1"&gt;
   &lt;div class="container-fluid"&gt;
     &lt;a class="navbar-brand" href="#"&gt;Canteen&lt;/a&gt;
@@ -369,9 +381,9 @@
     &lt;span class="navbar-text"&gt;Xin chào, Tân&lt;/span&gt;
   &lt;/div&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo ô bề rộng xuống 375 px: nav vẫn nằm ngang vì không có điều kiện tầng</p></div>
-<p><code>.navbar-expand &gt; .container-fluid</code> được dist đặt <code>flex-wrap: nowrap; justify-content: flex-start</code>, còn <code>.navbar-expand .navbar-nav</code> đổi <code>flex-direction</code> sang <code>row</code>. <code>navbar-text</code> chỉ thêm padding dọc để chữ thẳng hàng với link.</p>
+<p><code>.navbar-expand &gt; .container-fluid</code> được dist đặt <code>flex-wrap: nowrap; justify-content: flex-start</code>, còn <code>.navbar-expand .navbar-nav</code> đổi <code class="st-nowrap">flex-direction</code> sang <code>row</code>. <code class="st-nowrap">navbar-text</code> chỉ thêm padding dọc để chữ thẳng hàng với link.</p>
 <h2 id="thu-gọn-kiểu-mobile-drawer-đảm-nhiệm-phần-collapse">Thu gọn kiểu mobile: Drawer đảm nhiệm phần Collapse</h2>
-<p>Markup chính thức của v6 — nút hamburger <code>data-bs-toggle="drawer"</code>, vùng nội dung là <code>&lt;dialog class="drawer drawer-end"&gt;</code>:</p>
+<p>Markup chính thức của v6 — nút hamburger <code class="st-nowrap">data-bs-toggle="drawer"</code>, vùng nội dung là <code>&lt;dialog class="drawer drawer-end"&gt;</code>:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">md:navbar-expand — thu gọn khi khung hẹp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav class="navbar md:navbar-expand bg-1"&gt;
   &lt;div class="container-fluid"&gt;
     &lt;a class="navbar-brand" href="#"&gt;Canteen&lt;/a&gt;
@@ -393,12 +405,12 @@
     &lt;/dialog&gt;
   &lt;/div&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm hamburger để mở drawer (demo chạy thật); chọn 375 px ở ô bề rộng để thấy trạng thái gập</p></div>
-<p>Khi tầng expand kích hoạt, dist “phẳng hoá” cái drawer: <code>[class*=drawer]</code> nhận <code>position: static !important; display: flex !important</code>, <code>.drawer-header</code> bị ẩn, <code>.drawer-body</code> thành <code>flex-direction: row</code>. Cùng một markup — rộng thì inline, hẹp thì drawer trượt vào từ cạnh. Drawer là modal nên lúc đang mở nó chặn tương tác phần còn lại của trang; bấm Đóng hoặc Esc để thoát.</p>
+<p>Khi tầng expand kích hoạt, dist “phẳng hoá” cái drawer: <code>[class*=drawer]</code> nhận <code>position: static !important; display: flex !important</code>, <code class="st-nowrap">.drawer-header</code> bị ẩn, <code class="st-nowrap">.drawer-body</code> thành <code>flex-direction: row</code>. Cùng một markup — rộng thì inline, hẹp thì drawer trượt vào từ cạnh. Drawer là modal nên lúc đang mở nó chặn tương tác phần còn lại của trang; bấm Đóng hoặc Esc để thoát.</p>
 <div class="callout callout-can-bao">
-<p>Dán nguyên markup v5 (<code>data-bs-toggle="collapse"</code> + <code>.navbar-collapse</code>) vào trang v6: nút Collapse <strong>vẫn tồn tại</strong> nên panel có thể mở/đóng, nhưng toàn bộ quy tắc responsive của navbar chỉ nhắm <code>[class*=drawer]</code> — thanh nav không tự inline khi rộng, header drawer không biến mất. Luôn đổi sang drawer khi migrate.</p>
+<p>Dán nguyên markup v5 (<code>data-bs-toggle="collapse"</code> + <code class="st-nowrap">.navbar-collapse</code>) vào trang v6: nút Collapse <strong>vẫn tồn tại</strong> nên panel có thể mở/đóng, nhưng toàn bộ quy tắc responsive của navbar chỉ nhắm <code>[class*=drawer]</code> — thanh nav không tự inline khi rộng, header drawer không biến mất. Luôn đổi sang drawer khi migrate.</p>
 </div>
 <h2 id="navbar-trong-khối-hẹp-chứng-minh-container-query">Navbar trong khối hẹp — chứng minh container query</h2>
-<p>Cùng lớp <code>.sm:navbar-expand</code>, hai số phận: ô trái đặt trong khối 300 px nên tầng 576 px không bao giờ đạt (viewport chẳng liên quan); ô phải là khối rộng nên inline ngay:</p>
+<p>Cùng lớp <code class="st-nowrap">.sm:navbar-expand</code>, hai số phận: ô trái đặt trong khối 300 px nên tầng 576 px không bao giờ đạt (viewport chẳng liên quan); ô phải là khối rộng nên inline ngay:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng markup, khác bề rộng khối chứa</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-3"&gt;
   &lt;div class="border p-2" style="width:300px; max-width:100%"&gt;
     &lt;nav class="navbar sm:navbar-expand bg-1"&gt;
@@ -435,13 +447,13 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bên trái luôn gập dù cửa sổ rộng — vì @container đo chính .navbar</p></div>
 <div class="callout callout-ghi-chu">
-<p>Vì sao ô chọn bề rộng hữu hiệu ở đây mà vô dụng với <code>.md:col-6</code>? Navbar tự khai <code>container-type: inline-size</code> trên chính <code>.navbar</code>, nên hạ <code>max-width</code> khung demo là hạ luôn bề rộng mà <code>@container</code> đo. Lớp prefix breakpoint thường (<code>md:d-flex</code>, <code>md:col-6</code>) vẫn là <code>@media</code> — chỉ cửa sổ mới đổi được nó.</p>
+<p>Vì sao ô chọn bề rộng hữu hiệu ở đây mà vô dụng với <code class="st-nowrap">.md:col-6</code>? Navbar tự khai <code>container-type: inline-size</code> trên chính <code>.navbar</code>, nên hạ <code class="st-nowrap">max-width</code> khung demo là hạ luôn bề rộng mà <code>@container</code> đo. Lớp prefix breakpoint thường (<code class="st-nowrap">md:d-flex</code>, <code class="st-nowrap">md:col-6</code>) vẫn là <code>@media</code> — chỉ cửa sổ mới đổi được nó.</p>
 </div>
-<h2 id="nút-hamburger-.navbar-toggler-vẫn-thật-nhưng-chỉ-là-patch-cho-button">Nút hamburger: <code>.navbar-toggler</code> vẫn thật, nhưng chỉ là patch cho Button</h2>
-<p>Kiểm tra chéo dist: CSS giữ <code>.navbar-toggler</code> và <code>.navbar-toggler-icon</code>; bundle JS <strong>không còn</strong> tham chiếu <code>navbar-collapse</code> nào, họ lớp <code>navbar-*</code> duy nhất xuất hiện trong bundle là <code>.navbar-nav</code> (Menu plugin dùng để tắt cơ chế hover-menu trên máy cảm ứng). Plugin <strong>Toggler</strong> mới (<code>data-bs-toggle="toggler"</code>) không liên quan gì tới navbar — nó để bật/tắt class/attribute tuỳ ý.</p>
-<p>Rule <code>.navbar-toggler</code> v6 gói gọn trong hai dòng token:</p>
+<h2 id="nút-hamburger-.navbar-toggler-vẫn-thật-nhưng-chỉ-là-patch-cho-button">Nút hamburger: <code class="st-nowrap">.navbar-toggler</code> vẫn thật, nhưng chỉ là patch cho Button</h2>
+<p>Kiểm tra chéo dist: CSS giữ <code class="st-nowrap">.navbar-toggler</code> và <code class="st-nowrap">.navbar-toggler-icon</code>; bundle JS <strong>không còn</strong> tham chiếu <code class="st-nowrap">navbar-collapse</code> nào, họ lớp <code class="st-nowrap">navbar-*</code> duy nhất xuất hiện trong bundle là <code class="st-nowrap">.navbar-nav</code> (Menu plugin dùng để tắt cơ chế hover-menu trên máy cảm ứng). Plugin <strong>Toggler</strong> mới (<code class="st-nowrap">data-bs-toggle="toggler"</code>) không liên quan gì tới navbar — nó để bật/tắt class/attribute tuỳ ý.</p>
+<p>Rule <code class="st-nowrap">.navbar-toggler</code> v6 gói gọn trong hai dòng token:</p>
 <pre class="text"><code>.navbar-toggler { --bs-btn-bg: transparent; --bs-btn-hover-bg: var(--bs-bg-2); }</code></pre>
-<p>Nó <strong>không</strong> vẽ viền, padding hay icon — nên markup chuẩn phải kèm lớp button: <code>class="btn-icon navbar-toggler"</code>. <code>.navbar-toggler-icon</code> render bằng <code>mask-image: var(--bs-navbar-toggler-icon)</code> + <code>background-color: currentcolor</code>, nên biểu tượng hamburger tự đổi màu theo chữ (kể cả dark mode) — v5 cần hai SVG riêng, v6 chỉ một.</p>
+<p>Nó <strong>không</strong> vẽ viền, padding hay icon — nên markup chuẩn phải kèm lớp button: <code>class="btn-icon navbar-toggler"</code>. <code class="st-nowrap">.navbar-toggler-icon</code> render bằng <code>mask-image: var(--bs-navbar-toggler-icon)</code> + <code>background-color: currentcolor</code>, nên biểu tượng hamburger tự đổi màu theo chữ (kể cả dark mode) — v5 cần hai SVG riêng, v6 chỉ một.</p>
 <h2 id="menu-form-brand">Menu, form, brand</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba kiểu brand</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav class="navbar bg-1 mb-2"&gt;&lt;div class="container-fluid"&gt;&lt;a class="navbar-brand" href="#"&gt;Canteen&lt;/a&gt;&lt;/div&gt;&lt;/nav&gt;
 &lt;nav class="navbar bg-1 mb-2"&gt;&lt;div class="container-fluid"&gt;&lt;a class="navbar-brand" href="#"&gt;
@@ -471,13 +483,13 @@
     &lt;/form&gt;
   &lt;/div&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm 'Sản phẩm' để mở menu — chạy thật trong khung</p></div>
-<p>Brand gồm chữ, ảnh, hay cả hai đều ổn; <code>.navbar-brand</code> đặt padding dọc <code>--bs-navbar-brand-padding-y: .375rem</code> và <code>white-space: nowrap</code>. Form trong navbar dùng flex utility bình thường (<code>d-flex</code>, <code>me-2</code>); <code>&lt;form&gt;</code> có thể thay luôn <code>container-fluid</code> làm con trực tiếp của <code>.navbar</code>.</p>
-<h2 id="màu-token-ngữ-nghĩa-data-bs-theme">Màu: token ngữ nghĩa + <code>data-bs-theme</code></h2>
-<p><code>.navbar</code> đọc <code>color: var(--bs-navbar-color, ...)</code> với mặc định <code>--bs-navbar-color: var(--bs-fg-2)</code>, hover <code>--bs-fg-1</code>, disabled <code>--bs-fg-3</code>, active <code>--bs-fg-body</code>; nền lấy <code>--bs-navbar-bg</code> (mặc định <code>--bs-bg-body</code>). Cách tô màu chuẩn v6:</p>
+<p>Brand gồm chữ, ảnh, hay cả hai đều ổn; <code class="st-nowrap">.navbar-brand</code> đặt padding dọc <code>--bs-navbar-brand-padding-y: .375rem</code> và <code>white-space: nowrap</code>. Form trong navbar dùng flex utility bình thường (<code class="st-nowrap">d-flex</code>, <code class="st-nowrap">me-2</code>); <code>&lt;form&gt;</code> có thể thay luôn <code class="st-nowrap">container-fluid</code> làm con trực tiếp của <code>.navbar</code>.</p>
+<h2 id="màu-token-ngữ-nghĩa-data-bs-theme">Màu: token ngữ nghĩa + <code class="st-nowrap">data-bs-theme</code></h2>
+<p><code>.navbar</code> đọc <code>color: var(--bs-navbar-color, ...)</code> với mặc định <code>--bs-navbar-color: var(--bs-fg-2)</code>, hover <code class="st-nowrap">--bs-fg-1</code>, disabled <code class="st-nowrap">--bs-fg-3</code>, active <code class="st-nowrap">--bs-fg-body</code>; nền lấy <code class="st-nowrap">--bs-navbar-bg</code> (mặc định <code class="st-nowrap">--bs-bg-body</code>). Cách tô màu chuẩn v6:</p>
 <ul>
-<li>Nền: thêm tiện ích <code>.bg-1</code>, <code>.bg-primary</code>, <code>.bg-body</code>… trên <code>.navbar</code>.</li>
-<li>Sáng/tối: đặt <code>data-bs-theme="dark"</code> trên chính <code>.navbar</code> — dist override họ token <code>--bs-navbar-*</code> sang trắng pha <code>color-mix</code>, không cần lớp riêng.</li>
-<li>Trong suốt mờ: <code>.navbar-translucent</code> — nền <code>color-mix(... 80%, transparent)</code> + <code>backdrop-filter: blur(5px) saturate(180%)</code>, hợp với sticky/fixed đè lên nội dung.</li>
+<li>Nền: thêm tiện ích <code class="st-nowrap">.bg-1</code>, <code class="st-nowrap">.bg-primary</code>, <code class="st-nowrap">.bg-body</code>… trên <code>.navbar</code>.</li>
+<li>Sáng/tối: đặt <code class="st-nowrap">data-bs-theme="dark"</code> trên chính <code>.navbar</code> — dist override họ token <code class="st-nowrap">--bs-navbar-*</code> sang trắng pha <code class="st-nowrap">color-mix</code>, không cần lớp riêng.</li>
+<li>Trong suốt mờ: <code class="st-nowrap">.navbar-translucent</code> — nền <code>color-mix(... 80%, transparent)</code> + <code>backdrop-filter: blur(5px) saturate(180%)</code>, hợp với sticky/fixed đè lên nội dung.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Sáng, tối, nền màu, translucent</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-3"&gt;
   &lt;nav class="navbar navbar-expand bg-1"&gt;&lt;div class="container-fluid"&gt;&lt;a class="navbar-brand" href="#"&gt;bg-1 sáng&lt;/a&gt;&lt;span class="navbar-text"&gt;mặc định&lt;/span&gt;&lt;/div&gt;&lt;/nav&gt;
@@ -496,7 +508,7 @@
     &lt;p class="mb-2"&gt;Đoạn hai vẫn bị thanh navbar đè một phần — đúng như hành vi sticky thật.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cuộn hộp bên dưới — navbar dính đỉnh nhờ position:sticky, z-index: var(--bs-z-sticky) = 1010</p></div>
-<p><code>.sticky-top</code> là tiện ích <code>@media</code> bình thường (không phải container query) và mang <code>z-index: 1010</code>. Nếu trang của bạn có phần tử nổi khác (toast, menu) đè lệch tầng, chỉnh theo bảng token <code>--bs-z-*</code> chứ đừng spam <code>z-index</code> tuỳ tiện — xem <a href="../bo-cuc/z-index.html">z-index</a>.</p>
+<p><code class="st-nowrap">.sticky-top</code> là tiện ích <code>@media</code> bình thường (không phải container query) và mang <code>z-index: 1010</code>. Nếu trang của bạn có phần tử nổi khác (toast, menu) đè lệch tầng, chỉnh theo bảng token <code class="st-nowrap">--bs-z-*</code> chứ đừng spam <code class="st-nowrap">z-index</code> tuỳ tiện — xem <a href="../bo-cuc/z-index.html">z-index</a>.</p>
 <h2 id="ba-lỗi-kinh-điển">Ba lỗi kinh điển</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -514,7 +526,7 @@
 <tbody>
 <tr>
 <td>Bấm hamburger không mở gì</td>
-<td><code>data-bs-target</code> không trùng <code>id</code> của <code>&lt;dialog&gt;</code>, hoặc target không phải phần tử drawer</td>
+<td><code class="st-nowrap">data-bs-target</code> không trùng <code>id</code> của <code>&lt;dialog&gt;</code>, hoặc target không phải phần tử drawer</td>
 <td>Đối chiếu từng ký tự; phải là <code>id</code> thật, không phải class</td>
 </tr>
 <tr>
@@ -524,13 +536,13 @@
 </tr>
 <tr>
 <td>Brand dài bị cắt một nửa</td>
-<td><code>white-space: nowrap</code> của <code>.navbar-brand</code></td>
-<td>Thêm <code>.text-truncate</code> cho brand và chặn <code>max-width</code> bằng style/<code>w-*</code></td>
+<td><code>white-space: nowrap</code> của <code class="st-nowrap">.navbar-brand</code></td>
+<td>Thêm <code class="st-nowrap">.text-truncate</code> cho brand và chặn <code class="st-nowrap">max-width</code> bằng style/<code class="st-nowrap">w-*</code></td>
 </tr>
 </tbody>
 </table></div>
 <div class="callout callout-kinh-nghiem">
-<p>Đừng để drawer đứng <strong>sau</strong> toggler rồi mặc định OK. Nếu nội dung nav nằm ngoài <code>.navbar</code> (drawer “external” như docs), hãy thêm JS chuyển focus vào dialog khi mở và giữ <code>aria-controls</code> trỏ đúng <code>id</code> — hỗ trợ nhảy tới vùng mới mở của công nghệ trợ năng hiện vẫn chắp vá.</p>
+<p>Đừng để drawer đứng <strong>sau</strong> toggler rồi mặc định OK. Nếu nội dung nav nằm ngoài <code>.navbar</code> (drawer “external” như docs), hãy thêm JS chuyển focus vào dialog khi mở và giữ <code class="st-nowrap">aria-controls</code> trỏ đúng <code>id</code> — hỗ trợ nhảy tới vùng mới mở của công nghệ trợ năng hiện vẫn chắp vá.</p>
 </div>
 <h2 id="bảng-đổi-từ-v5-sang-v6">Bảng đổi từ v5 sang v6</h2>
 <div class="st-table-wrap"><table>
@@ -549,7 +561,7 @@
 <tbody>
 <tr>
 <td><code>.navbar-expand{-sm\|-md\|-lg\|-xl\|-xxl}</code></td>
-<td><code>.{bp}:navbar-expand</code>, tên tầng <code>2xl</code></td>
+<td><code class="st-nowrap">.{bp}:navbar-expand</code>, tên tầng <code>2xl</code></td>
 <td>Cú pháp + đổi sang container query</td>
 </tr>
 <tr>
@@ -559,42 +571,42 @@
 </tr>
 <tr>
 <td><code>data-bs-toggle="collapse"</code></td>
-<td><code>data-bs-toggle="drawer"</code></td>
+<td><code class="st-nowrap">data-bs-toggle="drawer"</code></td>
 <td>Plugin Drawer</td>
 </tr>
 <tr>
-<td><code>.navbar-toggler</code> đứng một mình</td>
+<td><code class="st-nowrap">.navbar-toggler</code> đứng một mình</td>
 <td><code>.btn-icon navbar-toggler</code></td>
 <td>Toggler giờ chỉ patch token Button</td>
 </tr>
 <tr>
-<td><code>.navbar-light</code> / <code>.navbar-dark</code></td>
-<td><code>data-bs-theme="dark"</code></td>
+<td><code class="st-nowrap">.navbar-light</code> / <code class="st-nowrap">.navbar-dark</code></td>
+<td><code class="st-nowrap">data-bs-theme="dark"</code></td>
 <td>Không còn lớp scheme</td>
 </tr>
 <tr>
-<td><code>.dropdown-menu</code> trong navbar</td>
-<td><code>.menu</code> + <code>data-bs-toggle="menu"</code></td>
+<td><code class="st-nowrap">.dropdown-menu</code> trong navbar</td>
+<td><code>.menu</code> + <code class="st-nowrap">data-bs-toggle="menu"</code></td>
 <td>Plugin Menu</td>
 </tr>
 <tr>
-<td><code>$navbar-brand-height</code> tính bằng dòng chữ</td>
+<td><code class="st-nowrap">$navbar-brand-height</code> tính bằng dòng chữ</td>
 <td><code>--bs-navbar-min-height: 3.5rem</code> (56 px)</td>
 <td>Chiều cao do token, không do toán brand</td>
 </tr>
 <tr>
-<td>icon SVG nhúng <code>background-image</code></td>
-<td><code>mask-image</code> + <code>currentcolor</code></td>
+<td>icon SVG nhúng <code class="st-nowrap">background-image</code></td>
+<td><code class="st-nowrap">mask-image</code> + <code>currentcolor</code></td>
 <td>Một icon dùng chung sáng/tối</td>
 </tr>
 </tbody>
 </table></div>
-<p>Vòng lặp sinh các tầng đọc map <code>$navbar-breakpoints</code> trong <code>scss/_navbar.scss</code> — đổi breakpoint riêng cho navbar mà không đụng <code>$breakpoints</code> toàn cục.</p>
+<p>Vòng lặp sinh các tầng đọc map <code class="st-nowrap">$navbar-breakpoints</code> trong <code class="st-nowrap">scss/_navbar.scss</code> — đổi breakpoint riêng cho navbar mà không đụng <code>$breakpoints</code> toàn cục.</p>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../thanh-phan/drawer.html">Drawer</a> — thành phần đứng sau navbar thu gọn.</li>
-<li><a href="../thanh-phan/menu.html">Menu</a> — <code>data-bs-toggle="menu"</code>, submenu trong thanh nav.</li>
-<li><a href="../thanh-phan/toggler.html">Toggler</a> — plugin bật/tắt class, đừng nhầm với <code>.navbar-toggler</code>.</li>
+<li><a href="../thanh-phan/menu.html">Menu</a> — <code class="st-nowrap">data-bs-toggle="menu"</code>, submenu trong thanh nav.</li>
+<li><a href="../thanh-phan/toggler.html">Toggler</a> — plugin bật/tắt class, đừng nhầm với <code class="st-nowrap">.navbar-toggler</code>.</li>
 <li><a href="../bo-cuc/z-index.html">z-index</a> — tầng của sticky, fixed và menu nổi.</li>
 </ul>
 

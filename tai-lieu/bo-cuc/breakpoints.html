@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p>v6 giữ nguyên sáu tầng nhưng <strong>đổi hai giá trị</strong>: <code>lg</code> từ 992px lên <strong>1024px</strong>, <code>xl</code> từ 1200px lên <strong>1280px</strong>. Tầng sáu tên là <code>2xl</code>, không phải <code>xxl</code>. Cú pháp lớp cũng đảo: <code>.col-md-6</code> thành <code>.md:col-6</code>.</p>
+<p>v6 giữ nguyên sáu tầng nhưng <strong>đổi hai giá trị</strong>: <code>lg</code> từ 992px lên <strong>1024px</strong>, <code>xl</code> từ 1200px lên <strong>1280px</strong>. Tầng sáu tên là <code>2xl</code>, không phải <code>xxl</code>. Cú pháp lớp cũng đảo: <code class="st-nowrap">.col-md-6</code> thành <code class="st-nowrap">.md:col-6</code>.</p>
 </div>
 <h2 id="sáu-tầng-điểm-ngắt">Sáu tầng điểm ngắt</h2>
 <div class="st-table-wrap"><table>
@@ -385,7 +397,7 @@
   &lt;div class="col-12 md:col-4 st-cell"&gt;.col-12 .md:col-4&lt;/div&gt;
   &lt;div class="col-12 md:col-6 lg:col-12 st-cell"&gt;.col-12 .md:col-6 .lg:col-12&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ: ô thứ ba quay về full width từ lg</p></div>
-<p>Ở 800px, ô thứ ba mang <code>md:col-6</code> và nằm cạnh hai ô đầu. Ở 1100px, <code>lg:col-12</code> đè lên và chiếm trọn hàng — <code>md:col-6</code> vẫn tồn tại, chỉ bị ghi đè. Cùng một logic đó đúng với mọi họ lớp responsive: <code>d-*</code>, <code>flex-*</code>, <code>gap-*</code>, <code>p-*</code>.</p>
+<p>Ở 800px, ô thứ ba mang <code class="st-nowrap">md:col-6</code> và nằm cạnh hai ô đầu. Ở 1100px, <code class="st-nowrap">lg:col-12</code> đè lên và chiếm trọn hàng — <code class="st-nowrap">md:col-6</code> vẫn tồn tại, chỉ bị ghi đè. Cùng một logic đó đúng với mọi họ lớp responsive: <code class="st-nowrap">d-*</code>, <code class="st-nowrap">flex-*</code>, <code class="st-nowrap">gap-*</code>, <code class="st-nowrap">p-*</code>.</p>
 <p>CSS biên dịch dùng cú pháp range mới, gọn hơn v5:</p>
 <pre class="text"><code>/* Small devices (landscape phones, 576px and up) */
 @media (width &gt;= 576px) { ... }
@@ -393,12 +405,12 @@
 /* Large devices (desktops, 1024px and up) */
 @media (width &gt;= 1024px) { ... }</code></pre>
 <h2 id="ẩnhiện-theo-tầng">Ẩn/hiện theo tầng</h2>
-<p>Cặp <code>d-none</code> + <code>&lt;tầng&gt;:d-block</code> là công thức breakpoint dùng nhiều nhất trong trang thật — ví dụ ẩn bảng so sánh trên điện thoại, hiện trên desktop:</p>
+<p>Cặp <code class="st-nowrap">d-none</code> + <code class="st-nowrap">&lt;tầng&gt;:d-block</code> là công thức breakpoint dùng nhiều nhất trong trang thật — ví dụ ẩn bảng so sánh trên điện thoại, hiện trên desktop:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một khối, nội dung khác theo tầng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-block md:d-none st-cell"&gt;Chỉ hiện dưới 768px · `.d-block .md:d-none`&lt;/div&gt;
 &lt;div class="d-none md:d-block lg:d-none st-cell"&gt;Chỉ từ 768px tới dưới 1024px · `.md:d-block .lg:d-none`&lt;/div&gt;
 &lt;div class="d-none lg:d-block 2xl:d-none st-cell"&gt;Chỉ từ 1024px tới dưới 1536px · `.lg:d-block .2xl:d-none`&lt;/div&gt;
 &lt;div class="d-none 2xl:d-block st-cell"&gt;Chỉ từ 1536px · `.2xl:d-block`&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ qua mốc 768px để thấy hai khối đổi chỗ cho nhau</p></div>
-<p>Chú ý khối thứ hai: <code>md:d-block</code> bật từ 768px và sẽ chạy <strong>mãi</strong> nếu không có <code>lg:d-none</code> đè lại. Đây là điểm khác với suy nghĩ kiểu v5 “lớp responsive chỉ tác dụng ở đúng tầng đó” — v6 không có lớp <code>only-&lt;tầng&gt;</code>, muốn vậy phải chặn bằng lớp của tầng kế tiếp.</p>
+<p>Chú ý khối thứ hai: <code class="st-nowrap">md:d-block</code> bật từ 768px và sẽ chạy <strong>mãi</strong> nếu không có <code class="st-nowrap">lg:d-none</code> đè lại. Đây là điểm khác với suy nghĩ kiểu v5 “lớp responsive chỉ tác dụng ở đúng tầng đó” — v6 không có lớp <code class="st-nowrap">only-&lt;tầng&gt;</code>, muốn vậy phải chặn bằng lớp của tầng kế tiếp.</p>
 <h2 id="tự-kiểm-tra-breakpoint-của-một-phần-tử">Tự kiểm tra breakpoint của một phần tử</h2>
 <p>Đừng đoán — hãy đọc thẳng từ trình duyệt.</p>
 <p><strong>Bước 1: lấy bảng giá trị đang chạy thật.</strong> Bootstrap 6 xuất mỗi ngưỡng thành một CSS variable trên <code>:root</code>, nên một dòng lệnh cho bạn đúng thang điểm của bản CSS đang nạp:</p>
@@ -415,7 +427,7 @@
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">// xl   1280px</span></span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">// 2xl  1536px</span></span></code></pre></div>
 <p>Dùng <code>.trim()</code> vì <code>getPropertyValue</code> trả về chuỗi có khoảng trắng đầu. <code>xs</code> in ra <code>0</code> chứ không rỗng — đó chính là giá trị trong dist. Nếu cả bảng ra chuỗi rỗng, CSS bạn nạp không phải v6.</p>
-<p><strong>Bước 2: xem media query thật của một lớp.</strong> Chọn phần tử, mở panel <em>Styles</em> của DevTools, gõ <code>col-6</code> vào ô filter. Chrome hiện dòng <code>@media (width &gt;= 768px)</code> ngay bên cạnh selector <code>.md\:col-6</code>, đồng thời gạch mờ các rule của tầng lớn chưa bật. Muốn chắc chắn hơn, vào panel <em>Render</em> bật <em>Media query</em> rồi kéo ngang — mép màn hình sáng lên chính là các ngưỡng ở bước 1.</p>
+<p><strong>Bước 2: xem media query thật của một lớp.</strong> Chọn phần tử, mở panel <em>Styles</em> của DevTools, gõ <code class="st-nowrap">col-6</code> vào ô filter. Chrome hiện dòng <code>@media (width &gt;= 768px)</code> ngay bên cạnh selector <code class="st-nowrap">.md\:col-6</code>, đồng thời gạch mờ các rule của tầng lớn chưa bật. Muốn chắc chắn hơn, vào panel <em>Render</em> bật <em>Media query</em> rồi kéo ngang — mép màn hình sáng lên chính là các ngưỡng ở bước 1.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đối tượng để soi trong DevTools</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-2"&gt;
   &lt;div class="col md:col-6 xl:col-3 st-cell"&gt;.col .md:col-6 .xl:col-3&lt;/div&gt;
   &lt;div class="col md:col-6 xl:col-3 st-cell"&gt;.col .md:col-6 .xl:col-3&lt;/div&gt;
@@ -425,7 +437,7 @@
 <p>Muốn biết nhanh viewport hiện tại rơi vào tầng nào, gõ <code>matchMedia("(width &gt;= 1024px)").matches</code> vào Console. <code>true</code> nghĩa là nhóm lớp <code>lg:</code> đang bật. Đổi 1024 thành ngưỡng khác để dò từng tầng.</p>
 </div>
 <h2 id="sass-biến-breakpoints-và-bốn-mixin">Sass: biến $breakpoints và bốn mixin</h2>
-<p>v5 đặt thang điểm trong <code>$grid-breakpoints</code>. <strong>v6 đổi tên thành <code>$breakpoints</code></strong> và đặt trong <code>scss/_config.scss</code> — giữ tên cũ sẽ khiến Sass báo lỗi biến không tồn tại khi biên dịch lại dự án port.</p>
+<p>v5 đặt thang điểm trong <code class="st-nowrap">$grid-breakpoints</code>. <strong>v6 đổi tên thành <code>$breakpoints</code></strong> và đặt trong <code class="st-nowrap">scss/_config.scss</code> — giữ tên cũ sẽ khiến Sass báo lỗi biến không tồn tại khi biên dịch lại dự án port.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$breakpoints</span><span class="ch">:</span> (</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  xs: <span class="dv">0</span><span class="op">,</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  sm: <span class="dv">576</span><span class="dt">px</span><span class="op">,</span></span>
@@ -448,7 +460,7 @@
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">// Từ tầng này tới tầng kia</span></span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="im">@include</span> <span class="fu">media-breakpoint-between(</span>md<span class="op">,</span> xl<span class="fu">)</span> { ... }</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">// @media (width &gt;= 768px) and (width &lt; 1280px)</span></span></code></pre></div>
-<p>Chú ý cặp <code>down</code>/<code>only</code> dùng dấu <code>&lt;</code> kiểu mới, không phải <code>max-width:</code>. Ví dụ ẩn một banner ở điện thoại rồi hiện từ <code>sm</code>:</p>
+<p>Chú ý cặp <code>down</code>/<code>only</code> dùng dấu <code>&lt;</code> kiểu mới, không phải <code class="st-nowrap">max-width:</code>. Ví dụ ẩn một banner ở điện thoại rồi hiện từ <code>sm</code>:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.hero-note</span> {</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">display</span><span class="ch">:</span> <span class="dv">none</span><span class="op">;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>}</span>
@@ -456,12 +468,12 @@
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.hero-note</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">block</span><span class="op">;</span> }</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <h3 id="thêm-một-tầng-tuỳ-biến">Thêm một tầng tuỳ biến</h3>
-<p>Map <code>$breakpoints</code> mở rộng được: chèn một key mới giữa hai tầng hiện có, ví dụ <code>tablet: 900px</code>, rồi biên dịch lại. Ba việc xảy ra đồng thời: mixin <code>-up/-down/-only/-between</code> nhận thêm tham số <code>tablet</code>, biến <code>--bs-breakpoint-tablet</code> xuất hiện trên <code>:root</code>, và bộ utility sinh ra prefix <code>tablet:</code> cho mọi họ responsive.</p>
+<p>Map <code>$breakpoints</code> mở rộng được: chèn một key mới giữa hai tầng hiện có, ví dụ <code>tablet: 900px</code>, rồi biên dịch lại. Ba việc xảy ra đồng thời: mixin <code class="st-nowrap">-up/-down/-only/-between</code> nhận thêm tham số <code>tablet</code>, biến <code class="st-nowrap">--bs-breakpoint-tablet</code> xuất hiện trên <code>:root</code>, và bộ utility sinh ra prefix <code>tablet:</code> cho mọi họ responsive.</p>
 <p>Hệ quả cần biết trước: <code>media-breakpoint-only(tablet)</code> chỉ có nghĩa nếu map vẫn còn thứ tự tăng dần — mixin suy ra ngưỡng trên bằng cách lấy key <strong>kế tiếp</strong> trong map. Nếu bạn chèn theo thứ tự sai hoặc xoá một tầng, các khoảng <code>only</code>/<code>between</code> dịch theo và âm thầm bắt sai dải. Ngoài ra tên tầng mới không được bắt đầu bằng chữ số, nếu không sẽ gặp đúng vấn đề escape ở mục sau.</p>
 <h2 id="tên-tầng-2xl-và-dấu-escape">Tên tầng 2xl và dấu escape</h2>
 <p><code>2xl</code> bắt đầu bằng chữ số, mà CSS không cho phép selector lớp bắt đầu bằng chữ số. Trong HTML thì ghi trần, Bootstrap lo phần còn lại:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;col-6 2xl:col-4&quot;</span><span class="dt">&gt;</span>Nội dung<span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div>
-<p>Nhưng khi tự viết CSS hoặc gọi <code>querySelector</code>, bạn phải escape cả chữ số lẫn dấu hai chấm. Trong CSS: <code>.2xl\:col-4</code> sai, đúng là <code>.\32 xl\:col-4</code> — <code>\32</code> là mã hex của ký tự <code>2</code>, theo sau bởi một khoảng trắng để đóng escape. Trong JavaScript, khoảng trắng đó phải nằm <strong>ngoài</strong> chuỗi escape nên dễ viết nhầm:</p>
+<p>Nhưng khi tự viết CSS hoặc gọi <code>querySelector</code>, bạn phải escape cả chữ số lẫn dấu hai chấm. Trong CSS: <code class="st-nowrap">.2xl\:col-4</code> sai, đúng là <code>.\32 xl\:col-4</code> — <code>\32</code> là mã hex của ký tự <code>2</code>, theo sau bởi một khoảng trắng để đóng escape. Trong JavaScript, khoảng trắng đó phải nằm <strong>ngoài</strong> chuỗi escape nên dễ viết nhầm:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Đúng</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&quot;.</span><span class="sc">\\</span><span class="st">32 xl</span><span class="sc">\\</span><span class="st">:col-4&quot;</span>)<span class="op">;</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">// Sai — &quot;\\32x&quot; bị đọc là một escape dài hơn</span></span>
@@ -472,14 +484,14 @@
 <p>Khi port từ v5, đừng chạy thay thế chuỗi mù cho <code>xxl</code>. Ngoài <code>2xl</code> ≠ <code>xxl</code>, hai ngưỡng <code>lg</code>/<code>xl</code> cũng đổi chỗ: một số trang dùng <code>xl</code> như mốc desktop 1200px sẽ âm thầm mất hiệu ứng vì 1200px bây giờ mới chạm <code>lg</code> cũ chứ chưa tới <code>xl</code> mới. Sau khi đổi cú pháp, grep các con số <code>992</code> và <code>1200</code> trong Sass/JS tuỳ biến của bạn — chúng thường nằm ở <code>@media</code> tự viết, nơi không có tiền tố nào để thay.</p>
 </div>
 <h2 id="container-query-dùng-chung-thang-điểm">Container query dùng chung thang điểm</h2>
-<p>v6 có họ mixin <code>container-breakpoint-*</code> mirror hệ viewport, dùng <strong>cùng bộ giá trị px</strong> nhưng đo bề rộng phần tử cha thay vì màn hình: <code>@include container-breakpoint-up(md)</code> biên dịch thành <code>@container (width &gt;= 768px)</code>. Bạn khai báo phần tử chứa bằng <code>@include set-container()</code> (mặc định <code>container-type: inline-size</code>) và có thể đặt tên container để truy vấn chính xác khi có container lồng nhau.</p>
-<p>Đếm trực tiếp trong <code>bootstrap.css</code> của bản alpha: 36 khối <code>@container</code>, chạm tới năm nhóm thành phần — <code>.navbar</code> (kèm <code>navbar-nav</code>, <code>navbar-toggler</code>), <code>.card-group</code>/<code>.card</code>, <code>.list-group</code>, <code>.stepper-item</code> và <code>.drawer</code> (<code>drawer-header</code>, <code>drawer-body</code>). Điều này giải thích một hành vi dễ bất ngờ: một <code>lg:navbar-expand</code> đặt trong sidebar 800px sẽ <strong>không</strong> mở rộng dù màn hình 1440px, vì nó chỉ nhìn bề rộng navbar.</p>
+<p>v6 có họ mixin <code class="st-nowrap">container-breakpoint-*</code> mirror hệ viewport, dùng <strong>cùng bộ giá trị px</strong> nhưng đo bề rộng phần tử cha thay vì màn hình: <code>@include container-breakpoint-up(md)</code> biên dịch thành <code>@container (width &gt;= 768px)</code>. Bạn khai báo phần tử chứa bằng <code>@include set-container()</code> (mặc định <code>container-type: inline-size</code>) và có thể đặt tên container để truy vấn chính xác khi có container lồng nhau.</p>
+<p>Đếm trực tiếp trong <code>bootstrap.css</code> của bản alpha: 36 khối <code>@container</code>, chạm tới năm nhóm thành phần — <code>.navbar</code> (kèm <code class="st-nowrap">navbar-nav</code>, <code class="st-nowrap">navbar-toggler</code>), <code class="st-nowrap">.card-group</code>/<code>.card</code>, <code class="st-nowrap">.list-group</code>, <code class="st-nowrap">.stepper-item</code> và <code>.drawer</code> (<code class="st-nowrap">drawer-header</code>, <code class="st-nowrap">drawer-body</code>). Điều này giải thích một hành vi dễ bất ngờ: một <code class="st-nowrap">lg:navbar-expand</code> đặt trong sidebar 800px sẽ <strong>không</strong> mở rộng dù màn hình 1440px, vì nó chỉ nhìn bề rộng navbar.</p>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../bo-cuc/columns.html">Hệ cột (Columns)</a> — cách <code>width: calc(...)</code> sinh số cột từ cùng thang điểm này.</li>
 <li><a href="../bo-cuc/containers.html">Container</a> — bảng max-width thật của <code>.container</code> theo từng tầng.</li>
 <li><a href="../bo-cuc/grid.html">Hệ thống lưới</a> — lưới flexbox 12 cột dựng trên cùng thang điểm này.</li>
-<li><a href="../bo-cuc/css-grid.html">CSS Grid</a> — bộ tiện ích <code>g-col-*</code> dùng grid thật.</li>
+<li><a href="../bo-cuc/css-grid.html">CSS Grid</a> — bộ tiện ích <code class="st-nowrap">g-col-*</code> dùng grid thật.</li>
 <li><a href="../tien-ich/flex-grid.html">Utilities</a> — các họ lớp chấp nhận đủ sáu prefix.</li>
 <li><a href="../huong-dan/migration.html">Nâng cấp từ v5 (Migration)</a> — danh sách đổi tên lớp và ngưỡng.</li>
 </ul>

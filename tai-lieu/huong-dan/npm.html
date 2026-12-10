@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bootstrap 6 không còn là câu chuyện Sass-only.</strong> Bản dist mà kho này đang dùng giao CSS đã dựng sẵn với <strong>1.119</strong> token <code>--bs-*</code> khác nhau, và gần như mọi giá trị thiết kế (màu, cỡ chữ, khoảng đệm, bo góc) đọc từ token lúc render — nghĩa là <strong>đổi màu không cần build</strong>. Bạn chỉ cần <code>sass</code> khi đổi <em>cấu trúc cái được sinh ra</em>: breakpoint, <code>max-width</code> của <code>.container</code>, tập utility. Bảng nhu cầu ở cuối mục “dist hay tự build”, và bản đầy đủ nằm ở <a href="../tuy-bien/sass.html">trang Sass</a>.</p>
+<p><strong>Bootstrap 6 không còn là câu chuyện Sass-only.</strong> Bản dist mà kho này đang dùng giao CSS đã dựng sẵn với <strong>1.119</strong> token <code class="st-nowrap">--bs-*</code> khác nhau, và gần như mọi giá trị thiết kế (màu, cỡ chữ, khoảng đệm, bo góc) đọc từ token lúc render — nghĩa là <strong>đổi màu không cần build</strong>. Bạn chỉ cần <code>sass</code> khi đổi <em>cấu trúc cái được sinh ra</em>: breakpoint, <code class="st-nowrap">max-width</code> của <code>.container</code>, tập utility. Bảng nhu cầu ở cuối mục “dist hay tự build”, và bản đầy đủ nằm ở <a href="../tuy-bien/sass.html">trang Sass</a>.</p>
 </div>
 <h2 id="vì-sao-chọn-npm-script-thay-vì-bundler">Vì sao chọn npm script thay vì bundler</h2>
 <div class="st-table-wrap"><table>
@@ -307,18 +319,18 @@
 <td>ở giữa pipeline, thường là stack trace của plugin</td>
 </tr>
 <tr>
-<td>Chạy trên <code>file://</code></td>
-<td>được — nạp tệp <code>dist/</code> trực tiếp</td>
+<td>Chạy trên <code class="st-nowrap">file://</code></td>
+<td>được — nạp tệp <code class="st-nowrap">dist/</code> trực tiếp</td>
 <td>không, phải qua dev server rồi mới xuất bản tĩnh</td>
 </tr>
 <tr>
 <td>Hot reload</td>
-<td>phải tự lắp (<code>nodemon</code>/<code>browser-sync</code>)</td>
+<td>phải tự lắp (<code>nodemon</code>/<code class="st-nowrap">browser-sync</code>)</td>
 <td>có sẵn</td>
 </tr>
 </tbody>
 </table></div>
-<p>Cách này hợp với người muốn hiểu từng bước, và với dự án nhúng vào CMS hay hệ thống dựng sẵn — nơi bạn chỉ cắm được một thư mục <code>css/</code> và một thư mục <code>js/</code>. Docs kèm dự án mẫu cho đúng lộ trình này (<a  href="https://github.com/twbs/examples/tree/main/sass-js" target="_blank" rel="noopener"><code>twbs/examples/tree/main/sass-js</code></a>, bản ES module ở <a  href="https://github.com/twbs/examples/tree/main/sass-js-esm" target="_blank" rel="noopener"><code>sass-js-esm</code></a>) và một agent skill tên <a  href="https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-npm" target="_blank" rel="noopener"><code>bootstrap-npm</code></a> — cài mọi skill bằng <code>npx skills add twbs/bootstrap</code>.</p>
+<p>Cách này hợp với người muốn hiểu từng bước, và với dự án nhúng vào CMS hay hệ thống dựng sẵn — nơi bạn chỉ cắm được một thư mục <code class="st-nowrap">css/</code> và một thư mục <code class="st-nowrap">js/</code>. Docs kèm dự án mẫu cho đúng lộ trình này (<a  href="https://github.com/twbs/examples/tree/main/sass-js" target="_blank" rel="noopener"><code>twbs/examples/tree/main/sass-js</code></a>, bản ES module ở <a  href="https://github.com/twbs/examples/tree/main/sass-js-esm" target="_blank" rel="noopener"><code class="st-nowrap">sass-js-esm</code></a>) và một agent skill tên <a  href="https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-npm" target="_blank" rel="noopener"><code class="st-nowrap">bootstrap-npm</code></a> — cài mọi skill bằng <code>npx skills add twbs/bootstrap</code>.</p>
 <h2 id="cấu-trúc-dự-án">Cấu trúc dự án</h2>
 <pre class="text"><code>my-project/
 ├── css/                  # sass sinh ra đây — tệp này mới là thứ HTML nạp
@@ -336,30 +348,30 @@
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">$root-tokens</span><span class="ch">:</span> (--border-radius<span class="ch">:</span> <span class="dv">.25</span><span class="dt">rem</span><span class="op">,</span> --spacer<span class="ch">:</span> <span class="dv">1.5</span><span class="dt">rem</span><span class="fu">)</span><span class="op">,</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">$alert-tokens</span>: <span class="fu">(</span>--alert-padding-x<span class="ch">:</span> <span class="dv">2</span><span class="dt">rem</span><span class="fu">)</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>)<span class="op">;</span></span></code></pre></div>
-<p>Điểm nhập <code>bootstrap/scss/bootstrap</code> là cái mà hướng dẫn chính thức của v6 dùng, và <code>with ()</code> thay cho kiểu <code>$var: x !default</code> của v5. Lưu ý chất lượng của bản alpha: map token merge <strong>sâu qua <code>defaults()</code></strong> (bạn chỉ ghi key muốn đổi), còn map <code>$utilities</code> vẫn merge <strong>nông</strong> — group cùng tên sẽ bị thay cả group.</p>
+<p>Điểm nhập <code class="st-nowrap">bootstrap/scss/bootstrap</code> là cái mà hướng dẫn chính thức của v6 dùng, và <code>with ()</code> thay cho kiểu <code>$var: x !default</code> của v5. Lưu ý chất lượng của bản alpha: map token merge <strong>sâu qua <code>defaults()</code></strong> (bạn chỉ ghi key muốn đổi), còn map <code>$utilities</code> vẫn merge <strong>nông</strong> — group cùng tên sẽ bị thay cả group.</p>
 <p>Hệ quả thật của việc v6 dời giá trị sang custom property — đo trên <code>assets/bootstrap/css/bootstrap.css</code>:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="st">&#39;\.bg-[a-zA-Z0-9-]+&#39;</span> bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 44 biến thể .bg-*</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="st">&#39;\.fg-[a-zA-Z0-9-]+&#39;</span> bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 43 biến thể .fg-*</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="at">--</span> <span class="st">&#39;--bs-bg-opacity&#39;</span> bootstrap.css                       <span class="co"># 0</span></span></code></pre></div>
-<p>v6 <strong>không còn</strong> knob <code>--bs-bg-opacity</code>: độ mờ nền/chữ đi qua <code>color-mix()</code> và qua <strong>lớp</strong> <code>.bg-opacity-40</code>. Nên yêu cầu kiểu “đổi sang màu thương hiệu, bớt 20% đậm” giải quyết bằng ba dòng token trong <code>custom.css</code>, không cần <code>sass</code> trong <code>package.json</code>.</p>
+<p>v6 <strong>không còn</strong> knob <code class="st-nowrap">--bs-bg-opacity</code>: độ mờ nền/chữ đi qua <code class="st-nowrap">color-mix()</code> và qua <strong>lớp</strong> <code class="st-nowrap">.bg-opacity-40</code>. Nên yêu cầu kiểu “đổi sang màu thương hiệu, bớt 20% đậm” giải quyết bằng ba dòng token trong <code>custom.css</code>, không cần <code>sass</code> trong <code>package.json</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Không build vẫn đổi được padding và bo góc</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;div class="alert" role="alert"&gt;Gốc: padding và radius mặc định của dist.&lt;/div&gt;
   &lt;div class="alert" role="alert" style="--bs-alert-padding-x: 2rem; --bs-alert-border-radius: 1.5rem"&gt;Đè token: cùng một dist, khác hình.&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Khối dưới chỉ mang style nội dòng; không có Sass nào chạy ở đây</p></div>
 <h2 id="autoprefixer-v6-ship-đúng-những-gì-trình-duyệt-mới-hiểu">Autoprefixer: v6 ship đúng những gì trình duyệt mới hiểu</h2>
-<p>Đo trên dist của sổ tay: <code>grep -c '@supports' bootstrap.css</code> → <strong>1</strong>, và khối đó chỉ bọc <code>-webkit-touch-callout</code> cho iOS. Trong khi đó stylesheet dùng <code>oklch()</code>, <code>color-mix()</code>, <code>light-dark()</code>, <code>:has()</code>, <code>@container</code>, <code>@starting-style</code>, <code>::details-content</code> mà <strong>không có nhánh lùi</strong>. Đây là lựa chọn có chủ đích: v6 coi nhóm tính năng này là nền tảng phải có sẵn.</p>
+<p>Đo trên dist của sổ tay: <code>grep -c '@supports' bootstrap.css</code> → <strong>1</strong>, và khối đó chỉ bọc <code class="st-nowrap">-webkit-touch-callout</code> cho iOS. Trong khi đó stylesheet dùng <code>oklch()</code>, <code class="st-nowrap">color-mix()</code>, <code class="st-nowrap">light-dark()</code>, <code>:has()</code>, <code>@container</code>, <code class="st-nowrap">@starting-style</code>, <code class="st-nowrap">::details-content</code> mà <strong>không có nhánh lùi</strong>. Đây là lựa chọn có chủ đích: v6 coi nhóm tính năng này là nền tảng phải có sẵn.</p>
 <div class="callout callout-can-bao">
-<p><strong>Autoprefixer không cứu được bạn ở v6.</strong> Tool này thêm prefix cho thuộc tính (<code>-webkit-</code>…), còn vấn đề của v6 là <strong>hàm và at-rule</strong> — <code>light-dark()</code> hay <code>@container</code> không có prefix nào để thêm. Nếu buộc phải hỗ trợ trình duyệt cũ, con đường duy nhất là tự viết fallback: thêm <code>postcss-custom-properties</code>/<code>postcss-oklab-function</code> vào pipeline và nhân bản các rule bằng <code>@supports (@function: oklch)</code>. Chi phí: bạn vừa fork hệ màu, vừa nhận mọi breaking change của nó ở bản alpha sau.</p>
+<p><strong>Autoprefixer không cứu được bạn ở v6.</strong> Tool này thêm prefix cho thuộc tính (<code class="st-nowrap">-webkit-</code>…), còn vấn đề của v6 là <strong>hàm và at-rule</strong> — <code class="st-nowrap">light-dark()</code> hay <code>@container</code> không có prefix nào để thêm. Nếu buộc phải hỗ trợ trình duyệt cũ, con đường duy nhất là tự viết fallback: thêm <code>postcss-custom-properties</code>/<code class="st-nowrap">postcss-oklab-function</code> vào pipeline và nhân bản các rule bằng <code>@supports (@function: oklch)</code>. Chi phí: bạn vừa fork hệ màu, vừa nhận mọi breaking change của nó ở bản alpha sau.</p>
 </div>
 <h2 id="purgecssuncss-với-bootstrap-6-ba-loại-lớp-máy-quét-không-nhìn-thấy">PurgeCSS/unCSS với Bootstrap 6: ba loại lớp máy quét không nhìn thấy</h2>
 <p>PurgeCSS cắt CSS theo tên lớp xuất hiện trong HTML nguồn của bạn. Với dist v6, ba nhóm sau <strong>không xuất hiện</strong> trong HTML mà vẫn cần — cắt đi là component chết im lặng.</p>
 <ol type="1">
-<li><strong>Lớp do plugin thêm lúc chạy.</strong> Đọc thẳng từ <code>bootstrap.bundle.js</code>: <code>grep -o 'CLASS_NAME_[A-Z0-9$]* = "[^"]*"' bootstrap.bundle.js | sed 's/.*= "//;s/"//' | sort -u</code> cho <strong>30</strong> cái tên: <code>show</code> <code>hiding</code> <code>active</code> <code>selected</code> <code>paused</code> <code>submenu</code> <code>dialog-open</code> <code>carousel-playing</code> <code>otp-rendered</code> <code>d-none</code>… Vẫn là <strong>chặn dưới</strong>: <code>`bs-${NAME}-auto`</code> sinh <code>bs-tooltip-auto</code> mà grep tên trần không ra.</li>
-<li><strong>Lớp có prefix phân tầng.</strong> <code>.md:col-6</code>, <code>.2xl:d-none</code> sống trong <code>@media</code>/<code>@container</code>; nếu markup dựng bằng nội suy (<code>class="${bp}:col-${n}"</code>) thì không có chuỗi nào nguyên vẹn để quét.</li>
+<li><strong>Lớp do plugin thêm lúc chạy.</strong> Đọc thẳng từ <code>bootstrap.bundle.js</code>: <code>grep -o 'CLASS_NAME_[A-Z0-9$]* = "[^"]*"' bootstrap.bundle.js | sed 's/.*= "//;s/"//' | sort -u</code> cho <strong>30</strong> cái tên: <code>show</code> <code>hiding</code> <code>active</code> <code>selected</code> <code>paused</code> <code>submenu</code> <code class="st-nowrap">dialog-open</code> <code class="st-nowrap">carousel-playing</code> <code class="st-nowrap">otp-rendered</code> <code class="st-nowrap">d-none</code>… Vẫn là <strong>chặn dưới</strong>: <code class="st-nowrap">`bs-${NAME}-auto`</code> sinh <code class="st-nowrap">bs-tooltip-auto</code> mà grep tên trần không ra.</li>
+<li><strong>Lớp có prefix phân tầng.</strong> <code class="st-nowrap">.md:col-6</code>, <code class="st-nowrap">.2xl:d-none</code> sống trong <code>@media</code>/<code>@container</code>; nếu markup dựng bằng nội suy (<code class="st-nowrap">class="${bp}:col-${n}"</code>) thì không có chuỗi nào nguyên vẹn để quét.</li>
 <li><strong>Lớp nằm trong chuỗi template.</strong> Component render phía client (Vue/Alpine/hàm template) chỉ chứa một phần tên lớp.</li>
 </ol>
 <div class="callout callout-meo">
-<p><strong>Safelist tối thiểu cho Bootstrap 6</strong>, theo mẫu an toàn: <code>/^data-bs-/</code> cho attribute (nếu tool của bạn quét cả selector attribute), và cho lớp thì <code>/^(show|hiding|active|selected|collapsed|disabled)$/</code>, <code>/^bs-[a-z]+-auto$/</code>, <code>/^[a-z0-9]+:/</code> cho cả họ prefix tầng, <code>/^theme-|^fg-|^bg-/</code>. Sau khi chạy PurgeCSS, <strong>đo lại</strong> thay vì tin log: dist sinh <strong>3.397</strong> tên lớp (<code>grep -o '\.[a-zA-Z][a-zA-Z0-9:\\-]*' bootstrap.css | sort -u | wc -l</code>); đếm số lớp PurgeCSS giữ được và so tương đối theo nhóm bạn thực dùng. Chênh lệch một nửa có <em>thể</em> là dấu hiệu tốt, cũng có thể là plugin vừa bị cắt.</p>
+<p><strong>Safelist tối thiểu cho Bootstrap 6</strong>, theo mẫu an toàn: <code class="st-nowrap">/^data-bs-/</code> cho attribute (nếu tool của bạn quét cả selector attribute), và cho lớp thì <code>/^(show|hiding|active|selected|collapsed|disabled)$/</code>, <code class="st-nowrap">/^bs-[a-z]+-auto$/</code>, <code class="st-nowrap">/^[a-z0-9]+:/</code> cho cả họ prefix tầng, <code class="st-nowrap">/^theme-|^fg-|^bg-/</code>. Sau khi chạy PurgeCSS, <strong>đo lại</strong> thay vì tin log: dist sinh <strong>3.397</strong> tên lớp (<code>grep -o '\.[a-zA-Z][a-zA-Z0-9:\\-]*' bootstrap.css | sort -u | wc -l</code>); đếm số lớp PurgeCSS giữ được và so tương đối theo nhóm bạn thực dùng. Chênh lệch một nửa có <em>thể</em> là dấu hiệu tốt, cũng có thể là plugin vừa bị cắt.</p>
 </div>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Lớp .show do JS bật — PurgeCSS không thấy trong HTML nguồn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card p-3"&gt;
   &lt;button type="button" class="btn btn-solid theme-primary" data-bs-toggle="collapse" data-bs-target="#npmCollapse"&gt;Bật .show&lt;/button&gt;
@@ -403,37 +415,37 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--load-path=node_modules</code></td>
-<td>cho <code>sass</code> tìm thấy <code>bootstrap/scss/...</code></td>
+<td><code class="st-nowrap">--load-path=node_modules</code></td>
+<td>cho <code>sass</code> tìm thấy <code class="st-nowrap">bootstrap/scss/...</code></td>
 <td>thiếu nó thì <code>@use "bootstrap/scss/bootstrap"</code> báo lỗi không tìm thấy module</td>
 </tr>
 <tr>
-<td><code>--style=compressed</code></td>
+<td><code class="st-nowrap">--style=compressed</code></td>
 <td>bỏ trắng + comment; đổi thành <code>expanded</code> khi cần debug vị trí rule</td>
-<td>bản compressed làm sourcemap vô nghĩa nếu thiếu <code>--source-map</code></td>
+<td>bản compressed làm sourcemap vô nghĩa nếu thiếu <code class="st-nowrap">--source-map</code></td>
 </tr>
 <tr>
-<td><code>--replace</code> (postcss-cli)</td>
+<td><code class="st-nowrap">--replace</code> (postcss-cli)</td>
 <td>ghi đè tại chỗ tệp Sass vừa sinh</td>
 <td>nhớ chạy <strong>sau</strong> <code>sass</code>, ngược lại là PostCSS xử lý tệp cũ</td>
 </tr>
 <tr>
 <td><code>postcss-prefix-custom-properties</code></td>
-<td>thêm <code>bs-</code> cho token nội bộ mà JS đọc, ví dụ <code>--bs-range-fill</code></td>
+<td>thêm <code class="st-nowrap">bs-</code> cho token nội bộ mà JS đọc, ví dụ <code class="st-nowrap">--bs-range-fill</code></td>
 <td>thiếu nó, plugin Range/Toggler <strong>mất tác dụng im lặng</strong> vì không còn khớp tên</td>
 </tr>
 <tr>
-<td><code>--bundle</code> (esbuild)</td>
+<td><code class="st-nowrap">--bundle</code> (esbuild)</td>
 <td>gộp module graph của bạn thành một tệp</td>
 <td><code>bootstrap/dist/js/bootstrap.bundle.min.js</code> <strong>đã</strong> tự chứa Floating UI — bundle trùng là nặng gấp đôi</td>
 </tr>
 <tr>
-<td><code>--external:…</code></td>
+<td><code class="st-nowrap">--external:…</code></td>
 <td>giữ nguyên bare specifier, để trình import tự giải quyết</td>
-<td>hợp với dự án có bundler/import map; trái ngược với site tĩnh nạp thẳng <code>dist/</code></td>
+<td>hợp với dự án có bundler/import map; trái ngược với site tĩnh nạp thẳng <code class="st-nowrap">dist/</code></td>
 </tr>
 <tr>
-<td><code>--target=es2022</code></td>
+<td><code class="st-nowrap">--target=es2022</code></td>
 <td>sàn syntax cho đầu ra</td>
 <td>hạ xuống <code>es2015</code> chỉ có tác dụng với JS của bạn, v6 đã dùng class fields và <code>?.</code></td>
 </tr>
@@ -456,13 +468,13 @@
 <tbody>
 <tr>
 <td>Đổi màu, cỡ chữ, khoảng đệm, bo góc</td>
-<td><strong>Đạt</strong> — 1.119 token <code>--bs-*</code>, không cần công cụ</td>
+<td><strong>Đạt</strong> — 1.119 token <code class="st-nowrap">--bs-*</code>, không cần công cụ</td>
 <td>gần 0: một tệp <code>custom.css</code> nạp sau <code>bootstrap.css</code></td>
 </tr>
 <tr>
 <td>Thu hẹp bảng màu còn 3 màu</td>
-<td>Không — dist vẫn sinh đủ 44 lớp <code>.bg-*</code></td>
-<td><code>$theme-colors</code> + rebuild; thêm PostCSS nếu cần prefix</td>
+<td>Không — dist vẫn sinh đủ 44 lớp <code class="st-nowrap">.bg-*</code></td>
+<td><code class="st-nowrap">$theme-colors</code> + rebuild; thêm PostCSS nếu cần prefix</td>
 </tr>
 <tr>
 <td>Thêm breakpoint 900px</td>
@@ -508,15 +520,15 @@
 <li><strong><code>@import "bootstrap/scss/bootstrap";</code></strong> — Sass báo deprecation; v6 dùng <code>@use</code> và <code>with ()</code> để truyền override module.</li>
 <li><strong>Chạy PostCSS trước Sass.</strong> PostCSS ghi đè lên tệp <code>.css</code> cũ; thêm <code>npm-run-all --sequential</code> để khóa trật tự.</li>
 <li><strong>Thiếu <code>postcss-prefix-custom-properties</code>.</strong> CSS vẫn đẹp, chỉ Range/Toggler/Combobox là không đọc được token của mình.</li>
-<li><strong>Nạp <code>bootstrap.min.js</code> thẳng trong HTML.</strong> Tệp nhập <code>@floating-ui/dom</code>; trình duyệt báo <code>Failed to resolve module specifier</code> và mọi plugin chết im lặng. Dùng bản <code>.bundle.</code> hoặc thêm import map.</li>
-<li><strong>PurgeCSS cắt <code>show</code>, <code>active</code>, <code>bs-*-auto</code>.</strong> Component render đúng một lần rồi không đóng được nữa.</li>
-<li><strong>Tưởng <code>is-dark</code> là lớp của Bootstrap.</strong> Đo: <code>grep -c 'is-dark'</code> ra <strong>0</strong> ở cả CSS lẫn bundle — đó là lớp của thư viện khác.</li>
+<li><strong>Nạp <code>bootstrap.min.js</code> thẳng trong HTML.</strong> Tệp nhập <code class="st-nowrap">@floating-ui/dom</code>; trình duyệt báo <code>Failed to resolve module specifier</code> và mọi plugin chết im lặng. Dùng bản <code>.bundle.</code> hoặc thêm import map.</li>
+<li><strong>PurgeCSS cắt <code>show</code>, <code>active</code>, <code class="st-nowrap">bs-*-auto</code>.</strong> Component render đúng một lần rồi không đóng được nữa.</li>
+<li><strong>Tưởng <code class="st-nowrap">is-dark</code> là lớp của Bootstrap.</strong> Đo: <code>grep -c 'is-dark'</code> ra <strong>0</strong> ở cả CSS lẫn bundle — đó là lớp của thư viện khác.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
 <li>Viết <code>package.json</code> theo hai kịch bản: (a) dist + <code>custom.css</code>, không binary nào; (b) Sass + PostCSS + PurgeCSS. Xếp ba nhu cầu “đổi màu thương hiệu”, “thêm breakpoint 900px”, “hỗ trợ Chrome 111” vào đúng kịch bản.</li>
-<li>Chạy PurgeCSS trên một trang demo có dialog và tooltip, mở DevTools đếm bao nhiêu lớp trong <code>class</code> của DOM <strong>không</strong> còn rule; thêm safelist cho <code>show</code>, <code>hiding</code>, <code>active</code>, <code>selected</code>, <code>bs-*-auto</code> rồi chạy lại.</li>
-<li>Đổi <code>--style=compressed</code> sang <code>expanded</code>, dùng <code>grep -n '@layer' css/styles.css | head -3</code> đọc statement 11 tên layer, rồi giải thích vì sao CSS đặt trong <code>@layer custom</code> vẫn thua một khai báo <code>:root</code> không layer.</li>
+<li>Chạy PurgeCSS trên một trang demo có dialog và tooltip, mở DevTools đếm bao nhiêu lớp trong <code>class</code> của DOM <strong>không</strong> còn rule; thêm safelist cho <code>show</code>, <code>hiding</code>, <code>active</code>, <code>selected</code>, <code class="st-nowrap">bs-*-auto</code> rồi chạy lại.</li>
+<li>Đổi <code class="st-nowrap">--style=compressed</code> sang <code>expanded</code>, dùng <code>grep -n '@layer' css/styles.css | head -3</code> đọc statement 11 tên layer, rồi giải thích vì sao CSS đặt trong <code>@layer custom</code> vẫn thua một khai báo <code>:root</code> không layer.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>

@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong><code>data-bs-theme</code> không vẽ màu.</strong> Nguyên văn hai khối khai báo chế độ, nằm ngoài mọi <code>@layer</code>:</p>
+<p><strong><code class="st-nowrap">data-bs-theme</code> không vẽ màu.</strong> Nguyên văn hai khối khai báo chế độ, nằm ngoài mọi <code>@layer</code>:</p>
 <pre class="text"><code>[data-bs-theme=dark] {
   --bs-shadow-strength: 2.4;
   color-scheme: dark;
@@ -289,7 +301,7 @@
   --bs-shadow-strength: 1;
   color-scheme: light;
 }</code></pre>
-<p>Không một <code>--bs-primary-*</code>, <code>--bs-bg-*</code> hay <code>--bs-fg-*</code> nào được gán ở đó. Thuộc tính này làm đúng hai việc: đặt <code>color-scheme</code> (và cho phép kế thừa xuống cây con) và nâng <code>--bs-shadow-strength</code>. Phần “màu tối” đến từ chỗ khác. Gần như mọi hướng dẫn trên mạng viết “Bootstrap đổi bộ biến CSS khi bạn bật <code>data-bs-theme=dark</code>” — với v6 câu đó <strong>sai</strong>. Ở v5 nó đúng; v6 đã chuyển máy sang <code>light-dark()</code>.</p>
+<p>Không một <code class="st-nowrap">--bs-primary-*</code>, <code class="st-nowrap">--bs-bg-*</code> hay <code class="st-nowrap">--bs-fg-*</code> nào được gán ở đó. Thuộc tính này làm đúng hai việc: đặt <code class="st-nowrap">color-scheme</code> (và cho phép kế thừa xuống cây con) và nâng <code class="st-nowrap">--bs-shadow-strength</code>. Phần “màu tối” đến từ chỗ khác. Gần như mọi hướng dẫn trên mạng viết “Bootstrap đổi bộ biến CSS khi bạn bật <code class="st-nowrap">data-bs-theme=dark</code>” — với v6 câu đó <strong>sai</strong>. Ở v5 nó đúng; v6 đã chuyển máy sang <code class="st-nowrap">light-dark()</code>.</p>
 </div>
 <h2 id="ba-tầng-của-chế-độ-màu">Ba tầng của chế độ màu</h2>
 <div class="st-table-wrap"><table>
@@ -313,18 +325,18 @@
 </tr>
 <tr>
 <td>2. Phần tử</td>
-<td><code>color-scheme</code> đang hiệu lực + các khai báo <code>light-dark(a, b)</code></td>
-<td><strong>85</strong> lời gọi <code>light-dark()</code></td>
+<td><code class="st-nowrap">color-scheme</code> đang hiệu lực + các khai báo <code>light-dark(a, b)</code></td>
+<td><strong>85</strong> lời gọi <code class="st-nowrap">light-dark()</code></td>
 </tr>
 <tr>
 <td>3. Thủ công</td>
-<td><code>data-bs-theme="dark"</code> / <code>"light"</code> trên một subtree</td>
+<td><code class="st-nowrap">data-bs-theme="dark"</code> / <code>"light"</code> trên một subtree</td>
 <td><strong>2</strong> khối toàn cục + 5 chỗ có phạm vi hẹp</td>
 </tr>
 </tbody>
 </table></div>
-<p>Tầng 1 chỉ chứa <strong>một</strong> khai báo màu-adjacent: <code>--bs-shadow-strength: 2.4</code>. Toàn bộ bảng màu tối không nằm trong media query nào — chúng nằm ngay trong giá trị của từng token, ở nhánh thứ hai của <code>light-dark()</code>. Nói cách khác: Bootstrap không “đổi bảng màu”, nó <strong>mang sẵn hai giá trị trong một khai báo</strong> và để trình duyệt chọn.</p>
-<p>Tầng 3 là thứ bạn chạm vào hàng ngày. Gán <code>data-bs-theme="dark"</code> cho một khối <em>có</em> làm khối đó tối — nhưng lý do là <code>color-scheme</code> kế thừa xuống con cháu và <code>light-dark()</code> lật theo, chứ không phải do Bootstrap tô lại:</p>
+<p>Tầng 1 chỉ chứa <strong>một</strong> khai báo màu-adjacent: <code>--bs-shadow-strength: 2.4</code>. Toàn bộ bảng màu tối không nằm trong media query nào — chúng nằm ngay trong giá trị của từng token, ở nhánh thứ hai của <code class="st-nowrap">light-dark()</code>. Nói cách khác: Bootstrap không “đổi bảng màu”, nó <strong>mang sẵn hai giá trị trong một khai báo</strong> và để trình duyệt chọn.</p>
+<p>Tầng 3 là thứ bạn chạm vào hàng ngày. Gán <code class="st-nowrap">data-bs-theme="dark"</code> cho một khối <em>có</em> làm khối đó tối — nhưng lý do là <code class="st-nowrap">color-scheme</code> kế thừa xuống con cháu và <code class="st-nowrap">light-dark()</code> lật theo, chứ không phải do Bootstrap tô lại:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Card tối nằm trong trang sáng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-3"&gt;
   &lt;div class="card" style="width: 17rem"&gt;
     &lt;div class="card-body"&gt;
@@ -342,9 +354,9 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Attribute data-bs-theme chỉ đặt color-scheme; màu lật theo qua light-dark().</p></div>
 <div class="callout callout-ghi-chu">
-<p>Hai khối demo trên dùng <code>&lt;p class="fw-bold"&gt;</code> chứ không dùng <code>.card-title</code>: <code>grep -o '\.card[a-z-]*'</code> trên dist trả về đúng 16 cái tên, và <strong><code>.card-title</code> lẫn <code>.card-text</code> không có trong đó</strong> — chỉ còn <code>.card-subtitle</code>, <code>.card-header</code>, <code>.card-footer</code>, <code>.card-row</code>. Đây là một bẫy migration quen mặt, không liên quan gì tới chế độ màu.</p>
+<p>Hai khối demo trên dùng <code>&lt;p class="fw-bold"&gt;</code> chứ không dùng <code class="st-nowrap">.card-title</code>: <code>grep -o '\.card[a-z-]*'</code> trên dist trả về đúng 16 cái tên, và <strong><code class="st-nowrap">.card-title</code> lẫn <code class="st-nowrap">.card-text</code> không có trong đó</strong> — chỉ còn <code class="st-nowrap">.card-subtitle</code>, <code class="st-nowrap">.card-header</code>, <code class="st-nowrap">.card-footer</code>, <code class="st-nowrap">.card-row</code>. Đây là một bẫy migration quen mặt, không liên quan gì tới chế độ màu.</p>
 </div>
-<p>Ngoài hai khối toàn cục, dist còn <strong>5</strong> chỗ dùng <code>data-bs-theme</code> trong phạm vi hẹp — đọc chúng để hiểu thuộc tính này <em>không</em> phải là công tắc chung:</p>
+<p>Ngoài hai khối toàn cục, dist còn <strong>5</strong> chỗ dùng <code class="st-nowrap">data-bs-theme</code> trong phạm vi hẹp — đọc chúng để hiểu thuộc tính này <em>không</em> phải là công tắc chung:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -360,29 +372,29 @@
 </thead>
 <tbody>
 <tr>
-<td><code>[data-bs-theme=dark] select.form-control</code>, <code>.form-control-caret</code></td>
+<td><code>[data-bs-theme=dark] select.form-control</code>, <code class="st-nowrap">.form-control-caret</code></td>
 <td>3943</td>
 <td>Đổi mũi tên select sang <code>--bs-control-select-bg-dark</code></td>
 </tr>
 <tr>
 <td><code>[data-vc=calendar][data-bs-theme=light]</code> / <code>=dark</code></td>
 <td>5290 / 5293</td>
-<td>Set <code>color-scheme</code> cho lịch Datepicker</td>
+<td>Set <code class="st-nowrap">color-scheme</code> cho lịch Datepicker</td>
 </tr>
 <tr>
 <td><code>.navbar[data-bs-theme=dark]</code></td>
 <td>9063</td>
-<td>Gán 6 token <code>--bs-navbar-*-color</code> lấy từ <code>var(--bs-white)</code></td>
+<td>Gán 6 token <code class="st-nowrap">--bs-navbar-*-color</code> lấy từ <code class="st-nowrap">var(--bs-white)</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Chỉ khối <code>.navbar</code> gán <strong>biến màu</strong> — và nó làm thế bằng <code>color-mix()</code>, không phải <code>light-dark()</code>.</p>
+<p>Chỉ khối <code>.navbar</code> gán <strong>biến màu</strong> — và nó làm thế bằng <code class="st-nowrap">color-mix()</code>, không phải <code class="st-nowrap">light-dark()</code>.</p>
 <h2 id="light-dark-hoạt-động-ra-sao">light-dark() hoạt động ra sao</h2>
-<p>Hàm nhận <strong>đúng hai</strong> giá trị: nhánh sáng trước, nhánh tối sau. Một khai báo hợp lệ ở mọi chế độ, và giá trị được chọn phụ thuộc <code>color-scheme</code> <strong>đang hiệu lực trên chính phần tử đó</strong>. Nguyên văn từ <code>:root</code> (dòng 317–325):</p>
+<p>Hàm nhận <strong>đúng hai</strong> giá trị: nhánh sáng trước, nhánh tối sau. Một khai báo hợp lệ ở mọi chế độ, và giá trị được chọn phụ thuộc <code class="st-nowrap">color-scheme</code> <strong>đang hiệu lực trên chính phần tử đó</strong>. Nguyên văn từ <code>:root</code> (dòng 317–325):</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>--bs-primary-fg<span class="in">:</span>         light-dark<span class="in">(</span>var<span class="in">(</span>--bs-blue-600<span class="in">)</span><span class="op">,</span> var<span class="in">(</span>--bs-blue-400<span class="in">))</span>;</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>--bs-primary-fg-emphasis<span class="in">:</span> light-dark<span class="in">(</span>var<span class="in">(</span>--bs-blue-800<span class="in">)</span><span class="op">,</span> var<span class="in">(</span>--bs-blue-200<span class="in">))</span>;</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>--bs-border-color<span class="in">:</span>       light-dark<span class="in">(</span>var<span class="in">(</span>--bs-gray-200<span class="in">)</span><span class="op">,</span> var<span class="in">(</span>--bs-gray-700<span class="in">))</span>;</span></code></pre></div>
-<p>Đè một token bằng <code>light-dark()</code> của riêng bạn thì chế độ vẫn lật đúng, vì nhánh được chọn theo <code>color-scheme</code> chứ không theo media query:</p>
+<p>Đè một token bằng <code class="st-nowrap">light-dark()</code> của riêng bạn thì chế độ vẫn lật đúng, vì nhánh được chọn theo <code class="st-nowrap">color-scheme</code> chứ không theo media query:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tự viết light-dark() cho một token</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-3"&gt;
   &lt;div class="p-3 rounded border" data-bs-theme="light"
        style="--bs-primary-fg: light-dark(oklch(42% 0.18 150deg), oklch(85% 0.16 150deg))"&gt;
@@ -395,12 +407,12 @@
     &lt;p class="mb-0 fg-primary"&gt;Cùng khai báo, cùng token → nhánh hai.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo thanh màu bằng cách bật/tắt dark trên từng khối, không cần JS.</p></div>
-<p>Trợ giúp sẵn có: ba lớp tiện ích <code>.color-scheme-light</code>, <code>.color-scheme-dark</code>, <code>.color-scheme-auto</code> (dòng 13744–13751) làm đúng những gì <code>data-bs-theme</code> làm, chỉ không đụng <code>--bs-shadow-strength</code>.</p>
+<p>Trợ giúp sẵn có: ba lớp tiện ích <code class="st-nowrap">.color-scheme-light</code>, <code class="st-nowrap">.color-scheme-dark</code>, <code class="st-nowrap">.color-scheme-auto</code> (dòng 13744–13751) làm đúng những gì <code class="st-nowrap">data-bs-theme</code> làm, chỉ không đụng <code class="st-nowrap">--bs-shadow-strength</code>.</p>
 <div class="callout callout-loi">
-<p><strong>Không có đường lùi.</strong> Cả stylesheet chỉ có <strong>1</strong> khối <code>@supports</code> (dòng 4909, kiểm tra <code>-webkit-touch-callout</code> — chẳng liên quan gì tới màu). Bootstrap 6 mặc định <code>oklch()</code>, <code>color-mix()</code>, <code>light-dark()</code> đều có sẵn. Nếu trình duyệt không hỗ trợ <code>light-dark()</code>, khai báo <code>--bs-primary-fg: light-dark(…)</code> trở thành <strong>không hợp lệ</strong> và token bị bỏ luôn — không có nhánh dự phòng, không có giá trị cũ. Phần tử rơi về màu kế thừa, thường là <code>inherit</code> từ cha. Muốn an toàn thì tự viết hai tuyến: một khai báo trần đứng trước, khai báo <code>light-dark()</code> đứng sau trong <code>@supports (color: light-dark(red, blue))</code>.</p>
+<p><strong>Không có đường lùi.</strong> Cả stylesheet chỉ có <strong>1</strong> khối <code>@supports</code> (dòng 4909, kiểm tra <code class="st-nowrap">-webkit-touch-callout</code> — chẳng liên quan gì tới màu). Bootstrap 6 mặc định <code>oklch()</code>, <code class="st-nowrap">color-mix()</code>, <code class="st-nowrap">light-dark()</code> đều có sẵn. Nếu trình duyệt không hỗ trợ <code class="st-nowrap">light-dark()</code>, khai báo <code>--bs-primary-fg: light-dark(…)</code> trở thành <strong>không hợp lệ</strong> và token bị bỏ luôn — không có nhánh dự phòng, không có giá trị cũ. Phần tử rơi về màu kế thừa, thường là <code>inherit</code> từ cha. Muốn an toàn thì tự viết hai tuyến: một khai báo trần đứng trước, khai báo <code class="st-nowrap">light-dark()</code> đứng sau trong <code>@supports (color: light-dark(red, blue))</code>.</p>
 </div>
 <h2 id="vì-sao-bóng-đổ-cũng-đổi">Vì sao bóng đổ cũng đổi</h2>
-<p><code>--bs-shadow-strength</code> là núm duy nhất mà <code>data-bs-theme</code> thật sự sửa, và nó <strong>đậm</strong>, không phải <strong>màu</strong>. Các rule <code>.shadow-*</code> dựng <code>box-shadow</code> bằng <code>oklch(from … l c h / alpha)</code> với alpha là một phép nhân:</p>
+<p><code class="st-nowrap">--bs-shadow-strength</code> là núm duy nhất mà <code class="st-nowrap">data-bs-theme</code> thật sự sửa, và nó <strong>đậm</strong>, không phải <strong>màu</strong>. Các rule <code class="st-nowrap">.shadow-*</code> dựng <code class="st-nowrap">box-shadow</code> bằng <code>oklch(from … l c h / alpha)</code> với alpha là một phép nhân:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>--bs-box-shadow-sm<span class="in">:</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  0 <span class="fu">.0625rem</span> <span class="fu">.125rem</span> oklch<span class="in">(</span>from var<span class="in">(</span>--bs-sc<span class="op">,</span> var<span class="in">(</span>--bs-shadow-color<span class="in">))</span> l c h / calc<span class="in">(</span><span class="fu">.04</span> <span class="op">*</span> var<span class="in">(</span>--bs-shadow-strength<span class="in">)</span> <span class="op">*</span> var<span class="in">(</span>--bs-so<span class="op">,</span> 1<span class="in">)))</span><span class="op">,</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  0 <span class="fu">.125rem</span> <span class="fu">.375rem</span> -<span class="fu">.0625rem</span> oklch<span class="in">(</span>from var<span class="in">(</span>--bs-sc<span class="op">,</span> var<span class="in">(</span>--bs-shadow-color<span class="in">))</span> l c h / calc<span class="in">(</span><span class="fu">.05</span> <span class="op">*</span> var<span class="in">(</span>--bs-shadow-strength<span class="in">)</span> <span class="op">*</span> var<span class="in">(</span>--bs-so<span class="op">,</span> 1<span class="in">)))</span>;</span></code></pre></div>
@@ -420,23 +432,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-shadow-color</code></td>
+<td><code class="st-nowrap">--bs-shadow-color</code></td>
 <td><code>#000</code> (dòng 243)</td>
 <td>bạn — một trong 5 mã hex còn sót trong cả file</td>
 </tr>
 <tr>
-<td><code>--bs-sc</code></td>
+<td><code class="st-nowrap">--bs-sc</code></td>
 <td>không khai báo ở <code>:root</code>; <code>.shadow-primary { --bs-sc: var(--bs-primary-base) }</code></td>
-<td>lớp <code>.shadow-&lt;họ&gt;</code></td>
+<td>lớp <code class="st-nowrap">.shadow-&lt;họ&gt;</code></td>
 </tr>
 <tr>
-<td><code>--bs-shadow-strength</code></td>
+<td><code class="st-nowrap">--bs-shadow-strength</code></td>
 <td><code>1</code> → <code>2.4</code></td>
-<td><code>data-bs-theme</code>, và khối <code>prefers-color-scheme</code></td>
+<td><code class="st-nowrap">data-bs-theme</code>, và khối <code class="st-nowrap">prefers-color-scheme</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Vì <code>--bs-shadow-color</code> vẫn là <code>#000</code> ở cả hai chế độ, điều duy nhất thay đổi khi lật dark là <strong>độ đậm</strong>: alpha lớp đầu của <code>.shadow-sm</code> tăng từ <code>0.04</code> lên <code>0.096</code>, lớp hai từ <code>0.05</code> lên <code>0.12</code> — đúng tỉ lệ <code>× 2.4</code>. Logic: trên nền tối, bóng đen gần như vô hình nên phải đẩy alpha lên, thay vì đổi màu bóng.</p>
+<p>Vì <code class="st-nowrap">--bs-shadow-color</code> vẫn là <code>#000</code> ở cả hai chế độ, điều duy nhất thay đổi khi lật dark là <strong>độ đậm</strong>: alpha lớp đầu của <code class="st-nowrap">.shadow-sm</code> tăng từ <code>0.04</code> lên <code>0.096</code>, lớp hai từ <code>0.05</code> lên <code>0.12</code> — đúng tỉ lệ <code>× 2.4</code>. Logic: trên nền tối, bóng đen gần như vô hình nên phải đẩy alpha lên, thay vì đổi màu bóng.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một lớp shadow, hai strength</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-3"&gt;
   &lt;div class="card shadow-sm p-3" data-bs-theme="light" style="width:14rem"&gt;&lt;code&gt;.shadow-sm&lt;/code&gt;&lt;br&gt;strength 1&lt;/div&gt;
   &lt;div class="card shadow-sm p-3" data-bs-theme="dark" style="width:14rem"&gt;&lt;code&gt;.shadow-sm&lt;/code&gt;&lt;br&gt;strength 2.4&lt;/div&gt;
@@ -447,7 +459,7 @@
   &lt;div class="card p-3" data-bs-theme="dark" style="width:14rem; --bs-sc: var(--bs-danger-base); box-shadow: var(--bs-box-shadow-sm)"&gt;--bs-sc tự gán&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">--bs-sc là knob màu; data-bs-theme không đụng tới nó.</p></div>
 <h2 id="tự-viết-bộ-chuyển-an-toàn">Tự viết bộ chuyển an toàn</h2>
-<p>Bundle JS của Bootstrap <strong>không</strong> có API bật/tắt theme. Nó nhắc <code>data-bs-theme</code> <strong>7</strong> lần, và cả 7 nằm trong Datepicker (<code>_getThemeAncestor()</code>, <code>_getEffectiveTheme()</code>, <code>themeAttrDetect</code>, một <code>MutationObserver</code>) — tức là framework <em>đọc</em> thuộc tính bạn đặt, chứ không đặt hộ bạn. Bộ chuyển là code của bạn:</p>
+<p>Bundle JS của Bootstrap <strong>không</strong> có API bật/tắt theme. Nó nhắc <code class="st-nowrap">data-bs-theme</code> <strong>7</strong> lần, và cả 7 nằm trong Datepicker (<code>_getThemeAncestor()</code>, <code>_getEffectiveTheme()</code>, <code>themeAttrDetect</code>, một <code>MutationObserver</code>) — tức là framework <em>đọc</em> thuộc tính bạn đặt, chứ không đặt hộ bạn. Bộ chuyển là code của bạn:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Toggle thủ công (onclick, không cần script)</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary"
         onclick="var d=document.documentElement; d.dataset.bsTheme = d.dataset.bsTheme==='dark' ? 'light' : 'dark'; this.textContent = d.dataset.bsTheme === 'dark' ? 'Đang tối — bật sáng' : 'Đang sáng — bật tối';"&gt;
   Đang sáng — bật tối
@@ -462,9 +474,9 @@
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> saved <span class="op">=</span> localStorage<span class="op">.</span><span class="fu">getItem</span>(key)<span class="op">;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> theme <span class="op">=</span> saved <span class="op">||</span> (<span class="fu">matchMedia</span>(<span class="st">&quot;(prefers-color-scheme: dark)&quot;</span>)<span class="op">.</span><span class="at">matches</span> <span class="op">?</span> <span class="st">&quot;dark&quot;</span> <span class="op">:</span> <span class="st">&quot;light&quot;</span>)<span class="op">;</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="at">documentElement</span><span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">bsTheme</span> <span class="op">=</span> theme<span class="op">;</span>   <span class="co">// chạy trong &lt;head&gt;, trước stylesheet cũng được</span></span></code></pre></div>
-<p>Ba lỗi của bản “chỉ biết toggle”: không lưu lựa chọn; đọc OS trực tiếp rồi ghi vào <code>dataset</code> để mất quyền tự do của người dùng (đúng ra: <strong>chỉ</strong> gán attribute khi có lựa chọn tường minh, để tầng 1 tự chạy); và đặt đoạn script cuối <code>&lt;body&gt;</code> → trang vẽ sáng rồi mới nhảy sang tối. Chèn script vào <code>&lt;head&gt;</code>, hoặc tốt nhất là render attribute từ server. Về việc <code>color-scheme</code> có thật trong CSS không: <strong>có</strong>, 11 khai báo <code>color-scheme:</code> — <code>:root</code>/<code>:host</code> nhận <code>light dark</code> (464), hai khối <code>data-bs-theme</code> (475, 480), <code>color-scheme: inherit</code> cho lịch (5283), hai khối lịch light/dark (5291, 5294), và ba lớp tiện ích (13745, 13748, 13751).</p>
+<p>Ba lỗi của bản “chỉ biết toggle”: không lưu lựa chọn; đọc OS trực tiếp rồi ghi vào <code>dataset</code> để mất quyền tự do của người dùng (đúng ra: <strong>chỉ</strong> gán attribute khi có lựa chọn tường minh, để tầng 1 tự chạy); và đặt đoạn script cuối <code>&lt;body&gt;</code> → trang vẽ sáng rồi mới nhảy sang tối. Chèn script vào <code>&lt;head&gt;</code>, hoặc tốt nhất là render attribute từ server. Về việc <code class="st-nowrap">color-scheme</code> có thật trong CSS không: <strong>có</strong>, 11 khai báo <code class="st-nowrap">color-scheme:</code> — <code>:root</code>/<code>:host</code> nhận <code>light dark</code> (464), hai khối <code class="st-nowrap">data-bs-theme</code> (475, 480), <code>color-scheme: inherit</code> cho lịch (5283), hai khối lịch light/dark (5291, 5294), và ba lớp tiện ích (13745, 13748, 13751).</p>
 <h2 id="kiểm-chứng-bằng-render">Kiểm chứng bằng render</h2>
-<p>Cùng một phần tử <code>.card.shadow-sm</code>, đo bằng Playwright trên đúng <code>assets/bootstrap/css/bootstrap.css</code> (không bundle JS), đổi <code>colorScheme</code> của page để giả lập tầng 1:</p>
+<p>Cùng một phần tử <code class="st-nowrap">.card.shadow-sm</code>, đo bằng Playwright trên đúng <code>assets/bootstrap/css/bootstrap.css</code> (không bundle JS), đổi <code>colorScheme</code> của page để giả lập tầng 1:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 12%" />
@@ -479,13 +491,13 @@
 <thead>
 <tr>
 <th>OS</th>
-<th><code>data-bs-theme</code></th>
-<th><code>color-scheme</code></th>
+<th><code class="st-nowrap">data-bs-theme</code></th>
+<th><code class="st-nowrap">color-scheme</code></th>
 <th>strength</th>
 <th>Nền card</th>
 <th>Chữ card</th>
 <th>Alpha lớp 1</th>
-<th><code>.fg-primary</code></th>
+<th><code class="st-nowrap">.fg-primary</code></th>
 </tr>
 </thead>
 <tbody>
@@ -541,8 +553,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>Hai kết luận đọc thẳng từ bảng: dòng 4 chứng minh <strong>không cần attribute nào cả</strong> — OS tối là trang đã tối, và <code>--bs-shadow-strength</code> nhảy lên 2.4 nhờ media query; dòng cuối chứng minh attribute <strong>thắng</strong> OS, nhưng chỉ trong phạm vi subtree mang nó. Một chi tiết nữa: khi ép <code>.card</code> sáng trên nền OS tối, <code>background-color</code> của <code>&lt;body&gt;</code> vẫn là <code>oklch(.144 .005 245)</code> — đúng như dự đoán, attribute không hề sửa gì ở ngoài nó.</p>
-<p><code>.btn-close</code> đo được <code>filter: none</code> ở <strong>cả hai</strong> chế độ — xem bảng dưới.</p>
+<p>Hai kết luận đọc thẳng từ bảng: dòng 4 chứng minh <strong>không cần attribute nào cả</strong> — OS tối là trang đã tối, và <code class="st-nowrap">--bs-shadow-strength</code> nhảy lên 2.4 nhờ media query; dòng cuối chứng minh attribute <strong>thắng</strong> OS, nhưng chỉ trong phạm vi subtree mang nó. Một chi tiết nữa: khi ép <code>.card</code> sáng trên nền OS tối, <code class="st-nowrap">background-color</code> của <code>&lt;body&gt;</code> vẫn là <code>oklch(.144 .005 245)</code> — đúng như dự đoán, attribute không hề sửa gì ở ngoài nó.</p>
+<p><code class="st-nowrap">.btn-close</code> đo được <code>filter: none</code> ở <strong>cả hai</strong> chế độ — xem bảng dưới.</p>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -557,28 +569,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>[data-bs-theme=dark]</code> gán lại nguyên bảng token: <code>--bs-primary</code>, <code>--bs-body-bg</code>, <code>--bs-border-color</code>…</td>
-<td>Hai khối <code>data-bs-theme</code> gán <strong>0 token màu</strong>, chỉ <code>color-scheme</code> + <code>--bs-shadow-strength</code></td>
+<td><code class="st-nowrap">[data-bs-theme=dark]</code> gán lại nguyên bảng token: <code class="st-nowrap">--bs-primary</code>, <code class="st-nowrap">--bs-body-bg</code>, <code class="st-nowrap">--bs-border-color</code>…</td>
+<td>Hai khối <code class="st-nowrap">data-bs-theme</code> gán <strong>0 token màu</strong>, chỉ <code class="st-nowrap">color-scheme</code> + <code class="st-nowrap">--bs-shadow-strength</code></td>
 </tr>
 <tr>
-<td>Mỗi màu kèm bản triplet <code>--bs-primary-rgb</code> để <code>rgba(var(--bs-primary-rgb), .5)</code></td>
-<td><code>--bs-*-rgb</code> <strong>0</strong> token; opacity trộn bằng <code>color-mix(in oklch, …)</code></td>
+<td>Mỗi màu kèm bản triplet <code class="st-nowrap">--bs-primary-rgb</code> để <code>rgba(var(--bs-primary-rgb), .5)</code></td>
+<td><code class="st-nowrap">--bs-*-rgb</code> <strong>0</strong> token; opacity trộn bằng <code>color-mix(in oklch, …)</code></td>
 </tr>
 <tr>
 <td><code>$enable-dark-mode: true</code> trong Sass</td>
-<td>Không có gì trong dist — bản CSS dựng sẵn <strong>0</strong> file <code>.scss</code>, và <code>light-dark()</code> không có cờ tắt</td>
+<td>Không có gì trong dist — bản CSS dựng sẵn <strong>0</strong> file <code>.scss</code>, và <code class="st-nowrap">light-dark()</code> không có cờ tắt</td>
 </tr>
 <tr>
-<td><code>.btn-close</code> đảo màu icon bằng <code>filter: invert(1) grayscale(1) contrast(100)</code> trong khối dark</td>
-<td><code>filter: none</code>; icon vẽ bằng <code>mask-image</code> + <code>color: var(--bs-btn-close-color)</code> = <code>var(--bs-fg-body)</code> → tự lật theo token, không cần filter</td>
+<td><code class="st-nowrap">.btn-close</code> đảo màu icon bằng <code>filter: invert(1) grayscale(1) contrast(100)</code> trong khối dark</td>
+<td><code>filter: none</code>; icon vẽ bằng <code class="st-nowrap">mask-image</code> + <code>color: var(--bs-btn-close-color)</code> = <code class="st-nowrap">var(--bs-fg-body)</code> → tự lật theo token, không cần filter</td>
 </tr>
 <tr>
-<td><code>.form-select</code> đổi <code>background-image</code> qua <code>data-bs-theme</code></td>
+<td><code class="st-nowrap">.form-select</code> đổi <code class="st-nowrap">background-image</code> qua <code class="st-nowrap">data-bs-theme</code></td>
 <td>Giống hệt, vẫn còn: <code>[data-bs-theme=dark] select.form-control</code> (dòng 3943) — một trong 7 chỗ</td>
 </tr>
 <tr>
 <td>Bảng dark viết tay, phải tự cân tương phản</td>
-<td>Mỗi token mang sẵn cặp giá trị; <code>L</code> dịch đều trên cầu thang oklch nên <code>-contrast</code>/<code>-fg-emphasis</code> đúng ở cả hai chế độ</td>
+<td>Mỗi token mang sẵn cặp giá trị; <code>L</code> dịch đều trên cầu thang oklch nên <code class="st-nowrap">-contrast</code>/<code class="st-nowrap">-fg-emphasis</code> đúng ở cả hai chế độ</td>
 </tr>
 <tr>
 <td>Toggle: tự viết JS</td>
@@ -597,26 +609,26 @@
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;data-bs-theme&#39;</span> assets/bootstrap/js/bootstrap.bundle.iife.js <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 7, tất cả thuộc Datepicker</span></span></code></pre></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Gán <code>data-bs-theme="dark"</code> cho <code>&lt;body&gt;</code> rồi thắc mắc sao bảng vẫn trắng.</strong> Bảng lấy màu từ <code>--bs-table-bg</code> / <code>--bs-border-color</code>, và bảng màu nằm ở <em>token của họ màu</em>, không ở họ theme nào mà attribute đụng tới. Kiểm tra <code>getComputedStyle</code> của ô: nếu <code>color-scheme</code> đã là <code>dark</code> mà màu không đổi, thủ phạm là khai báo <code>background</code> trần bạn viết bằng hex — hex không lật theo chế độ.</li>
-<li><strong>Tự viết màu bằng hex/oklch một giá trị.</strong> <code>data-bs-theme</code> chẳng làm gì được cho nó. Muốn hai chế độ trong một dòng, dùng <code>light-dark(&lt;sáng&gt;, &lt;tối&gt;)</code>.</li>
-<li><strong>Ép tối bằng cách copy khối token.</strong> Không còn khối nào để copy: dist không chứa bảng token tối nào cả. Muốn một bảng màu cố định bất chấp OS, bạn phải <strong>tắt</strong> tầng 1 bằng <code>data-bs-theme</code> tường minh trên <code>&lt;html&gt;</code> — đừng mong <code>color-scheme: light dark</code> tự ổn định.</li>
-<li><strong>Nhân đôi CSS cho dark.</strong> Quen từ v5: viết <code>.card</code> rồi <code>.card [dark]</code>. Ở v6 chỉ cần token <code>light-dark()</code>; lớp CSS nền tối riêng gần như luôn thừa.</li>
-<li><strong>Quên <code>&lt;meta name="color-scheme"&gt;</code>.</strong> Bootstrap đặt <code>color-scheme</code> trong CSS, nhưng paint của scrollbar/cursor có thể vẽ trước khi CSS kịp áp dụng → vệt trắng loé lúc tải. Kèm cả <code>color-scheme</code> trong CSS <em>và</em> thẻ meta.</li>
+<li><strong>Gán <code class="st-nowrap">data-bs-theme="dark"</code> cho <code>&lt;body&gt;</code> rồi thắc mắc sao bảng vẫn trắng.</strong> Bảng lấy màu từ <code class="st-nowrap">--bs-table-bg</code> / <code class="st-nowrap">--bs-border-color</code>, và bảng màu nằm ở <em>token của họ màu</em>, không ở họ theme nào mà attribute đụng tới. Kiểm tra <code>getComputedStyle</code> của ô: nếu <code class="st-nowrap">color-scheme</code> đã là <code>dark</code> mà màu không đổi, thủ phạm là khai báo <code>background</code> trần bạn viết bằng hex — hex không lật theo chế độ.</li>
+<li><strong>Tự viết màu bằng hex/oklch một giá trị.</strong> <code class="st-nowrap">data-bs-theme</code> chẳng làm gì được cho nó. Muốn hai chế độ trong một dòng, dùng <code>light-dark(&lt;sáng&gt;, &lt;tối&gt;)</code>.</li>
+<li><strong>Ép tối bằng cách copy khối token.</strong> Không còn khối nào để copy: dist không chứa bảng token tối nào cả. Muốn một bảng màu cố định bất chấp OS, bạn phải <strong>tắt</strong> tầng 1 bằng <code class="st-nowrap">data-bs-theme</code> tường minh trên <code>&lt;html&gt;</code> — đừng mong <code>color-scheme: light dark</code> tự ổn định.</li>
+<li><strong>Nhân đôi CSS cho dark.</strong> Quen từ v5: viết <code>.card</code> rồi <code>.card [dark]</code>. Ở v6 chỉ cần token <code class="st-nowrap">light-dark()</code>; lớp CSS nền tối riêng gần như luôn thừa.</li>
+<li><strong>Quên <code>&lt;meta name="color-scheme"&gt;</code>.</strong> Bootstrap đặt <code class="st-nowrap">color-scheme</code> trong CSS, nhưng paint của scrollbar/cursor có thể vẽ trước khi CSS kịp áp dụng → vệt trắng loé lúc tải. Kèm cả <code class="st-nowrap">color-scheme</code> trong CSS <em>và</em> thẻ meta.</li>
 <li><strong>Nhầm <code>.navbar[data-bs-theme=dark]</code> với cơ chế chung.</strong> Đó là một rule đặc thù gán 6 token chữ trắng, không phải bằng chứng cho “[data-bs-theme] đổi biến màu”.</li>
-<li><strong>Dựa vào <code>--bs-shadow-strength</code> để nhận diện chế độ.</strong> Nó là núm thị giác, không phải cờ trạng thái; đọc <code>getComputedStyle(el).colorScheme</code> thì đúng hơn.</li>
+<li><strong>Dựa vào <code class="st-nowrap">--bs-shadow-strength</code> để nhận diện chế độ.</strong> Nó là núm thị giác, không phải cờ trạng thái; đọc <code>getComputedStyle(el).colorScheme</code> thì đúng hơn.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
 <li>Mở demo “Card tối nằm trong trang sáng”, gõ vào Console <code>getComputedStyle(document.querySelector('[data-bs-theme=dark]')).colorScheme</code> và <code>…getPropertyValue('--bs-primary-bg')</code>. Giải thích vì sao token nền <strong>không</strong> đổi mà màu vẫn đổi.</li>
-<li>Viết một họ màu trung tính của riêng bạn (<code>--bs-sand-bg</code>, <code>-fg</code>, <code>-border</code>, <code>-contrast</code>) theo khuôn <code>light-dark()</code> rồi chứng minh bằng Playwright: không đụng JS, không đụng media query, cả hai chế độ đều đọc được.</li>
-<li>Xây bộ chuyển hoàn chỉnh cho một trang thật: <code>localStorage</code>, suy ra từ <code>prefers-color-scheme</code> khi chưa có lựa chọn, gán attribute trong <code>&lt;head&gt;</code>, thêm <code>&lt;meta name="color-scheme"&gt;</code>, và thêm nút “Theo hệ thống” xoá hẳn attribute khỏi <code>&lt;html&gt;</code>. Kiểm tra bằng grep: tắt JS thì trang vẫn đúng chế độ.</li>
+<li>Viết một họ màu trung tính của riêng bạn (<code class="st-nowrap">--bs-sand-bg</code>, <code class="st-nowrap">-fg</code>, <code class="st-nowrap">-border</code>, <code class="st-nowrap">-contrast</code>) theo khuôn <code class="st-nowrap">light-dark()</code> rồi chứng minh bằng Playwright: không đụng JS, không đụng media query, cả hai chế độ đều đọc được.</li>
+<li>Xây bộ chuyển hoàn chỉnh cho một trang thật: <code>localStorage</code>, suy ra từ <code class="st-nowrap">prefers-color-scheme</code> khi chưa có lựa chọn, gán attribute trong <code>&lt;head&gt;</code>, thêm <code>&lt;meta name="color-scheme"&gt;</code>, và thêm nút “Theo hệ thống” xoá hẳn attribute khỏi <code>&lt;html&gt;</code>. Kiểm tra bằng grep: tắt JS thì trang vẫn đúng chế độ.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="theme.html">Theme và token</a> — cách lớp <code>.theme-*</code> nối họ màu vào thành phần.</li>
-<li><a href="color.html">Hệ thống màu</a> — chín họ oklch và cặp <code>-bg</code>/<code>-contrast</code>.</li>
+<li><a href="theme.html">Theme và token</a> — cách lớp <code class="st-nowrap">.theme-*</code> nối họ màu vào thành phần.</li>
+<li><a href="color.html">Hệ thống màu</a> — chín họ oklch và cặp <code class="st-nowrap">-bg</code>/<code class="st-nowrap">-contrast</code>.</li>
 <li><a href="../bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a> — token nằm ngoài <code>@layer</code> nghĩa là gì với cascade.</li>
-<li><a href="../tien-ich/colors.html">Màu: text, nền, link</a> — 44 lớp <code>bg-*</code> và 43 lớp <code>fg-*</code>.</li>
+<li><a href="../tien-ich/colors.html">Màu: text, nền, link</a> — 44 lớp <code class="st-nowrap">bg-*</code> và 43 lớp <code class="st-nowrap">fg-*</code>.</li>
 <li><a href="../thanh-phan/close-button.html">Nút đóng</a> — ví dụ sạch nhất về “mask + token thay cho filter”.</li>
 </ul>
 

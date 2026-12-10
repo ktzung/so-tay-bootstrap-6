@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn thói quen v5 phải bỏ.</strong> <code>data-bs-toggle="offcanvas"</code> → <code>"drawer"</code>; <code>&lt;div class="offcanvas"&gt;</code> → <code>&lt;dialog class="drawer"&gt;</code> (đổi thẻ, không chỉ đổi tên lớp); phần tử <code>.offcanvas-backdrop</code> → <code>::backdrop</code>; <code>data-bs-bg</code>/<code>data-bs-responsive</code> → <code>data-bs-theme="dark"</code> và lớp <code>.md:drawer</code>. Đo: <code>grep -ci offcanvas</code> trên cả CSS lẫn bundle đều ra <strong>0</strong>.</p>
+<p><strong>Bốn thói quen v5 phải bỏ.</strong> <code>data-bs-toggle="offcanvas"</code> → <code>"drawer"</code>; <code>&lt;div class="offcanvas"&gt;</code> → <code>&lt;dialog class="drawer"&gt;</code> (đổi thẻ, không chỉ đổi tên lớp); phần tử <code class="st-nowrap">.offcanvas-backdrop</code> → <code>::backdrop</code>; <code class="st-nowrap">data-bs-bg</code>/<code class="st-nowrap">data-bs-responsive</code> → <code class="st-nowrap">data-bs-theme="dark"</code> và lớp <code>.md:drawer</code>. Đo: <code>grep -ci offcanvas</code> trên cả CSS lẫn bundle đều ra <strong>0</strong>.</p>
 </div>
 <h2 id="drawer-là-một-thẻ-dialog-không-phải-div">Drawer là một thẻ <code>&lt;dialog&gt;</code>, không phải <code>&lt;div&gt;</code></h2>
 <p>Bằng chứng quyết định là selector <code>.drawer::backdrop</code> trong dist: pseudo <code>::backdrop</code> chỉ tồn tại trên <code>dialog</code> ở chế độ modal — <code>&lt;div&gt;</code> và <code>&lt;details&gt;</code> không có nó. <code>[open]</code> thì <code>&lt;details&gt;</code> cũng hợp lệ nên tự nó không kết luận được gì; chính <code>::backdrop</code> chốt thẻ. Bundle cùng quan điểm và kiểm bằng JavaScript chứ không tin lớp CSS: <code>SELECTOR_OPEN = "dialog.drawer[open], …"</code> và <code>if (!(target instanceof HTMLDialogElement) …) return;</code> trong data API. <code>&lt;div class="drawer drawer-start"&gt;</code> vì thế vô hình về hành vi: CSS vẽ nó, nhưng bấm nút chẳng mở ra gì.</p>
@@ -301,7 +313,7 @@
 <tr>
 <td>Định vị</td>
 <td>giữa viewport</td>
-<td>áp cạnh: <code>position: fixed</code> + <code>inset-inline</code>/<code>inset-block</code></td>
+<td>áp cạnh: <code>position: fixed</code> + <code class="st-nowrap">inset-inline</code>/<code class="st-nowrap">inset-block</code></td>
 </tr>
 <tr>
 <td>Mặc định</td>
@@ -311,7 +323,7 @@
 <tr>
 <td>Khóa cuộn</td>
 <td><code>:root.dialog-open { overflow: hidden }</code></td>
-<td>dùng đúng lớp đó — drawer cũng thêm <code>dialog-open</code> vào <code>&lt;html&gt;</code></td>
+<td>dùng đúng lớp đó — drawer cũng thêm <code class="st-nowrap">dialog-open</code> vào <code>&lt;html&gt;</code></td>
 </tr>
 <tr>
 <td>Z-index</td>
@@ -320,7 +332,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Modal thì nằm ở top layer nên <code>z-index</code> không liên quan; chỉ drawer non-modal mới xếp theo token.</p>
+<p>Modal thì nằm ở top layer nên <code class="st-nowrap">z-index</code> không liên quan; chỉ drawer non-modal mới xếp theo token.</p>
 <h2 id="mười-lăm-lớp-.drawer-trong-dist">Mười lăm lớp <code>.drawer*</code> trong dist</h2>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="st">&#39;\.drawer[a-z0-9-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 15</span></span></code></pre></div>
 <div class="st-table-wrap"><table>
@@ -340,59 +352,59 @@
 <td>Gốc: <code>position: fixed; inset: auto; display: none; flex-direction: column; visibility: hidden</code> + <code>--bs-drawer-inline: 0</code>; block 19 token dùng chung với các tầng. <strong>Không tự có hướng</strong> — phải thêm một lớp mép</td>
 </tr>
 <tr>
-<td><code>.drawer-start</code></td>
+<td><code class="st-nowrap">.drawer-start</code></td>
 <td><code>inset-block: var(--bs-drawer-inset); inset-inline-start: …; width: var(--bs-drawer-width)</code></td>
 </tr>
 <tr>
-<td><code>.drawer-end</code></td>
-<td>Như trên nhưng <code>inset-inline-end</code> — mép cuối theo <code>dir</code></td>
+<td><code class="st-nowrap">.drawer-end</code></td>
+<td>Như trên nhưng <code class="st-nowrap">inset-inline-end</code> — mép cuối theo <code>dir</code></td>
 </tr>
 <tr>
-<td><code>.drawer-top</code></td>
+<td><code class="st-nowrap">.drawer-top</code></td>
 <td><code>inset: var(--bs-drawer-inset) var(--bs-drawer-inset) auto; height: var(--bs-drawer-height)</code></td>
 </tr>
 <tr>
-<td><code>.drawer-bottom</code></td>
+<td><code class="st-nowrap">.drawer-bottom</code></td>
 <td><code>inset: auto … var(--bs-drawer-inset); height: var(--bs-drawer-height)</code></td>
 </tr>
 <tr>
-<td><code>.drawer-sheet</code></td>
+<td><code class="st-nowrap">.drawer-sheet</code></td>
 <td><code>right/bottom/left: 0; width: 100%; padding-block-end: env(safe-area-inset-bottom)</code>; từ <code>lg</code> thêm <code>max-width: var(--bs-drawer-sheet-width, 760px)</code></td>
 </tr>
 <tr>
-<td><code>.drawer-header</code></td>
+<td><code class="st-nowrap">.drawer-header</code></td>
 <td><code>display: flex; align-items: center; touch-action: pan-y pinch-zoom</code> — cũng là vùng Swipe gắn vào</td>
 </tr>
 <tr>
-<td><code>.drawer-title</code></td>
+<td><code class="st-nowrap">.drawer-title</code></td>
 <td><code>line-height: var(--bs-drawer-title-line-height)</code> (1.5); thường là <code>&lt;h5&gt;</code></td>
 </tr>
 <tr>
-<td><code>.drawer-body</code></td>
+<td><code class="st-nowrap">.drawer-body</code></td>
 <td><code>flex: 1 1 auto; min-height: 0; overflow-y: auto; gap: var(--bs-drawer-padding-y)</code></td>
 </tr>
 <tr>
-<td><code>.drawer-footer</code></td>
+<td><code class="st-nowrap">.drawer-footer</code></td>
 <td><code>display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; border-block-start</code></td>
 </tr>
 <tr>
-<td><code>.drawer-fullscreen</code></td>
+<td><code class="st-nowrap">.drawer-fullscreen</code></td>
 <td><code>inset: var(--bs-drawer-inset); width/height: auto; max-*: none</code> — kín viewport trừ một khe <code>inset</code></td>
 </tr>
 <tr>
-<td><code>.drawer-fit-content</code></td>
+<td><code class="st-nowrap">.drawer-fit-content</code></td>
 <td><code>inset-block-end: auto</code> — thôi bám đáy, cao co theo nội dung (dùng với start/end)</td>
 </tr>
 <tr>
-<td><code>.drawer-static</code></td>
+<td><code class="st-nowrap">.drawer-static</code></td>
 <td><strong>Đừng tự viết.</strong> JS thêm khi nền <code>static</code> bị bấm hoặc Esc bị tắt: <code>transform: scale(1.02)</code></td>
 </tr>
 <tr>
-<td><code>.drawer-instant</code></td>
+<td><code class="st-nowrap">.drawer-instant</code></td>
 <td>Không có rule riêng; mọi rule transform/transition đều viết <code>.drawer:not(.drawer-instant)</code> nên thêm lớp này là hết slide</td>
 </tr>
 <tr>
-<td><code>.drawer-translucent</code></td>
+<td><code class="st-nowrap">.drawer-translucent</code></td>
 <td><code>background-color: color-mix(in oklch, var(--bs-drawer-bg) 80%, transparent); backdrop-filter: blur(5px) saturate(180%)</code></td>
 </tr>
 </tbody>
@@ -410,7 +422,7 @@
     &lt;button type="button" class="btn-solid theme-primary"&gt;Lưu&lt;/button&gt;
   &lt;/div&gt;
 &lt;/dialog&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để mở, Esc hoặc nút × để đóng — drawer phủ toàn viewport nên che luôn trang sổ tay</p></div>
-<p>Nút dismiss bên trong <strong>không cần</strong> <code>data-bs-target</code>: bundle tìm <code>this.closest('.drawer, [class*=":drawer"]')</code>. Link <code>&lt;a href="#dw"&gt;</code> thay được <code>data-bs-target</code>, và plugin tự <code>preventDefault()</code> cho <code>A</code>/<code>AREA</code>. Chỉ <strong>một drawer</strong> mở cùng lúc — <code>_toggleDrawer()</code> tìm <code>dialog.drawer[open]</code> rồi <code>_hide(false)</code> cái cũ trước khi mở cái mới, nên drawer lồng nhau sẽ đá nhau chứ không chồng.</p>
+<p>Nút dismiss bên trong <strong>không cần</strong> <code class="st-nowrap">data-bs-target</code>: bundle tìm <code>this.closest('.drawer, [class*=":drawer"]')</code>. Link <code>&lt;a href="#dw"&gt;</code> thay được <code class="st-nowrap">data-bs-target</code>, và plugin tự <code>preventDefault()</code> cho <code>A</code>/<code>AREA</code>. Chỉ <strong>một drawer</strong> mở cùng lúc — <code>_toggleDrawer()</code> tìm <code>dialog.drawer[open]</code> rồi <code>_hide(false)</code> cái cũ trước khi mở cái mới, nên drawer lồng nhau sẽ đá nhau chứ không chồng.</p>
 <h2 id="bốn-hướng-mở-sheet-và-fullscreen">Bốn hướng mở, sheet và fullscreen</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">start / end / top / bottom</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#dwTrai" aria-controls="dwTrai"&gt;Mép đầu&lt;/button&gt;
 &lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#dwPhai" aria-controls="dwPhai"&gt;Mép cuối&lt;/button&gt;
@@ -432,7 +444,7 @@
   &lt;div class="drawer-header"&gt;&lt;h5 class="drawer-title" id="dwDuoiL"&gt;Dưới&lt;/h5&gt;&lt;button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Đóng"&gt;&lt;/button&gt;&lt;/div&gt;
   &lt;div class="drawer-body"&gt;&lt;p class="mb-0"&gt;Vuốt xuống để đóng — hướng swipe suy từ lớp mép.&lt;/p&gt;&lt;/div&gt;
 &lt;/dialog&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm từng nút để mở, Esc để đóng trước khi mở nút kế tiếp — start/end là mép logic, đảo theo dir</p></div>
-<p><code>start</code>/<code>end</code> dùng <code>inset-inline-*</code> nên tự đảo khi <code>dir="rtl"</code>, kể cả chiều slide ra: dist có rule <code>.drawer:not(.drawer-instant):where(.drawer-start):where(:dir(rtl)) { --bs-drawer-closed-transform: translateX(calc(100% + …)) }</code> — drawer mép đầu ở RTL chờ bên <strong>phải</strong>. Xem thêm <a href="../tuy-bien/rtl.html">RTL</a>.</p>
+<p><code>start</code>/<code>end</code> dùng <code class="st-nowrap">inset-inline-*</code> nên tự đảo khi <code>dir="rtl"</code>, kể cả chiều slide ra: dist có rule <code>.drawer:not(.drawer-instant):where(.drawer-start):where(:dir(rtl)) { --bs-drawer-closed-transform: translateX(calc(100% + …)) }</code> — drawer mép đầu ở RTL chờ bên <strong>phải</strong>. Xem thêm <a href="../tuy-bien/rtl.html">RTL</a>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bottom sheet và fullscreen</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#dwSheet" aria-controls="dwSheet"&gt;Bottom sheet&lt;/button&gt;
 &lt;button class="btn-solid theme-secondary" type="button" data-bs-toggle="drawer" data-bs-target="#dwFull" aria-controls="dwFull"&gt;Fullscreen&lt;/button&gt;
 &lt;dialog class="drawer drawer-bottom drawer-sheet" id="dwSheet" aria-labelledby="dwSheetL"&gt;
@@ -443,9 +455,9 @@
   &lt;div class="drawer-header"&gt;&lt;h5 class="drawer-title" id="dwFullL"&gt;Ảnh công trình&lt;/h5&gt;&lt;button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Đóng"&gt;&lt;/button&gt;&lt;/div&gt;
   &lt;div class="drawer-body"&gt;&lt;img src="../../assets/anh/mat-cat-tuong-1200.svg" class="w-100 rounded-3" alt="Mặt cắt tường chắn"&gt;&lt;/div&gt;
 &lt;/dialog&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để mở, Esc để đóng. Sheet sát mép dưới; fullscreen tối và mờ nên thấy nội dung phía sau</p></div>
-<p><code>env(safe-area-inset-bottom)</code> do trình duyệt trên iOS cấp: vùng ~34 px cuối màn hình bị thanh Home chiếm. Không trừ khoảng đó thì nút cuối của sheet nằm dưới ngón tay và bấm không được — đây là lý do <code>.drawer-sheet</code> là một lớp riêng chứ không phải <code>.drawer-bottom</code> cộng padding.</p>
+<p><code>env(safe-area-inset-bottom)</code> do trình duyệt trên iOS cấp: vùng ~34 px cuối màn hình bị thanh Home chiếm. Không trừ khoảng đó thì nút cuối của sheet nằm dưới ngón tay và bấm không được — đây là lý do <code class="st-nowrap">.drawer-sheet</code> là một lớp riêng chứ không phải <code class="st-nowrap">.drawer-bottom</code> cộng padding.</p>
 <div class="callout callout-meo">
-<p><code>--bs-drawer-sheet-width</code> <strong>không khai báo ở <code>:root</code></strong> — dist chỉ dùng nó làm dự phòng: <code>max-width: var(--bs-drawer-sheet-width, 760px)</code>. Muốn sheet hẹp/rộng hơn ở desktop thì tự gán token trên phần tử.</p>
+<p><code class="st-nowrap">--bs-drawer-sheet-width</code> <strong>không khai báo ở <code>:root</code></strong> — dist chỉ dùng nó làm dự phòng: <code>max-width: var(--bs-drawer-sheet-width, 760px)</code>. Muốn sheet hẹp/rộng hơn ở desktop thì tự gán token trên phần tử.</p>
 </div>
 <h2 id="modal-non-modal-và-vì-sao-esc-hoạt-động">Modal, non-modal và vì sao Esc hoạt động</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Non-modal (giữ cuộn trang) và instant</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#dwKhongModal" aria-controls="dwKhongModal"&gt;Non-modal&lt;/button&gt;
@@ -458,10 +470,10 @@
   &lt;div class="drawer-header"&gt;&lt;h5 class="drawer-title" id="dwInstantL"&gt;Không animation&lt;/h5&gt;&lt;button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Đóng"&gt;&lt;/button&gt;&lt;/div&gt;
   &lt;div class="drawer-body"&gt;&lt;p class="mb-0"&gt;&lt;code&gt;_isAnimated()&lt;/code&gt; đọc chính lớp này để quyết có đợi transition không.&lt;/p&gt;&lt;/div&gt;
 &lt;/dialog&gt;</textarea></div></div></div><p class="st-demo__hint">Cái thứ nhất mở ra vẫn cuộn và bấm được phần còn lại của trang; cái thứ hai hiện tức thì, không slide</p></div>
-<p>Ba đường đóng, cả ba do trình duyệt khởi xướng rồi plugin tiếp quản. <strong>Esc</strong> trên dialog modal là sự kiện <code>cancel</code> gốc; <code>_cancelHandler</code> gọi <code>preventDefault()</code> rồi <code>hide()</code> nên panel chạy hết slide-out thay vì biến mất tức thì — còn nếu <code>keyboard: false</code>, cùng phím đó phát <code>hidePrevented.bs.drawer</code> và thêm <code>.drawer-static</code>. <strong>Bấm ra ngoài nền</strong>: <code>DialogBase</code> ghi <code>pointerdown</code>/<code>click</code> trên chính thẻ dialog và so tọa độ với <code>getBoundingClientRect()</code>; <code>backdrop: "static"</code> → nảy <code>scale(1.02)</code>, <code>backdrop: true</code> → đóng. <strong>Vuốt</strong>: <code>Swipe</code> gắn lên <code>.drawer-header</code> (nếu có) nên cuộn trong body không bị cướp. Vì là <code>&lt;dialog&gt;</code> thật, focus trap, <code>inert</code> cho phần còn lại và <code>role="dialog"</code> đều do trình duyệt cấp — v6 đã gỡ <code>util/focustrap</code> và <code>util/backdrop</code> của v5.</p>
+<p>Ba đường đóng, cả ba do trình duyệt khởi xướng rồi plugin tiếp quản. <strong>Esc</strong> trên dialog modal là sự kiện <code>cancel</code> gốc; <code>_cancelHandler</code> gọi <code>preventDefault()</code> rồi <code>hide()</code> nên panel chạy hết slide-out thay vì biến mất tức thì — còn nếu <code>keyboard: false</code>, cùng phím đó phát <code>hidePrevented.bs.drawer</code> và thêm <code class="st-nowrap">.drawer-static</code>. <strong>Bấm ra ngoài nền</strong>: <code>DialogBase</code> ghi <code>pointerdown</code>/<code>click</code> trên chính thẻ dialog và so tọa độ với <code>getBoundingClientRect()</code>; <code>backdrop: "static"</code> → nảy <code>scale(1.02)</code>, <code>backdrop: true</code> → đóng. <strong>Vuốt</strong>: <code>Swipe</code> gắn lên <code class="st-nowrap">.drawer-header</code> (nếu có) nên cuộn trong body không bị cướp. Vì là <code>&lt;dialog&gt;</code> thật, focus trap, <code>inert</code> cho phần còn lại và <code>role="dialog"</code> đều do trình duyệt cấp — v6 đã gỡ <code class="st-nowrap">util/focustrap</code> và <code class="st-nowrap">util/backdrop</code> của v5.</p>
 <h2 id="token-bề-mặt">Token bề mặt</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="at">--</span> <span class="st">&#39;--bs-drawer-[a-z-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 22</span></span></code></pre></div>
-<p>Kích thước: <code>--bs-drawer-width: 400px</code> · <code>--bs-drawer-height: 30vh</code> · <code>--bs-drawer-inset: var(--bs-spacer)</code> · <code>--bs-drawer-zindex: var(--bs-z-drawer)</code> (1030) · <code>--bs-drawer-border-radius: var(--bs-radius-7)</code> · <code>--bs-drawer-box-shadow: var(--bs-box-shadow-xl)</code> · <code>--bs-drawer-border-width</code> · <code>--bs-drawer-border-color</code> · <code>--bs-drawer-padding-x</code> · <code>--bs-drawer-padding-y</code> · <code>--bs-drawer-sheet-width</code> · <code>--bs-drawer-inline</code>. Bề mặt: <code>--bs-drawer-bg</code> · <code>--bs-drawer-color</code> · <code>--bs-drawer-title-line-height: 1.5</code>. Chuyển động: <code>--bs-drawer-closed-transform</code> · <code>--bs-drawer-transition-property: transform, visibility</code> · <code>--bs-drawer-transition-duration: 0.3s</code> · <code>--bs-drawer-transition-timing: var(--bs-transition-timing-overlay)</code>. Backdrop (map riêng vì chặn <code>::backdrop</code>): <code>--bs-drawer-backdrop-bg: var(--bs-bg-body)</code> · <code>--bs-drawer-backdrop-opacity: 25%</code> · <code>--bs-drawer-backdrop-blur: 8px</code>.</p>
+<p>Kích thước: <code>--bs-drawer-width: 400px</code> · <code>--bs-drawer-height: 30vh</code> · <code>--bs-drawer-inset: var(--bs-spacer)</code> · <code>--bs-drawer-zindex: var(--bs-z-drawer)</code> (1030) · <code>--bs-drawer-border-radius: var(--bs-radius-7)</code> · <code>--bs-drawer-box-shadow: var(--bs-box-shadow-xl)</code> · <code class="st-nowrap">--bs-drawer-border-width</code> · <code class="st-nowrap">--bs-drawer-border-color</code> · <code class="st-nowrap">--bs-drawer-padding-x</code> · <code class="st-nowrap">--bs-drawer-padding-y</code> · <code class="st-nowrap">--bs-drawer-sheet-width</code> · <code class="st-nowrap">--bs-drawer-inline</code>. Bề mặt: <code class="st-nowrap">--bs-drawer-bg</code> · <code class="st-nowrap">--bs-drawer-color</code> · <code>--bs-drawer-title-line-height: 1.5</code>. Chuyển động: <code>--bs-drawer-closed-transform</code> · <code>--bs-drawer-transition-property: transform, visibility</code> · <code>--bs-drawer-transition-duration: 0.3s</code> · <code>--bs-drawer-transition-timing: var(--bs-transition-timing-overlay)</code>. Backdrop (map riêng vì chặn <code>::backdrop</code>): <code>--bs-drawer-backdrop-bg: var(--bs-bg-body)</code> · <code>--bs-drawer-backdrop-opacity: 25%</code> · <code>--bs-drawer-backdrop-blur: 8px</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đổi token trên từng phần tử</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#dwToken" aria-controls="dwToken"&gt;Rộng 560 px, sát mép&lt;/button&gt;
 &lt;button class="btn-solid theme-secondary" type="button" data-bs-toggle="drawer" data-bs-target="#dwFit" aria-controls="dwFit"&gt;Cao theo nội dung&lt;/button&gt;
 &lt;dialog class="drawer drawer-start" id="dwToken" aria-labelledby="dwTokenL" style="--bs-drawer-width: 560px; --bs-drawer-inset: 0; --bs-drawer-border-radius: 0; --bs-drawer-backdrop-opacity: 60%"&gt;
@@ -522,11 +534,11 @@
 &lt;/dialog&gt;</textarea></div></div></div><p class="st-demo__hint">Phải kéo giãn hoặc cô hẹp cửa sổ trình duyệt; ô chọn bề rộng phía trên không đổi được media query</p></div>
 <p>Không có lớp “sidebar vĩnh viễn” riêng: muốn panel luôn nằm trong luồng ở <strong>mọi</strong> bề rộng, đừng dùng drawer — dùng cột thường. Giá trị của tầng responsive là một markup chạy cả hai chế độ.</p>
 <div class="callout callout-loi">
-<p>Nhánh inline của plugin không kích hoạt ở alpha.2. Bundle đo <code>getComputedStyle(el).getPropertyValue("--drawer-inline")</code>, còn dist chỉ khai báo <code>--bs-drawer-inline</code>: lệnh <code>grep -c -- '--drawer-inline' assets/bootstrap/css/bootstrap.css</code> ra <strong>0</strong>, và <code>--bs-drawer-inline</code> xuất hiện 11 lần nhưng không <code>var()</code> nào đọc. Hệ quả: <code>_isInline()</code> luôn <code>false</code>, <code>role="presentation"</code> không được gán và <code>show()</code> vẫn chạy trên phần tử đã inline. Phòng thân bằng cách ẩn nút mở ở tầng cao (<code>.lg:d-none</code> như demo trên).</p>
+<p>Nhánh inline của plugin không kích hoạt ở alpha.2. Bundle đo <code>getComputedStyle(el).getPropertyValue("--drawer-inline")</code>, còn dist chỉ khai báo <code class="st-nowrap">--bs-drawer-inline</code>: lệnh <code>grep -c -- '--drawer-inline' assets/bootstrap/css/bootstrap.css</code> ra <strong>0</strong>, và <code class="st-nowrap">--bs-drawer-inline</code> xuất hiện 11 lần nhưng không <code>var()</code> nào đọc. Hệ quả: <code>_isInline()</code> luôn <code>false</code>, <code>role="presentation"</code> không được gán và <code>show()</code> vẫn chạy trên phần tử đã inline. Phòng thân bằng cách ẩn nút mở ở tầng cao (<code class="st-nowrap">.lg:d-none</code> như demo trên).</p>
 </div>
 <p>Còn một lớp phòng thủ thật: plugin nghe <code>resize</code> và gắn <code>ResizeObserver</code> (chỉ khi drawer nằm trong <code>.navbar</code>), cả hai đều <code>hide()</code> khi <code>getComputedStyle(el).position !== "fixed"</code> — kéo rộng cửa sổ lúc drawer đang mở sẽ đóng nó.</p>
 <h2 id="drawer-trong-navbar-và-form-lọc">Drawer trong navbar và form lọc</h2>
-<p><a href="../thanh-phan/navbar.html">Navbar</a> v6 bỏ <code>.navbar-collapse</code>: hamburger trỏ vào drawer. Vì drawer modal, menu mobile <strong>chặn toàn trang</strong> khi mở — luôn cần nút × trong <code>.drawer-header</code>.</p>
+<p><a href="../thanh-phan/navbar.html">Navbar</a> v6 bỏ <code class="st-nowrap">.navbar-collapse</code>: hamburger trỏ vào drawer. Vì drawer modal, menu mobile <strong>chặn toàn trang</strong> khi mở — luôn cần nút × trong <code class="st-nowrap">.drawer-header</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">md:navbar-expand + drawer bộ lọc điểm danh</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav class="navbar md:navbar-expand bg-1"&gt;
   &lt;div class="container-fluid"&gt;
     &lt;a class="navbar-brand" href="#"&gt;CSE124 · Lớp 12K4&lt;/a&gt;
@@ -555,7 +567,7 @@
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>drawer<span class="op">.</span><span class="fu">toggle</span>()</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>bootstrap<span class="op">.</span><span class="at">Drawer</span><span class="op">.</span><span class="fu">getOrCreateInstance</span>(<span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;dialog.drawer&#39;</span>))</span></code></pre></div>
 <p>Năm sự kiện mang đuôi <code>.bs.drawer</code>: <code>show</code> (trước <code>showModal()</code>), <code>shown</code> (transition tới xong), <code>hide</code> (ngay khi <code>hide()</code> chạy), <code>hidden</code> (transition rời xong, <code>close()</code> đã gọi), <code>hidePrevented</code> (bấm nền <code>static</code> hoặc Esc khi <code>keyboard: false</code>). Muốn chặn một lượt đóng, nghe <code>hide.bs.drawer</code> và gọi <code>preventDefault()</code>.</p>
-<p>Thứ tự gộp config của <code>DialogBase</code>: <code>Default</code> → <code>data-bs-config</code> (JSON) → <code>data-bs-*</code> trên <strong><code>&lt;dialog&gt;</code></strong> → <code>data-bs-*</code> trên <strong>nút mở</strong>; nút mở thắng. Bộ options chỉ ba khoá — <code>backdrop</code> (boolean hoặc <code>"static"</code>), <code>keyboard</code>, <code>scroll</code> — <code>DefaultType</code> không có <code>bg</code> lẫn <code>responsive</code> nên ghi vào bị bỏ qua mà không báo lỗi.</p>
+<p>Thứ tự gộp config của <code>DialogBase</code>: <code>Default</code> → <code class="st-nowrap">data-bs-config</code> (JSON) → <code class="st-nowrap">data-bs-*</code> trên <strong><code>&lt;dialog&gt;</code></strong> → <code class="st-nowrap">data-bs-*</code> trên <strong>nút mở</strong>; nút mở thắng. Bộ options chỉ ba khoá — <code>backdrop</code> (boolean hoặc <code>"static"</code>), <code>keyboard</code>, <code>scroll</code> — <code>DefaultType</code> không có <code>bg</code> lẫn <code>responsive</code> nên ghi vào bị bỏ qua mà không báo lỗi.</p>
 <h2 id="bảng-đổi-từ-offcanvas-v5-sang-drawer-v6">Bảng đổi từ offcanvas (v5) sang drawer (v6)</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -587,12 +599,12 @@
 <td>Đổi tên 1-1</td>
 </tr>
 <tr>
-<td><code>.offcanvas-backdrop</code></td>
+<td><code class="st-nowrap">.offcanvas-backdrop</code></td>
 <td><em>(không còn)</em></td>
 <td>Nền là <code>::backdrop</code>, JS không chèn phần tử nào</td>
 </tr>
 <tr>
-<td><code>.offcanvas-sm</code> … <code>.offcanvas-xxl</code></td>
+<td><code class="st-nowrap">.offcanvas-sm</code> … <code class="st-nowrap">.offcanvas-xxl</code></td>
 <td><code>.sm:drawer</code> … <code>.2xl:drawer</code></td>
 <td>Infix → prefix, tầng sáu tên <code>2xl</code></td>
 </tr>
@@ -607,13 +619,13 @@
 <td>Trọn bộ năm sự kiện</td>
 </tr>
 <tr>
-<td><code>--bs-offcanvas-*</code> · <code>$zindex-offcanvas</code></td>
-<td><code>--bs-drawer-*</code> · <code>$zindex-drawer</code> = 1030</td>
+<td><code class="st-nowrap">--bs-offcanvas-*</code> · <code class="st-nowrap">$zindex-offcanvas</code></td>
+<td><code class="st-nowrap">--bs-drawer-*</code> · <code class="st-nowrap">$zindex-drawer</code> = 1030</td>
 <td>22 biến</td>
 </tr>
 <tr>
-<td><code>data-bs-bg</code> · <code>data-bs-responsive</code></td>
-<td><code>data-bs-theme="dark"</code> · <code>.lg:drawer</code></td>
+<td><code class="st-nowrap">data-bs-bg</code> · <code class="st-nowrap">data-bs-responsive</code></td>
+<td><code class="st-nowrap">data-bs-theme="dark"</code> · <code>.lg:drawer</code></td>
 <td>Hai option bị xoá khỏi <code>Default</code></td>
 </tr>
 </tbody>
@@ -622,8 +634,8 @@
 <ul>
 <li><a href="../thanh-phan/dialog.html">Dialog</a> — thành phần cha: top layer, <code>closedby</code>, overlay lồng nhau.</li>
 <li><a href="../thanh-phan/navbar.html">Navbar</a> — hamburger + drawer cho menu mobile.</li>
-<li><a href="../tuy-bien/rtl.html">RTL</a> — cơ chế <code>inset-inline</code> và <code>:dir(rtl)</code> đảo hướng mở.</li>
-<li><a href="../bieu-mau/overview.html">Biểu mẫu</a> — <code>.form-field</code> và <code>.check</code> dùng trong drawer lọc.</li>
+<li><a href="../tuy-bien/rtl.html">RTL</a> — cơ chế <code class="st-nowrap">inset-inline</code> và <code>:dir(rtl)</code> đảo hướng mở.</li>
+<li><a href="../bieu-mau/overview.html">Biểu mẫu</a> — <code class="st-nowrap">.form-field</code> và <code>.check</code> dùng trong drawer lọc.</li>
 <li><a href="../huong-dan/migration.html">Hướng dẫn di trú</a> — mục <em>Offcanvas renamed to Drawer</em>.</li>
 </ul>
 

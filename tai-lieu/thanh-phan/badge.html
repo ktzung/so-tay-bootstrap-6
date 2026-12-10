@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,9 +291,9 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn điều đổi so với v5.</strong> (1) Màu: <code>class="badge bg-primary"</code> → <code>class="badge theme-primary"</code>; dist không sinh bất kỳ <code>.badge-primary</code> nào. (2) Có ba biến thể: mặc định là <strong>solid</strong>, thêm <code>.badge-subtle</code> và <code>.badge-outline</code>. (3) Có lớp cỡ <code>.badge-lg</code> — dist <strong>không</strong> có <code>.badge-sm</code>. (4) <code>font-size</code> không còn thuần <code>em</code> mà là <code>clamp(12px, 0.75em, 0.75em)</code>: badge vẫn co theo chữ cha nhưng có sàn 12 px.</p>
+<p><strong>Bốn điều đổi so với v5.</strong> (1) Màu: <code>class="badge bg-primary"</code> → <code>class="badge theme-primary"</code>; dist không sinh bất kỳ <code class="st-nowrap">.badge-primary</code> nào. (2) Có ba biến thể: mặc định là <strong>solid</strong>, thêm <code class="st-nowrap">.badge-subtle</code> và <code class="st-nowrap">.badge-outline</code>. (3) Có lớp cỡ <code class="st-nowrap">.badge-lg</code> — dist <strong>không</strong> có <code class="st-nowrap">.badge-sm</code>. (4) <code class="st-nowrap">font-size</code> không còn thuần <code>em</code> mà là <code>clamp(12px, 0.75em, 0.75em)</code>: badge vẫn co theo chữ cha nhưng có sàn 12 px.</p>
 </div>
-<h2 id="màu-đến-từ-.theme--không-còn-.badge-màu">Màu đến từ <code>.theme-*</code>, không còn <code>.badge-&lt;màu&gt;</code></h2>
+<h2 id="màu-đến-từ-.theme--không-còn-.badge-màu">Màu đến từ <code class="st-nowrap">.theme-*</code>, không còn <code>.badge-&lt;màu&gt;</code></h2>
 <p>Đếm từ chính tệp dist — chỉ bốn lớp mang tiền tố <code>badge</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="st">&#39;\.badge[a-z0-9-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># .badge  .badge-lg  .badge-outline  .badge-subtle</span></span></code></pre></div>
@@ -293,34 +305,34 @@
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">background-color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-theme-bg</span><span class="op">,</span> <span class="fu">var(</span><span class="va">--bs-badge-bg</span><span class="fu">))</span><span class="op">;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">border</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-badge-border-width</span><span class="fu">)</span> <span class="dv">solid</span> <span class="fu">var(</span><span class="va">--bs-badge-border-color</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Chuỗi <code>--bs-theme-bg</code>, <code>--bs-theme-contrast</code>, <code>--bs-theme-border</code> không được khai báo ở <code>:root</code> — <strong>chỉ</strong> các lớp <code>.theme-*</code> gán giá trị cho chúng. Hệ quả thực dụng: <code>.badge</code> đứng một mình có nền xám nhạt (<code>--bs-bg-2</code>) và chữ kế thừa; muốn có màu ngữ nghĩa thì phải thêm <code>.theme-&lt;tên&gt;</code>, không phải đổi tên lớp badge.</p>
+<p>Chuỗi <code class="st-nowrap">--bs-theme-bg</code>, <code class="st-nowrap">--bs-theme-contrast</code>, <code class="st-nowrap">--bs-theme-border</code> không được khai báo ở <code>:root</code> — <strong>chỉ</strong> các lớp <code class="st-nowrap">.theme-*</code> gán giá trị cho chúng. Hệ quả thực dụng: <code>.badge</code> đứng một mình có nền xám nhạt (<code class="st-nowrap">--bs-bg-2</code>) và chữ kế thừa; muốn có màu ngữ nghĩa thì phải thêm <code class="st-nowrap">.theme-&lt;tên&gt;</code>, không phải đổi tên lớp badge.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba biến thể, cùng một theme</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-3"&gt;
   &lt;div class="d-flex gap-2 align-items-center"&gt;&lt;span class="badge theme-primary"&gt;Solid&lt;/span&gt;&lt;span class="badge badge-subtle theme-primary"&gt;Subtle&lt;/span&gt;&lt;span class="badge badge-outline theme-primary"&gt;Outline&lt;/span&gt;&lt;/div&gt;
   &lt;div class="d-flex gap-2 align-items-center"&gt;&lt;span class="badge theme-success"&gt;Solid&lt;/span&gt;&lt;span class="badge badge-subtle theme-success"&gt;Subtle&lt;/span&gt;&lt;span class="badge badge-outline theme-success"&gt;Outline&lt;/span&gt;&lt;/div&gt;
   &lt;div class="d-flex gap-2 align-items-center"&gt;&lt;span class="badge"&gt;Không theme&lt;/span&gt;&lt;span class="badge badge-subtle theme-warning"&gt;Warning&lt;/span&gt;&lt;span class="badge badge-outline theme-info"&gt;Info&lt;/span&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Đổi theme-primary sang theme-danger: cả ba biến thể đổi theo, vì chúng chỉ đọc biến theme.</p></div>
 <div class="callout callout-ghi-chu">
-<p><strong><code>.badge-subtle</code> và <code>.badge-outline</code> vô nghĩa nếu thiếu <code>.theme-*</code>.</strong> Hai lớp này đặt <code>--bs-badge-bg: var(--bs-theme-bg-subtle)</code> và <code>--bs-badge-border-color: var(--bs-theme-border)</code> — không có giá trị dự phòng. Không có <code>.theme-*</code> nào ở phía trên, phép thế <code>var()</code> cho ra <em>guaranteed-invalid</em>: <code>background-color</code> quay về <code>initial</code> (trong suốt), <code>border-color</code> về <code>currentColor</code>. Bạn sẽ thấy một chữ trần, không thấy nhãn.</p>
+<p><strong><code class="st-nowrap">.badge-subtle</code> và <code class="st-nowrap">.badge-outline</code> vô nghĩa nếu thiếu <code class="st-nowrap">.theme-*</code>.</strong> Hai lớp này đặt <code>--bs-badge-bg: var(--bs-theme-bg-subtle)</code> và <code>--bs-badge-border-color: var(--bs-theme-border)</code> — không có giá trị dự phòng. Không có <code class="st-nowrap">.theme-*</code> nào ở phía trên, phép thế <code>var()</code> cho ra <em>guaranteed-invalid</em>: <code class="st-nowrap">background-color</code> quay về <code>initial</code> (trong suốt), <code class="st-nowrap">border-color</code> về <code>currentColor</code>. Bạn sẽ thấy một chữ trần, không thấy nhãn.</p>
 </div>
 <h2 id="badge-co-theo-cỡ-chữ-của-phần-tử-cha">Badge co theo cỡ chữ của phần tử cha</h2>
-<p>Dist đặt <code>--bs-badge-font-size: clamp(12px, 0.75em, 0.75em)</code> — tức <code>max(12px, 0.75em)</code>: hệ số <code>0.75em</code> có thật nhưng bị chặn dưới bởi 12 px. Cùng lúc, <code>.badge</code> có <code>min-height: 1.375rem</code>, <code>line-height: 1</code>, <code>display: inline-flex</code>, <code>white-space: nowrap</code>. Trong <code>h1</code> badge chỉ bằng ba phần tư chữ; cạnh chữ nhỏ thì badge đứng yên ở 12 px và chiều cao bị <code>min-height</code> neo lại.</p>
+<p>Dist đặt <code>--bs-badge-font-size: clamp(12px, 0.75em, 0.75em)</code> — tức <code>max(12px, 0.75em)</code>: hệ số <code>0.75em</code> có thật nhưng bị chặn dưới bởi 12 px. Cùng lúc, <code>.badge</code> có <code>min-height: 1.375rem</code>, <code>line-height: 1</code>, <code>display: inline-flex</code>, <code>white-space: nowrap</code>. Trong <code>h1</code> badge chỉ bằng ba phần tư chữ; cạnh chữ nhỏ thì badge đứng yên ở 12 px và chiều cao bị <code class="st-nowrap">min-height</code> neo lại.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một lớp badge, bốn cỡ chữ cha</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;h1&gt;Đơn hàng &lt;span class="badge theme-primary"&gt;Mới&lt;/span&gt;&lt;/h1&gt;
 &lt;h2&gt;Đơn hàng &lt;span class="badge theme-primary"&gt;Mới&lt;/span&gt;&lt;/h2&gt;
 &lt;h4&gt;Đơn hàng &lt;span class="badge theme-primary"&gt;Mới&lt;/span&gt;&lt;/h4&gt;
 &lt;p class="small mb-0"&gt;Đơn hàng &lt;span class="badge theme-primary"&gt;Mới&lt;/span&gt; &lt;span class="badge badge-lg theme-primary"&gt;badge-lg&lt;/span&gt;&lt;/p&gt;</textarea></div></div></div><p class="st-demo__hint">So sánh bề cao badge ở h1 và h4: min-height 1.375rem làm mọi badge cao bằng nhau.</p></div>
-<p><code>.badge-lg</code> chỉ sửa hai biến đệm (<code>--bs-badge-padding-x: 1rem</code>, <code>--bs-badge-padding-y: .5rem</code>) — không đổi <code>font-size</code>. Muốn badge to chữ thì tăng cỡ chữ cha hoặc ghi đè token.</p>
+<p><code class="st-nowrap">.badge-lg</code> chỉ sửa hai biến đệm (<code>--bs-badge-padding-x: 1rem</code>, <code>--bs-badge-padding-y: .5rem</code>) — không đổi <code class="st-nowrap">font-size</code>. Muốn badge to chữ thì tăng cỡ chữ cha hoặc ghi đè token.</p>
 <h2 id="badge-trong-nút-theme-chảy-xuống-và-nhãn-cho-máy-đọc">Badge trong nút: theme chảy xuống và nhãn cho máy đọc</h2>
-<p><code>.btn .badge { position: relative; top: -1px }</code> vẫn còn trong dist, nên badge nằm trong nút tự nhấc lên 1 px cho thẳng với mặt chữ. Nhưng biến CSS <strong>kế thừa</strong>: nút mang <code>.theme-primary</code> đặt <code>--bs-theme-bg</code> ngay trên phần tử cha, và badge con đọc đúng biến đó. Kết quả là một badge <em>trần</em> trong nút màu sẽ cùng màu với nút — mất tác dụng. Cách sửa: gắn <code>.theme-*</code> rõ ràng cho badge, hoặc <code>.theme-reset</code> nếu bạn muốn nó về nền xám mặc định.</p>
+<p><code>.btn .badge { position: relative; top: -1px }</code> vẫn còn trong dist, nên badge nằm trong nút tự nhấc lên 1 px cho thẳng với mặt chữ. Nhưng biến CSS <strong>kế thừa</strong>: nút mang <code class="st-nowrap">.theme-primary</code> đặt <code class="st-nowrap">--bs-theme-bg</code> ngay trên phần tử cha, và badge con đọc đúng biến đó. Kết quả là một badge <em>trần</em> trong nút màu sẽ cùng màu với nút — mất tác dụng. Cách sửa: gắn <code class="st-nowrap">.theme-*</code> rõ ràng cho badge, hoặc <code class="st-nowrap">.theme-reset</code> nếu bạn muốn nó về nền xám mặc định.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Badge trần versus badge có theme trong cùng một nút</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
   &lt;button type="button" class="btn-solid theme-primary"&gt;Thông báo &lt;span class="badge"&gt;4&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="btn-solid theme-primary"&gt;Thông báo &lt;span class="badge theme-danger"&gt;4&lt;/span&gt;&lt;/button&gt;
   &lt;button type="button" class="btn-solid theme-primary"&gt;Thông báo &lt;span class="badge theme-reset"&gt;4&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Nút đầu: badge không có lớp màu nên nhận nền của nút. Nút sau: badge có theme-danger nên nổi. Nút cuối: theme-reset trả badge về nền xám.</p></div>
-<p>Máy đọc màn hình chỉ đọc <em>nội dung</em> badge: người dùng nghe “bốn”, không nghe “bốn tin nhắn chưa đọc”. Nếu ngữ cảnh không tự rõ, nhét thêm một span <code>.visually-hidden</code> vào trong badge — lớp này ẩn bằng <code>clip-path</code> nên vẫn nằm trong luồng đọc. Xem kỹ thuật trong <a href="../tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a>.</p>
+<p>Máy đọc màn hình chỉ đọc <em>nội dung</em> badge: người dùng nghe “bốn”, không nghe “bốn tin nhắn chưa đọc”. Nếu ngữ cảnh không tự rõ, nhét thêm một span <code class="st-nowrap">.visually-hidden</code> vào trong badge — lớp này ẩn bằng <code class="st-nowrap">clip-path</code> nên vẫn nằm trong luồng đọc. Xem kỹ thuật trong <a href="../tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a>.</p>
 <h2 id="chấm-thông-báo-ở-góc-nút-và-góc-ảnh">Chấm thông báo ở góc nút và góc ảnh</h2>
-<p>Công thức định vị là bốn lớp tiện ích, không có lớp riêng cho badge: <code>.position-relative</code> trên phần tử neo, <code>.position-absolute</code> trên badge, <code>.top-0</code> + <code>.start-100</code> để đẩy badge ra góc trên bên phải, <code>.translate-middle</code> để kéo nó về giữa điểm đó. Dist viết <code>.start-100 { inset-inline-start: 100% }</code> — tính theo lề logic nên bản RTL tự lật đúng.</p>
+<p>Công thức định vị là bốn lớp tiện ích, không có lớp riêng cho badge: <code class="st-nowrap">.position-relative</code> trên phần tử neo, <code class="st-nowrap">.position-absolute</code> trên badge, <code class="st-nowrap">.top-0</code> + <code class="st-nowrap">.start-100</code> để đẩy badge ra góc trên bên phải, <code class="st-nowrap">.translate-middle</code> để kéo nó về giữa điểm đó. Dist viết <code>.start-100 { inset-inline-start: 100% }</code> — tính theo lề logic nên bản RTL tự lật đúng.</p>
 <div class="callout callout-can-bao">
-<p><strong>Vì sao phải thêm <code>z-index</code>.</strong> <code>.translate-middle</code> đặt <code>transform: translate(-50%, -50%)</code>, và mọi <code>transform</code> khác <code>none</code> biến phần tử thành <em>stacking context</em>. Badge khi đó nằm ngoài hộp của nút (lấp sang ô kề bên), còn hai nút cạnh nhau đều là <code>.position-relative</code> — phần tử được định vị vẽ sau theo thứ tự DOM sẽ <strong>lấp</strong> badge của nút trước. Sửa bằng <code>.z-1</code> (dist: <code>z-index: 1</code>) đặt trên chính badge. Chi tiết thang <code>z-index</code> của v6 ở <a href="../bo-cuc/z-index.html">trang z-index</a>.</p>
+<p><strong>Vì sao phải thêm <code class="st-nowrap">z-index</code>.</strong> <code class="st-nowrap">.translate-middle</code> đặt <code>transform: translate(-50%, -50%)</code>, và mọi <code>transform</code> khác <code>none</code> biến phần tử thành <em>stacking context</em>. Badge khi đó nằm ngoài hộp của nút (lấp sang ô kề bên), còn hai nút cạnh nhau đều là <code class="st-nowrap">.position-relative</code> — phần tử được định vị vẽ sau theo thứ tự DOM sẽ <strong>lấp</strong> badge của nút trước. Sửa bằng <code class="st-nowrap">.z-1</code> (dist: <code>z-index: 1</code>) đặt trên chính badge. Chi tiết thang <code class="st-nowrap">z-index</code> của v6 ở <a href="../bo-cuc/z-index.html">trang z-index</a>.</p>
 </div>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hai nút cạnh nhau: badge bên trái chìm nếu thiếu z-1</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex gap-1"&gt;
   &lt;button type="button" class="btn-solid theme-primary position-relative"&gt;Hộp thư
@@ -330,7 +342,7 @@
     &lt;span class="position-absolute top-0 start-100 translate-middle badge rounded-pill border border-bg theme-danger z-1"&gt;99+&lt;span class="visually-hidden"&gt;thông báo mới&lt;/span&gt;&lt;/span&gt;
   &lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Thu hẹp cửa sổ cho hai nút sát nhau hơn — badge nút đầu (không có z-1) bị nút thứ hai đè lên một phần.</p></div>
-<p><code>.border</code> cộng <code>.border-bg</code> (dist: <code>border-color: var(--bs-border-bg)</code>) viền badge bằng màu nền trang, tách nó khỏi mép nút. Trên ảnh cũng dùng y nguyên bốn lớp đó, chỉ đổi phần tử neo:</p>
+<p><code>.border</code> cộng <code class="st-nowrap">.border-bg</code> (dist: <code>border-color: var(--bs-border-bg)</code>) viền badge bằng màu nền trang, tách nó khỏi mép nút. Trên ảnh cũng dùng y nguyên bốn lớp đó, chỉ đổi phần tử neo:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Badge góc ảnh</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex gap-3 align-items-center"&gt;
   &lt;div class="position-relative d-inline-flex"&gt;
     &lt;img src="../../assets/anh/mat-cat-tuong-480.svg" alt="Ảnh minh hoạ" class="rounded-3" width="96" height="96"&gt;
@@ -339,7 +351,7 @@
   &lt;div&gt;&lt;div class="fw-semibold"&gt;Ảnh đại diện&lt;/div&gt;&lt;div class="small fg-secondary"&gt;Cùng bốn lớp định vị; badge tràn ra ngoài mép phải ảnh.&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ảnh thật, badge nằm ngoài mép phải của khối ảnh.</p></div>
 <h2 id="số-đếm-pill-và-chữ-số-đều-bản-rộng">Số đếm: pill và chữ số đều bản rộng</h2>
-<p><code>rounded-pill</code> <strong>vẫn còn</strong>, nhưng nó là tiện ích bo góc chứ không thuộc badge: dist định nghĩa <code>.rounded-pill { border-radius: var(--bs-radius-pill) }</code> với <code>--bs-radius-pill: 50rem</code>. Không có <code>.badge-pill</code>. Với cột đếm hay đổi giá trị, thêm <code>.font-tabular-nums</code> (<code>font-variant-numeric: tabular-nums</code>) để mọi chữ số chiếm bề rộng bằng nhau — số nhảy từ 9 lên 10 không làm hàng chữ giật.</p>
+<p><code class="st-nowrap">rounded-pill</code> <strong>vẫn còn</strong>, nhưng nó là tiện ích bo góc chứ không thuộc badge: dist định nghĩa <code>.rounded-pill { border-radius: var(--bs-radius-pill) }</code> với <code>--bs-radius-pill: 50rem</code>. Không có <code class="st-nowrap">.badge-pill</code>. Với cột đếm hay đổi giá trị, thêm <code class="st-nowrap">.font-tabular-nums</code> (<code>font-variant-numeric: tabular-nums</code>) để mọi chữ số chiếm bề rộng bằng nhau — số nhảy từ 9 lên 10 không làm hàng chữ giật.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Danh sách đếm với pill + tabular-nums</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;ul class="list-group w-100"&gt;
   &lt;li class="list-group-item d-flex align-items-center gap-2"&gt;
     Hộp thư
@@ -356,7 +368,7 @@
 &lt;/ul&gt;</textarea></div></div></div><p class="st-demo__hint">Bỏ lớp font-tabular-nums đi rồi bấm đổi số trong DevTools để thấy hàng số dịch ngang.</p></div>
 <p>Đếm bằng <code>0</code>: nếu bạn xoá hẳn chữ bên trong badge, <code>.badge:empty { display: none }</code> sẽ ẩn nó — đó là <em>tính năng</em>, không phải lỗi. Muốn giữ một chấm tròn báo trạng thái thì đừng dùng badge rỗng; docs 6.0 làm bằng tiện ích: <code>class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-bg rounded-circle"</code>.</p>
 <h2 id="badge-động-và-token-tuỳ-biến">Badge động và token tuỳ biến</h2>
-<p>Badge <strong>không có plugin JavaScript riêng</strong>. Danh sách 19 plugin của bản alpha (Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu, NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip) không gồm Badge, và không có thuộc tính <code>data-bs-*</code> nào cho badge. Cập nhật số đếm là DOM thuần — markup đích là <code>&lt;span class="badge theme-danger" id="hop-thu-count"&gt;4&lt;span class="visually-hidden"&gt;thư chưa đọc&lt;/span&gt;&lt;/span&gt;</code>:</p>
+<p>Badge <strong>không có plugin JavaScript riêng</strong>. Danh sách 19 plugin của bản alpha (Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu, NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip) không gồm Badge, và không có thuộc tính <code class="st-nowrap">data-bs-*</code> nào cho badge. Cập nhật số đếm là DOM thuần — markup đích là <code>&lt;span class="badge theme-danger" id="hop-thu-count"&gt;4&lt;span class="visually-hidden"&gt;thư chưa đọc&lt;/span&gt;&lt;/span&gt;</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> badge <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&quot;#hop-thu-count&quot;</span>)<span class="op">;</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> nhan <span class="op">=</span> badge<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&quot;.visually-hidden&quot;</span>)<span class="op">;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -366,7 +378,7 @@
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  badge<span class="op">.</span><span class="at">classList</span><span class="op">.</span><span class="fu">toggle</span>(<span class="st">&quot;d-none&quot;</span><span class="op">,</span> n <span class="op">===</span> <span class="dv">0</span>)<span class="op">;</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">capNhat</span>(<span class="dv">3</span>)<span class="op">;</span></span></code></pre></div>
-<p>Đừng viết <code>badge.textContent = n</code>: phép gán đó xoá luôn span <code>.visually-hidden</code> bên trong, lần cập nhật kế tiếp sẽ không còn nhãn cho máy đọc. <code>replaceChildren(chuỗi, nhan)</code> giữ lại node ẩn. Về ẩn hiện: <code>.badge</code> tự khai báo <code>display: inline-flex</code> trong <code>@layer components</code>, còn <code>.d-none</code> nằm ở <code>@layer utilities</code> (muộn hơn) nên thắng dù không cần <code>!important</code>; bỏ <code>.d-none</code> thì badge tự trở về <code>inline-flex</code>, không phải thêm lớp nào khác. Lưu ý khung demo của sổ tay bơm HTML bằng <code>innerHTML</code>, nên script nội tuyến trong demo <strong>không</strong> chạy — hãy dán mã này vào trang của bạn hoặc vào console.</p>
+<p>Đừng viết <code>badge.textContent = n</code>: phép gán đó xoá luôn span <code class="st-nowrap">.visually-hidden</code> bên trong, lần cập nhật kế tiếp sẽ không còn nhãn cho máy đọc. <code>replaceChildren(chuỗi, nhan)</code> giữ lại node ẩn. Về ẩn hiện: <code>.badge</code> tự khai báo <code>display: inline-flex</code> trong <code>@layer components</code>, còn <code class="st-nowrap">.d-none</code> nằm ở <code>@layer utilities</code> (muộn hơn) nên thắng dù không cần <code>!important</code>; bỏ <code class="st-nowrap">.d-none</code> thì badge tự trở về <code class="st-nowrap">inline-flex</code>, không phải thêm lớp nào khác. Lưu ý khung demo của sổ tay bơm HTML bằng <code>innerHTML</code>, nên script nội tuyến trong demo <strong>không</strong> chạy — hãy dán mã này vào trang của bạn hoặc vào console.</p>
 <p>Mười biến token của badge, nghiệm từ dist:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="at">--</span> <span class="st">&#39;--bs-badge-[a-z-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span></span></code></pre></div>
 <div class="st-table-wrap"><table>
@@ -378,44 +390,44 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-badge-font-size</code></td>
+<td><code class="st-nowrap">--bs-badge-font-size</code></td>
 <td><code>clamp(12px, 0.75em, 0.75em)</code></td>
 </tr>
 <tr>
-<td><code>--bs-badge-font-weight</code></td>
+<td><code class="st-nowrap">--bs-badge-font-weight</code></td>
 <td><code>var(--bs-font-weight-semibold)</code> = <code>600</code></td>
 </tr>
 <tr>
-<td><code>--bs-badge-color</code></td>
+<td><code class="st-nowrap">--bs-badge-color</code></td>
 <td><code>inherit</code></td>
 </tr>
 <tr>
-<td><code>--bs-badge-bg</code></td>
-<td><code>var(--bs-bg-2)</code></td>
+<td><code class="st-nowrap">--bs-badge-bg</code></td>
+<td><code class="st-nowrap">var(--bs-bg-2)</code></td>
 </tr>
 <tr>
-<td><code>--bs-badge-padding-x</code></td>
+<td><code class="st-nowrap">--bs-badge-padding-x</code></td>
 <td><code>0.625em</code></td>
 </tr>
 <tr>
-<td><code>--bs-badge-padding-y</code></td>
+<td><code class="st-nowrap">--bs-badge-padding-y</code></td>
 <td><code>0.25em</code></td>
 </tr>
 <tr>
-<td><code>--bs-badge-gap</code></td>
+<td><code class="st-nowrap">--bs-badge-gap</code></td>
 <td><code>0.375em</code></td>
 </tr>
 <tr>
-<td><code>--bs-badge-border-width</code></td>
-<td><code>var(--bs-border-width)</code></td>
+<td><code class="st-nowrap">--bs-badge-border-width</code></td>
+<td><code class="st-nowrap">var(--bs-border-width)</code></td>
 </tr>
 <tr>
-<td><code>--bs-badge-border-color</code></td>
+<td><code class="st-nowrap">--bs-badge-border-color</code></td>
 <td><code>transparent</code></td>
 </tr>
 <tr>
-<td><code>--bs-badge-border-radius</code></td>
-<td><code>var(--bs-radius-7)</code></td>
+<td><code class="st-nowrap">--bs-badge-border-radius</code></td>
+<td><code class="st-nowrap">var(--bs-radius-7)</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -458,16 +470,16 @@
 <td><code>badge rounded-pill theme-danger</code> — pill vẫn là tiện ích bo góc</td>
 </tr>
 <tr>
-<td><code>.badge-primary</code>, <code>.badge-danger</code>, …</td>
+<td><code class="st-nowrap">.badge-primary</code>, <code class="st-nowrap">.badge-danger</code>, …</td>
 <td>không tồn tại; <code>grep -oE '\.badge[a-z0-9-]*'</code> ra đúng 4 lớp</td>
 </tr>
 <tr>
 <td>cỡ badge</td>
-<td>dist chỉ sinh <code>.badge-lg</code> (sửa padding), không có <code>.badge-sm</code></td>
+<td>dist chỉ sinh <code class="st-nowrap">.badge-lg</code> (sửa padding), không có <code class="st-nowrap">.badge-sm</code></td>
 </tr>
 <tr>
 <td>muốn đổi badge trong demo phải ghi <code>!important</code></td>
-<td><code>.translate-middle</code> = <code>transform: translate(-50%, -50%)</code>, <strong>không</strong> kèm <code>!important</code></td>
+<td><code class="st-nowrap">.translate-middle</code> = <code>transform: translate(-50%, -50%)</code>, <strong>không</strong> kèm <code>!important</code></td>
 </tr>
 <tr>
 <td><code>badge</code> + script tay viết</td>
@@ -476,14 +488,14 @@
 </tbody>
 </table></div>
 <div class="callout callout-loi">
-<p>Docs 6.0 viết “badges scale to match the size of the immediate parent”. Đúng một nửa: hệ số <code>0.75em</code> có thật, nhưng <code>clamp(12px, …)</code> nâng mọi badge lên tối thiểu 12 px. Trong <code>.text-xs</code> (dist: <code>font-size: 0.75rem</code> = 12 px) badge thành ra <strong>cùng cỡ</strong> với chữ quanh nó chứ không nhỏ hơn; <code>min-height: 1.375rem</code> lại neo chiều cao, nên hàng badge trong tiêu đề nhỏ trông đồ sộ bất thường.</p>
+<p>Docs 6.0 viết “badges scale to match the size of the immediate parent”. Đúng một nửa: hệ số <code>0.75em</code> có thật, nhưng <code>clamp(12px, …)</code> nâng mọi badge lên tối thiểu 12 px. Trong <code class="st-nowrap">.text-xs</code> (dist: <code>font-size: 0.75rem</code> = 12 px) badge thành ra <strong>cùng cỡ</strong> với chữ quanh nó chứ không nhỏ hơn; <code>min-height: 1.375rem</code> lại neo chiều cao, nên hàng badge trong tiêu đề nhỏ trông đồ sộ bất thường.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../bo-cuc/z-index.html">Z-index</a> — hai thang z-index của v6 và bẫy stacking context.</li>
-<li><a href="../tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a> — kỹ thuật <code>.visually-hidden</code>.</li>
-<li><a href="../thanh-phan/button.html">Button</a> — <code>.btn-solid</code>/<code>.btn-outline</code> và <code>.theme-*</code>.</li>
-<li><a href="../tien-ich/api.html">Tiện ích API</a> — cách dist sinh lớp từ map token, gồm <code>$badge-variants</code>.</li>
+<li><a href="../tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a> — kỹ thuật <code class="st-nowrap">.visually-hidden</code>.</li>
+<li><a href="../thanh-phan/button.html">Button</a> — <code class="st-nowrap">.btn-solid</code>/<code class="st-nowrap">.btn-outline</code> và <code class="st-nowrap">.theme-*</code>.</li>
+<li><a href="../tien-ich/api.html">Tiện ích API</a> — cách dist sinh lớp từ map token, gồm <code class="st-nowrap">$badge-variants</code>.</li>
 </ul>
 
       </article>

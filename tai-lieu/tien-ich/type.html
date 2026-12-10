@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,15 +293,15 @@
 <div class="callout callout-quan-trong">
 <p><strong>Ba đổi lớn so với v5, đọc trước khi chép code.</strong></p>
 <ul>
-<li>Màu chữ rời khỏi họ <code>.text-*</code>: <code>.text-muted</code> bị xoá, <code>.text-primary</code> đổi thành <code>.fg-primary</code>, <code>.text-reset</code> thành <code>.fg-reset</code>. Họ <code>.text-*</code> giờ dành cho cỡ chữ, canh chỉnh, viết hoa, ngắt dòng.</li>
-<li>Prefix điểm ngắt đổi chỗ ra TRƯỚC tên lớp: <code>.text-md-center</code> của v5 thành <code>.md:text-center</code>; tầng sáu tên <code>2xl</code>, không phải <code>xxl</code>.</li>
-<li>Thang cỡ chữ đổi hẳn: <code>.fs-1</code>…<code>.fs-6</code> của v5 không còn; v6 dùng tên theo chữ — <code>.fs-xs</code> đến <code>.fs-6xl</code> — và nhiều bậc dùng <code>clamp()</code> nên cỡ chữ tự giãn theo bề rộng cửa sổ.</li>
+<li>Màu chữ rời khỏi họ <code class="st-nowrap">.text-*</code>: <code class="st-nowrap">.text-muted</code> bị xoá, <code class="st-nowrap">.text-primary</code> đổi thành <code class="st-nowrap">.fg-primary</code>, <code class="st-nowrap">.text-reset</code> thành <code class="st-nowrap">.fg-reset</code>. Họ <code class="st-nowrap">.text-*</code> giờ dành cho cỡ chữ, canh chỉnh, viết hoa, ngắt dòng.</li>
+<li>Prefix điểm ngắt đổi chỗ ra TRƯỚC tên lớp: <code class="st-nowrap">.text-md-center</code> của v5 thành <code class="st-nowrap">.md:text-center</code>; tầng sáu tên <code>2xl</code>, không phải <code>xxl</code>.</li>
+<li>Thang cỡ chữ đổi hẳn: <code class="st-nowrap">.fs-1</code>…<code class="st-nowrap">.fs-6</code> của v5 không còn; v6 dùng tên theo chữ — <code class="st-nowrap">.fs-xs</code> đến <code class="st-nowrap">.fs-6xl</code> — và nhiều bậc dùng <code>clamp()</code> nên cỡ chữ tự giãn theo bề rộng cửa sổ.</li>
 </ul>
 </div>
 <h2 id="màu-chữ-không-còn-ở-đây">Màu chữ không còn ở đây</h2>
-<p>Nếu bạn tìm <code>.text-muted</code>, <code>.text-primary</code> hay <code>.text-body</code>, chúng không thuộc trang này nữa. v6 dời toàn bộ màu chữ sang hai họ mới: <code>.fg-*</code> cho foreground và <code>theme-*</code> cho thành phần. Trang này chỉ nói hình thái chữ — cỡ, đậm, nghiêng, canh chỉnh, ngắt dòng, trang trí. Xem chi tiết màu ở <a href="../tien-ich/colors.html">../tien-ich/colors.html</a>.</p>
-<h2 id="thang-cỡ-chữ-.fs-">Thang cỡ chữ: <code>.fs-*</code></h2>
-<p><code>.fs-*</code> chỉ đặt <code>font-size</code>. Dưới đây là giá trị đọc trực tiếp từ <code>bootstrap.css</code> của bản dist (1 rem = 16 px):</p>
+<p>Nếu bạn tìm <code class="st-nowrap">.text-muted</code>, <code class="st-nowrap">.text-primary</code> hay <code class="st-nowrap">.text-body</code>, chúng không thuộc trang này nữa. v6 dời toàn bộ màu chữ sang hai họ mới: <code class="st-nowrap">.fg-*</code> cho foreground và <code class="st-nowrap">theme-*</code> cho thành phần. Trang này chỉ nói hình thái chữ — cỡ, đậm, nghiêng, canh chỉnh, ngắt dòng, trang trí. Xem chi tiết màu ở <a href="../tien-ich/colors.html">../tien-ich/colors.html</a>.</p>
+<h2 id="thang-cỡ-chữ-.fs-">Thang cỡ chữ: <code class="st-nowrap">.fs-*</code></h2>
+<p><code class="st-nowrap">.fs-*</code> chỉ đặt <code class="st-nowrap">font-size</code>. Dưới đây là giá trị đọc trực tiếp từ <code>bootstrap.css</code> của bản dist (1 rem = 16 px):</p>
 <div class="st-table-wrap"><table>
 <thead>
 <tr>
@@ -300,52 +312,52 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.fs-xs</code></td>
+<td><code class="st-nowrap">.fs-xs</code></td>
 <td><code>0.75rem</code></td>
 <td>12 px</td>
 </tr>
 <tr>
-<td><code>.fs-sm</code></td>
+<td><code class="st-nowrap">.fs-sm</code></td>
 <td><code>0.875rem</code></td>
 <td>14 px</td>
 </tr>
 <tr>
-<td><code>.fs-md</code></td>
+<td><code class="st-nowrap">.fs-md</code></td>
 <td><code>1rem</code></td>
 <td>16 px</td>
 </tr>
 <tr>
-<td><code>.fs-lg</code></td>
+<td><code class="st-nowrap">.fs-lg</code></td>
 <td><code>clamp(1.125rem, 1rem + 0.625vw, 1.25rem)</code></td>
 <td>18–20 px</td>
 </tr>
 <tr>
-<td><code>.fs-xl</code></td>
+<td><code class="st-nowrap">.fs-xl</code></td>
 <td><code>clamp(1.5rem, 1.1rem + 0.75vw, 1.75rem)</code></td>
 <td>24–28 px</td>
 </tr>
 <tr>
-<td><code>.fs-2xl</code></td>
+<td><code class="st-nowrap">.fs-2xl</code></td>
 <td><code>clamp(1.75rem, 1.3rem + 1vw, 2rem)</code></td>
 <td>28–32 px</td>
 </tr>
 <tr>
-<td><code>.fs-3xl</code></td>
+<td><code class="st-nowrap">.fs-3xl</code></td>
 <td><code>clamp(2rem, 1.5rem + 1.875vw, 2.5rem)</code></td>
 <td>32–40 px</td>
 </tr>
 <tr>
-<td><code>.fs-4xl</code></td>
+<td><code class="st-nowrap">.fs-4xl</code></td>
 <td><code>clamp(2.25rem, 1.75rem + 2.5vw, 3rem)</code></td>
 <td>36–48 px</td>
 </tr>
 <tr>
-<td><code>.fs-5xl</code></td>
+<td><code class="st-nowrap">.fs-5xl</code></td>
 <td><code>clamp(3rem, 2rem + 5vw, 4rem)</code></td>
 <td>48–64 px</td>
 </tr>
 <tr>
-<td><code>.fs-6xl</code></td>
+<td><code class="st-nowrap">.fs-6xl</code></td>
 <td><code>clamp(3.75rem, 2.5rem + 6.25vw, 5rem)</code></td>
 <td>60–80 px</td>
 </tr>
@@ -358,21 +370,21 @@
 &lt;div class="fs-xl"&gt;.fs-xl — 24 đến 28 px&lt;/div&gt;
 &lt;div class="fs-2xl"&gt;.fs-2xl&lt;/div&gt;
 &lt;div class="fs-6xl"&gt;.fs-6xl&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ trình duyệt: các bậc từ .fs-lg trở lên dùng clamp() nên cỡ chữ tăng dần, không nhảy bậc</p></div>
-<p>Điều gây sốc nhất cho người từ v5 sang: <strong><code>.text-xs</code> đến <code>.text-6xl</code> là lớp cỡ chữ</strong>. Mỗi lớp đặt cả <code>font-size</code> lẫn <code>line-height</code> từ cùng một map Sass <code>$font-sizes</code>, nên bạn không phải ghép <code>.fs-3xl .lh-1</code> thủ công. Cỡ chữ khớp từng bậc với <code>.fs-*</code>; <code>line-height</code> giảm dần khi chữ to: <code>.text-xs</code> 1.25, <code>.text-sm</code> đến <code>.text-lg</code> 1.5, <code>.text-xl</code> 1.43, <code>.text-2xl</code> 1.33, <code>.text-3xl</code> 1.2, <code>.text-4xl</code> và <code>.text-5xl</code> 1.1, <code>.text-6xl</code> 1.</p>
+<p>Điều gây sốc nhất cho người từ v5 sang: <strong><code class="st-nowrap">.text-xs</code> đến <code class="st-nowrap">.text-6xl</code> là lớp cỡ chữ</strong>. Mỗi lớp đặt cả <code class="st-nowrap">font-size</code> lẫn <code class="st-nowrap">line-height</code> từ cùng một map Sass <code class="st-nowrap">$font-sizes</code>, nên bạn không phải ghép <code>.fs-3xl .lh-1</code> thủ công. Cỡ chữ khớp từng bậc với <code class="st-nowrap">.fs-*</code>; <code class="st-nowrap">line-height</code> giảm dần khi chữ to: <code class="st-nowrap">.text-xs</code> 1.25, <code class="st-nowrap">.text-sm</code> đến <code class="st-nowrap">.text-lg</code> 1.5, <code class="st-nowrap">.text-xl</code> 1.43, <code class="st-nowrap">.text-2xl</code> 1.33, <code class="st-nowrap">.text-3xl</code> 1.2, <code class="st-nowrap">.text-4xl</code> và <code class="st-nowrap">.text-5xl</code> 1.1, <code class="st-nowrap">.text-6xl</code> 1.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cỡ chữ kèm khoảng dòng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="text-2xl"&gt;.text-2xl — cỡ 28–32 px, line-height 1.33&lt;/div&gt;
 &lt;h2 class="text-4xl mb-0"&gt;Tiêu đề dựng bằng .text-4xl&lt;/h2&gt;</textarea></div></div></div><p class="st-demo__hint">Cùng cỡ với demo trên nhưng dòng gọn hơn vì line-height đã được cặp sẵn; kéo giãn cửa sổ để thấy chữ tự to ra</p></div>
-<h2 id="canh-chỉnh-.text-start-.text-center-.text-end">Canh chỉnh: <code>.text-start</code>, <code>.text-center</code>, <code>.text-end</code></h2>
-<p>Ba lớp cơ bản giữ nguyên tên như v5, nhưng biến thể responsive đổi cú pháp: prefix đứng trước, ví dụ <code>.md:text-center</code> thay cho <code>.text-md-center</code>. Dist sinh đủ sáu tầng cho canh chỉnh — <code>.sm:</code>, <code>.md:</code>, <code>.lg:</code>, <code>.xl:</code>, <code>2xl:</code> cộng lớp không prefix.</p>
+<h2 id="canh-chỉnh-.text-start-.text-center-.text-end">Canh chỉnh: <code class="st-nowrap">.text-start</code>, <code class="st-nowrap">.text-center</code>, <code class="st-nowrap">.text-end</code></h2>
+<p>Ba lớp cơ bản giữ nguyên tên như v5, nhưng biến thể responsive đổi cú pháp: prefix đứng trước, ví dụ <code class="st-nowrap">.md:text-center</code> thay cho <code class="st-nowrap">.text-md-center</code>. Dist sinh đủ sáu tầng cho canh chỉnh — <code>.sm:</code>, <code>.md:</code>, <code>.lg:</code>, <code>.xl:</code>, <code>2xl:</code> cộng lớp không prefix.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Canh chỉnh theo điểm ngắt</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="text-start"&gt;.text-start — sát mép đầu dòng&lt;/p&gt;
 &lt;p class="text-center"&gt;.text-center — giữa dòng&lt;/p&gt;
 &lt;p class="text-end"&gt;.text-end — sát mép cuối dòng&lt;/p&gt;
 &lt;p class="md:text-center"&gt;.md:text-center — trái dưới 768 px, giữa từ 768 px&lt;/p&gt;
 &lt;p class="xl:text-end mb-0"&gt;.xl:text-end — trái dưới 1280 px, phải từ 1280 px&lt;/p&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ qua mốc 768 px và 1280 px để thấy hai dòng cuối đổi chỗ; ô chọn bề rộng của khung không đổi được lớp breakpoint</p></div>
 <div class="callout callout-ghi-chu">
-<p>v6 không có <code>.text-justify</code> — docs giải thích chữ dàn hàng tạo khoảng trống chữ ngẫu nhiên, khó đọc với người dùng trình đọc màn hình. Ngoài ra <code>start</code>/<code>end</code> là neo logic (logical properties): tự đảo đúng khi bật RTL, khác <code>left</code>/<code>right</code> của v5 vốn cứng theo vật lý.</p>
+<p>v6 không có <code class="st-nowrap">.text-justify</code> — docs giải thích chữ dàn hàng tạo khoảng trống chữ ngẫu nhiên, khó đọc với người dùng trình đọc màn hình. Ngoài ra <code>start</code>/<code>end</code> là neo logic (logical properties): tự đảo đúng khi bật RTL, khác <code>left</code>/<code>right</code> của v5 vốn cứng theo vật lý.</p>
 </div>
 <h2 id="trọng-số-khoảng-dòng-nghiêng-và-họ-font">Trọng số, khoảng dòng, nghiêng và họ font</h2>
-<p><code>.fw-*</code> giữ nguyên bộ sáu bậc + hai từ khoá so với v5: <code>.fw-lighter</code>, <code>.fw-light</code> (300), <code>.fw-normal</code> (400), <code>.fw-medium</code> (500), <code>.fw-semibold</code> (600), <code>.fw-bold</code> (700), <code>.fw-bolder</code>. Họ <code>.lh-*</code> gồm <code>.lh-1</code> (1) và <code>.lh-sm</code>, <code>.lh-md</code>, <code>.lh-lg</code> đọc từ biến tương ứng; lưu ý ở alpha.2 cả ba biến <code>--bs-line-height-sm/md/lg</code> <strong>đều đang bằng 1.5</strong>, nên ba lớp này cho kết quả giống nhau. <code>.fst-italic</code> và <code>.fst-normal</code> đổi kiểu nghiêng; font-variant chỉ có một lớp duy nhất, xem mục dưới.</p>
+<p><code class="st-nowrap">.fw-*</code> giữ nguyên bộ sáu bậc + hai từ khoá so với v5: <code class="st-nowrap">.fw-lighter</code>, <code class="st-nowrap">.fw-light</code> (300), <code class="st-nowrap">.fw-normal</code> (400), <code class="st-nowrap">.fw-medium</code> (500), <code class="st-nowrap">.fw-semibold</code> (600), <code class="st-nowrap">.fw-bold</code> (700), <code class="st-nowrap">.fw-bolder</code>. Họ <code class="st-nowrap">.lh-*</code> gồm <code class="st-nowrap">.lh-1</code> (1) và <code class="st-nowrap">.lh-sm</code>, <code class="st-nowrap">.lh-md</code>, <code class="st-nowrap">.lh-lg</code> đọc từ biến tương ứng; lưu ý ở alpha.2 cả ba biến <code>--bs-line-height-sm/md/lg</code> <strong>đều đang bằng 1.5</strong>, nên ba lớp này cho kết quả giống nhau. <code class="st-nowrap">.fst-italic</code> và <code class="st-nowrap">.fst-normal</code> đổi kiểu nghiêng; font-variant chỉ có một lớp duy nhất, xem mục dưới.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Trọng số và khoảng dòng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="fw-light mb-1"&gt;.fw-light — 300&lt;/p&gt;
 &lt;p class="fw-normal mb-1"&gt;.fw-normal — 400&lt;/p&gt;
 &lt;p class="fw-medium mb-1"&gt;.fw-medium — 500&lt;/p&gt;
@@ -380,26 +392,26 @@
 &lt;p class="fw-bold mb-2"&gt;.fw-bold — 700&lt;/p&gt;
 &lt;p class="lh-1 mb-2 fw-medium"&gt;.lh-1 — ba dòng chữ dày đặc không hề có khoảng hở giữa dòng, dùng cho số liệu kê sát nhau: dòng một, dòng hai, dòng ba.&lt;/p&gt;
 &lt;p class="lh-lg fst-italic mb-0"&gt;.lh-lg + .fst-italic — khoảng dòng rộng hơn, nghiêng.&lt;/p&gt;</textarea></div></div></div></div>
-<p>Họ font trong utilities rút còn hai lớp: <code>.font-monospace</code> (đọc <code>--bs-font-mono</code>) và <code>.font-body</code> (đọc <code>--bs-body-font-family</code>).</p>
+<p>Họ font trong utilities rút còn hai lớp: <code class="st-nowrap">.font-monospace</code> (đọc <code class="st-nowrap">--bs-font-mono</code>) và <code class="st-nowrap">.font-body</code> (đọc <code class="st-nowrap">--bs-body-font-family</code>).</p>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Stack mặc định của Bootstrap đủ dấu tiếng Việt — webfont của bạn thì chưa chắc.</strong> <code>--bs-body-font-family</code> là hệ font hệ thống (<code>-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, …</code>); các font này phủ dấu tiếng Việt trên mọi nền tảng phổ biến, bạn không phải làm gì. Rủi ro xuất hiện khi bạn thay bằng webfont: Google Fonts chia subset, thiếu <code>subset=vietnamese</code> là các dấu nặng, hỏi, ngã rơi font (fallback) thầm lặng từng ký tự — trình duyệt lấy Roboto trên Android hay Segoe UI trên Windows ghép vào, làm cả đoạn đổi nét. Kiểm chứng: Chrome DevTools → Performance → track <strong>Font-Analysis</strong> liệt kê font thật dùng cho từng cụm chữ; Firefox → Inspector → bảng <strong>Fonts</strong> tô sáng ký tự font hiện tại không phủ. Khi override stack, chèn font của bạn TRƯỚC stack gốc:</p>
+<p><strong>Stack mặc định của Bootstrap đủ dấu tiếng Việt — webfont của bạn thì chưa chắc.</strong> <code class="st-nowrap">--bs-body-font-family</code> là hệ font hệ thống (<code>-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, …</code>); các font này phủ dấu tiếng Việt trên mọi nền tảng phổ biến, bạn không phải làm gì. Rủi ro xuất hiện khi bạn thay bằng webfont: Google Fonts chia subset, thiếu <code>subset=vietnamese</code> là các dấu nặng, hỏi, ngã rơi font (fallback) thầm lặng từng ký tự — trình duyệt lấy Roboto trên Android hay Segoe UI trên Windows ghép vào, làm cả đoạn đổi nét. Kiểm chứng: Chrome DevTools → Performance → track <strong>Font-Analysis</strong> liệt kê font thật dùng cho từng cụm chữ; Firefox → Inspector → bảng <strong>Fonts</strong> tô sáng ký tự font hiện tại không phủ. Khi override stack, chèn font của bạn TRƯỚC stack gốc:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span> {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-body-font-family</span><span class="ch">:</span> <span class="st">&quot;Be Vietnam Pro&quot;</span><span class="op">,</span> <span class="fu">var(</span><span class="va">--bs-body-font-family</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 </div>
 <h2 id="viết-hoa-và-trang-trí-chữ">Viết hoa và trang trí chữ</h2>
-<p><code>.text-lowercase</code>, <code>.text-uppercase</code>, <code>.text-capitalize</code> và bộ <code>.text-decoration-none/-underline/-line-through</code> đều giữ tên như v5 — đây là họ may mắn không đổi. Đi kèm là hai họ điều khiển nét gạch chân: <code>.underline-offset-1</code> đến <code>-3</code> và <code>.underline-opacity-10</code> đến <code>-100</code>.</p>
+<p><code class="st-nowrap">.text-lowercase</code>, <code class="st-nowrap">.text-uppercase</code>, <code class="st-nowrap">.text-capitalize</code> và bộ <code>.text-decoration-none/-underline/-line-through</code> đều giữ tên như v5 — đây là họ may mắn không đổi. Đi kèm là hai họ điều khiển nét gạch chân: <code class="st-nowrap">.underline-offset-1</code> đến <code class="st-nowrap">-3</code> và <code class="st-nowrap">.underline-opacity-10</code> đến <code class="st-nowrap">-100</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Viết hoa và gạch chân</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="text-uppercase mb-1"&gt;.text-uppercase — danh mục sản phẩm&lt;/p&gt;
 &lt;p class="text-capitalize mb-2"&gt;.text-capitalize — nguyễn văn trãi&lt;/p&gt;
 &lt;p class="mb-2"&gt;&lt;span class="text-decoration-underline underline-offset-2 underline-opacity-30"&gt;gạch chân hạ thấp, nhạt&lt;/span&gt; và &lt;span class="text-decoration-line-through"&gt;giá cũ 490.000 đ&lt;/span&gt;&lt;/p&gt;
 &lt;p class="mb-0"&gt;&lt;a href="#" class="text-decoration-none"&gt;.text-decoration-none — ẩn gạch chân&lt;/a&gt;&lt;/p&gt;</textarea></div></div></div><p class="st-demo__hint">underline-offset và underline-opacity chỉ tác dụng khi có text-decoration underline</p></div>
-<h2 id="chữ-số-thẳng-cột-.font-tabular-nums">Chữ số thẳng cột: <code>.font-tabular-nums</code></h2>
-<p>Đừng tìm <code>.tabular-nums</code> — tên có thật trong dist (đã nghiệm) là <strong><code>.font-tabular-nums</code></strong>, đặt <code>font-variant-numeric: tabular-nums</code>. Mọi chữ số nhận bề rộng bằng nhau nên giá tiền, số điện thoại, cột điểm thẳng hàng mà không phải chuyển sang font monospace.</p>
+<h2 id="chữ-số-thẳng-cột-.font-tabular-nums">Chữ số thẳng cột: <code class="st-nowrap">.font-tabular-nums</code></h2>
+<p>Đừng tìm <code class="st-nowrap">.tabular-nums</code> — tên có thật trong dist (đã nghiệm) là <strong><code class="st-nowrap">.font-tabular-nums</code></strong>, đặt <code>font-variant-numeric: tabular-nums</code>. Mọi chữ số nhận bề rộng bằng nhau nên giá tiền, số điện thoại, cột điểm thẳng hàng mà không phải chuyển sang font monospace.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">So sánh chữ số thường và tabular</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="mb-2"&gt;11.111 đ&lt;br&gt;99.999 đ&lt;/p&gt;
 &lt;p class="font-tabular-nums mb-0 fw-semibold"&gt;11.111 đ&lt;br&gt;99.999 đ&lt;/p&gt;</textarea></div></div></div></div>
 <p>Hiệu ứng phụ thuộc font: đa số font hệ thống có glyph tabular, font thiếu thì trình duyệt âm thầm trả về chữ số thường.</p>
 <h2 id="ngắt-dòng-và-chống-tràn">Ngắt dòng và chống tràn</h2>
-<p>v6 rewrite họ này trên thuộc tính <code>text-wrap</code>: <code>.text-nowrap</code> giờ là <code>text-wrap: nowrap</code> (v5 dùng <code>white-space</code>), <code>.text-wrap</code> là <code>text-wrap: wrap</code>. Hai lớp mới từ CSS hiện đại: <code>.text-balance</code> cân đều các dòng của tiêu đề, <code>.text-pretty</code> hạn chế dòng cụt (widow). <code>.text-break</code> giữ hành vi cũ với <code>word-break: break-word</code>, còn <code>.text-truncate</code> xem riêng ở <a href="../tro-giup/text-truncation.html">text truncation</a>.</p>
+<p>v6 rewrite họ này trên thuộc tính <code class="st-nowrap">text-wrap</code>: <code class="st-nowrap">.text-nowrap</code> giờ là <code>text-wrap: nowrap</code> (v5 dùng <code class="st-nowrap">white-space</code>), <code class="st-nowrap">.text-wrap</code> là <code>text-wrap: wrap</code>. Hai lớp mới từ CSS hiện đại: <code class="st-nowrap">.text-balance</code> cân đều các dòng của tiêu đề, <code class="st-nowrap">.text-pretty</code> hạn chế dòng cụt (widow). <code class="st-nowrap">.text-break</code> giữ hành vi cũ với <code>word-break: break-word</code>, còn <code class="st-nowrap">.text-truncate</code> xem riêng ở <a href="../tro-giup/text-truncation.html">text truncation</a>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba cách trị đường dẫn dài</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col md:col-4"&gt;
     &lt;p class="fw-semibold mb-1"&gt;.text-nowrap&lt;/p&gt;
@@ -415,13 +427,13 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ: .text-balance san đều dòng cuối của tiêu đề, các cột khác tự đổi bề rộng</p></div>
 <h2 id="liên-kết-tiện-ích">Liên kết tiện ích</h2>
-<p>v6 <strong>bỏ hẳn</strong> <code>.link-primary</code>…<code>.link-dark</code>: tô màu link giờ dùng <code>theme-*</code> kết hợp <code>.underline-offset-*</code> và <code>.underline-opacity-*</code>. Họ đặc trưng còn lại của utilities link là độ đậm nhạt: <code>.link-10</code> đến <code>.link-100</code>, và đây cũng là họ duy nhất có prefix trạng thái trong alpha — <code>.hover:link-10</code>…<code>.hover:link-100</code> (đếm được 10 lớp <code>hover:link-*</code> trong dist; <code>focus:</code>, <code>active:</code>, <code>print:</code> chưa sinh lớp nào).</p>
+<p>v6 <strong>bỏ hẳn</strong> <code class="st-nowrap">.link-primary</code>…<code class="st-nowrap">.link-dark</code>: tô màu link giờ dùng <code class="st-nowrap">theme-*</code> kết hợp <code class="st-nowrap">.underline-offset-*</code> và <code class="st-nowrap">.underline-opacity-*</code>. Họ đặc trưng còn lại của utilities link là độ đậm nhạt: <code class="st-nowrap">.link-10</code> đến <code class="st-nowrap">.link-100</code>, và đây cũng là họ duy nhất có prefix trạng thái trong alpha — <code class="st-nowrap">.hover:link-10</code>…<code class="st-nowrap">.hover:link-100</code> (đếm được 10 lớp <code class="st-nowrap">hover:link-*</code> trong dist; <code>focus:</code>, <code>active:</code>, <code>print:</code> chưa sinh lớp nào).</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Opacity của liên kết</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="mb-1"&gt;&lt;a href="#" class="link-100"&gt;.link-100 — nguyên màu&lt;/a&gt;&lt;/p&gt;
 &lt;p class="mb-1"&gt;&lt;a href="#" class="link-50"&gt;.link-50 — nửa mờ&lt;/a&gt;&lt;/p&gt;
 &lt;p class="mb-1"&gt;&lt;a href="#" class="link-20"&gt;.link-20 — rất mờ&lt;/a&gt;&lt;/p&gt;
 &lt;p class="mb-0"&gt;&lt;a href="#" class="theme-primary underline-offset-2 underline-opacity-20 hover:link-50"&gt;theme-primary + nét gạch nhạt, hover mờ nửa&lt;/a&gt;&lt;/p&gt;</textarea></div></div></div><p class="st-demo__hint">Di chuột vào hai link cuối — hover:link-&lt;n&gt; là họ hover duy nhất tồn tại ở 6.0.0-alpha.2</p></div>
 <div class="callout callout-can-bao">
-<p>Hạ opacity của link xuống <code>.link-40</code> hoặc thấp hơn rất dễ đưa chữ dưới ngưỡng tương phản WCAG, đặc biệt trên nền ảnh hay nền màu đậm. Docs chính thức cũng cảnh báo điều này — nếu chỉ dùng để làm “link phụ”, cân nhắc <code>.fs-sm</code> thay vì làm mờ.</p>
+<p>Hạ opacity của link xuống <code class="st-nowrap">.link-40</code> hoặc thấp hơn rất dễ đưa chữ dưới ngưỡng tương phản WCAG, đặc biệt trên nền ảnh hay nền màu đậm. Docs chính thức cũng cảnh báo điều này — nếu chỉ dùng để làm “link phụ”, cân nhắc <code class="st-nowrap">.fs-sm</code> thay vì làm mờ.</p>
 </div>
 <h2 id="đối-chiếu-nhanh-v5-v6">Đối chiếu nhanh v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -439,42 +451,42 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.text-muted</code></td>
-<td><code>.fg-secondary</code></td>
+<td><code class="st-nowrap">.text-muted</code></td>
+<td><code class="st-nowrap">.fg-secondary</code></td>
 <td><code>muted</code> đã bị xoá khỏi bản đồ màu chữ</td>
 </tr>
 <tr>
-<td><code>.text-primary</code></td>
-<td><code>.fg-primary</code></td>
-<td>tô màu; link thì dùng <code>theme-primary</code></td>
+<td><code class="st-nowrap">.text-primary</code></td>
+<td><code class="st-nowrap">.fg-primary</code></td>
+<td>tô màu; link thì dùng <code class="st-nowrap">theme-primary</code></td>
 </tr>
 <tr>
-<td><code>.text-reset</code></td>
-<td><code>.fg-reset</code></td>
+<td><code class="st-nowrap">.text-reset</code></td>
+<td><code class="st-nowrap">.fg-reset</code></td>
 <td>đổi prefix hoàn toàn</td>
 </tr>
 <tr>
-<td><code>.text-md-center</code></td>
-<td><code>.md:text-center</code></td>
+<td><code class="st-nowrap">.text-md-center</code></td>
+<td><code class="st-nowrap">.md:text-center</code></td>
 <td>prefix điểm ngắt lên trước</td>
 </tr>
 <tr>
-<td><code>.fs-1</code>…<code>.fs-6</code></td>
-<td><code>.fs-3xl</code>…<code>.fs-md</code>, hoặc <code>.text-*</code></td>
+<td><code class="st-nowrap">.fs-1</code>…<code class="st-nowrap">.fs-6</code></td>
+<td><code class="st-nowrap">.fs-3xl</code>…<code class="st-nowrap">.fs-md</code>, hoặc <code class="st-nowrap">.text-*</code></td>
 <td>thang số bị thay bằng thang tên <code>xs</code>→<code>6xl</code></td>
 </tr>
 <tr>
-<td><code>.link-primary</code></td>
+<td><code class="st-nowrap">.link-primary</code></td>
 <td><code>theme-primary underline-offset-2 underline-opacity-20</code></td>
-<td>màu link gộp vào <code>theme-*</code></td>
+<td>màu link gộp vào <code class="st-nowrap">theme-*</code></td>
 </tr>
 <tr>
-<td><code>.text-nowrap</code></td>
-<td><code>.text-nowrap</code> (giữ tên)</td>
+<td><code class="st-nowrap">.text-nowrap</code></td>
+<td><code class="st-nowrap">.text-nowrap</code> (giữ tên)</td>
 <td>cài đặt đổi thành <code>text-wrap: nowrap</code></td>
 </tr>
 <tr>
-<td><code>.fw-bold</code>, <code>.fst-italic</code></td>
+<td><code class="st-nowrap">.fw-bold</code>, <code class="st-nowrap">.fst-italic</code></td>
 <td>giữ nguyên</td>
 <td>hai họ hiếm hoi không đụng gì</td>
 </tr>
@@ -482,10 +494,10 @@
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../tien-ich/colors.html">Màu chữ và nền (colors)</a> — họ <code>.fg-*</code> và <code>theme-*</code> mà trang này đã nhường chỗ.</li>
+<li><a href="../tien-ich/colors.html">Màu chữ và nền (colors)</a> — họ <code class="st-nowrap">.fg-*</code> và <code class="st-nowrap">theme-*</code> mà trang này đã nhường chỗ.</li>
 <li><a href="../noi-dung/typography.html">Kiểu chữ mặc định (typography)</a> — heading, paragraph, list dựng sẵn từ reboot, không cần lớp tiện ích.</li>
-<li><a href="../tien-ich/api.html">Utilities API</a> — thêm bậc cỡ chữ riêng qua map <code>$font-sizes</code> rồi build lại.</li>
-<li><a href="../tro-giup/text-truncation.html">Cắt chữ (text truncation)</a> — <code>.text-truncate</code> và các bẫy đi kèm.</li>
+<li><a href="../tien-ich/api.html">Utilities API</a> — thêm bậc cỡ chữ riêng qua map <code class="st-nowrap">$font-sizes</code> rồi build lại.</li>
+<li><a href="../tro-giup/text-truncation.html">Cắt chữ (text truncation)</a> — <code class="st-nowrap">.text-truncate</code> và các bẫy đi kèm.</li>
 </ul>
 
       </article>

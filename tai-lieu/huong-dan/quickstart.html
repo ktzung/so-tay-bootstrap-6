@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -288,7 +300,7 @@
 </div>
 <h2 id="bốn-dòng-html-đầu-tiên">Bốn dòng HTML đầu tiên</h2>
 <p><strong>Bước 1 — tạo <code>index.html</code> ở thư mục gốc dự án.</strong> Khung tối thiểu: <code>&lt;!doctype html&gt;</code>, <code>&lt;meta charset="utf-8"&gt;</code>, <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> và <code>&lt;title&gt;</code> — thiếu thẻ viewport là mất luôn phần responsive trên điện thoại.</p>
-<p><strong>Bước 2 — nạp CSS trong <code>&lt;head&gt;</code>, nạp JS trước <code>&lt;/body&gt;</code>.</strong> Đúng nguyên văn hai URL dưới đây là bản đang chạy cùng sổ tay này (6.0.0-alpha.2):</p>
+<p><strong>Bước 2 — nạp CSS trong <code>&lt;head&gt;</code>, nạp JS trước <code class="st-nowrap">&lt;/body&gt;</code>.</strong> Đúng nguyên văn hai URL dưới đây là bản đang chạy cùng sổ tay này (6.0.0-alpha.2):</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!doctype</span> html<span class="dt">&gt;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="ot"> lang</span><span class="op">=</span><span class="st">&quot;vi&quot;</span><span class="dt">&gt;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
@@ -313,7 +325,7 @@
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div>
 <p><strong>Bước 3 — chạy thử.</strong> Mở tệp bằng trình duyệt. Nền xám nhẹ, card bo góc, nút bấm có vòng focus — những thứ đó đến từ Bootstrap, không phải từ CSS bạn viết.</p>
-<p><strong>Bước 4 — dựng tiếp bằng lớp của v6.</strong> Lưu ý ngay chỗ dễ vấp: nút là <code>.btn-solid .theme-primary</code> chứ không phải <code>.btn-primary</code>; chữ nhạt là <code>.fg-secondary</code> chứ không phải <code>.text-muted</code>; cột theo tầng là <code>.md:col-6</code> chứ không phải <code>.col-md-6</code>.</p>
+<p><strong>Bước 4 — dựng tiếp bằng lớp của v6.</strong> Lưu ý ngay chỗ dễ vấp: nút là <code>.btn-solid .theme-primary</code> chứ không phải <code class="st-nowrap">.btn-primary</code>; chữ nhạt là <code class="st-nowrap">.fg-secondary</code> chứ không phải <code class="st-nowrap">.text-muted</code>; cột theo tầng là <code class="st-nowrap">.md:col-6</code> chứ không phải <code class="st-nowrap">.col-md-6</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hello v6 — cùng bộ lớp mà CDN vừa nạp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card"&gt;
   &lt;div class="card-body"&gt;
     &lt;div class="row g-3"&gt;
@@ -334,14 +346,14 @@
 <h2 id="vì-sao-typemodule-không-phải-tuỳ-chọn">Vì sao <code>type="module"</code> không phải tuỳ chọn</h2>
 <p><code>bootstrap.bundle.min.js</code> mở đầu bằng các <code>import</code> và kết thúc bằng <code>export{Alert, Button, ...}</code> — tổng cộng <strong>19 lớp plugin</strong> được expose. Trình duyệt parse thẻ script theo hai chế độ khác nhau:</p>
 <ul>
-<li><strong>Có <code>type="module"</code></strong>: tệp được coi là ESM, chạy đúng, và Data API đăng ký listener <em>ngay bên trong module</em> — nên mọi <code>data-bs-toggle</code> (<code>collapse</code>, <code>tab</code>, <code>dialog</code>, <code>menu</code>, tooltip…) hoạt động mà bạn không cần import gì thêm. Module cũng mặc định deferred, chạy sau khi DOM đã parse.</li>
+<li><strong>Có <code>type="module"</code></strong>: tệp được coi là ESM, chạy đúng, và Data API đăng ký listener <em>ngay bên trong module</em> — nên mọi <code class="st-nowrap">data-bs-toggle</code> (<code>collapse</code>, <code>tab</code>, <code>dialog</code>, <code>menu</code>, tooltip…) hoạt động mà bạn không cần import gì thêm. Module cũng mặc định deferred, chạy sau khi DOM đã parse.</li>
 <li><strong>Không có <code>type="module"</code></strong>: chế độ script thường gặp <code>export{...}</code> và báo <code>Unexpected token 'export'</code> — cả tệp bị bỏ qua. Mở console gõ <code>typeof bootstrap</code> → <code>"undefined"</code>. Nếu trên trang còn sót một thẻ IIFE nào đó thì Data API vẫn trả lời, và đó chính là cái bẫy khiến bug kiểu này khó đọc: trang <em>trông như</em> vẫn chạy, nhưng code <code>new bootstrap.Tooltip(...)</code> của bạn thì chết.</li>
 </ul>
 <div class="callout callout-can-bao">
 <p>Nếu bạn chép đoạn quickstart từ một bài blog 2023–2024, thẻ script nhiều khả năng <strong>thiếu</strong> <code>type="module"</code> và URL trỏ bản 5.3.x. Trang không báo lỗi gì ra mắt thường — DevTools mới thấy vấn đề. Nghiệm nhanh: mở DevTools, console, gõ <code>window.bootstrap</code> — bản module chuẩn thì ra <code>undefined</code> (đúng vậy, ESM không gán global), bản IIFE thì ra một object thật.</p>
 </div>
 <h2 id="khi-nào-dùng-iife-khi-nào-dựng-import-map">Khi nào dùng IIFE, khi nào dựng import map</h2>
-<p>Docs chính thức cho ba đường nạp. Sổ tay này vendored sẵn cả bốn tệp JS trong <code>assets/bootstrap/js/</code>, nên mọi con số dưới đây đo được tại chỗ (xem mục “Nghiệm lại bằng lệnh”). <strong>Bản không bundle</strong> phải có import map đặt <em>trước</em> thẻ script — thiếu nó là chết:</p>
+<p>Docs chính thức cho ba đường nạp. Sổ tay này vendored sẵn cả bốn tệp JS trong <code class="st-nowrap">assets/bootstrap/js/</code>, nên mọi con số dưới đây đo được tại chỗ (xem mục “Nghiệm lại bằng lệnh”). <strong>Bản không bundle</strong> phải có import map đặt <em>trước</em> thẻ script — thiếu nó là chết:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;imports&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;@floating-ui/dom&quot;</span><span class="fu">:</span> <span class="st">&quot;https://cdn.jsdelivr.net/npm/@floating-ui/dom@1.8.0/dist/floating-ui.dom.esm.min.js&quot;</span><span class="fu">,</span></span>
@@ -369,7 +381,7 @@
 <th>Cách nạp</th>
 <th>Thẻ script</th>
 <th><code>window.bootstrap</code></th>
-<th>Data API (<code>data-bs-toggle</code>)</th>
+<th>Data API (<code class="st-nowrap">data-bs-toggle</code>)</th>
 <th>Dùng khi</th>
 </tr>
 </thead>
@@ -393,18 +405,18 @@
 <td><code>&lt;script src=".../bootstrap.bundle.iife.js" defer&gt;</code></td>
 <td><strong>có</strong>, object đủ 19 plugin</td>
 <td>chạy</td>
-<td>Script thường inline, và <strong>mở bằng <code>file://</code></strong></td>
+<td>Script thường inline, và <strong>mở bằng <code class="st-nowrap">file://</code></strong></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="sri-tự-sinh-hash-và-đối-chiếu-với-docs">SRI: tự sinh hash và đối chiếu với docs</h2>
-<p><code>integrity="sha384-..."</code> bảo trình duyệt từ chối nạp tệp nếu nội dung bị sửa giữa đường (CDN bị nhiễm, bị can thiệp mạng). Base64 của SHA-384 thì tự sinh được bằng đúng một lệnh, không cần công cụ của Bootstrap:</p>
+<p><code class="st-nowrap">integrity="sha384-..."</code> bảo trình duyệt từ chối nạp tệp nếu nội dung bị sửa giữa đường (CDN bị nhiễm, bị can thiệp mạng). Base64 của SHA-384 thì tự sinh được bằng đúng một lệnh, không cần công cụ của Bootstrap:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">openssl</span> dgst <span class="at">-sha384</span> <span class="at">-binary</span> bootstrap.min.css <span class="kw">|</span> <span class="ex">openssl</span> base64 <span class="at">-A</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ</span></span></code></pre></div>
 <p>Chuỗi in ra <strong>phải khớp nguyên văn</strong> với hash trong docs của đúng phiên bản bạn nạp — khác một ký tự là trình duyệt chặn tệp luôn, và triệu chứng rất khó đoán: trang <em>không có chút CSS nào</em> mà console chỉ báo một dòng <code>Failed to check integrity</code>. Hai lưu ý:</p>
 <ul>
 <li>SRI chỉ hoạt động cùng <code>crossorigin="anonymous"</code> — thiếu thuộc tính này là Chrome/Firefox bỏ qua việc kiểm và một số CDN trả về CORS error trước cả khi kịp kiểm.</li>
-<li>Trên tệp đã tải về máy, chạy lệnh <code>openssl</code> ở mục “Nghiệm lại bằng lệnh” với tệp trong <code>assets/bootstrap/</code> — kết quả khớp chuỗi trong trang này, tức là bản CDN, bản docs và bản vendored của sổ tay là một tệp duy nhất, giống hệt nhau từng byte.</li>
+<li>Trên tệp đã tải về máy, chạy lệnh <code>openssl</code> ở mục “Nghiệm lại bằng lệnh” với tệp trong <code class="st-nowrap">assets/bootstrap/</code> — kết quả khớp chuỗi trong trang này, tức là bản CDN, bản docs và bản vendored của sổ tay là một tệp duy nhất, giống hệt nhau từng byte.</li>
 </ul>
 <h2 id="font-tuỳ-chọn-geist-và-geist-mono">Font tuỳ chọn: Geist và Geist Mono</h2>
 <p>Bản dựng mặc định dùng native font stack. Trang docs chính thức (và sổ tay này làm theo) khuyến nghị <strong>Geist</strong> cho text và <strong>Geist Mono</strong> cho code. Nạp từ Google Fonts, đặt các thẻ font <strong>trước</strong> thẻ CSS của Bootstrap, rồi kích hoạt bằng đúng hai biến:</p>
@@ -416,14 +428,14 @@
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;preconnect&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;https://fonts.gstatic.com&quot;</span><span class="ot"> crossorigin</span><span class="dt">&gt;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900</span><span class="er">&amp;</span><span class="st">family=Geist:wght@100..900</span><span class="er">&amp;</span><span class="st">display=swap&quot;</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;stylesheet&quot;</span><span class="dt">&gt;</span></span></code></pre></div>
 <div class="callout callout-meo">
-<p>Font là <strong>nghĩa trang của những trang offline</strong>: hai thẻ Google Fonts ở trên không tải được qua <code>file://</code>, nhưng không sao — thẻ <code>&lt;link&gt;</code> lỗi thì trình duyệt âm thầm rơi về <code>system-ui</code> trong chính stack dự phòng. Cứ để nguyên cặp preconnect + stylesheet nếu trang của bạn chạy cả online lẫn offline; muốn tuyệt đối sạch thì cắt bỏ khi dựng bản bài giảng.</p>
+<p>Font là <strong>nghĩa trang của những trang offline</strong>: hai thẻ Google Fonts ở trên không tải được qua <code class="st-nowrap">file://</code>, nhưng không sao — thẻ <code>&lt;link&gt;</code> lỗi thì trình duyệt âm thầm rơi về <code class="st-nowrap">system-ui</code> trong chính stack dự phòng. Cứ để nguyên cặp preconnect + stylesheet nếu trang của bạn chạy cả online lẫn offline; muốn tuyệt đối sạch thì cắt bỏ khi dựng bản bài giảng.</p>
 </div>
 <h2 id="chạy-thử-không-cần-mạng">Chạy thử không cần mạng</h2>
-<p>Toàn bộ demo trong sổ tay này mở được bằng <code>file://</code> — kể cả trang bạn đang đọc — vì các tệp dựng sẵn đã được vendored vào <code>assets/bootstrap/</code>. Cùng bộ HTML ở trên, chỉ đổi hai đường dẫn:</p>
+<p>Toàn bộ demo trong sổ tay này mở được bằng <code class="st-nowrap">file://</code> — kể cả trang bạn đang đọc — vì các tệp dựng sẵn đã được vendored vào <code class="st-nowrap">assets/bootstrap/</code>. Cùng bộ HTML ở trên, chỉ đổi hai đường dẫn:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;../../assets/bootstrap/css/bootstrap.min.css&quot;</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;stylesheet&quot;</span><span class="dt">&gt;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>...</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;../../assets/bootstrap/js/bootstrap.bundle.iife.js&quot;</span><span class="ot"> defer</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div>
-<p>Đây chính là lý do sổ tay dùng <code>.iife.js</code> chứ không dùng <code>bundle.min.js</code>: qua giao thức <code>file://</code>, trình duyệt coi mỗi tệp là một origin vô danh và <strong>chặn nạp ES module</strong> — thẻ <code>type="module"</code> dù viết đúng vẫn không chạy. Tệp cục bộ thì không cần <code>integrity</code>/<code>crossorigin</code> (không có chặng truyền nào để mà kiểm), và hai dấu <code>...</code> ở giữa là viết tắt bạn tự điền — sổ tay thật dùng <code>../../assets/...</code> vì mỗi trang sinh ra nằm sâu hai cấp. Đường dẫn tương đối cũng là lý do đổi tên tệp phải sửa liên kết kèm theo — xem <code>../tuy-bien/optimize.html</code>.</p>
+<p>Đây chính là lý do sổ tay dùng <code>.iife.js</code> chứ không dùng <code>bundle.min.js</code>: qua giao thức <code class="st-nowrap">file://</code>, trình duyệt coi mỗi tệp là một origin vô danh và <strong>chặn nạp ES module</strong> — thẻ <code>type="module"</code> dù viết đúng vẫn không chạy. Tệp cục bộ thì không cần <code>integrity</code>/<code>crossorigin</code> (không có chặng truyền nào để mà kiểm), và hai dấu <code>...</code> ở giữa là viết tắt bạn tự điền — sổ tay thật dùng <code class="st-nowrap">../../assets/...</code> vì mỗi trang sinh ra nằm sâu hai cấp. Đường dẫn tương đối cũng là lý do đổi tên tệp phải sửa liên kết kèm theo — xem <code>../tuy-bien/optimize.html</code>.</p>
 <h2 id="nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</h2>
 <div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bundle là ESM: dòng cuối là export{...} với 19 plugin</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;export{[^}]*}&#39;</span> assets/bootstrap/js/bootstrap.bundle.min.js <span class="kw">|</span> <span class="fu">tr</span> <span class="st">&#39;,&#39;</span> <span class="st">&#39;\n&#39;</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>  <span class="co"># 19</span></span>
@@ -448,17 +460,17 @@
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
 <li><strong><code>Unexpected token 'export'</code></strong> — nạp bundle bằng <code>&lt;script src&gt;</code> trần. Sửa: thêm <code>type="module"</code>, hoặc chuyển sang tệp <code>.iife.js</code> với <code>defer</code>.</li>
-<li><strong><code>Failed to resolve module specifier "@floating-ui/dom"</code></strong> — dùng <code>bootstrap.min.js</code> mà quên import map. Sửa: khai báo import map ở trên, đúng hai khóa <code>@floating-ui/dom</code> và <code>vanilla-calendar-pro</code>.</li>
-<li><strong>Trang mở bằng <code>file://</code> không có JS</strong> — ES module bị chặn ở origin này. Sửa: IIFE + <code>defer</code>, hoặc chạy một HTTP server tĩnh nhỏ.</li>
+<li><strong><code>Failed to resolve module specifier "@floating-ui/dom"</code></strong> — dùng <code>bootstrap.min.js</code> mà quên import map. Sửa: khai báo import map ở trên, đúng hai khóa <code class="st-nowrap">@floating-ui/dom</code> và <code class="st-nowrap">vanilla-calendar-pro</code>.</li>
+<li><strong>Trang mở bằng <code class="st-nowrap">file://</code> không có JS</strong> — ES module bị chặn ở origin này. Sửa: IIFE + <code>defer</code>, hoặc chạy một HTTP server tĩnh nhỏ.</li>
 <li><strong>Trang trắng xóa, không một dòng CSS, console báo <code>integrity</code></strong> — hash chép từ bản khác (thường là từ bài viết v5 hoặc từ bản beta cũ). Sửa: lấy URL + integrity của <em>cùng một</em> phiên bản trong docs.</li>
-<li><strong><code>btn-primary</code> không tô màu, <code>col-md-6</code> không chia cột</strong> — bạn đang viết lớp v5 trên nền v6. Bảng chuyển đổi đầy đủ ở <code>../huong-dan/migration.html</code>.</li>
+<li><strong><code class="st-nowrap">btn-primary</code> không tô màu, <code class="st-nowrap">col-md-6</code> không chia cột</strong> — bạn đang viết lớp v5 trên nền v6. Bảng chuyển đổi đầy đủ ở <code>../huong-dan/migration.html</code>.</li>
 <li><strong>Đổi <code>type="module"</code> thành <code>defer</code> cho “an toàn”</strong> — <code>defer</code> không biến script thường thành module; bundle vẫn chết yểu như cũ.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
 <li>Dựng tệp <code>index.html</code> theo đúng bốn bước ở đầu trang, mở bằng trình duyệt, rồi xóa dần: đầu tiên bỏ <code>crossorigin</code>, sau đó bỏ <code>type="module"</code>. Ghi lại chính xác thứ tự và dòng console báo ở mỗi lần — lỗi SRI và lỗi ESM trông rất khác nhau.</li>
-<li>Tải <code>bootstrap.bundle.iife.js</code> về <code>assets/</code> của một dự án nhỏ, đổi sang đường dẫn tương đối và <code>defer</code>, tắt WiFi rồi mở bằng <code>file://</code>. Xác nhận collapse/tab vẫn chạy mà không có thẻ script riêng nào.</li>
-<li>Chạy <code>openssl dgst -sha384 -binary bootstrap.min.js | openssl base64 -A</code> trên tệp <em>không bundle</em> đã tải và đối chiếu với chuỗi <code>sha384-3Yo3...</code> trong trang docs. Sau đó thêm import map và chuyển sang bản không bundle: trang nhẹ hơn <strong>79.895 B</strong> — tính xem tooltip còn chạy không trước khi bỏ.</li>
+<li>Tải <code>bootstrap.bundle.iife.js</code> về <code class="st-nowrap">assets/</code> của một dự án nhỏ, đổi sang đường dẫn tương đối và <code>defer</code>, tắt WiFi rồi mở bằng <code class="st-nowrap">file://</code>. Xác nhận collapse/tab vẫn chạy mà không có thẻ script riêng nào.</li>
+<li>Chạy <code>openssl dgst -sha384 -binary bootstrap.min.js | openssl base64 -A</code> trên tệp <em>không bundle</em> đã tải và đối chiếu với chuỗi <code class="st-nowrap">sha384-3Yo3...</code> trong trang docs. Sau đó thêm import map và chuyển sang bản không bundle: trang nhẹ hơn <strong>79.895 B</strong> — tính xem tooltip còn chạy không trước khi bỏ.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>

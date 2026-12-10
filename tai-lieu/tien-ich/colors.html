@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,15 +291,15 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Toàn bộ tiện ích màu chữ <code>.text-*</code> đã đổi thành <code>.fg-*</code>.</strong> <code>.text-muted</code> bị xoá — thay bằng <code>.fg-secondary</code>. <code>.text-reset</code> → <code>.fg-reset</code>. <code>.text-primary-emphasis</code> → <code>.fg-emphasis-primary</code>. <code>.bg-primary-subtle</code> → <code>.bg-subtle-primary</code> (đảo thứ tự). <code>.link-primary</code> không tồn tại trong alpha. Quét lại mã cũ theo bảng đối chiếu cuối trang trước khi chạy.</p>
+<p><strong>Toàn bộ tiện ích màu chữ <code class="st-nowrap">.text-*</code> đã đổi thành <code class="st-nowrap">.fg-*</code>.</strong> <code class="st-nowrap">.text-muted</code> bị xoá — thay bằng <code class="st-nowrap">.fg-secondary</code>. <code class="st-nowrap">.text-reset</code> → <code class="st-nowrap">.fg-reset</code>. <code class="st-nowrap">.text-primary-emphasis</code> → <code class="st-nowrap">.fg-emphasis-primary</code>. <code class="st-nowrap">.bg-primary-subtle</code> → <code class="st-nowrap">.bg-subtle-primary</code> (đảo thứ tự). <code class="st-nowrap">.link-primary</code> không tồn tại trong alpha. Quét lại mã cũ theo bảng đối chiếu cuối trang trước khi chạy.</p>
 </div>
-<h2 id="chữ-họ-.fg-">Chữ: họ <code>.fg-*</code></h2>
-<p>Mọi lớp <code>.fg-*</code> chỉ gán một biến cục bộ <code>--bs-fg</code> rồi lấy màu từ nó:</p>
+<h2 id="chữ-họ-.fg-">Chữ: họ <code class="st-nowrap">.fg-*</code></h2>
+<p>Mọi lớp <code class="st-nowrap">.fg-*</code> chỉ gán một biến cục bộ <code class="st-nowrap">--bs-fg</code> rồi lấy màu từ nó:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.fg-primary</span> {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-fg</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-primary-fg</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-fg</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Cách gián tiếp này là chủ đích: tiện ích độ mờ <code>.fg-opacity-{n}</code> phía sau chỉ cần <code>color-mix()</code> trên <code>--bs-fg</code> là trộn được màu, không cần biết màu gốc là gì.</p>
+<p>Cách gián tiếp này là chủ đích: tiện ích độ mờ <code class="st-nowrap">.fg-opacity-{n}</code> phía sau chỉ cần <code class="st-nowrap">color-mix()</code> trên <code class="st-nowrap">--bs-fg</code> là trộn được màu, không cần biết màu gốc là gì.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Màu theo chủ đề: fg-{color} và fg-emphasis-{color}</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-2"&gt;
   &lt;p class="fg-primary mb-0"&gt;.fg-primary&lt;/p&gt;
   &lt;p class="fg-emphasis-primary mb-0"&gt;.fg-emphasis-primary&lt;/p&gt;
@@ -297,7 +309,7 @@
   &lt;p class="fg-accent mb-0"&gt;.fg-accent&lt;/p&gt;
   &lt;p class="fg-inverse mb-0"&gt;.fg-inverse&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
-<p>Ngoài màu chủ đề, v6 thêm thang xám ngữ nghĩa <code>.fg-1</code> … <code>.fg-4</code> (1 đậm nhất) và <code>.fg-body</code> cho màu chữ mặc định:</p>
+<p>Ngoài màu chủ đề, v6 thêm thang xám ngữ nghĩa <code class="st-nowrap">.fg-1</code> … <code class="st-nowrap">.fg-4</code> (1 đậm nhất) và <code class="st-nowrap">.fg-body</code> cho màu chữ mặc định:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thang fg-body / fg-1 … fg-4</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-2"&gt;
   &lt;p class="fg-body mb-0"&gt;.fg-body — màu chữ mặc định&lt;/p&gt;
   &lt;p class="fg-1 mb-0"&gt;.fg-1 — đậm nhất&lt;/p&gt;
@@ -307,11 +319,11 @@
   &lt;p class="fg-black bg-white mb-0"&gt;.fg-black trên .bg-white&lt;/p&gt;
   &lt;p class="fg-white bg-black mb-0"&gt;.fg-white trên .bg-black&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chữ càng về sau càng nhạt — cân nhắc khi dùng cho văn bản nhỏ</p></div>
-<p>Chú ý: <strong><code>.fg-muted</code> không tồn tại.</strong> <code>muted</code> đã bị rút khỏi bản đồ màu chữ; <code>.text-black-50</code> và <code>.text-white-50</code> cũng vậy — thay bằng <code>.fg-black</code>/<code>.fg-white</code> cộng <code>.fg-opacity-50</code>.</p>
-<h3 id="đổi-lại-màu-thừa-kế-.fg-reset">Đổi lại màu thừa kế: <code>.fg-reset</code></h3>
+<p>Chú ý: <strong><code class="st-nowrap">.fg-muted</code> không tồn tại.</strong> <code>muted</code> đã bị rút khỏi bản đồ màu chữ; <code class="st-nowrap">.text-black-50</code> và <code class="st-nowrap">.text-white-50</code> cũng vậy — thay bằng <code class="st-nowrap">.fg-black</code>/<code class="st-nowrap">.fg-white</code> cộng <code class="st-nowrap">.fg-opacity-50</code>.</p>
+<h3 id="đổi-lại-màu-thừa-kế-.fg-reset">Đổi lại màu thừa kế: <code class="st-nowrap">.fg-reset</code></h3>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">fg-reset cho link nằm trong đoạn có màu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="fg-danger"&gt;Chữ màu nguy hiểm, kèm &lt;a href="#"&gt;link mặc định&lt;/a&gt; và &lt;a href="#" class="fg-reset"&gt;link dùng .fg-reset&lt;/a&gt; để kế thừa màu đỏ từ thẻ p.&lt;/p&gt;</textarea></div></div></div></div>
-<h2 id="nền-.bg--.bg-subtle--.bg-muted-">Nền: <code>.bg-*</code>, <code>.bg-subtle-*</code>, <code>.bg-muted-*</code></h2>
-<p>Họ <code>.bg-*</code> giữ nguyên cách hoạt động (gán <code>--bs-bg</code>), nhưng v6 thêm hai họ mới cần nhớ: <code>.bg-subtle-{color}</code> — nền rất nhạt hợp cặp với <code>.fg-emphasis-{color}</code> — và <code>.bg-muted-{color}</code> — nền xám ngả màu chủ đề.</p>
+<h2 id="nền-.bg--.bg-subtle--.bg-muted-">Nền: <code class="st-nowrap">.bg-*</code>, <code class="st-nowrap">.bg-subtle-*</code>, <code class="st-nowrap">.bg-muted-*</code></h2>
+<p>Họ <code class="st-nowrap">.bg-*</code> giữ nguyên cách hoạt động (gán <code class="st-nowrap">--bs-bg</code>), nhưng v6 thêm hai họ mới cần nhớ: <code class="st-nowrap">.bg-subtle-{color}</code> — nền rất nhạt hợp cặp với <code class="st-nowrap">.fg-emphasis-{color}</code> — và <code class="st-nowrap">.bg-muted-{color}</code> — nền xám ngả màu chủ đề.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nền solid, subtle và muted</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-2"&gt;
   &lt;p class="bg-primary fg-contrast-primary mb-0 px-2 py-1"&gt;.bg-primary + .fg-contrast-primary&lt;/p&gt;
   &lt;p class="bg-subtle-primary fg-emphasis-primary mb-0 px-2 py-1"&gt;.bg-subtle-primary + .fg-emphasis-primary&lt;/p&gt;
@@ -320,16 +332,16 @@
   &lt;p class="bg-fg fg-bg mb-0 px-2 py-1"&gt;.bg-fg + .fg-bg — đảo màu chữ/nền mặc định&lt;/p&gt;
   &lt;p class="bg-2 mb-0 px-2 py-1"&gt;.bg-2 — nền theo thang xám&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
-<p><code>.bg-fg</code> tô nền bằng màu chữ mặc định (<code>--bs-bg-fg: var(--bs-fg-body)</code>), <code>.fg-bg</code> ngược lại — hữu ích khi cần một khối “đảo ngược” mà không hard-code đen/trắng. <code>.bg-gradient</code> <strong>vẫn tồn tại</strong> ở v6, nhưng không còn là gradient dựng sẵn của v5: nó chỉ áp <code>background-image: var(--bs-gradient)</code> — một overlay trắng mờ, muốn gradient thật thì tự định nghĩa token đó.</p>
+<p><code class="st-nowrap">.bg-fg</code> tô nền bằng màu chữ mặc định (<code>--bs-bg-fg: var(--bs-fg-body)</code>), <code class="st-nowrap">.fg-bg</code> ngược lại — hữu ích khi cần một khối “đảo ngược” mà không hard-code đen/trắng. <code class="st-nowrap">.bg-gradient</code> <strong>vẫn tồn tại</strong> ở v6, nhưng không còn là gradient dựng sẵn của v5: nó chỉ áp <code>background-image: var(--bs-gradient)</code> — một overlay trắng mờ, muốn gradient thật thì tự định nghĩa token đó.</p>
 <h2 id="vì-sao-một-lớp-tự-đổi-màu-giữa-sáng-và-tối">Vì sao một lớp tự đổi màu giữa sáng và tối</h2>
-<p>Trong v5, mỗi màu là một giá trị hex cố định và dark mode phải ghi đè từng biến thủ công qua <code>data-bs-theme="dark"</code>. v6 gọn hơn nhiều:</p>
+<p>Trong v5, mỗi màu là một giá trị hex cố định và dark mode phải ghi đè từng biến thủ công qua <code class="st-nowrap">data-bs-theme="dark"</code>. v6 gọn hơn nhiều:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span> {</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-primary-fg</span><span class="ch">:</span> light-dark<span class="fu">(var(</span><span class="va">--bs-blue-600</span><span class="fu">)</span><span class="op">,</span> <span class="fu">var(</span><span class="va">--bs-blue-400</span><span class="fu">))</span><span class="op">;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-fg-1</span><span class="ch">:</span> light-dark<span class="fu">(var(</span><span class="va">--bs-gray-800</span><span class="fu">)</span><span class="op">,</span> <span class="fu">var(</span><span class="va">--bs-gray-200</span><span class="fu">))</span><span class="op">;</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">color-scheme</span><span class="ch">:</span> <span class="dv">light</span> <span class="dv">dark</span><span class="op">;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">[</span><span class="ss">data-bs-theme</span><span class="op">=</span><span class="st">dark</span><span class="ex">]</span> { <span class="kw">color-scheme</span><span class="ch">:</span> <span class="dv">dark</span><span class="op">;</span> }</span></code></pre></div>
-<p>Ba mảnh ghép: màu gốc viết bằng <strong><code>oklch()</code></strong> (thang cách đều, trộn không xỉn màu), các biến ngữ nghĩa bọc trong <strong><code>light-dark(sáng, tối)</code></strong>, và <code>color-scheme</code> quyết định <em>bên nào được chọn</em> — theo hệ điều hành, hoặc theo <code>data-bs-theme</code>. <code>.fg-primary</code> vì thế tự khắc ngả xanh nhạt trên nền tối mà không cần một dòng CSS dark mode riêng.</p>
+<p>Ba mảnh ghép: màu gốc viết bằng <strong><code>oklch()</code></strong> (thang cách đều, trộn không xỉn màu), các biến ngữ nghĩa bọc trong <strong><code>light-dark(sáng, tối)</code></strong>, và <code class="st-nowrap">color-scheme</code> quyết định <em>bên nào được chọn</em> — theo hệ điều hành, hoặc theo <code class="st-nowrap">data-bs-theme</code>. <code class="st-nowrap">.fg-primary</code> vì thế tự khắc ngả xanh nhạt trên nền tối mà không cần một dòng CSS dark mode riêng.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng markup, hai chế độ — ép bằng .color-scheme-*</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col color-scheme-light"&gt;
     &lt;div class="bg-body fg-body p-3"&gt;
@@ -347,13 +359,13 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm nút 'Chọn giao diện sáng tối' trên thanh trên cùng (Sáng / Tối / Theo hệ thống) để xem cả trang đổi theo</p></div>
 <div class="callout callout-meo">
-<p>Cần <strong>màu chính xác</strong> (thiết kế Figma, brand guide)? Đừng đoán hex như thời v5. Bấm phần tử trong DevTools, đọc giá trị <em>đã giải quyết</em> của <code>--bs-fg-*</code> / <code>--bs-bg-*</code> ở đúng chế độ đang hiển thị, hoặc copy nguyên khai báo <code>light-dark(...)</code> từ <code>_variables-dark.scss</code>. Hai ô <code>color-scheme-light</code> / <code>color-scheme-dark</code> ở demo trên là hai lớp thật trong dist — dùng để xem trước cạnh nhau mà không đổi theme cả trang.</p>
+<p>Cần <strong>màu chính xác</strong> (thiết kế Figma, brand guide)? Đừng đoán hex như thời v5. Bấm phần tử trong DevTools, đọc giá trị <em>đã giải quyết</em> của <code class="st-nowrap">--bs-fg-*</code> / <code class="st-nowrap">--bs-bg-*</code> ở đúng chế độ đang hiển thị, hoặc copy nguyên khai báo <code class="st-nowrap">light-dark(...)</code> từ <code class="st-nowrap">_variables-dark.scss</code>. Hai ô <code class="st-nowrap">color-scheme-light</code> / <code class="st-nowrap">color-scheme-dark</code> ở demo trên là hai lớp thật trong dist — dùng để xem trước cạnh nhau mà không đổi theme cả trang.</p>
 </div>
-<h2 id="độ-mờ-.fg-opacity--và-.bg-opacity-">Độ mờ: <code>.fg-opacity-*</code> và <code>.bg-opacity-*</code></h2>
+<h2 id="độ-mờ-.fg-opacity--và-.bg-opacity-">Độ mờ: <code class="st-nowrap">.fg-opacity-*</code> và <code class="st-nowrap">.bg-opacity-*</code></h2>
 <div class="sourceCode" id="cb3"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.fg-opacity-50</span> {</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">color</span><span class="ch">:</span> <span class="fu">color-mix(</span><span class="dv">in oklch</span><span class="op">,</span> <span class="fu">var(</span><span class="va">--bs-fg</span><span class="fu">)</span> <span class="dv">50</span><span class="dt">%</span><span class="op">,</span> <span class="dv">transparent</span><span class="fu">)</span><span class="op">;</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Do trộn tại chỗ trên <code>--bs-fg</code>, cặp <code>.fg-primary .fg-opacity-50</code> luôn đúng ở cả hai chế độ sáng/tối — điều mà <code>.text-primary .opacity-50</code> kiểu v5 (làm mờ cả phần tử) không làm được.</p>
+<p>Do trộn tại chỗ trên <code class="st-nowrap">--bs-fg</code>, cặp <code>.fg-primary .fg-opacity-50</code> luôn đúng ở cả hai chế độ sáng/tối — điều mà <code>.text-primary .opacity-50</code> kiểu v5 (làm mờ cả phần tử) không làm được.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">fg-primary qua các bậc fg-opacity</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-2 fg-primary"&gt;
   &lt;p class="mb-0"&gt;Không dùng fg-opacity (mặc định)&lt;/p&gt;
   &lt;p class="fg-opacity-70 mb-0"&gt;.fg-opacity-70&lt;/p&gt;
@@ -361,10 +373,10 @@
   &lt;p class="fg-opacity-30 mb-0"&gt;.fg-opacity-30&lt;/p&gt;
   &lt;p class="fg-opacity-10 mb-0"&gt;.fg-opacity-10&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
-<h2 id="link-.link-n-và-hoverlink-n">Link: <code>.link-N</code> và <code>hover:link-N</code></h2>
-<p><code>.link-primary</code> kiểu v5 <strong>không còn</strong> — trong dist alpha chỉ có thang số <code>.link-10</code> … <code>.link-100</code>, mỗi lớp trộn màu link hiện hành với <code>transparent</code>:</p>
+<h2 id="link-.link-n-và-hoverlink-n">Link: <code class="st-nowrap">.link-N</code> và <code class="st-nowrap">hover:link-N</code></h2>
+<p><code class="st-nowrap">.link-primary</code> kiểu v5 <strong>không còn</strong> — trong dist alpha chỉ có thang số <code class="st-nowrap">.link-10</code> … <code class="st-nowrap">.link-100</code>, mỗi lớp trộn màu link hiện hành với <code>transparent</code>:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.link-50</span> { <span class="kw">color</span><span class="ch">:</span> <span class="fu">color-mix(</span><span class="dv">in oklch</span><span class="op">,</span> <span class="fu">var(</span><span class="va">--bs-link-color</span><span class="fu">)</span> <span class="dv">50</span><span class="dt">%</span><span class="op">,</span> <span class="dv">transparent</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
-<p>Muốn link đổi <em>sắc</em> (không phải độ mờ), áp thẳng <code>.fg-{color}</code> lên thẻ <code>&lt;a&gt;</code>.</p>
+<p>Muốn link đổi <em>sắc</em> (không phải độ mờ), áp thẳng <code class="st-nowrap">.fg-{color}</code> lên thẻ <code>&lt;a&gt;</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Link mờ dần và hover:link-N</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-2"&gt;
   &lt;a href="#" class="link-100 mb-0 d-inline"&gt;.link-100 — mờ nhẹ&lt;/a&gt;
   &lt;a href="#" class="link-50 mb-0 d-inline"&gt;.link-50 — mờ một nửa&lt;/a&gt;
@@ -372,7 +384,7 @@
   &lt;a href="#" class="hover:link-30 mb-0 d-inline"&gt;.hover:link-30 — nhạt khi di chuột&lt;/a&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Di chuột vào dòng cuối</p></div>
 <div class="callout callout-ghi-chu">
-<p><code>hover:link-*</code> thuộc nhóm <strong>rất ít prefix trạng thái có thật trong alpha</strong>: đếm trong <code>bootstrap.css</code> 6.0.0-alpha.2, <code>hover:</code> có đúng 28 lớp và <strong>chỉ</strong> là họ <code>hover:link-&lt;n&gt;</code>; <code>focus:</code>, <code>active:</code>, <code>print:</code> đều bằng 0. Đừng viết <code>.hover:bg-primary</code> hay <code>.focus:ring</code> — đó là lớp chết. Cú pháp <code>&lt;state&gt;:&lt;utility&gt;</code> trong bảng migration là định hướng chung, chưa sinh ra trong bản này.</p>
+<p><code class="st-nowrap">hover:link-*</code> thuộc nhóm <strong>rất ít prefix trạng thái có thật trong alpha</strong>: đếm trong <code>bootstrap.css</code> 6.0.0-alpha.2, <code>hover:</code> có đúng 28 lớp và <strong>chỉ</strong> là họ <code class="st-nowrap">hover:link-&lt;n&gt;</code>; <code>focus:</code>, <code>active:</code>, <code>print:</code> đều bằng 0. Đừng viết <code class="st-nowrap">.hover:bg-primary</code> hay <code>.focus:ring</code> — đó là lớp chết. Cú pháp <code>&lt;state&gt;:&lt;utility&gt;</code> trong bảng migration là định hướng chung, chưa sinh ra trong bản này.</p>
 </div>
 <h2 id="bảng-đối-chiếu-không-còn-tồn-tại-ở-v6">Bảng đối chiếu: không còn tồn tại ở v6</h2>
 <div class="st-table-wrap"><table>
@@ -390,59 +402,59 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.text-muted</code></td>
+<td><code class="st-nowrap">.text-muted</code></td>
 <td>Đã xoá khỏi bản đồ màu chữ</td>
-<td><code>.fg-secondary</code></td>
+<td><code class="st-nowrap">.fg-secondary</code></td>
 </tr>
 <tr>
-<td><code>.text-body-secondary</code></td>
+<td><code class="st-nowrap">.text-body-secondary</code></td>
 <td>Đã xoá</td>
-<td><code>.fg-2</code> (xám) hoặc <code>.fg-secondary</code></td>
+<td><code class="st-nowrap">.fg-2</code> (xám) hoặc <code class="st-nowrap">.fg-secondary</code></td>
 </tr>
 <tr>
-<td><code>.text-black-50</code> / <code>.text-white-50</code></td>
+<td><code class="st-nowrap">.text-black-50</code> / <code class="st-nowrap">.text-white-50</code></td>
 <td>Đã xoá</td>
-<td><code>.fg-black</code> / <code>.fg-white</code> + <code>.fg-opacity-50</code></td>
+<td><code class="st-nowrap">.fg-black</code> / <code class="st-nowrap">.fg-white</code> + <code class="st-nowrap">.fg-opacity-50</code></td>
 </tr>
 <tr>
-<td><code>.text-reset</code></td>
+<td><code class="st-nowrap">.text-reset</code></td>
 <td>Đổi tên</td>
-<td><code>.fg-reset</code></td>
+<td><code class="st-nowrap">.fg-reset</code></td>
 </tr>
 <tr>
-<td><code>.text-primary-emphasis</code></td>
+<td><code class="st-nowrap">.text-primary-emphasis</code></td>
 <td>Đổi tên + đảo thứ tự</td>
-<td><code>.fg-emphasis-primary</code></td>
+<td><code class="st-nowrap">.fg-emphasis-primary</code></td>
 </tr>
 <tr>
-<td><code>.bg-primary-subtle</code></td>
+<td><code class="st-nowrap">.bg-primary-subtle</code></td>
 <td>Đổi tên + đảo thứ tự</td>
-<td><code>.bg-subtle-primary</code></td>
+<td><code class="st-nowrap">.bg-subtle-primary</code></td>
 </tr>
 <tr>
-<td><code>.link-primary</code> … <code>.link-success</code></td>
+<td><code class="st-nowrap">.link-primary</code> … <code class="st-nowrap">.link-success</code></td>
 <td>Không có trong dist</td>
-<td><code>.fg-{color}</code> trên <code>&lt;a&gt;</code>, độ mờ dùng <code>.link-N</code></td>
+<td><code class="st-nowrap">.fg-{color}</code> trên <code>&lt;a&gt;</code>, độ mờ dùng <code class="st-nowrap">.link-N</code></td>
 </tr>
 <tr>
-<td><code>.bg-gradient</code></td>
+<td><code class="st-nowrap">.bg-gradient</code></td>
 <td>Còn, nhưng đổi bản chất</td>
-<td>Tự đặt <code>--bs-gradient</code> nếu cần gradient riêng</td>
+<td>Tự đặt <code class="st-nowrap">--bs-gradient</code> nếu cần gradient riêng</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="tương-phản-và-độ-đặc-hiệu">Tương phản và độ đặc hiệu</h2>
 <div class="callout callout-can-bao">
-<p>Đừng đặt chữ nhỏ bằng <code>.fg-2</code>/<code>.fg-3</code>/<code>.fg-4</code> hoặc chữ màu trên <code>.bg-subtle-*</code> mà không đo trước: các cặp này cân bằng cho <em>mật độ vừa phải</em> theo token, không đảm bảo tỷ lệ 4.5:1 cho cỡ chữ bé. Chọn Inspector trong DevTools, hover vào ô màu để đọc contrast ratio; nếu dưới 4.5 với văn bản thường (dưới 3 với chữ to), đẩy lên <code>.fg-1</code> hoặc nền đậm hơn.</p>
+<p>Đừng đặt chữ nhỏ bằng <code class="st-nowrap">.fg-2</code>/<code class="st-nowrap">.fg-3</code>/<code class="st-nowrap">.fg-4</code> hoặc chữ màu trên <code class="st-nowrap">.bg-subtle-*</code> mà không đo trước: các cặp này cân bằng cho <em>mật độ vừa phải</em> theo token, không đảm bảo tỷ lệ 4.5:1 cho cỡ chữ bé. Chọn Inspector trong DevTools, hover vào ô màu để đọc contrast ratio; nếu dưới 4.5 với văn bản thường (dưới 3 với chữ to), đẩy lên <code class="st-nowrap">.fg-1</code> hoặc nền đậm hơn.</p>
 </div>
-<p>Gặp trường hợp màu không ăn vì selector khác đặc hiệu hơn (link nằm trong component chẳng hạn), docs v6 khuyên cách xử lý kinh điển: bọc nội dung trong một phần tử ngữ nghĩa mang lớp <code>.fg-*</code> và để màu inherite xuống, thay vì đấu specificity bằng <code>!important</code>.</p>
+<p>Gặp trường hợp màu không ăn vì selector khác đặc hiệu hơn (link nằm trong component chẳng hạn), docs v6 khuyên cách xử lý kinh điển: bọc nội dung trong một phần tử ngữ nghĩa mang lớp <code class="st-nowrap">.fg-*</code> và để màu inherite xuống, thay vì đấu specificity bằng <code>!important</code>.</p>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../tuy-bien/color-modes.html">Chế độ màu (color modes)</a> — sâu hơn về <code>color-scheme</code>, <code>data-bs-theme</code> và auto dark.</li>
-<li><a href="../tuy-bien/color.html">Màu tùy biến</a> — sửa bản đồ <code>$theme-colors</code>, thêm bậc <code>fg-*</code> của riêng bạn.</li>
-<li><a href="../tien-ich/type.html">Type</a> — cỡ chữ và họ <code>.text-{size}</code> còn sót lại sau khi <code>.text-*</code> màu ra đi.</li>
+<li><a href="../tuy-bien/color-modes.html">Chế độ màu (color modes)</a> — sâu hơn về <code class="st-nowrap">color-scheme</code>, <code class="st-nowrap">data-bs-theme</code> và auto dark.</li>
+<li><a href="../tuy-bien/color.html">Màu tùy biến</a> — sửa bản đồ <code class="st-nowrap">$theme-colors</code>, thêm bậc <code class="st-nowrap">fg-*</code> của riêng bạn.</li>
+<li><a href="../tien-ich/type.html">Type</a> — cỡ chữ và họ <code class="st-nowrap">.text-{size}</code> còn sót lại sau khi <code class="st-nowrap">.text-*</code> màu ra đi.</li>
 <li><a href="../noi-dung/typography.html">Typography</a> — màu chữ trong văn bản thuần và heading.</li>
-<li><a href="../tro-giup/text-truncation.html">Text truncation</a> — cắt chữ dài, dùng kèm <code>.fg-*</code> trên card.</li>
+<li><a href="../tro-giup/text-truncation.html">Text truncation</a> — cắt chữ dài, dùng kèm <code class="st-nowrap">.fg-*</code> trên card.</li>
 </ul>
 
       </article>

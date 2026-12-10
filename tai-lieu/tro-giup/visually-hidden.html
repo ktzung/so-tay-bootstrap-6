@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -307,10 +319,10 @@
 <li><code>width: 1px</code> + <code>height: 1px</code>: phần tử co về một điểm ảnh vuông — vẫn render, vẫn thuộc tính toán bố cục, nhưng mắt không đọc được.</li>
 <li><code>margin: -1px</code>: kéo đúng kích thước dư ra đó lùi lại, để hộp 1×1 <strong>không chiếm chỗ</strong> trong luồng trang.</li>
 <li><code>overflow: hidden</code> + <code>padding: 0</code> + <code>border: 0</code>: mọi chữ tràn ra ngoài hộp 1px đều bị cắt.</li>
-<li><code>clip-path: inset(50%)</code>: lớp cắt thứ hai — vùng nhìn thấy bị thu về rỗng. v6 bỏ <code>clip: rect(0,0,0,0)</code> vì thuộc tính <code>clip</code> đã bị chuẩn CSS gạch bỏ và vốn chỉ áp dụng cho phần tử absolute; <code>clip-path</code> làm việc trên mọi phần tử.</li>
+<li><code>clip-path: inset(50%)</code>: lớp cắt thứ hai — vùng nhìn thấy bị thu về rỗng. v6 bỏ <code>clip: rect(0,0,0,0)</code> vì thuộc tính <code>clip</code> đã bị chuẩn CSS gạch bỏ và vốn chỉ áp dụng cho phần tử absolute; <code class="st-nowrap">clip-path</code> làm việc trên mọi phần tử.</li>
 <li><code>white-space: nowrap</code>: chữ trong hộp 1px không được gãy dòng; nếu gãy, một số trình đọc phát từng mảnh như các nút riêng biệt.</li>
 <li><code>position: absolute</code> (áp dụng khi <strong>không phải</strong> <code>caption</code>): nhấc phần tử khỏi luồng để hộp 1px không đẩy layout.</li>
-<li>Rule cuối (mới so với v5): mọi <strong>con</strong> bên trong cũng <code>overflow: hidden</code>, chặn một phần tử con bề rộng lớn (ảnh, <code>inline-block</code>) “rò” ra ngoài hộp.</li>
+<li>Rule cuối (mới so với v5): mọi <strong>con</strong> bên trong cũng <code>overflow: hidden</code>, chặn một phần tử con bề rộng lớn (ảnh, <code class="st-nowrap">inline-block</code>) “rò” ra ngoài hộp.</li>
 </ul>
 <p>Vì mỗi khai báo đều mang <code>!important</code>, muốn đè lại bất kỳ thuộc tính nào bạn cũng phải viết <code>!important</code>.</p>
 <h2 id="vì-sao-không-dùng-displaynone-hay-visibilityhidden">Vì sao không dùng display:none hay visibility:hidden</h2>
@@ -331,7 +343,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>display: none</code> (<code>.d-none</code>)</td>
+<td><code>display: none</code> (<code class="st-nowrap">.d-none</code>)</td>
 <td>Không</td>
 <td><strong>Không</strong></td>
 <td>Không</td>
@@ -343,20 +355,20 @@
 <td>Không</td>
 </tr>
 <tr>
-<td><code>.opacity-0</code></td>
+<td><code class="st-nowrap">.opacity-0</code></td>
 <td>Không rõ</td>
 <td>Có</td>
 <td>Có — vẫn bấm được</td>
 </tr>
 <tr>
-<td><code>.visually-hidden</code></td>
+<td><code class="st-nowrap">.visually-hidden</code></td>
 <td>Gần như không</td>
 <td><strong>Có</strong></td>
 <td>Con focusable vẫn nhận Tab</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>display: none</code> và <code>visibility:hidden</code> xóa nút khỏi cây khả năng tiếp cận: trình đọc màn hình đi qua và <strong>không biết nó tồn tại</strong>, kể cả khi đó là nhãn bắt buộc. Ngược lại <code>.visually-hidden</code> chỉ cắt phần render — văn bản vẫn là nút text trong cây, vẫn được phát. Hai điều phải trả giá:</p>
+<p><code>display: none</code> và <code>visibility:hidden</code> xóa nút khỏi cây khả năng tiếp cận: trình đọc màn hình đi qua và <strong>không biết nó tồn tại</strong>, kể cả khi đó là nhãn bắt buộc. Ngược lại <code class="st-nowrap">.visually-hidden</code> chỉ cắt phần render — văn bản vẫn là nút text trong cây, vẫn được phát. Hai điều phải trả giá:</p>
 <ul>
 <li>Phần tử focusable bị ẩn vẫn nằm trong thứ tự Tab. Người dùng bàn phím có thể “focus vào khoảng không”. Đây là lý do nhãn thì nên ẩn kiểu này, còn <strong>nút không có tác dụng nhìn thấy</strong> thì phải bỏ hẳn khỏi DOM.</li>
 <li>Vì không đổi <code>display</code>, một <code>&lt;span&gt;</code> trần vẫn là inline. May là mọi thuộc tính kích thước đã bị chốt bằng <code>!important</code> nên không cần <code>display: block</code> thủ công như một số đoạn clip DIY trên mạng.</li>
@@ -372,16 +384,16 @@
     &lt;span class="visually-hidden"&gt;Tìm kiếm&lt;/span&gt;
   &lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cả hai nút đều được phát là 'Tìm kiếm' khi Tab tới.</p></div>
-<p>Chọn nhanh: <code>aria-label</code> cho <strong>tên hành động ngắn</strong> dán thẳng lên điều khiển (một hai từ, không markup). <code>.visually-hidden</code> khi nhãn là <strong>văn bản thật</strong> — cần dịch, cần liên kết hoặc đơn vị bên trong, cần dùng làm <code>title</code>/tooltip, hoặc đặt trên phần tử không nhận được label (nhóm, khối, heading). Ghi nhớ WCAG 2.5.3: nếu nút vừa có chữ nhìn thấy vừa có <code>aria-label</code> khác hẳn, người ra lệnh giọng nói sẽ fail — lúc đó bản nhìn thấy phải nằm trong tên khả năng tiếp cận, và span ẩn chính là cách đơn giản nhất.</p>
+<p>Chọn nhanh: <code class="st-nowrap">aria-label</code> cho <strong>tên hành động ngắn</strong> dán thẳng lên điều khiển (một hai từ, không markup). <code class="st-nowrap">.visually-hidden</code> khi nhãn là <strong>văn bản thật</strong> — cần dịch, cần liên kết hoặc đơn vị bên trong, cần dùng làm <code>title</code>/tooltip, hoặc đặt trên phần tử không nhận được label (nhóm, khối, heading). Ghi nhớ WCAG 2.5.3: nếu nút vừa có chữ nhìn thấy vừa có <code class="st-nowrap">aria-label</code> khác hẳn, người ra lệnh giọng nói sẽ fail — lúc đó bản nhìn thấy phải nằm trong tên khả năng tiếp cận, và span ẩn chính là cách đơn giản nhất.</p>
 <h3 id="bỏ-qua-khối-điều-hướng-skip-link">2. Bỏ qua khối điều hướng (skip link)</h3>
-<p>Xem demo trong mục <code>.visually-hidden-focusable</code> bên dưới — skip link <strong>phải</strong> dùng biến thể focusable, không dùng <code>.visually-hidden</code> trần, vì nó cần hiện ra ngay khi nhận Tab.</p>
+<p>Xem demo trong mục <code>.visually-hidden-focusable</code> bên dưới — skip link <strong>phải</strong> dùng biến thể focusable, không dùng <code class="st-nowrap">.visually-hidden</code> trần, vì nó cần hiện ra ngay khi nhận Tab.</p>
 <h3 id="chú-thích-cho-bảng-và-hình">3. Chú thích cho bảng và hình</h3>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Caption ẩn cho mắt, bảng vẫn có tên</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;table class="table"&gt;
   &lt;caption class="visually-hidden"&gt;Doanh thu ba quý gần nhất theo khu vực, đơn vị triệu đồng&lt;/caption&gt;
   &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Khu vực&lt;/th&gt;&lt;th&gt;Q3/2026&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
   &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Miền Bắc&lt;/td&gt;&lt;td&gt;128&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
 &lt;/table&gt;</textarea></div></div></div><p class="st-demo__hint">Inspect: thẻ caption vẫn nguyên vị trí trong DOM của bảng.</p></div>
-<p>Để ý rule <code>:not(caption)</code> trong dist: <code>caption</code> được <strong>miễn</strong> <code>position:absolute</code> — tuyệt đối hóa caption sẽ bứt nó khỏi quan hệ bảng–chú thích trong một số trình duyệt. Với hình, <code>&lt;img alt="..."&gt;</code> thường đủ; thêm <code>.visually-hidden</code> khi phần mô tả quá dài cho thuộc tính <code>alt</code> và bạn muốn giữ nó trong <code>&lt;figcaption&gt;</code>.</p>
+<p>Để ý rule <code>:not(caption)</code> trong dist: <code>caption</code> được <strong>miễn</strong> <code>position:absolute</code> — tuyệt đối hóa caption sẽ bứt nó khỏi quan hệ bảng–chú thích trong một số trình duyệt. Với hình, <code>&lt;img alt="..."&gt;</code> thường đủ; thêm <code class="st-nowrap">.visually-hidden</code> khi phần mô tả quá dài cho thuộc tính <code>alt</code> và bạn muốn giữ nó trong <code>&lt;figcaption&gt;</code>.</p>
 <h3 id="văn-bản-bổ-sung-ngữ-cảnh">4. Văn bản bổ sung ngữ cảnh</h3>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Câu đầy đủ máy đọc, câu cụt mắt thấy</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="small fg-secondary mb-2"&gt;Bản hiển thị: "Cổng thanh toán chấp nhận thẻ nội địa."&lt;/p&gt;
 &lt;p class="mb-0"&gt;Cổng thanh toán &lt;span class="visually-hidden"&gt;mở cửa từ 9 giờ đến 17 giờ, thứ Hai đến thứ Sáu,&lt;/span&gt; chấp nhận thẻ nội địa.&lt;/p&gt;</textarea></div></div></div><p class="st-demo__hint">Đoạn dưới trông như thiếu chữ 'mở cửa...' — với trình đọc nó trọn vẹn.</p></div>
@@ -389,17 +401,17 @@
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Skip link thật sự hiện khi Tab</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;a class="visually-hidden-focusable" href="#khung-chinh"&gt;Bỏ qua điều hướng, đến nội dung chính&lt;/a&gt;
 &lt;nav class="border rounded p-2 mb-2"&gt;&lt;a class="me-3" href="#"&gt;Trang chủ&lt;/a&gt;&lt;a class="me-3" href="#"&gt;Sản phẩm&lt;/a&gt;&lt;a href="#"&gt;Tin tức&lt;/a&gt;&lt;/nav&gt;
 &lt;div id="khung-chinh" class="border rounded p-2"&gt;Nội dung chính — điểm đến của skip link, đặt tabindex="-1" để nhận focus.&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào khung rồi gõ Tab: dòng đầu tiên bật ra ngay góc trên.</p></div>
-<p>Cơ chế nằm ngay trong selector: <code>.visually-hidden-focusable:not(:focus, :focus-within)</code> — mọi thuộc tính clip <strong>chỉ áp dụng khi phần tử không nhận focus và không có con nào nhận focus</strong>. Một phần tử con nhận focus (nhờ <code>:focus-within</code>) cũng làm cả khối hiện ra:</p>
+<p>Cơ chế nằm ngay trong selector: <code>.visually-hidden-focusable:not(:focus, :focus-within)</code> — mọi thuộc tính clip <strong>chỉ áp dụng khi phần tử không nhận focus và không có con nào nhận focus</strong>. Một phần tử con nhận focus (nhờ <code class="st-nowrap">:focus-within</code>) cũng làm cả khối hiện ra:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Khối chứa form hiện khi con được focus</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="visually-hidden-focusable border rounded p-2"&gt;
   &lt;label class="small me-2" for="loc-ban-ghi"&gt;Lọc bản ghi&lt;/label&gt;
   &lt;input class="form-control form-control-sm d-inline-block w-auto" id="loc-ban-ghi" type="search" placeholder="nhập từ khóa"&gt;
   &lt;button class="btn btn-outline theme-primary" type="button"&gt;Lọc&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Gõ Tab tới khi ô input nhận focus — cả khối công cụ bung ra.</p></div>
-<p>Hai chi tiết sản xuất: đặt <code>href</code> trỏ tới phần tử có <code>tabindex="-1"</code> để trình duyệt chuyển <strong>focus</strong> (chỉ neo cuộn thì trình đọc không theo), và đừng nhét nhiều link focusable vào cùng một khối focusable — Tab liên tục làm khối nhấp nháy ẩn/hiện.</p>
+<p>Hai chi tiết sản xuất: đặt <code>href</code> trỏ tới phần tử có <code class="st-nowrap">tabindex="-1"</code> để trình duyệt chuyển <strong>focus</strong> (chỉ neo cuộn thì trình đọc không theo), và đừng nhét nhiều link focusable vào cùng một khối focusable — Tab liên tục làm khối nhấp nháy ẩn/hiện.</p>
 <h2 id="rtl-và-hướng-viết">RTL và hướng viết</h2>
-<p>Rule trong dist dùng thuộc tính <strong>vật lý</strong>: <code>width</code>, <code>height</code>, <code>margin: -1px</code> — không có logical property (<code>inline-size</code>) nào, cũng không có <code>left</code>/<code>right</code>/<code>top</code>. Vì hộp chỉ 1×1 và margin đều bốn phía, hướng viết gần như không có cửa gây khác biệt. Việc bỏ <code>clip: rect()</code> càng làm helper sạch hơn: cú pháp cũ tham chiếu tọa độ vật lý <code>rect(top, right, bottom, left)</code> và là chỗ dễ sai nhất khi lật RTL. Chữ bên trong giữ nguyên direction kế thừa — trình đọc vẫn đọc đúng tiếng Việt hay tiếng Ả Rập.</p>
+<p>Rule trong dist dùng thuộc tính <strong>vật lý</strong>: <code>width</code>, <code>height</code>, <code>margin: -1px</code> — không có logical property (<code class="st-nowrap">inline-size</code>) nào, cũng không có <code>left</code>/<code>right</code>/<code>top</code>. Vì hộp chỉ 1×1 và margin đều bốn phía, hướng viết gần như không có cửa gây khác biệt. Việc bỏ <code>clip: rect()</code> càng làm helper sạch hơn: cú pháp cũ tham chiếu tọa độ vật lý <code>rect(top, right, bottom, left)</code> và là chỗ dễ sai nhất khi lật RTL. Chữ bên trong giữ nguyên direction kế thừa — trình đọc vẫn đọc đúng tiếng Việt hay tiếng Ả Rập.</p>
 <h2 id="không-có-biến-thể-responsive">Không có biến thể responsive</h2>
-<p>Nghiệm trực tiếp trên dist: chỉ tồn tại đúng hai lớp <strong>trần</strong> <code>visually-hidden</code> và <code>visually-hidden-focusable</code>; không có <code>.sm:visually-hidden</code> hay bất kỳ prefix tầng nào. Muốn ẩn-theo-điểm-ngắt cho <strong>cả mắt lẫn trình đọc</strong>, phối hợp display utility: <code>class="d-none md:d-flex"</code> (xem trang utilities). Muốn ẩn cho mắt trên desktop nhưng cho máy đọc thấy ở mọi màn hình thì <code>.visually-hidden</code> vốn đã độc lập với breakpoint.</p>
+<p>Nghiệm trực tiếp trên dist: chỉ tồn tại đúng hai lớp <strong>trần</strong> <code class="st-nowrap">visually-hidden</code> và <code>visually-hidden-focusable</code>; không có <code class="st-nowrap">.sm:visually-hidden</code> hay bất kỳ prefix tầng nào. Muốn ẩn-theo-điểm-ngắt cho <strong>cả mắt lẫn trình đọc</strong>, phối hợp display utility: <code>class="d-none md:d-flex"</code> (xem trang utilities). Muốn ẩn cho mắt trên desktop nhưng cho máy đọc thấy ở mọi màn hình thì <code class="st-nowrap">.visually-hidden</code> vốn đã độc lập với breakpoint.</p>
 <h2 id="chọn-lớp-nào-cho-việc-gì">Chọn lớp nào cho việc gì</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -417,28 +429,28 @@
 <tbody>
 <tr>
 <td>Nhãn phụ trợ cho nút icon, tiêu đề nhóm</td>
-<td><code>.visually-hidden</code></td>
-<td><code>.d-none</code> — mất luôn nhãn</td>
+<td><code class="st-nowrap">.visually-hidden</code></td>
+<td><code class="st-nowrap">.d-none</code> — mất luôn nhãn</td>
 </tr>
 <tr>
 <td>Skip link, khối công cụ hiện khi Tab</td>
 <td><code>.visually-hidden-focusable</code></td>
-<td><code>.visually-hidden</code> — mãi mãi vô hình với bàn phím</td>
+<td><code class="st-nowrap">.visually-hidden</code> — mãi mãi vô hình với bàn phím</td>
 </tr>
 <tr>
 <td>Ẩn hẳn nội dung với mọi người dùng</td>
-<td><code>.d-none</code> (../bo-cuc/utilities.html)</td>
+<td><code class="st-nowrap">.d-none</code> (../bo-cuc/utilities.html)</td>
 <td>helper này</td>
 </tr>
 <tr>
 <td>Làm mờ hẳn phần tử, vẫn tương tác</td>
-<td><code>.opacity-0</code> (../tien-ich/effects.html)</td>
-<td><code>.visually-hidden</code> — sẽ cắt mất vùng click</td>
+<td><code class="st-nowrap">.opacity-0</code> (../tien-ich/effects.html)</td>
+<td><code class="st-nowrap">.visually-hidden</code> — sẽ cắt mất vùng click</td>
 </tr>
 <tr>
 <td>Chữ dài quá chỗ, cắt bằng dấu ba chấm</td>
-<td><code>.text-truncate</code> (../tro-giup/text-truncation.html)</td>
-<td><code>.visually-hidden</code> — mất sạch chữ trên màn hình</td>
+<td><code class="st-nowrap">.text-truncate</code> (../tro-giup/text-truncation.html)</td>
+<td><code class="st-nowrap">.visually-hidden</code> — mất sạch chữ trên màn hình</td>
 </tr>
 </tbody>
 </table></div>
@@ -447,15 +459,15 @@
 &lt;div class="visually-hidden mb-2"&gt;&lt;a href="#"&gt;Bị cắt nhưng link con vẫn nhận Tab — người dùng bàn phím gặp khoảng trống&lt;/a&gt;&lt;/div&gt;
 &lt;a href="#" class="d-inline-block mb-2"&gt;&lt;span class="visually-hidden" aria-hidden="true"&gt;Xem chi tiết đơn hàng&lt;/span&gt;&lt;/a&gt;</textarea></div></div></div><p class="st-demo__hint">Tab qua khung: ô trống vẫn nhận focus. Đó chính là lỗi số một.</p></div>
 <ul>
-<li><strong>Ẩn phần tử chứa nội dung duy nhất của một liên kết.</strong> Liên kết thứ ba ở demo trên chỉ còn mỗi span vừa <code>visually-hidden</code> vừa <code>aria-hidden="true"</code>: mâu thuẫn trực tiếp — một bên nói “giữ trong cây”, một bên nói “xóa khỏi cây” — và kết quả là trình đọc phát trơ trọi chữ “link”. Đừng bao giờ đặt <code>aria-hidden="true"</code> lên nội dung mà bạn đang cố cho máy đọc thấy.</li>
-<li><strong>Dùng <code>.visually-hidden</code> cho khối lớn.</strong> Sidebar, cả form lọc… vẫn được đọc nguyên xi, chỉ là không nhìn thấy — người dùng trình đọc bị ngập trong rác. Nội dung vô dụng thị giác thì cũng vô nghĩa thính giác: xóa khỏi DOM hoặc dùng <code>.d-none</code>.</li>
+<li><strong>Ẩn phần tử chứa nội dung duy nhất của một liên kết.</strong> Liên kết thứ ba ở demo trên chỉ còn mỗi span vừa <code class="st-nowrap">visually-hidden</code> vừa <code class="st-nowrap">aria-hidden="true"</code>: mâu thuẫn trực tiếp — một bên nói “giữ trong cây”, một bên nói “xóa khỏi cây” — và kết quả là trình đọc phát trơ trọi chữ “link”. Đừng bao giờ đặt <code class="st-nowrap">aria-hidden="true"</code> lên nội dung mà bạn đang cố cho máy đọc thấy.</li>
+<li><strong>Dùng <code class="st-nowrap">.visually-hidden</code> cho khối lớn.</strong> Sidebar, cả form lọc… vẫn được đọc nguyên xi, chỉ là không nhìn thấy — người dùng trình đọc bị ngập trong rác. Nội dung vô dụng thị giác thì cũng vô nghĩa thính giác: xóa khỏi DOM hoặc dùng <code class="st-nowrap">.d-none</code>.</li>
 <li><strong>Quên hậu quả focus.</strong> Con focusable bên trong phần tử ẩn vẫn nhận Tab (demo lỗi ở mục trên). Ngoài ba lỗi này, còn một điểm hay gặp trong dự án Sass:</li>
 </ul>
 <div class="callout callout-ghi-chu">
-<p>Docs 6.0 ghi cả hai helper dùng được như mixin (<code>@include visually-hidden;</code>). Bản phân phối alpha trong dự án này chỉ bundle thư mục <code>css/</code> và <code>js/</code>, nên chưa thể nghiệm tên mixin trong dist — tin cậy nhất vẫn là hai lớp CSS.</p>
+<p>Docs 6.0 ghi cả hai helper dùng được như mixin (<code>@include visually-hidden;</code>). Bản phân phối alpha trong dự án này chỉ bundle thư mục <code class="st-nowrap">css/</code> và <code class="st-nowrap">js/</code>, nên chưa thể nghiệm tên mixin trong dist — tin cậy nhất vẫn là hai lớp CSS.</p>
 </div>
 <div class="callout callout-can-bao">
-<p>Nhớ chiều ngược: <code>.visually-hidden</code> chỉ ẩn <strong>thị giác</strong>. Nếu bạn cần ẩn khỏi cả trình đọc màn hình (nội dung trang trí, icon SVG), dùng <code>aria-hidden="true"</code> và <strong>bỏ hẳn lớp</strong> — hai thứ này loại trừ nhau, không đứng cùng một phần tử.</p>
+<p>Nhớ chiều ngược: <code class="st-nowrap">.visually-hidden</code> chỉ ẩn <strong>thị giác</strong>. Nếu bạn cần ẩn khỏi cả trình đọc màn hình (nội dung trang trí, icon SVG), dùng <code class="st-nowrap">aria-hidden="true"</code> và <strong>bỏ hẳn lớp</strong> — hai thứ này loại trừ nhau, không đứng cùng một phần tử.</p>
 </div>
 <div class="sourceCode" id="cb2"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Cách docs 6.0 mô tả — chỉ chạy khi bạn build từ mã nguồn Sass</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.icon-btn__label</span> { <span class="im">@include</span> <span class="fu">visually-hidden</span><span class="op">;</span> }</span>
@@ -466,7 +478,7 @@
 <li><a href="../tro-giup/text-truncation.html">Text truncation</a> — họ hàng clip gần nhất: cắt chữ nhưng vẫn cho đọc.</li>
 <li><a href="../tro-giup/stretched-link.html">Stretched link</a> — kỹ thuật phủ vùng click bằng lớp giả, cũng tránh nhét chữ ẩn.</li>
 <li><a href="../bo-cuc/utilities.html">Display utilities</a> — ẩn thật sự theo điểm ngắt.</li>
-<li><a href="../tien-ich/effects.html">Effects</a> — <code>opacity-0</code> và họ hiệu ứng.</li>
+<li><a href="../tien-ich/effects.html">Effects</a> — <code class="st-nowrap">opacity-0</code> và họ hiệu ứng.</li>
 </ul>
 
       </article>

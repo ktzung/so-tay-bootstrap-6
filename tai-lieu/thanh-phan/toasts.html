@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba đổi lớn so với v5, nghiệm trên <code>bootstrap.bundle.js</code> 6.0.0-alpha.2.</strong> (1) Không có <code>data-bs-toggle="toast"</code> — danh sách toggle mà bundle thật đọc chỉ có đúng 12 giá trị: <code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code>. (2) Bỏ <code>.fade</code>: transition nằm trên chính <code>.toast</code>, điều khiển bằng <code>--bs-toast-transition-*</code>; <code>.show</code> vẫn là lớp trạng thái. (3) Bỏ tuỳ chọn <code>animation</code> và <code>data-bs-animation</code> — muốn tắt hiệu ứng thì thêm lớp <code>.toast-instant</code>. Thêm nữa: <code>show()</code> và <code>hide()</code> giờ là <code>async</code>, trả về promise.</p>
+<p><strong>Ba đổi lớn so với v5, nghiệm trên <code>bootstrap.bundle.js</code> 6.0.0-alpha.2.</strong> (1) Không có <code class="st-nowrap">data-bs-toggle="toast"</code> — danh sách toggle mà bundle thật đọc chỉ có đúng 12 giá trị: <code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code>. (2) Bỏ <code>.fade</code>: transition nằm trên chính <code>.toast</code>, điều khiển bằng <code class="st-nowrap">--bs-toast-transition-*</code>; <code>.show</code> vẫn là lớp trạng thái. (3) Bỏ tuỳ chọn <code>animation</code> và <code class="st-nowrap">data-bs-animation</code> — muốn tắt hiệu ứng thì thêm lớp <code class="st-nowrap">.toast-instant</code>. Thêm nữa: <code>show()</code> và <code>hide()</code> giờ là <code>async</code>, trả về promise.</p>
 </div>
 <h2 id="mở-toast-chỉ-javascript-mới-mở-được">Mở toast: chỉ JavaScript mới mở được</h2>
 <p>Bundle chỉ đăng ký <strong>một</strong> handler data-API cho toast, qua <code>enableDismissTrigger(Toast)</code> — tức chiều <em>đóng</em>. Chiều <em>mở</em> không có gì cả, và cũng không có vòng lặp tự khởi tạo nào trên <code>DOMContentLoaded</code> (khác <code>NavOverflow</code>). Đúng như docs nói: toast là thành phần “opt-in”, bạn phải tự tạo instance.</p>
@@ -299,7 +311,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm Hiện — toast fade vào ngay trong khung, tự tắt sau 5 s</p></div>
 <p>Dùng <code>getOrCreateInstance</code>, đừng dùng <code>new bootstrap.Toast(...)</code>: phần tử đã có instance mà gọi <code>new</code> là lỗi. <code>show()</code> trả promise giải quyết sau <code>shown.bs.toast</code>, nên <code>await toast.show()</code> thay được cho việc nghe sự kiện — điểm v5 không có.</p>
-<p>Chiều ngược lại thì có data API. Nút mang <code>data-bs-dismiss="toast"</code> tự đóng toast mà không cần một dòng JS nào của bạn, vì bundle bấm sự kiện ủy quyền trên cả document:</p>
+<p>Chiều ngược lại thì có data API. Nút mang <code class="st-nowrap">data-bs-dismiss="toast"</code> tự đóng toast mà không cần một dòng JS nào của bạn, vì bundle bấm sự kiện ủy quyền trên cả document:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// enableDismissTrigger(Toast) — rút gọn; selector được dựng bằng template literal</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> name <span class="op">=</span> component<span class="op">.</span><span class="at">NAME</span><span class="op">;</span>                              <span class="co">// &quot;toast&quot;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>EventHandler<span class="op">.</span><span class="fu">on</span>(<span class="bu">document</span><span class="op">,</span> <span class="vs">`click.dismiss</span><span class="sc">${</span>component<span class="op">.</span><span class="at">EVENT_KEY</span><span class="sc">}</span><span class="vs">`</span><span class="op">,</span> <span class="vs">`[data-bs-dismiss=&quot;</span><span class="sc">${</span>name<span class="sc">}</span><span class="vs">&quot;]`</span><span class="op">,</span> <span class="kw">function</span> () {</span>
@@ -307,10 +319,10 @@
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  component<span class="op">.</span><span class="fu">getOrCreateInstance</span>(target)[<span class="st">&quot;hide&quot;</span>]()<span class="op">;</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
 <div class="callout callout-loi">
-<p>Đừng kiểm <code>data-bs-dismiss="toast"</code> bằng grep: selector được dựng bằng template literal nên <code>grep -o 'data-bs-dismiss="[a-z]*"' bootstrap.bundle.js</code> trả về <strong>rỗng</strong> dù API vẫn sống. Cùng bẫy đó với <code>data-bs-animation</code>: nó bị bỏ qua <strong>im lặng</strong> — <code>_typeCheckConfig</code> chỉ duyệt các key có mặt trong <code>DefaultType</code> (<code>{autohide, delay}</code>), key lạ không ném lỗi. Mã v5 kiểu <code>new Toast(el, {animation: false})</code> vẫn chạy được nhưng không còn tác dụng gì; phải chuyển sang <code>.toast-instant</code>.</p>
+<p>Đừng kiểm <code class="st-nowrap">data-bs-dismiss="toast"</code> bằng grep: selector được dựng bằng template literal nên <code>grep -o 'data-bs-dismiss="[a-z]*"' bootstrap.bundle.js</code> trả về <strong>rỗng</strong> dù API vẫn sống. Cùng bẫy đó với <code class="st-nowrap">data-bs-animation</code>: nó bị bỏ qua <strong>im lặng</strong> — <code>_typeCheckConfig</code> chỉ duyệt các key có mặt trong <code>DefaultType</code> (<code>{autohide, delay}</code>), key lạ không ném lỗi. Mã v5 kiểu <code>new Toast(el, {animation: false})</code> vẫn chạy được nhưng không còn tác dụng gì; phải chuyển sang <code class="st-nowrap">.toast-instant</code>.</p>
 </div>
 <h2 id="đúng-sáu-lớp-trong-dist">Đúng sáu lớp trong dist</h2>
-<p><code>grep -o '\.toast[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> ra đúng sáu lớp dưới đây — không có <code>.toast-title</code>, <code>.toast-link</code>, cũng không có <code>.toast-&lt;màu&gt;</code>:</p>
+<p><code>grep -o '\.toast[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> ra đúng sáu lớp dưới đây — không có <code class="st-nowrap">.toast-title</code>, <code class="st-nowrap">.toast-link</code>, cũng không có <code>.toast-&lt;màu&gt;</code>:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -331,27 +343,27 @@
 <td>Vỏ toast. Tự xếp dọc header rồi body</td>
 </tr>
 <tr>
-<td><code>.toast-header</code></td>
-<td><code>display: flex; align-items: center</code>, padding <code>0.75rem 1rem</code>, <code>border-block-end</code></td>
+<td><code class="st-nowrap">.toast-header</code></td>
+<td><code>display: flex; align-items: center</code>, padding <code>0.75rem 1rem</code>, <code class="st-nowrap">border-block-end</code></td>
 <td>Phần đầu: icon, nhãn, thời gian, nút ×</td>
 </tr>
 <tr>
-<td><code>.toast-body</code></td>
+<td><code class="st-nowrap">.toast-body</code></td>
 <td><code>padding: 1rem; word-wrap: break-word</code></td>
 <td>Nội dung, tự xuống dòng với từ dài</td>
 </tr>
 <tr>
-<td><code>.toast-container</code></td>
+<td><code class="st-nowrap">.toast-container</code></td>
 <td><code>position: absolute; z-index: var(--bs-toast-zindex); width: max-content; pointer-events: none</code></td>
 <td>Mỏ neo xếp chồng và định vị</td>
 </tr>
 <tr>
-<td><code>.toast-instant</code></td>
+<td><code class="st-nowrap">.toast-instant</code></td>
 <td>được <code>.toast:not(.toast-instant)</code> loại ra khỏi mọi rule fade</td>
 <td>Tắt động ảnh</td>
 </tr>
 <tr>
-<td><code>.toast-translucent</code></td>
+<td><code class="st-nowrap">.toast-translucent</code></td>
 <td><code>backdrop-filter: blur(5px) saturate(180%)</code></td>
 <td>Làm mờ nội dung phía sau</td>
 </tr>
@@ -364,13 +376,13 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Toast vẫn hoạt động — chỉ cần .toast và .toast-body</p></div>
 <p>Khung trên ghi sẵn lớp <code>show</code> để bạn nhìn thấy ngay; ngoài trang thật lớp đó do <code>show()</code> thêm vào.</p>
-<h2 id="đọc-rule-.toast-nền-đặc-viền-mờ-bo-radius-7">Đọc rule <code>.toast</code>: nền đặc, viền mờ, bo <code>radius-7</code></h2>
+<h2 id="đọc-rule-.toast-nền-đặc-viền-mờ-bo-radius-7">Đọc rule <code>.toast</code>: nền đặc, viền mờ, bo <code class="st-nowrap">radius-7</code></h2>
 <p>Nguyên văn các khai báo đáng chú ý, kèm giá trị suy ra từ token:</p>
 <ul>
 <li><code>background-color: var(--bs-toast-bg)</code> với <code>--bs-toast-bg: var(--bs-bg-body)</code> = <code>light-dark(white, gray-975)</code> — <strong>nền đặc, không trong suốt</strong>. Toast “hơi mờ” như docs nói nằm ở viền: <code>border: var(--bs-toast-border-width) solid var(--bs-theme-border, var(--bs-toast-border-color))</code>, mà <code>--bs-toast-border-color: var(--bs-border-color-translucent)</code> = <code>color-mix(in oklch, var(--bs-fg-body) 15%, transparent)</code>.</li>
-<li><code>border-radius: var(--bs-toast-border-radius, var(--bs-radius-7))</code> = <code>0.75rem</code>. Chú ý <code>--bs-toast-border-radius</code> <strong>không</strong> được khai báo ở đâu cả — nó là móc treo dành cho bạn.</li>
+<li><code>border-radius: var(--bs-toast-border-radius, var(--bs-radius-7))</code> = <code>0.75rem</code>. Chú ý <code class="st-nowrap">--bs-toast-border-radius</code> <strong>không</strong> được khai báo ở đâu cả — nó là móc treo dành cho bạn.</li>
 <li><code>box-shadow: var(--bs-toast-box-shadow)</code>, <code>font-size: var(--bs-font-size-sm)</code> (0.875rem), <code>overflow: hidden</code>, <code>color: var(--bs-toast-color, var(--bs-fg-body))</code>.</li>
-<li>Động ảnh: <code>transition-property: opacity, display</code>, <code>duration: 0.15s</code>, <code>timing: linear</code>, cộng <code>transition-behavior: allow-discrete</code> và một khối <code>@starting-style</code> trả <code>opacity: 0</code> cho <code>.toast:not(.toast-instant).show</code>. Tất cả nằm trong <code>@media (prefers-reduced-motion: no-preference)</code> — bật giảm chuyển động thì toast xuất hiện tức thì, không cần <code>.toast-instant</code>.</li>
+<li>Động ảnh: <code>transition-property: opacity, display</code>, <code>duration: 0.15s</code>, <code>timing: linear</code>, cộng <code>transition-behavior: allow-discrete</code> và một khối <code class="st-nowrap">@starting-style</code> trả <code>opacity: 0</code> cho <code>.toast:not(.toast-instant).show</code>. Tất cả nằm trong <code>@media (prefers-reduced-motion: no-preference)</code> — bật giảm chuyển động thì toast xuất hiện tức thì, không cần <code class="st-nowrap">.toast-instant</code>.</li>
 </ul>
 <p><code>display</code> có mặt trong danh sách transition chính là lý do v6 bỏ <code>.fade</code>: thay vì JS đổi lớp rồi chờ <code>transitionend</code> mới ẩn phần tử, CSS tự chạy <code>none → flex</code> và ngược lại. Vì <code>display</code> là tính rời rạc, nó lật giá trị ở giữa khoảng chuyển, nên toast kịp mờ dần rồi mới biến khỏi layout.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.toast-translucent đặt trên ảnh nền</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="position-relative overflow-hidden rounded-3"&gt;
@@ -381,8 +393,8 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Toast này mang .toast-translucent — khối tím bên dưới bị blur; xoá lớp đó đi rồi so sánh</p></div>
-<p>Dist không phát <code>-webkit-backdrop-filter</code> cho lớp này (<code>grep -c</code> = 0 trên toàn bộ 36 lần dùng <code>backdrop-filter</code>), nên trên Safari đời cũ hiệu ứng sẽ im lặng biến mất.</p>
-<p><code>.theme-*</code> đặt trên toast chỉ nhuộm <strong>header và viền</strong>, không nhuộm thân: <code>.toast-header</code> đọc <code>--bs-theme-bg-subtle</code> và <code>--bs-theme-fg-emphasis</code>, <code>.toast</code> đọc <code>--bs-theme-border</code>, còn <code>background-color</code> của vỏ vẫn là <code>var(--bs-toast-bg)</code>.</p>
+<p>Dist không phát <code class="st-nowrap">-webkit-backdrop-filter</code> cho lớp này (<code>grep -c</code> = 0 trên toàn bộ 36 lần dùng <code class="st-nowrap">backdrop-filter</code>), nên trên Safari đời cũ hiệu ứng sẽ im lặng biến mất.</p>
+<p><code class="st-nowrap">.theme-*</code> đặt trên toast chỉ nhuộm <strong>header và viền</strong>, không nhuộm thân: <code class="st-nowrap">.toast-header</code> đọc <code class="st-nowrap">--bs-theme-bg-subtle</code> và <code class="st-nowrap">--bs-theme-fg-emphasis</code>, <code>.toast</code> đọc <code class="st-nowrap">--bs-theme-border</code>, còn <code class="st-nowrap">background-color</code> của vỏ vẫn là <code class="st-nowrap">var(--bs-toast-bg)</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng markup, khác lớp theme</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;div class="toast show theme-danger"&gt;
     &lt;div class="toast-header"&gt;&lt;strong class="me-auto"&gt;Mất kết nối&lt;/strong&gt;&lt;small class="fg-2"&gt;bây giờ&lt;/small&gt;&lt;button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Đóng"&gt;&lt;/button&gt;&lt;/div&gt;
@@ -394,11 +406,11 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm nút × trên từng cái — data-bs-dismiss đóng đúng toast chứa nó</p></div>
 <div class="callout callout-kinh-nghiem">
-<p>Hai chỗ hay đè sai. (1) Muốn nhuộm <strong>cả</strong> thân toast bằng màu, <code>--bs-toast-bg</code> không giúp gì khi phần tử có <code>.theme-*</code>: nền header thắng bằng <code>--bs-theme-bg-subtle</code>. Trường hợp đó chỉ định <code>--bs-theme-bg-subtle</code> trên phần tử, hoặc bỏ lớp theme. (2) Đừng cắt <code>--bs-toast-transition-property</code> xuống còn <code>opacity</code> — mất <code>display</code> khỏi danh sách là toast bị ẩn ngay lập tức, không fade ra, và ở chiều hiện nó nhảy thẳng từ <code>none</code> sang <code>flex</code>.</p>
+<p>Hai chỗ hay đè sai. (1) Muốn nhuộm <strong>cả</strong> thân toast bằng màu, <code class="st-nowrap">--bs-toast-bg</code> không giúp gì khi phần tử có <code class="st-nowrap">.theme-*</code>: nền header thắng bằng <code class="st-nowrap">--bs-theme-bg-subtle</code>. Trường hợp đó chỉ định <code class="st-nowrap">--bs-theme-bg-subtle</code> trên phần tử, hoặc bỏ lớp theme. (2) Đừng cắt <code>--bs-toast-transition-property</code> xuống còn <code>opacity</code> — mất <code>display</code> khỏi danh sách là toast bị ẩn ngay lập tức, không fade ra, và ở chiều hiện nó nhảy thẳng từ <code>none</code> sang <code>flex</code>.</p>
 </div>
 <h2 id="định-vị-và-xếp-chồng">Định vị và xếp chồng</h2>
-<p><code>.toast-container</code> <strong>không</strong> tự gắn vào góc màn hình: dist cho nó <code>position: absolute</code>, nên nếu bạn chỉ viết mỗi lớp này thì nó bám theo tổ tiên được định vị gần nhất. Mọi ví dụ chính thức đều phải cộng thêm utility — <code>.position-fixed bottom-0 end-0 p-3</code> cho góc dưới phải. Đổi góc do đó bằng <strong>class tiện ích</strong> (<code>top-0</code>, <code>end-0</code>, <code>start-50</code> + <code>translate-middle-x</code>…), không có token góc nào; token duy nhất liên quan vị trí là <code>--bs-toast-spacing</code> (1.5rem) cho khoảng cách <strong>dọc</strong> giữa hai toast, qua rule <code>.toast-container &gt; :not(:last-child) { margin-bottom: … }</code>.</p>
-<p>Hai chi tiết đáng nhớ: container mang <code>z-index: var(--bs-toast-zindex)</code> với <code>--bs-z-toast: 1070</code>, còn bản thân <code>.toast</code> thì <strong>không</strong> đặt <code>z-index</code> dù có khai báo <code>--bs-toast-zindex</code> — một <code>.toast</code> trần ngoài container không tự nổi lên trên ai. Và container là <code>pointer-events: none</code> trong khi <code>.toast</code> là <code>auto</code>, nên lớp phủ full màn hình không chắn click của nội dung bên dưới. Muốn toast nổi trên khối cha mà không bọc container, có sẵn utility <code>.z-toast</code>.</p>
+<p><code class="st-nowrap">.toast-container</code> <strong>không</strong> tự gắn vào góc màn hình: dist cho nó <code>position: absolute</code>, nên nếu bạn chỉ viết mỗi lớp này thì nó bám theo tổ tiên được định vị gần nhất. Mọi ví dụ chính thức đều phải cộng thêm utility — <code>.position-fixed bottom-0 end-0 p-3</code> cho góc dưới phải. Đổi góc do đó bằng <strong>class tiện ích</strong> (<code class="st-nowrap">top-0</code>, <code class="st-nowrap">end-0</code>, <code class="st-nowrap">start-50</code> + <code class="st-nowrap">translate-middle-x</code>…), không có token góc nào; token duy nhất liên quan vị trí là <code class="st-nowrap">--bs-toast-spacing</code> (1.5rem) cho khoảng cách <strong>dọc</strong> giữa hai toast, qua rule <code>.toast-container &gt; :not(:last-child) { margin-bottom: … }</code>.</p>
+<p>Hai chi tiết đáng nhớ: container mang <code>z-index: var(--bs-toast-zindex)</code> với <code>--bs-z-toast: 1070</code>, còn bản thân <code>.toast</code> thì <strong>không</strong> đặt <code class="st-nowrap">z-index</code> dù có khai báo <code class="st-nowrap">--bs-toast-zindex</code> — một <code>.toast</code> trần ngoài container không tự nổi lên trên ai. Và container là <code>pointer-events: none</code> trong khi <code>.toast</code> là <code>auto</code>, nên lớp phủ full màn hình không chắn click của nội dung bên dưới. Muốn toast nổi trên khối cha mà không bọc container, có sẵn utility <code class="st-nowrap">.z-toast</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Sinh toast động vào container</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="position-relative bg-1 rounded-3 p-3"&gt;
   &lt;p class="mb-2"&gt;Vùng nội dung trang. Toast mới sinh mọc ở góc trên phải của khối này.&lt;/p&gt;
   &lt;button type="button" class="btn-solid theme-primary btn-sm" onclick="var e=document.getElementById('mau5').content.firstElementChild.cloneNode(true);document.getElementById('kho5').append(e);bootstrap.Toast.getOrCreateInstance(e).show()"&gt;Thêm toast&lt;/button&gt;
@@ -410,7 +422,7 @@
     &lt;/div&gt;
   &lt;/template&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm Thêm toast vài lần — mỗi lần chèn một phần tử mới, chúng tự xếp chồng</p></div>
-<p>Đặt <code>&lt;div class="toast-container"&gt;</code> <strong>một lần duy nhất</strong> sát <code>&lt;/body&gt;</code>, rồi ném mọi toast vào đó. Đừng nhân bản container cho mỗi thông báo — bạn sẽ mất luôn cả vùng <code>aria-live</code> và khoảng cách xếp chồng.</p>
+<p>Đặt <code>&lt;div class="toast-container"&gt;</code> <strong>một lần duy nhất</strong> sát <code class="st-nowrap">&lt;/body&gt;</code>, rồi ném mọi toast vào đó. Đừng nhân bản container cho mỗi thông báo — bạn sẽ mất luôn cả vùng <code class="st-nowrap">aria-live</code> và khoảng cách xếp chồng.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.row và .toast-container cho cùng hai toast</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row"&gt;
   &lt;div class="toast show theme-warning"&gt;&lt;div class="toast-body"&gt;Con trực tiếp của &lt;code&gt;.row&lt;/code&gt;: bị đẩy nằm ngang, tràn hàng thì dính mép.&lt;/div&gt;&lt;/div&gt;
   &lt;div class="toast show theme-warning"&gt;&lt;div class="toast-body"&gt;&lt;code&gt;.row &amp;gt; *&lt;/code&gt; lấy &lt;code&gt;flex-shrink: 0&lt;/code&gt;, width vẫn 350px vì components xếp sau layout.&lt;/div&gt;&lt;/div&gt;
@@ -420,7 +432,7 @@
   &lt;div class="toast show theme-success"&gt;&lt;div class="toast-body"&gt;Đó mới là thứ bạn muốn cho một chồng thông báo.&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Khối trên không phải chồng: .row xếp chúng nằm ngang và gutter dọc = 0; khối dưới mới là stack</p></div>
 <h2 id="auto-hide-delay-5000-ms-và-đồng-hồ-đếm-lại-từ-đầu">Auto-hide: <code>delay</code> 5000 ms và đồng hồ đếm lại từ đầu</h2>
-<p><code>Default</code> của plugin nghiệm trong bundle chỉ có hai khoá: <code>autohide: true</code>, <code>delay: 5000</code>. Không còn <code>animation</code>. Cả hai khoá đều đọc được từ markup, và <code>normalizeData</code> ép kiểu hộ bạn — <code>data-bs-delay="9000"</code> thành số, <code>data-bs-autohide="false"</code> thành boolean. Thứ tự ưu tiên config: <code>Default</code> &lt; <code>data-bs-config</code> (JSON) &lt; mọi <code>data-bs-*</code> trên phần tử &lt; đối tượng truyền vào constructor.</p>
+<p><code>Default</code> của plugin nghiệm trong bundle chỉ có hai khoá: <code>autohide: true</code>, <code>delay: 5000</code>. Không còn <code>animation</code>. Cả hai khoá đều đọc được từ markup, và <code>normalizeData</code> ép kiểu hộ bạn — <code class="st-nowrap">data-bs-delay="9000"</code> thành số, <code class="st-nowrap">data-bs-autohide="false"</code> thành boolean. Thứ tự ưu tiên config: <code>Default</code> &lt; <code class="st-nowrap">data-bs-config</code> (JSON) &lt; mọi <code class="st-nowrap">data-bs-*</code> trên phần tử &lt; đối tượng truyền vào constructor.</p>
 <p>Cơ chế tạm dừng nằm trong <code>_setListeners</code>: plugin gắn bốn sự kiện trên <strong>chính phần tử toast</strong> — <code>mouseover</code>/<code>mouseout</code>/<code>focusin</code>/<code>focusout</code>. Khi bắt đầu tương tác, <code>_clearTimeout()</code> cất đồng hồ và dựng cờ <code>_hasMouseInteraction</code>/<code>_hasKeyboardInteraction</code>; khi rời đi, <code>_maybeScheduleHide()</code> gọi <code>setTimeout(…, this._config.delay)</code>. Nghĩa là <strong>đếm lại trọn vẹn 5 s</strong>, không nối tiếp quãng đã chạy — và nếu con trỏ dừng lại trong toast thì toast ở lại vĩnh viễn.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Delay dài và autohide tắt</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="position-relative bg-1 rounded-3 p-3"&gt;
   &lt;div class="hstack gap-2"&gt;
@@ -436,7 +448,7 @@
     &lt;div class="toast-body"&gt;Bắt buộc phải có nút đóng, vì người dùng không còn cách nào khác.&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm Hiện từng cái. Cái 9 s: rê chuột vào trong lúc hiện để thấy đồng hồ dừng, rê ra thì đếm lại từ đầu</p></div>
-<p>Gói hàm dưới đây đủ dùng cho cả trang — tạo container nếu chưa có, chọn mức độ bằng <code>.theme-*</code>, chọn <code>role</code> theo mức độ, luôn chèn nội dung qua <code>textContent</code>.</p>
+<p>Gói hàm dưới đây đủ dùng cho cả trang — tạo container nếu chưa có, chọn mức độ bằng <code class="st-nowrap">.theme-*</code>, chọn <code>role</code> theo mức độ, luôn chèn nội dung qua <code>textContent</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> NHAN <span class="op">=</span> { <span class="dt">thanh_cong</span><span class="op">:</span> <span class="st">&#39;Thành công&#39;</span><span class="op">,</span> <span class="dt">bao_loi</span><span class="op">:</span> <span class="st">&#39;Có lỗi&#39;</span><span class="op">,</span> <span class="dt">thong_tin</span><span class="op">:</span> <span class="st">&#39;Thông báo&#39;</span> }</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> LOP  <span class="op">=</span> { <span class="dt">thanh_cong</span><span class="op">:</span> <span class="st">&#39;theme-success&#39;</span><span class="op">,</span> <span class="dt">bao_loi</span><span class="op">:</span> <span class="st">&#39;theme-danger&#39;</span><span class="op">,</span> <span class="dt">thong_tin</span><span class="op">:</span> <span class="st">&#39;theme-info&#39;</span> }</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -466,15 +478,15 @@
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <p>Gọi sau khi submit form: <code>if (!form.checkValidity()) toast('Còn 3 trường chưa hợp lệ.', 'bao_loi', 9000)</code> — xem <a href="../bieu-mau/validation.html">Validate biểu mẫu</a>.</p>
 <h2 id="trợ-năng-và-bốn-cái-bẫy">Trợ năng, và bốn cái bẫy</h2>
-<p>Quy tắc chọn <code>role</code>: toast là thông báo <strong>không</strong> dời focus, nên mặc định hãy để nó lịch sự — <code>role="status" aria-live="polite"</code>; chỉ nâng lên <code>role="alert" aria-live="assertive"</code> khi người dùng đang chờ kết quả và nội dung là lỗi thật sự. Luôn kèm <code>aria-atomic="true"</code> để máy đọc nguyên cả toast. Vùng live phải nằm trong DOM <strong>trước</strong> khi toast được chèn, nếu không sẽ không được đọc. Docs của v6 vẫn chép <code>role="alert" aria-live="assertive"</code> cho ví dụ cơ bản — hãy theo phần <em>Accessibility</em> của chính trang đó, đừng theo mẫu.</p>
+<p>Quy tắc chọn <code>role</code>: toast là thông báo <strong>không</strong> dời focus, nên mặc định hãy để nó lịch sự — <code>role="status" aria-live="polite"</code>; chỉ nâng lên <code>role="alert" aria-live="assertive"</code> khi người dùng đang chờ kết quả và nội dung là lỗi thật sự. Luôn kèm <code class="st-nowrap">aria-atomic="true"</code> để máy đọc nguyên cả toast. Vùng live phải nằm trong DOM <strong>trước</strong> khi toast được chèn, nếu không sẽ không được đọc. Docs của v6 vẫn chép <code>role="alert" aria-live="assertive"</code> cho ví dụ cơ bản — hãy theo phần <em>Accessibility</em> của chính trang đó, đừng theo mẫu.</p>
 <p>Bốn chỗ hay ngã:</p>
 <ol type="1">
-<li><strong><code>.row &gt; *</code></strong>. Rule nằm ở <code>@layer layout</code>: <code>flex-shrink: 0; width: 100%; max-width: 100%</code>. Vì <code>.toast</code> thuộc <code>@layer components</code> (xếp sau) nên <code>width: var(--bs-toast-max-width)</code> vẫn thắng — toast không bị giãn đầy cột, mà bị <strong>đẩy nằm ngang</strong> cạnh nhau theo <code>display: flex</code> của <code>.row</code>, và <code>--bs-gutter-y</code> mặc định bằng <code>0</code> nên khi tràn hàng chúng dính mép. Muốn chúng là một chồng dọc thì dùng <code>.toast-container</code>, đừng dùng <code>.row</code>.</li>
-<li><strong>Top-layer của dialog và drawer</strong>. Cả hai plugin đều dựng trên <code>&lt;dialog&gt;</code> gốc (<code>showModal()</code> trong bundle), mà phần tử ở top-layer thì <strong>vẽ trên mọi z-index của trang thường</strong> — 1070 của toast không có cửa. Muốn toast đè lên dialog đang mở, hãy đặt <code>.toast-container</code> <em>bên trong</em> dialog đó.</li>
+<li><strong><code>.row &gt; *</code></strong>. Rule nằm ở <code>@layer layout</code>: <code>flex-shrink: 0; width: 100%; max-width: 100%</code>. Vì <code>.toast</code> thuộc <code>@layer components</code> (xếp sau) nên <code>width: var(--bs-toast-max-width)</code> vẫn thắng — toast không bị giãn đầy cột, mà bị <strong>đẩy nằm ngang</strong> cạnh nhau theo <code>display: flex</code> của <code>.row</code>, và <code class="st-nowrap">--bs-gutter-y</code> mặc định bằng <code>0</code> nên khi tràn hàng chúng dính mép. Muốn chúng là một chồng dọc thì dùng <code class="st-nowrap">.toast-container</code>, đừng dùng <code>.row</code>.</li>
+<li><strong>Top-layer của dialog và drawer</strong>. Cả hai plugin đều dựng trên <code>&lt;dialog&gt;</code> gốc (<code>showModal()</code> trong bundle), mà phần tử ở top-layer thì <strong>vẽ trên mọi z-index của trang thường</strong> — 1070 của toast không có cửa. Muốn toast đè lên dialog đang mở, hãy đặt <code class="st-nowrap">.toast-container</code> <em>bên trong</em> dialog đó.</li>
 <li><strong>Toast nằm trong dialog bị ẩn theo dialog.</strong> DialogBase dọn dẹp con khi đóng: <code>SelectorEngine.find(".toast.show", this._element)</code> rồi gọi <code>hide()</code> trên từng instance. Đừng định bụng “toast này vẫn hiện sau khi đóng hộp thoại”.</li>
 <li><strong><code>dispose()</code> không xóa DOM</strong>, chỉ gỡ instance và cắt <code>.show</code>; phần tử còn đó và không bao giờ hiện lại. Toast tự tắt vẫn chiếm chỗ trong container cho tới khi bạn <code>.remove()</code> trong <code>hidden.bs.toast</code> — nếu không, stack mỗi lúc một dài.</li>
 </ol>
-<p>Thang z của v6, đọc từ <code>:root</code> trong dist. Ba nấc thấp hơn không kém phần quan trọng: <code>--bs-z-menu</code> 1000, <code>--bs-z-sticky</code> 1010, <code>--bs-z-fixed</code> 1020.</p>
+<p>Thang z của v6, đọc từ <code>:root</code> trong dist. Ba nấc thấp hơn không kém phần quan trọng: <code class="st-nowrap">--bs-z-menu</code> 1000, <code class="st-nowrap">--bs-z-sticky</code> 1010, <code class="st-nowrap">--bs-z-fixed</code> 1020.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -490,27 +502,27 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-z-drawer</code></td>
+<td><code class="st-nowrap">--bs-z-drawer</code></td>
 <td>1030</td>
 <td>drawer</td>
 </tr>
 <tr>
-<td><code>--bs-z-dialog</code></td>
+<td><code class="st-nowrap">--bs-z-dialog</code></td>
 <td>1040</td>
 <td>dialog</td>
 </tr>
 <tr>
-<td><code>--bs-z-popover</code></td>
+<td><code class="st-nowrap">--bs-z-popover</code></td>
 <td>1050</td>
 <td>popover</td>
 </tr>
 <tr>
-<td><code>--bs-z-tooltip</code></td>
+<td><code class="st-nowrap">--bs-z-tooltip</code></td>
 <td>1060</td>
 <td>tooltip</td>
 </tr>
 <tr>
-<td><code>--bs-z-toast</code></td>
+<td><code class="st-nowrap">--bs-z-toast</code></td>
 <td><strong>1070</strong></td>
 <td>toast — cao nhất, nhưng vẫn thua top-layer</td>
 </tr>
@@ -535,8 +547,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>new Toast(el, {animation: false})</code>, <code>data-bs-animation</code></td>
-<td>lớp <code>.toast-instant</code></td>
+<td><code>new Toast(el, {animation: false})</code>, <code class="st-nowrap">data-bs-animation</code></td>
+<td>lớp <code class="st-nowrap">.toast-instant</code></td>
 <td>key <code>animation</code> bị bỏ qua im lặng, không báo lỗi</td>
 </tr>
 <tr>
@@ -545,8 +557,8 @@
 <td>transition tự khai trên <code>.toast</code></td>
 </tr>
 <tr>
-<td><code>.btn-close</code> cần SVG con hoặc <code>.btn-close-white</code></td>
-<td><code>.btn-close</code> trần, icon vẽ bằng <code>mask-image</code></td>
+<td><code class="st-nowrap">.btn-close</code> cần SVG con hoặc <code class="st-nowrap">.btn-close-white</code></td>
+<td><code class="st-nowrap">.btn-close</code> trần, icon vẽ bằng <code class="st-nowrap">mask-image</code></td>
 <td>trong header icon lấy màu theo <code>color: inherit</code></td>
 </tr>
 <tr>
@@ -555,13 +567,13 @@
 <td>promise giải quyết sau <code>shown.bs.toast</code></td>
 </tr>
 <tr>
-<td><code>.toast .bg-dark</code>, <code>.text-white</code> thủ công</td>
-<td><code>.theme-*</code>, <code>data-bs-theme="dark"</code></td>
-<td>header tự nhận <code>--bs-theme-bg-subtle</code>, thân vẫn <code>--bs-toast-bg</code></td>
+<td><code>.toast .bg-dark</code>, <code class="st-nowrap">.text-white</code> thủ công</td>
+<td><code class="st-nowrap">.theme-*</code>, <code class="st-nowrap">data-bs-theme="dark"</code></td>
+<td>header tự nhận <code class="st-nowrap">--bs-theme-bg-subtle</code>, thân vẫn <code class="st-nowrap">--bs-toast-bg</code></td>
 </tr>
 <tr>
-<td><code>$toast-*</code> Sass vars</td>
-<td>token CSS <code>--bs-toast-*</code></td>
+<td><code class="st-nowrap">$toast-*</code> Sass vars</td>
+<td>token CSS <code class="st-nowrap">--bs-toast-*</code></td>
 <td>docs còn viết <code>--toast-transition-duration</code>, dist chỉ nhận <code>--bs-toast-transition-duration</code> (<code>grep -c -- '--toast-'</code> = 0)</td>
 </tr>
 </tbody>
@@ -570,8 +582,8 @@
 <ul>
 <li><a href="../thanh-phan/alert.html">Alert</a> — khối thông báo nằm trong luồng trang, ở lại cho tới khi bị đóng.</li>
 <li><a href="../thanh-phan/dialog.html">Dialog</a> — lựa chọn đúng khi cần người dùng xác nhận; giải thích top-layer.</li>
-<li><a href="../bo-cuc/z-index.html">Z-index</a> — toàn thang lớp xếp chồng và cách dùng <code>.z-toast</code>.</li>
-<li><a href="../thanh-phan/close-button.html">Nút đóng</a> — <code>.btn-close</code> và các token <code>--bs-btn-close-*</code>.</li>
+<li><a href="../bo-cuc/z-index.html">Z-index</a> — toàn thang lớp xếp chồng và cách dùng <code class="st-nowrap">.z-toast</code>.</li>
+<li><a href="../thanh-phan/close-button.html">Nút đóng</a> — <code class="st-nowrap">.btn-close</code> và các token <code class="st-nowrap">--bs-btn-close-*</code>.</li>
 <li><a href="../bieu-mau/validation.html">Validate biểu mẫu</a> — chỗ đặt <code>toast(thongBao, kieu)</code> sau khi gửi form.</li>
 </ul>
 

@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,11 +291,11 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Đổi so với v5:</strong> <code>.mw-100</code> → <code>.max-w-100</code>, <code>.mh-100</code> → <code>.max-h-100</code>. Thêm thang rem <code>.w-1</code>…<code>.w-12</code> (bậc N = N × 1rem), từ khóa nội tại <code>.w-min .w-max .w-fit</code> và <code>.h-min .h-max .h-fit</code>, nhóm <code>.min-w-0 .min-w-100 .min-h-0 .min-h-100</code>, và bộ viewport động <code>.dvw-100 .min-dvw-100 .dvh-100 .min-dvh-100</code>. Họ height <strong>không có</strong> thang rem — không tồn tại <code>.h-1</code>…<code>.h-12</code>.</p>
+<p><strong>Đổi so với v5:</strong> <code class="st-nowrap">.mw-100</code> → <code class="st-nowrap">.max-w-100</code>, <code class="st-nowrap">.mh-100</code> → <code class="st-nowrap">.max-h-100</code>. Thêm thang rem <code class="st-nowrap">.w-1</code>…<code class="st-nowrap">.w-12</code> (bậc N = N × 1rem), từ khóa nội tại <code>.w-min .w-max .w-fit</code> và <code>.h-min .h-max .h-fit</code>, nhóm <code>.min-w-0 .min-w-100 .min-h-0 .min-h-100</code>, và bộ viewport động <code>.dvw-100 .min-dvw-100 .dvh-100 .min-dvh-100</code>. Họ height <strong>không có</strong> thang rem — không tồn tại <code class="st-nowrap">.h-1</code>…<code class="st-nowrap">.h-12</code>.</p>
 </div>
-<h2 id="hai-thang-đo-trong-họ-.w-">Hai thang đo trong họ <code>.w-*</code></h2>
-<p>Docs v6 mô tả width sinh từ map <code>$sizes</code> trong <code>_config.scss</code>, và đây là chỗ dễ đọc nhầm nhất: map gộp <strong>hai loại giá trị vào cùng prefix <code>w</code></strong>. Key số <code>1</code>–<code>12</code> là <em>kích thước cố định</em> theo rem (mỗi key gấp <code>$spacer</code> = <code>1rem</code>), còn key <code>25/50/75/100</code> là <em>phần trăm</em> của phần tử cha. Vì vậy <code>.w-10</code> nghĩa là <strong>10rem</strong>, không phải 10%. Đừng suy ra <code>.w-100</code> = 100rem — nó vẫn là 100%.</p>
-<p>Thang rem cũng <strong>không nối thang spacing</strong>: dist định nghĩa <code>.w-3 { width: 3rem }</code> trong khi <code>.p-3</code> chỉ là <code>0.5rem</code> (thang <code>$spacers</code> 13 bậc của v6). Hai họ số cạnh nhau nhưng khác bản chất — hãy luôn đọc giá trị trong devtools khi nghi ngờ.</p>
+<h2 id="hai-thang-đo-trong-họ-.w-">Hai thang đo trong họ <code class="st-nowrap">.w-*</code></h2>
+<p>Docs v6 mô tả width sinh từ map <code>$sizes</code> trong <code>_config.scss</code>, và đây là chỗ dễ đọc nhầm nhất: map gộp <strong>hai loại giá trị vào cùng prefix <code>w</code></strong>. Key số <code>1</code>–<code>12</code> là <em>kích thước cố định</em> theo rem (mỗi key gấp <code>$spacer</code> = <code>1rem</code>), còn key <code class="st-nowrap">25/50/75/100</code> là <em>phần trăm</em> của phần tử cha. Vì vậy <code class="st-nowrap">.w-10</code> nghĩa là <strong>10rem</strong>, không phải 10%. Đừng suy ra <code class="st-nowrap">.w-100</code> = 100rem — nó vẫn là 100%.</p>
+<p>Thang rem cũng <strong>không nối thang spacing</strong>: dist định nghĩa <code>.w-3 { width: 3rem }</code> trong khi <code class="st-nowrap">.p-3</code> chỉ là <code>0.5rem</code> (thang <code>$spacers</code> 13 bậc của v6). Hai họ số cạnh nhau nhưng khác bản chất — hãy luôn đọc giá trị trong devtools khi nghi ngờ.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">w-N (rem) đặt cạnh w-% cùng phần tử</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-2"&gt;
   &lt;div class="st-cell w-1 px-3"&gt;.w-1 = 1rem&lt;/div&gt;
   &lt;div class="st-cell w-4 px-3"&gt;.w-4 = 4rem&lt;/div&gt;
@@ -292,15 +304,15 @@
   &lt;div class="st-cell w-50 px-3"&gt;.w-50 = 50%&lt;/div&gt;
   &lt;div class="st-cell w-100 px-3"&gt;.w-100 = 100%&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">So sánh bề rộng thật của từng ô</p></div>
-<p>Bootstrap 6 <strong>không sinh biến thể breakpoint cho họ size</strong>: nghiệm dist không thấy <code>md:w-50</code> hay <code>sm:h-100</code> nào. Muốn đổi kích thước theo điểm ngắt (breakpoint), dùng lớp lưới hoặc custom CSS của bạn.</p>
+<p>Bootstrap 6 <strong>không sinh biến thể breakpoint cho họ size</strong>: nghiệm dist không thấy <code class="st-nowrap">md:w-50</code> hay <code class="st-nowrap">sm:h-100</code> nào. Muốn đổi kích thước theo điểm ngắt (breakpoint), dùng lớp lưới hoặc custom CSS của bạn.</p>
 <h2 id="keyword-nội-tại-và-ngưỡng-minmax">Keyword nội tại và ngưỡng min/max</h2>
-<p>Ba lớp <code>.w-min</code>, <code>.w-max</code>, <code>.w-fit</code> đặt width theo chính nội dung: <code>min-content</code>, <code>max-content</code>, <code>fit-content</code>. Chúng là cách ngắn nhất để một nút hoặc nhãn co đúng bằng chữ bên trong mà không cần viết CSS.</p>
+<p>Ba lớp <code class="st-nowrap">.w-min</code>, <code class="st-nowrap">.w-max</code>, <code class="st-nowrap">.w-fit</code> đặt width theo chính nội dung: <code class="st-nowrap">min-content</code>, <code class="st-nowrap">max-content</code>, <code class="st-nowrap">fit-content</code>. Chúng là cách ngắn nhất để một nút hoặc nhãn co đúng bằng chữ bên trong mà không cần viết CSS.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">w-fit bám nội dung, không tràn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="border p-3 w-50"&gt;
   &lt;div class="st-cell w-fit px-3"&gt;.w-fit — vừa khít dòng chữ này&lt;/div&gt;
   &lt;div class="st-cell w-max px-3 mt-2"&gt;.w-max — rộng bằng nội dung dài nhất có thể&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Đổi text trong ô để thấy bề rộng co theo</p></div>
-<p>Nhóm ngưỡng trong dist gồm <code>.max-w-100</code>, <code>.min-w-0</code>, <code>.min-w-100</code> về width và <code>.max-h-100</code>, <code>.min-h-0</code>, <code>.min-h-100</code> về height. Không có <code>.max-w-50</code> hay <code>.min-h-25</code> — bản dist chỉ sinh đúng các giá trị trên, nên đừng đoán theo thói quen v5.</p>
-<h2 id="họ-.h--phần-trăm-cần-cha-xác-định">Họ <code>.h-*</code>: phần trăm cần cha xác định</h2>
+<p>Nhóm ngưỡng trong dist gồm <code class="st-nowrap">.max-w-100</code>, <code class="st-nowrap">.min-w-0</code>, <code class="st-nowrap">.min-w-100</code> về width và <code class="st-nowrap">.max-h-100</code>, <code class="st-nowrap">.min-h-0</code>, <code class="st-nowrap">.min-h-100</code> về height. Không có <code class="st-nowrap">.max-w-50</code> hay <code class="st-nowrap">.min-h-25</code> — bản dist chỉ sinh đúng các giá trị trên, nên đừng đoán theo thói quen v5.</p>
+<h2 id="họ-.h--phần-trăm-cần-cha-xác-định">Họ <code class="st-nowrap">.h-*</code>: phần trăm cần cha xác định</h2>
 <p>Height giữ nguyên bộ <code>%</code> của v5 (<code>.h-25 .h-50 .h-75 .h-100 .h-auto</code>), cộng thêm <code>.h-min .h-max .h-fit</code>. Giá trị phần trăm chỉ giải được khi <strong>chuỗi phần tử cha có height xác định</strong> — đây là nguồn bug kinh điển, hạ nguồn ở mục bẫy bên dưới.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">h-25 → h-auto trong cha cao 180px</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="border p-3 d-flex align-items-start gap-2" style="height: 180px"&gt;
   &lt;div class="st-cell h-25 px-3"&gt;.h-25&lt;/div&gt;
@@ -310,8 +322,8 @@
   &lt;div class="st-cell h-auto px-3"&gt;.h-auto&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cha đặt height: 180px nên % giải được</p></div>
 <h2 id="đơn-vị-viewport-vwvh-vs-dvwdvh">Đơn vị viewport: <code>vw</code>/<code>vh</code> vs <code>dvw</code>/<code>dvh</code></h2>
-<p>Trình duyệt đo ba “phiên bản” viewport: <strong>large</strong> (<code>vw</code>/<code>vh</code> — assume mọi thanh công cụ của trình duyệt đã thu gọn), <strong>small</strong> (<code>svw</code>/<code>svh</code> — assume các thanh đang hiện), và <strong>dynamic</strong> (<code>dvw</code>/<code>dvh</code> — giá trị bạn <em>đang thấy</em>, cập nhật khi thanh địa chỉ ẩn/hiện). Trên desktop ba loại gần như trùng nhau; trên điện thoại thì không: <code>vh</code> đo lúc thanh URL đã ẩn, nên khối <code>vh-100</code> cao hơn vùng nhìn thấy và phần đáy nằm ngoài màn hình. <code>dvh</code> theo dõi thanh URL và co giãn khớp vùng trống thật.</p>
-<p>Dist v6 sinh đúng tám lớp viewport: <code>.vw-100 .min-vw-100 .dvw-100 .min-dvw-100</code> và <code>.vh-100 .min-vh-100 .dvh-100 .min-dvh-100</code>. Không có <code>.vw-50</code>, và <strong>không có</strong> tiện ích <code>svh</code>/<code>lvh</code> đóng gói sẵn — docs hướng dẫn tự thêm qua utilities API:</p>
+<p>Trình duyệt đo ba “phiên bản” viewport: <strong>large</strong> (<code>vw</code>/<code>vh</code> — assume mọi thanh công cụ của trình duyệt đã thu gọn), <strong>small</strong> (<code>svw</code>/<code>svh</code> — assume các thanh đang hiện), và <strong>dynamic</strong> (<code>dvw</code>/<code>dvh</code> — giá trị bạn <em>đang thấy</em>, cập nhật khi thanh địa chỉ ẩn/hiện). Trên desktop ba loại gần như trùng nhau; trên điện thoại thì không: <code>vh</code> đo lúc thanh URL đã ẩn, nên khối <code class="st-nowrap">vh-100</code> cao hơn vùng nhìn thấy và phần đáy nằm ngoài màn hình. <code>dvh</code> theo dõi thanh URL và co giãn khớp vùng trống thật.</p>
+<p>Dist v6 sinh đúng tám lớp viewport: <code>.vw-100 .min-vw-100 .dvw-100 .min-dvw-100</code> và <code>.vh-100 .min-vh-100 .dvh-100 .min-dvh-100</code>. Không có <code class="st-nowrap">.vw-50</code>, và <strong>không có</strong> tiện ích <code>svh</code>/<code>lvh</code> đóng gói sẵn — docs hướng dẫn tự thêm qua utilities API:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// my-bootstrap.scss — chỉ khi bạn thật sự cần svh</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">@use</span> <span class="st">&quot;bootstrap/scss/bootstrap&quot;</span> <span class="kw">with</span> <span class="fu">(</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">$utilities</span><span class="ch">:</span> (</span>
@@ -323,15 +335,15 @@
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)<span class="op">;</span></span></code></pre></div>
 <div class="callout callout-can-bao">
-<p><strong><code>vw</code> không trừ scrollbar.</strong> CSS coi scrollbar cổ điển trên desktop không tồn tại, nên <code>.vw-100</code> rộng hơn vùng chứa chữ và trang bị cuộn ngang. Muốn khối tràn hết chiều ngang, dùng <code>.w-100</code>; <code>.dvw</code> cũng <strong>không</strong> cứu được vụ scrollbar — đơn vị width nào cũng tính như nhau.</p>
+<p><strong><code>vw</code> không trừ scrollbar.</strong> CSS coi scrollbar cổ điển trên desktop không tồn tại, nên <code class="st-nowrap">.vw-100</code> rộng hơn vùng chứa chữ và trang bị cuộn ngang. Muốn khối tràn hết chiều ngang, dùng <code class="st-nowrap">.w-100</code>; <code>.dvw</code> cũng <strong>không</strong> cứu được vụ scrollbar — đơn vị width nào cũng tính như nhau.</p>
 </div>
 <div class="callout callout-meo">
-<p><strong>Chọn đơn vị nào?</strong> Full-screen hero trên di động → <code>.min-dvh-100</code>. Khối cần chiều cao <em>không đổi</em> khi người dùng cuộn và thanh URL ẩn hiện → <code>.vh-100</code>. Chiếm hết chiều ngang phần tử cha → <code>.w-100</code>, đừng dùng <code>.vw-100</code>.</p>
+<p><strong>Chọn đơn vị nào?</strong> Full-screen hero trên di động → <code class="st-nowrap">.min-dvh-100</code>. Khối cần chiều cao <em>không đổi</em> khi người dùng cuộn và thanh URL ẩn hiện → <code class="st-nowrap">.vh-100</code>. Chiếm hết chiều ngang phần tử cha → <code class="st-nowrap">.w-100</code>, đừng dùng <code class="st-nowrap">.vw-100</code>.</p>
 </div>
-<h2 id="tỷ-lệ-khung-với-.ratio-">Tỷ lệ khung với <code>.ratio-*</code></h2>
+<h2 id="tỷ-lệ-khung-với-.ratio-">Tỷ lệ khung với <code class="st-nowrap">.ratio-*</code></h2>
 <p>v6 bỏ hẳn wrapper <code>.ratio</code> kiểu v5 (thứ cần một <code>div</code> cha và <code>::before</code> đếm padding). Cơ chế mới: dist khai báo</p>
 <pre class="text"><code>[class*=ratio-] { aspect-ratio: var(--bs-ratio); }</code></pre>
-<p>kèm <code>@property --bs-ratio</code>, và các lớp <code>.ratio-auto .ratio-1x1 .ratio-4x3 .ratio-16x9 .ratio-21x9</code> chỉ việc gán giá trị cho biến. Nghĩa là bạn đặt thẳng lớp lên <code>img</code>, <code>iframe</code>, <code>video</code> — không phần tử bọc. Muốn tỷ lệ riêng, tự khai báo lớp chứa chuỗi <code>ratio-</code>:</p>
+<p>kèm <code>@property --bs-ratio</code>, và các lớp <code>.ratio-auto .ratio-1x1 .ratio-4x3 .ratio-16x9 .ratio-21x9</code> chỉ việc gán giá trị cho biến. Nghĩa là bạn đặt thẳng lớp lên <code>img</code>, <code>iframe</code>, <code>video</code> — không phần tử bọc. Muốn tỷ lệ riêng, tự khai báo lớp chứa chuỗi <code class="st-nowrap">ratio-</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.ratio-3x2</span> { <span class="va">--bs-ratio</span><span class="ch">:</span> <span class="dv">3</span> <span class="op">/</span> <span class="dv">2</span><span class="op">;</span> }</span></code></pre></div>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ảnh vuông nhét vào khung 16/9 không méo</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card" style="max-width: 420px"&gt;
   &lt;img class="card-img-top w-100 ratio-16x9 object-fit-cover"
@@ -351,7 +363,7 @@
   &lt;a class="btn-solid theme-primary" href="#"&gt;Xem chi tiết&lt;/a&gt;
 &lt;/section&gt;</textarea></div></div></div><p class="st-demo__hint">Thu hẹp chiều cao cửa sổ để thấy khối co theo</p></div>
 <h3 id="chữ-dài-phá-vỡ-dòng-flex">Chữ dài phá vỡ dòng flex</h3>
-<p>Mục tử flex mặc định mang <code>min-width: auto</code>, nên một chuỗi URL dài <strong>không chịu co</strong> và đẩy cả dòng tràn ra ngoài. Thuốc của v6 đúng hai lớp: <code>.w-auto</code> trả chữ về bề rộng theo nội dung, <code>.min-w-0</code> gỡ sàn <code>auto</code>, rồi <code>.text-truncate</code> cắt đẹp.</p>
+<p>Mục tử flex mặc định mang <code>min-width: auto</code>, nên một chuỗi URL dài <strong>không chịu co</strong> và đẩy cả dòng tràn ra ngoài. Thuốc của v6 đúng hai lớp: <code class="st-nowrap">.w-auto</code> trả chữ về bề rộng theo nội dung, <code class="st-nowrap">.min-w-0</code> gỡ sàn <code>auto</code>, rồi <code class="st-nowrap">.text-truncate</code> cắt đẹp.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">min-w-0 cứu cột chữ trong flex</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-2"&gt;
   &lt;div class="d-flex align-items-center gap-2 border p-3 overflow-hidden"&gt;
     &lt;span class="badge bg-primary flex-shrink-0"&gt;PDF&lt;/span&gt;
@@ -364,15 +376,15 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bỏ min-w-0 ở dòng dưới để thấy chuỗi dài tràn ra</p></div>
 <p>Giải thích đầy đủ về <code>min-width: auto</code> nằm ở trang <a href="../tien-ich/flex-grid.html">Flex &amp; Grid</a>.</p>
 <h3 id="bảng-cuộn-không-xé-layout">Bảng cuộn không xé layout</h3>
-<p>Khi muốn khối nội dung tràn tự do trong chiều cao định sẵn (modal, panel), cặp <code>.h-100</code> + <code>.min-h-0</code> + <code>.overflow-auto</code> là bộ ba chuẩn: <code>min-h-0</code> gỡ sàn chiều cao của flex item theo trục dọc, y như vai trò của <code>min-w-0</code> ở trục ngang.</p>
+<p>Khi muốn khối nội dung tràn tự do trong chiều cao định sẵn (modal, panel), cặp <code class="st-nowrap">.h-100</code> + <code class="st-nowrap">.min-h-0</code> + <code class="st-nowrap">.overflow-auto</code> là bộ ba chuẩn: <code class="st-nowrap">min-h-0</code> gỡ sàn chiều cao của flex item theo trục dọc, y như vai trò của <code class="st-nowrap">min-w-0</code> ở trục ngang.</p>
 <h2 id="bẫy-height-100-cần-cha-có-chiều-cao-xác-định">Bẫy: <code>height: 100%</code> cần cha có chiều cao xác định</h2>
-<p><code>.h-100</code> chỉ là <code>height: 100%</code>. CSS giải phần trăm height theo <strong>computed height của cha</strong>; nếu cha cao <code>auto</code> (do nội dung đẩy ra), tỷ số vô nghĩa và trình duyệt coi như chưa đặt gì — lớp im lặng không tác dụng, không báo lỗi gì cả. Thói quen v5 là nối chuỗi <code>html, body, .wrapper { height: 100% }</code> từ gốc; v6 cho phép bỏ cả chuỗi:</p>
+<p><code class="st-nowrap">.h-100</code> chỉ là <code>height: 100%</code>. CSS giải phần trăm height theo <strong>computed height của cha</strong>; nếu cha cao <code>auto</code> (do nội dung đẩy ra), tỷ số vô nghĩa và trình duyệt coi như chưa đặt gì — lớp im lặng không tác dụng, không báo lỗi gì cả. Thói quen v5 là nối chuỗi <code>html, body, .wrapper { height: 100% }</code> từ gốc; v6 cho phép bỏ cả chuỗi:</p>
 <ul>
-<li>Gắn <code>.min-dvh-100</code> thẳng lên section — không phụ thuộc cha, không nối chuỗi.</li>
-<li>Chuyển container sang CSS grid — item grid stretch theo hàng nên con <code>.h-100</code> lại giải được %; xem <a href="../bo-cuc/css-grid.html">CSS Grid</a>.</li>
+<li>Gắn <code class="st-nowrap">.min-dvh-100</code> thẳng lên section — không phụ thuộc cha, không nối chuỗi.</li>
+<li>Chuyển container sang CSS grid — item grid stretch theo hàng nên con <code class="st-nowrap">.h-100</code> lại giải được %; xem <a href="../bo-cuc/css-grid.html">CSS Grid</a>.</li>
 </ul>
 <div class="callout callout-kinh-nghiem">
-<p>Lỗi kinh điển: thêm <code>.h-100</code> mà khối không cao thêm — 99% là ai đó trong chuỗi cha đang <code>height: auto</code>. Kiểm tra computed của từng mắt xích, hoặc thoát vòng lặp bằng <code>dvh</code>/grid như trên. <code>.min-h-0</code> đứng một mình <strong>không</strong> tạo chiều cao; nó chỉ gỡ sàn để con co được.</p>
+<p>Lỗi kinh điển: thêm <code class="st-nowrap">.h-100</code> mà khối không cao thêm — 99% là ai đó trong chuỗi cha đang <code>height: auto</code>. Kiểm tra computed của từng mắt xích, hoặc thoát vòng lặp bằng <code>dvh</code>/grid như trên. <code class="st-nowrap">.min-h-0</code> đứng một mình <strong>không</strong> tạo chiều cao; nó chỉ gỡ sàn để con co được.</p>
 </div>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -396,17 +408,17 @@
 </tr>
 <tr>
 <td>—</td>
-<td><code>.w-1</code>…<code>.w-12</code></td>
+<td><code class="st-nowrap">.w-1</code>…<code class="st-nowrap">.w-12</code></td>
 <td>mới, bậc N = N × 1rem</td>
 </tr>
 <tr>
-<td><code>.mw-100</code></td>
-<td><code>.max-w-100</code></td>
+<td><code class="st-nowrap">.mw-100</code></td>
+<td><code class="st-nowrap">.max-w-100</code></td>
 <td>đổi tên</td>
 </tr>
 <tr>
-<td><code>.mh-100</code></td>
-<td><code>.max-h-100</code></td>
+<td><code class="st-nowrap">.mh-100</code></td>
+<td><code class="st-nowrap">.max-h-100</code></td>
 <td>đổi tên</td>
 </tr>
 <tr>
@@ -421,8 +433,8 @@
 </tr>
 <tr>
 <td><code>.ratio .ratio-16x9</code> (wrapper)</td>
-<td><code>.ratio-16x9</code> đặt thẳng lên phần tử</td>
-<td>bỏ wrapper, dùng <code>aspect-ratio</code></td>
+<td><code class="st-nowrap">.ratio-16x9</code> đặt thẳng lên phần tử</td>
+<td>bỏ wrapper, dùng <code class="st-nowrap">aspect-ratio</code></td>
 </tr>
 <tr>
 <td><code>.vw-100 .vh-100 .min-vw-100 .min-vh-100</code></td>
@@ -435,8 +447,8 @@
 <td>mới, đơn vị dynamic</td>
 </tr>
 <tr>
-<td><code>.h-50</code>… chuỗi height 100%</td>
-<td><code>.min-dvh-100</code></td>
+<td><code class="st-nowrap">.h-50</code>… chuỗi height 100%</td>
+<td><code class="st-nowrap">.min-dvh-100</code></td>
 <td>thoát chuỗi cha-con</td>
 </tr>
 </tbody>
@@ -445,7 +457,7 @@
 <ul>
 <li><a href="../tien-ich/layout.html">Bố cục</a> — aspect-ratio và kỹ thuật bọc media.</li>
 <li><a href="../tien-ich/flex-grid.html">Flex &amp; Grid</a> — nguồn gốc <code>min-width: auto</code> trong cột chữ.</li>
-<li><a href="../tien-ich/spacing.html">Spacing</a> — thang <code>$spacers</code> 13 bậc, khác thang <code>w-N</code>.</li>
+<li><a href="../tien-ich/spacing.html">Spacing</a> — thang <code>$spacers</code> 13 bậc, khác thang <code class="st-nowrap">w-N</code>.</li>
 <li><a href="../bo-cuc/css-grid.html">CSS Grid</a> — đường thoát thứ hai cho bẫy height %.</li>
 <li><a href="../noi-dung/images.html">Images</a> — ảnh responsive trong card.</li>
 </ul>

@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Thành phần phức tạp nhất của nhóm biểu mẫu, và nó có plugin thật.</strong> Trong <code>bootstrap.bundle.js</code> 6.0.0-alpha.2, <code>NAME$15 = "combobox"</code> và <code>Combobox</code> nằm trong danh sách export: <code>Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu, NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip</code>. Ba điều phải nhớ: (1) điểm khởi động là <code>data-bs-toggle="combobox"</code> gắn trên <strong>chính</strong> phần tử gốc (<code>.combobox</code>, <code>.combobox-control</code> hoặc <code>&lt;button&gt;</code>), không phải <code>data-bs-target</code>; (2) danh sách là một <code>.menu</code> đặt <strong>sau</strong> gốc, mỗi mục phải là <code>.menu-item[data-bs-value]</code>; (3) plugin tự gán <code>role</code> và <code>aria-*</code> — đừng viết tay.</p>
+<p><strong>Thành phần phức tạp nhất của nhóm biểu mẫu, và nó có plugin thật.</strong> Trong <code>bootstrap.bundle.js</code> 6.0.0-alpha.2, <code>NAME$15 = "combobox"</code> và <code>Combobox</code> nằm trong danh sách export: <code>Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu, NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip</code>. Ba điều phải nhớ: (1) điểm khởi động là <code>data-bs-toggle="combobox"</code> gắn trên <strong>chính</strong> phần tử gốc (<code>.combobox</code>, <code class="st-nowrap">.combobox-control</code> hoặc <code>&lt;button&gt;</code>), không phải <code class="st-nowrap">data-bs-target</code>; (2) danh sách là một <code>.menu</code> đặt <strong>sau</strong> gốc, mỗi mục phải là <code>.menu-item[data-bs-value]</code>; (3) plugin tự gán <code>role</code> và <code class="st-nowrap">aria-*</code> — đừng viết tay.</p>
 </div>
 <h2 id="hai-biến-thể-markup-mà-css-cho-thấy">Hai biến thể markup mà CSS cho thấy</h2>
 <p>Đếm trong <code>assets/bootstrap/css/bootstrap.css</code>: họ <code>combobox</code> có <strong>đúng 10 lớp</strong>.</p>
@@ -303,55 +315,55 @@
 <td>Chỉ là mốc để <code>.combobox + .menu</code> ăn token — bản thân không có style nào</td>
 </tr>
 <tr>
-<td><code>.combobox-control</code></td>
+<td><code class="st-nowrap">.combobox-control</code></td>
 <td>36</td>
 <td>Ô nhập nhiều dòng, nơi chip và con trỏ cùng sống</td>
 </tr>
 <tr>
-<td><code>.combobox-input</code></td>
+<td><code class="st-nowrap">.combobox-input</code></td>
 <td>1</td>
 <td>Input bên trong; CSS cho nó <code>flex: 1 1 0</code></td>
 </tr>
 <tr>
-<td><code>.combobox-toggle</code></td>
+<td><code class="st-nowrap">.combobox-toggle</code></td>
 <td>5</td>
 <td>Nút mở menu (biến thể hai)</td>
 </tr>
 <tr>
-<td><code>.combobox-value</code></td>
+<td><code class="st-nowrap">.combobox-value</code></td>
 <td>1</td>
 <td>Chỗ hiển thị nhãn đã chọn — plugin <strong>tìm</strong> nó, không tạo nó</td>
 </tr>
 <tr>
-<td><code>.combobox-placeholder</code></td>
+<td><code class="st-nowrap">.combobox-placeholder</code></td>
 <td>1</td>
 <td>Nhãn mờ khi chưa chọn (JS bật/tắt)</td>
 </tr>
 <tr>
-<td><code>.combobox-caret</code></td>
+<td><code class="st-nowrap">.combobox-caret</code></td>
 <td>3</td>
 <td>Mũi tên; <code>.show &gt; .combobox-caret</code> xoay 180°</td>
 </tr>
 <tr>
-<td><code>.combobox-search</code></td>
+<td><code class="st-nowrap">.combobox-search</code></td>
 <td>1</td>
 <td>Ô tìm dính đỉnh menu (<code>position: sticky</code>)</td>
 </tr>
 <tr>
-<td><code>.combobox-search-input</code></td>
+<td><code class="st-nowrap">.combobox-search-input</code></td>
 <td>1</td>
-<td>Input trong <code>.combobox-search</code></td>
+<td>Input trong <code class="st-nowrap">.combobox-search</code></td>
 </tr>
 <tr>
-<td><code>.combobox-no-results</code></td>
+<td><code class="st-nowrap">.combobox-no-results</code></td>
 <td>1</td>
-<td>Khối “không thấy gì”, JS lột <code>d-none</code> khi có kết quả</td>
+<td>Khối “không thấy gì”, JS lột <code class="st-nowrap">d-none</code> khi có kết quả</td>
 </tr>
 </tbody>
 </table></div>
-<p>Biến thể <strong>một</strong> là ô nhập được: <code>.combobox-control</code> (đa chọn, có chip) hoặc <code>.combobox</code> (đơn chọn), bên trong là <code>.form-ghost</code> hay <code>.combobox-input</code>; ba trạng thái đều thuần CSS — <code>:focus-within</code> kẻ viền nét, <code>.disabled</code> và <code>:has(.form-ghost:disabled)</code> phủ nền xám mà không cần JS. Biến thể <strong>hai</strong> là nút <code>.combobox-toggle</code> + <code>.combobox-value</code> + <code>.combobox-caret</code>, không gõ gì. Đếm token: <code>grep -o '\--bs-combobox[a-z0-9-]*' bootstrap.css | sort -u</code> ra <strong>đúng 5</strong> cái, tất cả mang tiền tố <code>--bs-combobox-control-</code>: <code>padding-y</code> = <code>var(--bs-btn-input-padding-y)</code>, <code>padding-x</code> = <code>var(--bs-btn-input-padding-x)</code>, <code>gap</code> = <code>0.25rem</code>, <code>chip-height</code> = <code>control-min-height - 2*padding-y - 2*border-width</code>, <code>ghost-min-width</code> = <code>5rem</code>. Cả năm khai báo <strong>ngay trên</strong> <code>.combobox-control</code> chứ không ở <code>:root</code>, nên muốn đổi phải đè trên phần tử hoặc lớp cha.</p>
+<p>Biến thể <strong>một</strong> là ô nhập được: <code class="st-nowrap">.combobox-control</code> (đa chọn, có chip) hoặc <code>.combobox</code> (đơn chọn), bên trong là <code class="st-nowrap">.form-ghost</code> hay <code class="st-nowrap">.combobox-input</code>; ba trạng thái đều thuần CSS — <code class="st-nowrap">:focus-within</code> kẻ viền nét, <code>.disabled</code> và <code>:has(.form-ghost:disabled)</code> phủ nền xám mà không cần JS. Biến thể <strong>hai</strong> là nút <code class="st-nowrap">.combobox-toggle</code> + <code class="st-nowrap">.combobox-value</code> + <code class="st-nowrap">.combobox-caret</code>, không gõ gì. Đếm token: <code>grep -o '\--bs-combobox[a-z0-9-]*' bootstrap.css | sort -u</code> ra <strong>đúng 5</strong> cái, tất cả mang tiền tố <code class="st-nowrap">--bs-combobox-control-</code>: <code class="st-nowrap">padding-y</code> = <code>var(--bs-btn-input-padding-y)</code>, <code class="st-nowrap">padding-x</code> = <code>var(--bs-btn-input-padding-x)</code>, <code>gap</code> = <code>0.25rem</code>, <code class="st-nowrap">chip-height</code> = <code>control-min-height - 2*padding-y - 2*border-width</code>, <code class="st-nowrap">ghost-min-width</code> = <code>5rem</code>. Cả năm khai báo <strong>ngay trên</strong> <code class="st-nowrap">.combobox-control</code> chứ không ở <code>:root</code>, nên muốn đổi phải đè trên phần tử hoặc lớp cha.</p>
 <h2 id="ô-nhập-đơn-chọn">Ô nhập đơn chọn</h2>
-<p>Nhãn, gốc mang <code>data-bs-toggle="combobox"</code>, rồi <code>.menu</code> là anh em đứng sau. <code>data-bs-name</code> khiến plugin tạo <code>&lt;input type="hidden"&gt;</code> chen <strong>trước</strong> gốc.</p>
+<p>Nhãn, gốc mang <code>data-bs-toggle="combobox"</code>, rồi <code>.menu</code> là anh em đứng sau. <code class="st-nowrap">data-bs-name</code> khiến plugin tạo <code>&lt;input type="hidden"&gt;</code> chen <strong>trước</strong> gốc.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chọn một ngôn ngữ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;label class="form-label" for="npmLanguage"&gt;Ngôn ngữ dự án&lt;/label&gt;
 &lt;div class="combobox" id="cbNgonNgu" data-bs-toggle="combobox" data-bs-name="language"&gt;
   &lt;input class="form-control combobox-input" id="npmLanguage" placeholder="Chọn một ngôn ngữ…" autocomplete="off"&gt;
@@ -370,8 +382,8 @@
   &lt;button class="menu-item" type="button" data-bs-value="qa"&gt;&lt;span class="menu-item-content"&gt;&lt;span&gt;Tester&lt;/span&gt;&lt;small class="menu-item-description"&gt;Viết ca kiểm thử&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;
   &lt;button class="menu-item" type="button" data-bs-value="pm"&gt;&lt;span class="menu-item-content"&gt;&lt;span&gt;PM&lt;/span&gt;&lt;small class="menu-item-description"&gt;Spec và lộ trình&lt;/small&gt;&lt;/span&gt;&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Gõ 'dev' — bộ lọc khớp textContent, kể cả mô tả</p></div>
-<h2 id="đa-chọn-bằng-chip-.combobox-control-.form-ghost">Đa chọn bằng chip: <code>.combobox-control</code> + <code>.form-ghost</code></h2>
-<p>Đổi gốc sang <code>.combobox-control</code>, thêm <code>data-bs-multiple="true"</code>, input dùng <code>.form-ghost</code> để trong suốt mà hoà vào ô. Plugin <strong>tự tạo</strong> chip: mỗi mục đã chọn sinh <code>&lt;span class="chip"&gt;</code> chứa <code>&lt;button class="chip-dismiss"&gt;</code>, chèn vào trước input ngay trong <code>.combobox-control</code>.</p>
+<h2 id="đa-chọn-bằng-chip-.combobox-control-.form-ghost">Đa chọn bằng chip: <code class="st-nowrap">.combobox-control</code> + <code class="st-nowrap">.form-ghost</code></h2>
+<p>Đổi gốc sang <code class="st-nowrap">.combobox-control</code>, thêm <code class="st-nowrap">data-bs-multiple="true"</code>, input dùng <code class="st-nowrap">.form-ghost</code> để trong suốt mà hoà vào ô. Plugin <strong>tự tạo</strong> chip: mỗi mục đã chọn sinh <code>&lt;span class="chip"&gt;</code> chứa <code>&lt;button class="chip-dismiss"&gt;</code>, chèn vào trước input ngay trong <code class="st-nowrap">.combobox-control</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chọn nhiều mối quan tâm</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;label class="form-label" for="npmInterest"&gt;Mối quan tâm&lt;/label&gt;
 &lt;div class="combobox-control" id="cbQuanTam" data-bs-toggle="combobox" data-bs-name="interests" data-bs-multiple="true"&gt;
   &lt;input class="form-ghost combobox-input" id="npmInterest" placeholder="Thêm một mối quan tâm…" autocomplete="off"&gt;
@@ -380,7 +392,7 @@
   &lt;button class="menu-item" type="button" data-bs-value="web"&gt;Web&lt;/button&gt;&lt;button class="menu-item" type="button" data-bs-value="mobile"&gt;Mobile&lt;/button&gt;&lt;button class="menu-item selected" type="button" data-bs-value="devops" aria-selected="true"&gt;DevOps&lt;/button&gt;&lt;button class="menu-item" type="button" data-bs-value="ai"&gt;AI&lt;/button&gt;
   &lt;button class="menu-item disabled" type="button" data-bs-value="legacy" aria-disabled="true"&gt;Legacy (khoá)&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm chip để tô sáng, Ctrl+bấm để tô nhiều, Backspace trên chip để xoá</p></div>
-<p>CSS kẹp chip vào ô: <code>.combobox-control &gt; .chip</code> đè <code>--bs-chip-height</code> bằng <code>--bs-combobox-control-chip-height</code> (phần cao còn lại sau padding và viền), ép <code>--bs-chip-border-radius: max(0px, calc(var(--bs-control-border-radius) / 2))</code>, thu <code>--bs-chip-padding-x</code> về <code>.5rem</code>; và <code>.combobox-control:has(&gt; .chip)</code> đổi padding ngang. Nút × <strong>không</strong> ăn <code>data-bs-dismiss="chip"</code> — bundle chỉ đăng ký dismiss cho <code>Alert, Dialog, Drawer, Toast</code>; ở đây plugin gắn handler <code>.chip-dismiss</code> nội bộ. Lớp cơ sở xem ở <a href="../thanh-phan/chips.html">Chips</a>.</p>
+<p>CSS kẹp chip vào ô: <code>.combobox-control &gt; .chip</code> đè <code class="st-nowrap">--bs-chip-height</code> bằng <code>--bs-combobox-control-chip-height</code> (phần cao còn lại sau padding và viền), ép <code>--bs-chip-border-radius: max(0px, calc(var(--bs-control-border-radius) / 2))</code>, thu <code class="st-nowrap">--bs-chip-padding-x</code> về <code>.5rem</code>; và <code>.combobox-control:has(&gt; .chip)</code> đổi padding ngang. Nút × <strong>không</strong> ăn <code class="st-nowrap">data-bs-dismiss="chip"</code> — bundle chỉ đăng ký dismiss cho <code>Alert, Dialog, Drawer, Toast</code>; ở đây plugin gắn handler <code class="st-nowrap">.chip-dismiss</code> nội bộ. Lớp cơ sở xem ở <a href="../thanh-phan/chips.html">Chips</a>.</p>
 <h2 id="giá-trị-tự-do-free-entry">Giá trị tự do (free entry)</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thẻ tự do, phân tách bằng dấu chấm phẩy</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;label class="form-label" for="npmTag"&gt;Thẻ bài&lt;/label&gt;
 &lt;div class="combobox-control" id="cbThe" data-bs-toggle="combobox" data-bs-name="tags" data-bs-multiple="true" data-bs-allow-custom="true" data-bs-separator=";" data-bs-max-items="6"&gt;
@@ -390,7 +402,7 @@
 <div class="callout callout-ghi-chu">
 <p><strong>Dấu phẩy mặc định là <em>một phần giá trị</em>, không phải ký tự tách.</strong> <code>separator</code> có mặc định <code>null</code>, nên <code>"art,music"</code> là <strong>một</strong> giá trị nguyên vẹn. Handler <code>paste</code> early-return khi thiếu một trong hai khoá <code>allowCustom</code> / <code>separator</code>, nên dán chuỗi phân tách mà không bật <code>allowCustom</code> thì không vỡ gì.</p>
 </div>
-<h2 id="biến-thể-nút-.combobox-toggle">Biến thể nút: <code>.combobox-toggle</code></h2>
+<h2 id="biến-thể-nút-.combobox-toggle">Biến thể nút: <code class="st-nowrap">.combobox-toggle</code></h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nút chọn quốc gia, có ô tìm trong menu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;label class="form-label" for="npmCountry"&gt;Quốc gia&lt;/label&gt;
 &lt;button class="form-control combobox-toggle" id="cbQuocGia" type="button" data-bs-toggle="combobox"
         data-bs-name="country" data-bs-placeholder="Chọn quốc gia…" data-bs-search-normalize="true" aria-expanded="false"&gt;
@@ -402,13 +414,13 @@
   &lt;button class="menu-item" type="button" data-bs-value="us"&gt;United States&lt;/button&gt;&lt;button class="menu-item" type="button" data-bs-value="vn"&gt;Việt Nam&lt;/button&gt;&lt;button class="menu-item" type="button" data-bs-value="de"&gt;Deutschland&lt;/button&gt;&lt;button class="menu-item" type="button" data-bs-value="fr"&gt;France&lt;/button&gt;&lt;button class="menu-item" type="button" data-bs-value="jp"&gt;Japan&lt;/button&gt;
   &lt;div class="combobox-no-results d-none"&gt;Không tìm thấy quốc gia nào&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm nút: con trỏ nhảy vào ô tìm. Gõ 'fra' rồi 'zz' để xem hai trạng thái</p></div>
-<p>Trong nút <strong>bắt buộc</strong> có <code>.combobox-value</code>: plugin <code>findOne(".combobox-value", this._toggle)</code> rồi ghi <code>textContent</code> thẳng vào đó, và <code>data-bs-placeholder</code> là text nó đổ vào khi chưa chọn. <code>.combobox-search</code> có <code>position: sticky</code> với <code>inset-block-start</code> âm nên dính đỉnh khi danh sách cuộn tới hạn. <code>.combobox-no-results</code> mang <code>d-none</code> sẵn trong markup; <code>_filterItems()</code> lột lớp này khi đếm được ít nhất một mục khớp.</p>
+<p>Trong nút <strong>bắt buộc</strong> có <code class="st-nowrap">.combobox-value</code>: plugin <code>findOne(".combobox-value", this._toggle)</code> rồi ghi <code>textContent</code> thẳng vào đó, và <code class="st-nowrap">data-bs-placeholder</code> là text nó đổ vào khi chưa chọn. <code class="st-nowrap">.combobox-search</code> có <code>position: sticky</code> với <code class="st-nowrap">inset-block-start</code> âm nên dính đỉnh khi danh sách cuộn tới hạn. <code class="st-nowrap">.combobox-no-results</code> mang <code class="st-nowrap">d-none</code> sẵn trong markup; <code>_filterItems()</code> lột lớp này khi đếm được ít nhất một mục khớp.</p>
 <h2 id="combobox-gọi-menu-menu-gọi-floating-ui">Combobox gọi Menu, Menu gọi Floating UI</h2>
 <p>Phải hiểu đúng tầng này mới sửa được hành vi. <code>_createMenuInstance()</code> dựng <code>new ComboboxMenu(this._toggle, {...})</code>, mà <code>ComboboxMenu extends Menu</code> — combobox <strong>không tự định vị</strong>, nó thuê nguyên plugin Menu, và Menu gọi Floating UI (<code>computePosition</code>, <code>autoUpdate</code>, <code>detectOverflow</code>), không còn Popper. Bốn hệ quả đo được:</p>
 <ul>
-<li><code>popperConfig</code> của v5 đã chết; tên mới là <code>floatingConfig</code>. Với biến thể ô nhập, combobox tự bơm middleware <code>comboboxSize</code> để <code>min-width</code> menu luôn bằng bề rộng ô (<code>minWidth = rects.reference.width + "px"</code>).</li>
+<li><code>popperConfig</code> của v5 đã chết; tên mới là <code>floatingConfig</code>. Với biến thể ô nhập, combobox tự bơm middleware <code>comboboxSize</code> để <code class="st-nowrap">min-width</code> menu luôn bằng bề rộng ô (<code>minWidth = rects.reference.width + "px"</code>).</li>
 <li>Chiều cao menu do CSS, không do JS: <code>.combobox + .menu</code>, <code>.combobox-control + .menu</code> và <code>.combobox-toggle + .menu</code> cùng đặt <code>--bs-menu-max-height: 300px; --bs-menu-overflow-y: auto</code>. Đó là lý do rule duy nhất của <code>.combobox</code> đáng tồn tại.</li>
-<li><code>autoClose</code> bị chốt cứng từ combobox: <code>"outside"</code> khi đa chọn (bấm trong menu không đóng), <code>true</code> khi đơn chọn. <code>boundary</code>, <code>offset</code>, <code>placement</code> cũng truyền tường minh — <code>data-bs-*</code> của bạn cho bốn khoá này <strong>không lại được</strong>, vì config JS nằm sau data attributes trong <code>_mergeConfigObj</code>.</li>
+<li><code>autoClose</code> bị chốt cứng từ combobox: <code>"outside"</code> khi đa chọn (bấm trong menu không đóng), <code>true</code> khi đơn chọn. <code>boundary</code>, <code>offset</code>, <code>placement</code> cũng truyền tường minh — <code class="st-nowrap">data-bs-*</code> của bạn cho bốn khoá này <strong>không lại được</strong>, vì config JS nằm sau data attributes trong <code>_mergeConfigObj</code>.</li>
 <li>Ngược lại <code>strategy</code> và <code>container</code> combobox <strong>không</strong> truyền, nên chúng lọt xuống Menu. Menu đọc data từ phần tử nó nhận làm toggle: tức <strong>cái input</strong> ở biến thể ô nhập, <strong>chính cái nút</strong> ở biến thể nút.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Menu tràn khối cha — strategy=fixed</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex gap-3 align-items-start"&gt;
@@ -422,7 +434,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm nút phải rồi nhìn menu vượt ra ngoài hộp 140px</p></div>
 <h2 id="mười-ba-tuỳ-chọn-nguyên-văn-từ-bundle">Mười ba tuỳ chọn, nguyên văn từ bundle</h2>
-<p><code>Default$14</code> / <code>DefaultType$14</code> trong <code>js/src/combobox.ts</code>. <code>Manipulator.getDataAttributes</code> biến mọi <code>data-bs-&lt;x&gt;</code> trên gốc thành khoá <code>&lt;x&gt;</code>, nên mỗi dòng dưới dùng được bằng attribute (<code>allowCustom</code> → <code>data-bs-allow-custom</code>).</p>
+<p><code>Default$14</code> / <code>DefaultType$14</code> trong <code class="st-nowrap">js/src/combobox.ts</code>. <code>Manipulator.getDataAttributes</code> biến mọi <code class="st-nowrap">data-bs-&lt;x&gt;</code> trên gốc thành khoá <code>&lt;x&gt;</code>, nên mỗi dòng dưới dùng được bằng attribute (<code>allowCustom</code> → <code class="st-nowrap">data-bs-allow-custom</code>).</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -497,12 +509,12 @@
 <td><code>placeholder</code></td>
 <td>string</td>
 <td><code>''</code></td>
-<td>Text mờ trong <code>.combobox-value</code> (biến thể nút)</td>
+<td>Text mờ trong <code class="st-nowrap">.combobox-value</code> (biến thể nút)</td>
 </tr>
 <tr>
 <td><code>placement</code></td>
 <td>string</td>
-<td><code>'bottom-start'</code></td>
+<td><code class="st-nowrap">'bottom-start'</code></td>
 <td>Hướng menu, theo bảng placement của Floating UI</td>
 </tr>
 <tr>
@@ -520,7 +532,7 @@
 </tbody>
 </table></div>
 <div class="callout callout-loi">
-<p><strong><code>data-bs-search="true"</code> chỉ là chữ trang trí ở alpha.2.</strong> <code>search: false</code> có mặt trong <code>Default$14</code> và <code>DefaultType$14</code>, nhưng <code>_config.search</code> được đọc <strong>0 lần</strong> trong toàn khối <code>js/src/combobox.ts</code> — <code>awk 'NR&gt;=3484 &amp;&amp; NR&lt;=4480' bootstrap.bundle.js | grep -c '_config\.search\b'</code> trả về <code>0</code>. Plugin chỉ làm một việc: <code>this._searchInput = this._editor ?? findOne(".combobox-search-input", this._menu)</code>. Nên ô tìm chạy hay không là do <strong>bạn có viết <code>.combobox-search</code> + <code>.combobox-search-input</code> trong <code>.menu</code> hay không</strong>. Docs 6.0 ghi “Enable filtering with <code>data-bs-search="true"</code>” — dist nói khác, và trang này theo dist.</p>
+<p><strong><code class="st-nowrap">data-bs-search="true"</code> chỉ là chữ trang trí ở alpha.2.</strong> <code>search: false</code> có mặt trong <code>Default$14</code> và <code>DefaultType$14</code>, nhưng <code>_config.search</code> được đọc <strong>0 lần</strong> trong toàn khối <code class="st-nowrap">js/src/combobox.ts</code> — <code>awk 'NR&gt;=3484 &amp;&amp; NR&lt;=4480' bootstrap.bundle.js | grep -c '_config\.search\b'</code> trả về <code>0</code>. Plugin chỉ làm một việc: <code>this._searchInput = this._editor ?? findOne(".combobox-search-input", this._menu)</code>. Nên ô tìm chạy hay không là do <strong>bạn có viết <code class="st-nowrap">.combobox-search</code> + <code class="st-nowrap">.combobox-search-input</code> trong <code>.menu</code> hay không</strong>. Docs 6.0 ghi “Enable filtering with <code class="st-nowrap">data-bs-search="true"</code>” — dist nói khác, và trang này theo dist.</p>
 </div>
 <div class="callout callout-meo">
 <p><strong><code>searchNormalize</code> là tuỳ chọn dành riêng cho tiếng Việt.</strong> Mã là <code>text.normalize("NFD").replace(/[\u0300-\u036F]/g, "")</code>, áp cho <strong>cả</strong> truy vấn lẫn nhãn mục tiêu: gõ <code>viet nam</code> khớp “Việt Nam”, <code>dai hoc</code> khớp “Đại học” mà người dùng không cần bật bộ gõ. Biến thể ô nhập luôn lọc kể cả khi không bật gì.</p>
@@ -528,12 +540,12 @@
 <h2 id="plugin-tự-lo-trợ-năng">Plugin tự lo trợ năng</h2>
 <p><code>_syncOptionRoles()</code> và <code>_setupEditor()</code> gán thuộc tính <strong>và nhớ giá trị cũ</strong> để hoàn tác khi <code>dispose()</code>. Những gì plugin ghi hộ, đọc thẳng từ bundle:</p>
 <ul>
-<li>Editor (<code>.combobox-input</code> / <code>.form-ghost</code>): <code>role="combobox"</code>, <code>aria-autocomplete="list"</code>, <code>aria-expanded="false"</code> (cập nhật khi mở/đóng), <code>aria-controls=&lt;id menu&gt;</code>, <code>autocomplete="off"</code>.</li>
-<li><code>.menu</code>: <code>id="combobox-N"</code> nếu chưa có, <code>role="listbox"</code>, thêm <code>aria-multiselectable="true"</code> khi đa chọn.</li>
-<li>Mỗi <code>.menu-item[data-bs-value]</code>: <code>role="option"</code>, <code>aria-selected</code> khớp lớp <code>.selected</code>, <code>id="combobox-option-N"</code>, <code>tabindex="-1"</code>. Mục mũi tên đang tô sáng nhận <code>active</code>, editor nhận <code>aria-activedescendant</code> trỏ tới id đó.</li>
-<li><code>&lt;span class="visually-hidden" role="status"&gt;</code> chèn <strong>sau</strong> <code>.menu</code>, đọc “N selected”. Chip nhận <code>role="group"</code> + <code>aria-label</code>; nút xoá nhận <code>aria-label="Remove &lt;nhãn&gt;"</code>; chip khoá nhận <code>aria-disabled="true"</code>.</li>
+<li>Editor (<code class="st-nowrap">.combobox-input</code> / <code class="st-nowrap">.form-ghost</code>): <code>role="combobox"</code>, <code class="st-nowrap">aria-autocomplete="list"</code>, <code class="st-nowrap">aria-expanded="false"</code> (cập nhật khi mở/đóng), <code>aria-controls=&lt;id menu&gt;</code>, <code>autocomplete="off"</code>.</li>
+<li><code>.menu</code>: <code class="st-nowrap">id="combobox-N"</code> nếu chưa có, <code>role="listbox"</code>, thêm <code>aria-multiselectable="true"</code> khi đa chọn.</li>
+<li>Mỗi <code>.menu-item[data-bs-value]</code>: <code>role="option"</code>, <code class="st-nowrap">aria-selected</code> khớp lớp <code>.selected</code>, <code class="st-nowrap">id="combobox-option-N"</code>, <code class="st-nowrap">tabindex="-1"</code>. Mục mũi tên đang tô sáng nhận <code>active</code>, editor nhận <code class="st-nowrap">aria-activedescendant</code> trỏ tới id đó.</li>
+<li><code>&lt;span class="visually-hidden" role="status"&gt;</code> chèn <strong>sau</strong> <code>.menu</code>, đọc “N selected”. Chip nhận <code>role="group"</code> + <code class="st-nowrap">aria-label</code>; nút xoá nhận <code>aria-label="Remove &lt;nhãn&gt;"</code>; chip khoá nhận <code class="st-nowrap">aria-disabled="true"</code>.</li>
 </ul>
-<p>Việc của bạn còn lại: <code>label for=</code> trỏ vào input, <code>aria-label</code> cho <code>.menu</code> khi không có nhãn nhìn thấy, và <code>disabled</code> thật trên mục không chọn được (<code>isDisabled()</code> chấp cả lớp <code>.disabled</code> lẫn attribute).</p>
+<p>Việc của bạn còn lại: <code>label for=</code> trỏ vào input, <code class="st-nowrap">aria-label</code> cho <code>.menu</code> khi không có nhãn nhìn thấy, và <code>disabled</code> thật trên mục không chọn được (<code>isDisabled()</code> chấp cả lớp <code>.disabled</code> lẫn attribute).</p>
 <h2 id="v5-v6">v5 → v6</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -552,30 +564,30 @@
 <td><code>Combobox</code> có sẵn trong bundle, không thêm dependency</td>
 </tr>
 <tr>
-<td><code>data-bs-toggle="dropdown"</code> + <code>.dropdown-menu</code> cho gợi ý</td>
+<td><code>data-bs-toggle="dropdown"</code> + <code class="st-nowrap">.dropdown-menu</code> cho gợi ý</td>
 <td><code>data-bs-toggle="combobox"</code> + <code>.menu</code> / <code>.menu-item[data-bs-value]</code></td>
 </tr>
 <tr>
-<td><code>.dropdown-item</code></td>
-<td><code>.menu-item</code> (họ <code>dropdown</code> đã bị gỡ khỏi dist)</td>
+<td><code class="st-nowrap">.dropdown-item</code></td>
+<td><code class="st-nowrap">.menu-item</code> (họ <code>dropdown</code> đã bị gỡ khỏi dist)</td>
 </tr>
 <tr>
 <td><code>popperConfig</code> để chỉnh định vị</td>
 <td><code>floatingConfig</code> — engine là Floating UI</td>
 </tr>
 <tr>
-<td>Tự viết bộ lọc, tự giữ <code>aria-expanded</code></td>
-<td><code>_filterItems()</code> + <code>aria-expanded</code> do plugin cập nhật</td>
+<td>Tự viết bộ lọc, tự giữ <code class="st-nowrap">aria-expanded</code></td>
+<td><code>_filterItems()</code> + <code class="st-nowrap">aria-expanded</code> do plugin cập nhật</td>
 </tr>
 <tr>
 <td>Multi-select bằng plugin thứ hai; <code>&lt;select name&gt;</code> với nhiều <code>option selected</code></td>
-<td><code>data-bs-multiple="true"</code> + chip; plugin sinh N <code>&lt;input type="hidden"&gt;</code> cùng <code>name</code></td>
+<td><code class="st-nowrap">data-bs-multiple="true"</code> + chip; plugin sinh N <code>&lt;input type="hidden"&gt;</code> cùng <code>name</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <div class="callout callout-can-bao">
-<p><strong>Bốn cú đâm đọc được thẳng từ mã nguồn.</strong> (1) <code>data-bs-multiple="true"</code> gắn <strong>trực tiếp trên <code>&lt;input&gt;</code></strong> → <code>TypeError("COMBOBOX: Multiple selection requires a wrapping element.")</code>. (2) Quên <code>.combobox-value</code> trong nút → <code>_updateToggleText()</code> gọi <code>classList.remove</code> trên <code>null</code>, menu không mở. (3) Quên <code>data-bs-value</code> trên <code>.menu-item</code> → mục đó <strong>vô hình</strong>: selector là <code>.menu-item[data-bs-value]</code>, bấm không chọn, phím mũi tên bỏ qua. (4) <code>maxItems: 0</code> hoặc <code>data-bs-input</code> trỏ tới input không phải <code>type="hidden"</code> → cả hai ném <code>TypeError</code> ở <code>_configAfterMerge</code>.</p>
+<p><strong>Bốn cú đâm đọc được thẳng từ mã nguồn.</strong> (1) <code class="st-nowrap">data-bs-multiple="true"</code> gắn <strong>trực tiếp trên <code>&lt;input&gt;</code></strong> → <code>TypeError("COMBOBOX: Multiple selection requires a wrapping element.")</code>. (2) Quên <code class="st-nowrap">.combobox-value</code> trong nút → <code>_updateToggleText()</code> gọi <code>classList.remove</code> trên <code>null</code>, menu không mở. (3) Quên <code class="st-nowrap">data-bs-value</code> trên <code class="st-nowrap">.menu-item</code> → mục đó <strong>vô hình</strong>: selector là <code>.menu-item[data-bs-value]</code>, bấm không chọn, phím mũi tên bỏ qua. (4) <code>maxItems: 0</code> hoặc <code class="st-nowrap">data-bs-input</code> trỏ tới input không phải <code>type="hidden"</code> → cả hai ném <code>TypeError</code> ở <code>_configAfterMerge</code>.</p>
 </div>
 <p>Ba chỗ tinh vi hơn: <code>.menu</code> đặt <strong>bên trong</strong> gốc thì plugin không thấy và <strong>tự tạo</strong> một <code>.menu</code> rỗng (cờ <code>_ownsMenu</code>) — bạn thấy dropdown trống chứ không lỗi. Thay <code>.menu</code> bằng <code>innerHTML</code> cũng không ăn: plugin đã bắt sự kiện trên nút menu cũ, hãy <code>dispose()</code> rồi khởi tạo lại. Cuối cùng, dời phần tử trong DOM hoặc sửa markup mục chọn thì phải gọi <code>update()</code> trước khi đọc <code>FormData</code> — plugin quan sát <code>class</code>/<code>disabled</code>/<code>form</code> bằng <code>MutationObserver</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> goc <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;#cbNgonNgu&#39;</span>)</span>
@@ -587,8 +599,8 @@
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../thanh-phan/menu.html">Menu</a> — tầng dựng bên dưới: placement, <code>strategy</code>, submenu, <code>autoClose</code>.</li>
-<li><a href="../thanh-phan/chips.html">Chips</a> — <code>.chip</code>, <code>.chip-dismiss</code> và các token combobox đè lên.</li>
-<li><a href="../bieu-mau/field.html">Field</a> — khối <code>.form-field</code> để gắn nhãn, gợi ý, feedback cho combobox.</li>
+<li><a href="../thanh-phan/chips.html">Chips</a> — <code>.chip</code>, <code class="st-nowrap">.chip-dismiss</code> và các token combobox đè lên.</li>
+<li><a href="../bieu-mau/field.html">Field</a> — khối <code class="st-nowrap">.form-field</code> để gắn nhãn, gợi ý, feedback cho combobox.</li>
 <li><a href="../bieu-mau/otp-input.html">OTP input</a> — plugin biểu mẫu thứ hai, cũng tự sinh lớp CSS riêng.</li>
 </ul>
 

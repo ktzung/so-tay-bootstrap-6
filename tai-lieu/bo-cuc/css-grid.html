@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,10 +291,10 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p>Ở v6, <code>CSS Grid bật mặc định</code> (<code>$enable-cssgrid: true</code>), nên <code>.grid</code> và <code>.g-col-*</code> chạy ngay. Nhưng prefix tầng <code>.sm:</code> <code>.md:</code> <code>.lg:</code> <code>.xl:</code> <code>.2xl:</code> <strong>không còn là media query</strong>: mỗi <code>.grid</code> là một query container (<code>container-type: inline-size</code>), nên lớp tầng phản ứng theo <strong>chiều rộng của chính <code>.grid</code></strong>, không theo viewport. Kéo hẹp một cột chứa <code>.grid</code> là lưới đổi layout — trình bày này khác hẳn <code>.row</code>.</p>
+<p>Ở v6, <code>CSS Grid bật mặc định</code> (<code>$enable-cssgrid: true</code>), nên <code>.grid</code> và <code class="st-nowrap">.g-col-*</code> chạy ngay. Nhưng prefix tầng <code>.sm:</code> <code>.md:</code> <code>.lg:</code> <code>.xl:</code> <code>.2xl:</code> <strong>không còn là media query</strong>: mỗi <code>.grid</code> là một query container (<code>container-type: inline-size</code>), nên lớp tầng phản ứng theo <strong>chiều rộng của chính <code>.grid</code></strong>, không theo viewport. Kéo hẹp một cột chứa <code>.grid</code> là lưới đổi layout — trình bày này khác hẳn <code>.row</code>.</p>
 </div>
 <h2 id="row-hay-.grid-chọn-cái-nào"><code>.row</code> hay <code>.grid</code>: chọn cái nào</h2>
-<p><code>.row</code> là flexbox một chiều: <code>.col-4</code> đặt <code>width: calc((100% + gutter) * 4/12 - gutter)</code>, còn hàng mới chỉ xuất hiện khi hết chỗ. <code>.grid</code> dựng đồ thị hai chiều:</p>
+<p><code>.row</code> là flexbox một chiều: <code class="st-nowrap">.col-4</code> đặt <code>width: calc((100% + gutter) * 4/12 - gutter)</code>, còn hàng mới chỉ xuất hiện khi hết chỗ. <code>.grid</code> dựng đồ thị hai chiều:</p>
 <pre class="text"><code>.grid {
   --bs-columns: 12;  --bs-rows: 1;  --bs-gap: 1.5rem;
   container-type: inline-size;
@@ -316,8 +328,8 @@
 </tr>
 <tr>
 <td>Đặt cột bắt đầu ở ô thứ N</td>
-<td><code>.offset-*</code></td>
-<td><code>.g-start-*</code> (<code>grid-column-start</code>)</td>
+<td><code class="st-nowrap">.offset-*</code></td>
+<td><code class="st-nowrap">.g-start-*</code> (<code class="st-nowrap">grid-column-start</code>)</td>
 </tr>
 <tr>
 <td>Đổi kích thước theo</td>
@@ -326,8 +338,8 @@
 </tr>
 <tr>
 <td>Gutter</td>
-<td><code>--bs-gutter-x</code> / <code>--bs-gutter-y</code></td>
-<td><code>--bs-gap</code></td>
+<td><code class="st-nowrap">--bs-gutter-x</code> / <code class="st-nowrap">--bs-gutter-y</code></td>
+<td><code class="st-nowrap">--bs-gap</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -341,7 +353,7 @@
   &lt;div class="g-col-3 st-cell"&gt;.g-col-3&lt;/div&gt;
   &lt;div class="g-col-9 st-cell"&gt;.g-col-9&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Hai bản cùng bố cục sidebar + nội dung; bản .grid có gap cả hai trục ngay từ đầu</p></div>
-<p>Hai khối trên dài gần bằng nhau, nhưng bản <code>.grid</code> không cần hàng thứ hai, không cần <code>row-cols-*</code>, và chiều cao hai ô do đồ thị quyết định. Khi bạn cần thêm một dải full-width bên dưới rồi mới chia cột, <code>.row</code> bắt bạn lồng thêm một <code>.row</code> nữa; <code>.grid</code> chỉ cần <code>.g-col-12</code> rồi <code>.g-col-8</code>/<code>.g-col-4</code> trong cùng đồ thị.</p>
+<p>Hai khối trên dài gần bằng nhau, nhưng bản <code>.grid</code> không cần hàng thứ hai, không cần <code class="st-nowrap">row-cols-*</code>, và chiều cao hai ô do đồ thị quyết định. Khi bạn cần thêm một dải full-width bên dưới rồi mới chia cột, <code>.row</code> bắt bạn lồng thêm một <code>.row</code> nữa; <code>.grid</code> chỉ cần <code class="st-nowrap">.g-col-12</code> rồi <code class="st-nowrap">.g-col-8</code>/<code class="st-nowrap">.g-col-4</code> trong cùng đồ thị.</p>
 <h2 id="bộ-lớp-thật-trong-dist">Bộ lớp thật trong dist</h2>
 <p>Nghiệm trên <code>bootstrap.css</code> của v6.0.0-alpha.2 — đây là toàn bộ những gì tồn tại:</p>
 <div class="st-table-wrap"><table>
@@ -360,27 +372,27 @@
 <tbody>
 <tr>
 <td><code>.grid</code></td>
-<td><code>display: grid</code> + đồ thị <code>--bs-columns</code> × <code>--bs-rows</code></td>
+<td><code>display: grid</code> + đồ thị <code class="st-nowrap">--bs-columns</code> × <code class="st-nowrap">--bs-rows</code></td>
 <td>đồng thời là query container</td>
 </tr>
 <tr>
-<td><code>.g-col-1</code> … <code>.g-col-12</code></td>
+<td><code class="st-nowrap">.g-col-1</code> … <code class="st-nowrap">.g-col-12</code></td>
 <td><code>grid-column: auto/span N</code></td>
 <td>đủ 12 bậc</td>
 </tr>
 <tr>
-<td><code>.g-start-1</code> … <code>.g-start-11</code></td>
+<td><code class="st-nowrap">.g-start-1</code> … <code class="st-nowrap">.g-start-11</code></td>
 <td><code>grid-column-start: N</code></td>
-<td><strong>không có <code>.g-start-12</code></strong></td>
+<td><strong>không có <code class="st-nowrap">.g-start-12</code></strong></td>
 </tr>
 <tr>
-<td><code>.sm:g-col-4</code>, <code>.md:g-start-2</code>, …</td>
+<td><code class="st-nowrap">.sm:g-col-4</code>, <code class="st-nowrap">.md:g-start-2</code>, …</td>
 <td>như trên, bọc trong <code>@container</code></td>
 <td>đủ cả năm tầng, tới <code>.2xl:</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Không tồn tại: <code>.grid-flow-*</code>, <code>.grid-cols-*</code>, <code>.auto-col</code>. Còn <code>.row-cols-3 &gt; *</code> sinh <code>flex</code> và <code>width</code> — hai thứ grid item không dùng để chia cột — nên dán nó lên <code>.grid</code> chỉ làm ô méo chứ không chia lưới. <code>.d-grid</code> có thật nhưng chỉ đặt <code>display: grid</code>; nó không dựng đồ thị 12 cột, nên đừng dùng thay <code>.grid</code>.</p>
+<p>Không tồn tại: <code class="st-nowrap">.grid-flow-*</code>, <code class="st-nowrap">.grid-cols-*</code>, <code class="st-nowrap">.auto-col</code>. Còn <code>.row-cols-3 &gt; *</code> sinh <code>flex</code> và <code>width</code> — hai thứ grid item không dùng để chia cột — nên dán nó lên <code>.grid</code> chỉ làm ô méo chứ không chia lưới. <code class="st-nowrap">.d-grid</code> có thật nhưng chỉ đặt <code>display: grid</code>; nó không dựng đồ thị 12 cột, nên đừng dùng thay <code>.grid</code>.</p>
 <pre class="text"><code>/* tầng .2xl: nằm trong @container (width &gt;= 1536px) */
 document.querySelector(&quot;.\\32 xl\\:g-col-6&quot;);  /* phải escape trong CSS/JS */</code></pre>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba ô .g-col-6 .md:g-col-4</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid"&gt;
@@ -388,11 +400,11 @@ document.querySelector(&quot;.\\32 xl\\:g-col-6&quot;);  /* phải escape trong 
   &lt;div class="g-col-6 md:g-col-4 st-cell"&gt;.g-col-6 .md:g-col-4&lt;/div&gt;
   &lt;div class="g-col-6 md:g-col-4 st-cell"&gt;.g-col-6 .md:g-col-4&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo mép phải khung: điểm đổi nằm ở chiều rộng .grid, không phải cửa sổ</p></div>
-<h2 id="gutter---bs-gap-không-liên-quan---bs-gutter-x">Gutter: <code>--bs-gap</code>, không liên quan <code>--bs-gutter-x</code></h2>
-<p>Đây là chỗ dễ nhầm nhất khi mang thói quen v5 sang. <code>.row</code> đọc <code>--bs-gutter-x</code> (mặc định <code>1.5rem</code>) và <code>--bs-gutter-y</code> (mặc định <code>0</code>); <code>.grid</code> đọc <code>--bs-gap</code> (mặc định <code>1.5rem</code>, áp cho <strong>cả hai trục</strong>). Hai bộ biến này <strong>không dùng chung</strong>. Hệ quả kiểm chứng được:</p>
+<h2 id="gutter---bs-gap-không-liên-quan---bs-gutter-x">Gutter: <code class="st-nowrap">--bs-gap</code>, không liên quan <code class="st-nowrap">--bs-gutter-x</code></h2>
+<p>Đây là chỗ dễ nhầm nhất khi mang thói quen v5 sang. <code>.row</code> đọc <code class="st-nowrap">--bs-gutter-x</code> (mặc định <code>1.5rem</code>) và <code class="st-nowrap">--bs-gutter-y</code> (mặc định <code>0</code>); <code>.grid</code> đọc <code class="st-nowrap">--bs-gap</code> (mặc định <code>1.5rem</code>, áp cho <strong>cả hai trục</strong>). Hai bộ biến này <strong>không dùng chung</strong>. Hệ quả kiểm chứng được:</p>
 <ul>
-<li>Dán <code>.g-3</code>, <code>.gx-3</code>, <code>.gy-3</code> lên <code>.grid</code> → <strong>không đổi gì</strong>, vì các lớp đó chỉ set <code>--bs-gutter-x/y</code>.</li>
-<li>Dán <code>.gap-3</code>, <code>.row-gap-4</code>, <code>.column-gap-5</code> lên <code>.grid</code> → <strong>có tác dụng</strong>, vì chúng set thẳng <code>gap</code>/<code>row-gap</code>/<code>column-gap</code> và nằm sau khối <code>.grid</code> trong tệp CSS.</li>
+<li>Dán <code class="st-nowrap">.g-3</code>, <code class="st-nowrap">.gx-3</code>, <code class="st-nowrap">.gy-3</code> lên <code>.grid</code> → <strong>không đổi gì</strong>, vì các lớp đó chỉ set <code class="st-nowrap">--bs-gutter-x/y</code>.</li>
+<li>Dán <code class="st-nowrap">.gap-3</code>, <code class="st-nowrap">.row-gap-4</code>, <code class="st-nowrap">.column-gap-5</code> lên <code>.grid</code> → <strong>có tác dụng</strong>, vì chúng set thẳng <code>gap</code>/<code class="st-nowrap">row-gap</code>/<code class="st-nowrap">column-gap</code> và nằm sau khối <code>.grid</code> trong tệp CSS.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba mức gap trên cùng một lưới</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid" style="--bs-gap: .25rem;"&gt;
   &lt;div class="g-col-4 st-cell"&gt;.g-col-4&lt;/div&gt;
@@ -410,7 +422,7 @@ document.querySelector(&quot;.\\32 xl\\:g-col-6&quot;);  /* phải escape trong 
   &lt;div class="g-col-4 st-cell"&gt;.grid .gap-2&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Dùng --bs-gap để đổi theo cặp &lt;row-gap&gt; &lt;column-gap&gt;</p></div>
 <h2 id="gallery-ô-đều-tự-xếp">Gallery ô đều tự xếp</h2>
-<p>Không cần đếm số hàng: đồ thị 12 cột tự đẩy ô thừa xuống dòng kế. Đây là dạng mà <code>.grid</code> ngắn mã hơn <code>.row</code> rõ nhất — mỗi ô chỉ mang đúng một lớp theo tầng, không cần <code>row-cols-*</code> hay khối lồng.</p>
+<p>Không cần đếm số hàng: đồ thị 12 cột tự đẩy ô thừa xuống dòng kế. Đây là dạng mà <code>.grid</code> ngắn mã hơn <code>.row</code> rõ nhất — mỗi ô chỉ mang đúng một lớp theo tầng, không cần <code class="st-nowrap">row-cols-*</code> hay khối lồng.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Gallery 8 ô: 2 cột -&gt; 3 -&gt; 4 -&gt; 6</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid"&gt;
   &lt;div class="g-col-6 sm:g-col-4 md:g-col-3 lg:g-col-2 st-cell"&gt;1&lt;/div&gt;
   &lt;div class="g-col-6 sm:g-col-4 md:g-col-3 lg:g-col-2 st-cell"&gt;2&lt;/div&gt;
@@ -422,18 +434,18 @@ document.querySelector(&quot;.\\32 xl\\:g-col-6&quot;);  /* phải escape trong 
   &lt;div class="g-col-6 sm:g-col-4 md:g-col-3 lg:g-col-2 st-cell"&gt;8&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo hẹp khung demo, không kéo cửa sổ: lưới đổi theo chiều rộng .grid</p></div>
 <div class="callout callout-ghi-chu">
-<p>Vì các con số <code>576/768/1024/1280/1536</code> xuất hiện trong <code>@container (width &gt;= …)</code> chứ không trong <code>@media</code>, cùng một file HTML cho kết quả khác nhau tùy chỗ đặt lưới: <code>.grid</code> nhét trong <code>.col-4</code> sẽ vẫn ở tầng thấp dù màn hình rộng 27 inch. Muốn khớp viewport như v5 thì đặt <code>.grid</code> trực tiếp trong <code>.container</code> — lúc đó chiều rộng container và chiều rộng lưới xấp xỉ nhau.</p>
+<p>Vì các con số <code class="st-nowrap">576/768/1024/1280/1536</code> xuất hiện trong <code>@container (width &gt;= …)</code> chứ không trong <code>@media</code>, cùng một file HTML cho kết quả khác nhau tùy chỗ đặt lưới: <code>.grid</code> nhét trong <code class="st-nowrap">.col-4</code> sẽ vẫn ở tầng thấp dù màn hình rộng 27 inch. Muốn khớp viewport như v5 thì đặt <code>.grid</code> trực tiếp trong <code>.container</code> — lúc đó chiều rộng container và chiều rộng lưới xấp xỉ nhau.</p>
 </div>
 <h2 id="sidebar-nội-dung">Sidebar + nội dung</h2>
-<p>Bản dùng <code>.grid</code>: một lớp cha, hai đứa con, không cần <code>flex-shrink</code> hay <code>order</code>.</p>
+<p>Bản dùng <code>.grid</code>: một lớp cha, hai đứa con, không cần <code class="st-nowrap">flex-shrink</code> hay <code>order</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Sidebar 3/12, nội dung 9/12, tự xếp chồng ở lưới hẹp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid"&gt;
   &lt;div class="g-col-12 lg:g-col-3 st-cell"&gt;sidebar&lt;/div&gt;
   &lt;div class="g-col-12 lg:g-col-9 st-cell"&gt;nội dung chính&lt;/div&gt;
   &lt;div class="g-col-12 st-cell"&gt;footer chiếm cả đồ thị, không cần `.row` mới&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Đổi lg: thành md: nếu sidebar cần xuất hiện sớm hơn</p></div>
-<p>Cùng bố cục đó bằng flexbox thì bạn viết <code>.row</code> + <code>.col-12 .lg:col-3</code> + <code>.col-12 .lg:col-9</code>. Số dòng tương đương, nhưng thêm dải footer nằm <em>bên trong</em> cùng một hàng lại đòi hỏi <code>row-cols</code> hoặc lồng <code>.row</code> — đó là lúc CSS Grid thắng.</p>
+<p>Cùng bố cục đó bằng flexbox thì bạn viết <code>.row</code> + <code>.col-12 .lg:col-3</code> + <code>.col-12 .lg:col-9</code>. Số dòng tương đương, nhưng thêm dải footer nằm <em>bên trong</em> cùng một hàng lại đòi hỏi <code class="st-nowrap">row-cols</code> hoặc lồng <code>.row</code> — đó là lúc CSS Grid thắng.</p>
 <h2 id="starts-đổi-số-cột-và-nesting">Starts, đổi số cột, và nesting</h2>
-<p><code>.g-start-N</code> là viết tắt của <code>grid-column-start: N</code>, đếm <strong>từ 1</strong> (<code>0</code> là giá trị sai). Dùng kèm <code>.g-col-N</code> để canh giữa mà không cần offset:</p>
+<p><code class="st-nowrap">.g-start-N</code> là viết tắt của <code>grid-column-start: N</code>, đếm <strong>từ 1</strong> (<code>0</code> là giá trị sai). Dùng kèm <code class="st-nowrap">.g-col-N</code> để canh giữa mà không cần offset:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">g-start và --bs-columns</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid mb-3"&gt;
   &lt;div class="g-col-3 g-start-2 st-cell"&gt;.g-col-3 .g-start-2&lt;/div&gt;
   &lt;div class="g-col-4 g-start-6 st-cell"&gt;.g-col-4 .g-start-6&lt;/div&gt;
@@ -445,9 +457,9 @@ document.querySelector(&quot;.\\32 xl\\:g-col-6&quot;);  /* phải escape trong 
   &lt;div class="g-col-3 st-cell"&gt;.g-col-3 = 3/5 chiều rộng&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô dưới dùng 6/12 cột và bắt đầu ở cột 4 của đồ thị</p></div>
 <div class="callout callout-can-bao">
-<p><code>.g-col-N</code> đếm theo <strong>số cột của đồ thị</strong>, không phải luôn luôn chia 12. Đặt <code>--bs-columns: 5</code> thì <code>.g-col-3</code> chiếm 60% chiều rộng. Ngược lại, số lớp mà Sass sinh ra bị khoá bởi <code>$grid-columns</code>: bạn có <code>g-col-1</code> tới <code>g-col-12</code>, muốn đồ thị 18 cột thì vẫn phải trộn inline <code>style="grid-column: span 14;"</code>.</p>
+<p><code class="st-nowrap">.g-col-N</code> đếm theo <strong>số cột của đồ thị</strong>, không phải luôn luôn chia 12. Đặt <code>--bs-columns: 5</code> thì <code class="st-nowrap">.g-col-3</code> chiếm 60% chiều rộng. Ngược lại, số lớp mà Sass sinh ra bị khoá bởi <code class="st-nowrap">$grid-columns</code>: bạn có <code class="st-nowrap">g-col-1</code> tới <code class="st-nowrap">g-col-12</code>, muốn đồ thị 18 cột thì vẫn phải trộn inline <code>style="grid-column: span 14;"</code>.</p>
 </div>
-<p>Nesting hoạt động, nhưng <code>.grid</code> con <strong>kế thừa</strong> <code>--bs-columns</code>, <code>--bs-rows</code>, <code>--bs-gap</code> từ <code>.grid</code> cha. Muốn lưới con dùng đồ thị khác thì phải reset tại chỗ:</p>
+<p>Nesting hoạt động, nhưng <code>.grid</code> con <strong>kế thừa</strong> <code class="st-nowrap">--bs-columns</code>, <code class="st-nowrap">--bs-rows</code>, <code class="st-nowrap">--bs-gap</code> từ <code>.grid</code> cha. Muốn lưới con dùng đồ thị khác thì phải reset tại chỗ:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// sass/_grid.scss — hai biến quyết định lớp nào được sinh ra</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="va">$enable-cssgrid</span><span class="ch">:</span> <span class="bu">true</span><span class="op">;</span>  <span class="co">// bật/tắt cả họ .grid và .g-col-*</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="va">$grid-columns</span><span class="ch">:</span> <span class="dv">12</span><span class="op">;</span>      <span class="co">// số lớp g-col-*</span></span>
@@ -471,17 +483,17 @@ document.querySelector(&quot;.\\32 xl\\:g-col-6&quot;);  /* phải escape trong 
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">gap</span><span class="ch">:</span> <span class="dv">1</span><span class="dt">rem</span><span class="op">;</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <p>Phần HTML tương ứng chỉ là một <code>div.gallery</code> bọc các <code>figure</code> — không đứa con nào cần lớp. Đó chính là chỗ tiện ích thua: <code>.grid</code> bắt bạn đánh đổi “một lớp cha” lấy “một lớp trên từng ô”.</p>
-<p>Chọn viết tay khi: số cột cần <code>repeat(auto-fill, …)</code> hoặc <code>minmax()</code> (không có lớp tiện ích nào tạo được), bạn cần <code>grid-template-areas</code> cho layout dashboard phức tạp, hoặc bạn muốn một hàng cao bằng nhau theo nội dung (<code>align-items: stretch</code> vốn là mặc định của grid). Chọn <code>.grid</code> khi layout đi theo tầng và bạn muốn đổi mà không đụng tệp CSS.</p>
+<p>Chọn viết tay khi: số cột cần <code>repeat(auto-fill, …)</code> hoặc <code>minmax()</code> (không có lớp tiện ích nào tạo được), bạn cần <code class="st-nowrap">grid-template-areas</code> cho layout dashboard phức tạp, hoặc bạn muốn một hàng cao bằng nhau theo nội dung (<code>align-items: stretch</code> vốn là mặc định của grid). Chọn <code>.grid</code> khi layout đi theo tầng và bạn muốn đổi mà không đụng tệp CSS.</p>
 <div class="callout callout-kinh-nghiem">
-<p>Đừng trộn hai hệ trong một khối chứa. <code>.col-6</code> đặt trong <code>.grid</code> vẫn render được — nó chỉ đặt <code>width</code>, thứ mà grid item bỏ qua gần như hoàn toàn — và bạn sẽ mất cả buổi để tìm vì sao nó “không ăn”. Cùng một trang có thể dùng <code>.row</code> cho bố cục lớn và <code>.grid</code> cho cụm card bên trong, nhưng mỗi khối chứa chỉ mang một họ lớp.</p>
+<p>Đừng trộn hai hệ trong một khối chứa. <code class="st-nowrap">.col-6</code> đặt trong <code>.grid</code> vẫn render được — nó chỉ đặt <code>width</code>, thứ mà grid item bỏ qua gần như hoàn toàn — và bạn sẽ mất cả buổi để tìm vì sao nó “không ăn”. Cùng một trang có thể dùng <code>.row</code> cho bố cục lớn và <code>.grid</code> cho cụm card bên trong, nhưng mỗi khối chứa chỉ mang một họ lớp.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bo-cuc/grid.html">Hệ lưới mặc định <code>.row</code>/<code>.col-*</code></a> — bản flexbox, kèm công thức <code>width: calc(...)</code></li>
-<li><a href="../bo-cuc/columns.html">Cột (columns)</a> — <code>.col-*</code>, <code>.col-auto</code> và cách đếm cột</li>
-<li><a href="../bo-cuc/gutters.html">Khoảng trống (gutters)</a> — <code>--bs-gutter-x/y</code> cho <code>.row</code></li>
+<li><a href="../bo-cuc/grid.html">Hệ lưới mặc định <code>.row</code>/<code class="st-nowrap">.col-*</code></a> — bản flexbox, kèm công thức <code>width: calc(...)</code></li>
+<li><a href="../bo-cuc/columns.html">Cột (columns)</a> — <code class="st-nowrap">.col-*</code>, <code class="st-nowrap">.col-auto</code> và cách đếm cột</li>
+<li><a href="../bo-cuc/gutters.html">Khoảng trống (gutters)</a> — <code class="st-nowrap">--bs-gutter-x/y</code> cho <code>.row</code></li>
 <li><a href="../bo-cuc/breakpoints.html">Điểm ngắt (breakpoints)</a> — ngưỡng 576/768/1024/1280/1536</li>
-<li><a href="../tien-ich/flex-grid.html">Tiện ích flex và grid</a> — họ <code>.gap-*</code>, <code>.row-gap-*</code>, <code>.column-gap-*</code></li>
+<li><a href="../tien-ich/flex-grid.html">Tiện ích flex và grid</a> — họ <code class="st-nowrap">.gap-*</code>, <code class="st-nowrap">.row-gap-*</code>, <code class="st-nowrap">.column-gap-*</code></li>
 </ul>
 
       </article>

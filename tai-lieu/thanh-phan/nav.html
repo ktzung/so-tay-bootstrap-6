@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,10 +291,10 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn điều phải nhớ khi chuyển từ v5.</strong> <code>.nav-tabs</code>, <code>.nav-pills</code>, <code>.nav-fill</code>, <code>.nav-justified</code> <strong>đều còn</strong> trong dist alpha.2 — không lớp nào bị đổi tên. Cái đổi là: (1) <code>.nav-link</code> đọc màu từ <code>--bs-theme-fg</code> nên <code>.theme-*</code> bọc ngoài đổi màu cả trạng thái đang chọn; (2) <code>.nav-pills</code> giờ là segmented control có nền và padding riêng; (3) <code>.card-header-pills</code> <strong>không tồn tại</strong>, dist chỉ sinh <code>.card-header-tabs</code>; (4) <code>.nav-item</code> chuyển thành <code>display: flex</code>.</p>
+<p><strong>Bốn điều phải nhớ khi chuyển từ v5.</strong> <code class="st-nowrap">.nav-tabs</code>, <code class="st-nowrap">.nav-pills</code>, <code class="st-nowrap">.nav-fill</code>, <code class="st-nowrap">.nav-justified</code> <strong>đều còn</strong> trong dist alpha.2 — không lớp nào bị đổi tên. Cái đổi là: (1) <code class="st-nowrap">.nav-link</code> đọc màu từ <code class="st-nowrap">--bs-theme-fg</code> nên <code class="st-nowrap">.theme-*</code> bọc ngoài đổi màu cả trạng thái đang chọn; (2) <code class="st-nowrap">.nav-pills</code> giờ là segmented control có nền và padding riêng; (3) <code class="st-nowrap">.card-header-pills</code> <strong>không tồn tại</strong>, dist chỉ sinh <code class="st-nowrap">.card-header-tabs</code>; (4) <code class="st-nowrap">.nav-item</code> chuyển thành <code>display: flex</code>.</p>
 </div>
 <h2 id="bốn-kiểu-trên-cùng-một-markup">Bốn kiểu trên cùng một markup</h2>
-<p>Mọi biến thể đều giữ nguyên khung <code>ul.nav &gt; li.nav-item &gt; a.nav-link</code>; bạn chỉ đổi lớp biến thể trên phần tử <code>.nav</code> (<code>.nav-underline</code> nằng ở bảng dưới). Vì <code>.nav</code> là <code>display: flex; flex-wrap: wrap</code> với <code>gap: var(--bs-nav-gap)</code> (mặc định <code>0.125rem</code>), khoảng hở giữa các link do biến đó quyết định chứ không phải margin.</p>
+<p>Mọi biến thể đều giữ nguyên khung <code>ul.nav &gt; li.nav-item &gt; a.nav-link</code>; bạn chỉ đổi lớp biến thể trên phần tử <code>.nav</code> (<code class="st-nowrap">.nav-underline</code> nằng ở bảng dưới). Vì <code>.nav</code> là <code>display: flex; flex-wrap: wrap</code> với <code>gap: var(--bs-nav-gap)</code> (mặc định <code>0.125rem</code>), khoảng hở giữa các link do biến đó quyết định chứ không phải margin.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">nav · nav-tabs · nav-pills · nav-underline</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-4"&gt;
   &lt;div&gt;
     &lt;p class="fw-semibold mb-0"&gt;.nav&lt;/p&gt;
@@ -334,25 +346,25 @@
 <tr>
 <td><code>.nav</code></td>
 <td>hàng link trần, không viền, không nền</td>
-<td><code>--bs-nav-gap</code>, <code>--bs-nav-link-padding-x</code></td>
+<td><code class="st-nowrap">--bs-nav-gap</code>, <code class="st-nowrap">--bs-nav-link-padding-x</code></td>
 </tr>
 <tr>
-<td><code>.nav-tabs</code></td>
-<td>link có viền bo trên; chân kẻ bằng <code>box-shadow: inset 0 -1px 0</code> trên chính nav, không phải <code>border-bottom</code> như v5</td>
+<td><code class="st-nowrap">.nav-tabs</code></td>
+<td>link có viền bo trên; chân kẻ bằng <code>box-shadow: inset 0 -1px 0</code> trên chính nav, không phải <code class="st-nowrap">border-bottom</code> như v5</td>
 <td><code>--bs-nav-tabs-border-width</code>, <code>--bs-nav-tabs-border-color</code></td>
 </tr>
 <tr>
-<td><code>.nav-pills</code></td>
-<td>dải bo <code>3rem</code> có nền <code>--bs-nav-pills-bg</code>, link <code>border-radius: 3rem</code></td>
-<td><code>--bs-nav-pills-bg</code>, <code>--bs-nav-pills-padding</code></td>
+<td><code class="st-nowrap">.nav-pills</code></td>
+<td>dải bo <code>3rem</code> có nền <code class="st-nowrap">--bs-nav-pills-bg</code>, link <code>border-radius: 3rem</code></td>
+<td><code class="st-nowrap">--bs-nav-pills-bg</code>, <code class="st-nowrap">--bs-nav-pills-padding</code></td>
 </tr>
 <tr>
-<td><code>.nav-underline</code></td>
+<td><code class="st-nowrap">.nav-underline</code></td>
 <td>không nền, gạch chân <code>0.125rem</code> theo <code>currentcolor</code></td>
 <td><code>--bs-nav-underline-border-width</code></td>
 </tr>
 <tr>
-<td><code>.nav-pills-vertical</code></td>
+<td><code class="st-nowrap">.nav-pills-vertical</code></td>
 <td>pill dọc, link <code>width: 100%</code></td>
 <td><code>--bs-nav-pills-border-radius</code></td>
 </tr>
@@ -373,10 +385,10 @@
   &lt;div class="tab-pane" id="st-pane-deadline" role="tabpanel" aria-labelledby="st-nav-deadline" tabindex="0"&gt;&lt;p class="mt-3 mb-0"&gt;Bài tập lớn nộp 23:59 thứ bảy tuần 9.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm tab để đổi panel — JS chạy thật, phím mũi tên cũng ăn</p></div>
 <div class="callout callout-can-bao">
-<p><strong>Tab v6 ném lỗi khi trigger không có tổ tiên là panel.</strong> Dòng dựng sẵn là <code>SELECTOR_TAB_PANEL = ".list-group, .nav, [role="tablist"]"</code> — nếu bạn đặt <code>data-bs-toggle="tab"</code> lên một nút nằm ngoài <code>.nav</code>, <code>.list-group</code> hoặc <code>[role="tablist"]</code>, constructor báo lỗi ngay thay vì âm thầm vô hiệu như v5. Bọc trigger vào <code>.nav</code> là cách sửa nhanh nhất. Cũng khác v5: panel không còn <code>.fade</code> — rule <code>.tab-content &gt; .tab-pane</code> tự khai transition <code>opacity 0.15s</code>, <code>.show</code> do JS thêm; cần đổi tức thì thêm <code>.tab-pane-instant</code>.</p>
+<p><strong>Tab v6 ném lỗi khi trigger không có tổ tiên là panel.</strong> Dòng dựng sẵn là <code>SELECTOR_TAB_PANEL = ".list-group, .nav, [role="tablist"]"</code> — nếu bạn đặt <code class="st-nowrap">data-bs-toggle="tab"</code> lên một nút nằm ngoài <code>.nav</code>, <code class="st-nowrap">.list-group</code> hoặc <code>[role="tablist"]</code>, constructor báo lỗi ngay thay vì âm thầm vô hiệu như v5. Bọc trigger vào <code>.nav</code> là cách sửa nhanh nhất. Cũng khác v5: panel không còn <code>.fade</code> — rule <code>.tab-content &gt; .tab-pane</code> tự khai transition <code>opacity 0.15s</code>, <code>.show</code> do JS thêm; cần đổi tức thì thêm <code class="st-nowrap">.tab-pane-instant</code>.</p>
 </div>
 <h2 id="trạng-thái-.active-và-màu-tab-đang-hoạt-động">Trạng thái <code>.active</code> và màu tab đang hoạt động</h2>
-<p><code>.active</code> trên nav <strong>không phải tiện ích</strong> và Bootstrap không tự đoán. Ba nguồn đặt lớp này: bạn viết sẵn trong HTML cho nav tĩnh (kèm <code>aria-current="page"</code>), plugin <strong>Tab</strong> khi người dùng bấm (<code>add("active")</code> lên trigger, <code>add("active") + add("show")</code> lên panel, đồng thời ghi <code>aria-selected</code>), và plugin <strong>ScrollSpy</strong> khi cuộn trang (nó tìm <code>.nav-link</code>, <code>.nav-item &gt; .nav-link</code>, <code>.list-group-item</code>). Vì <code>.active</code> thuộc tập 20 lớp bundle thêm/bỏ lúc chạy, mã của bạn không được dựa vào nó làm trạng thái duy nhất — hãy nghe sự kiện:</p>
+<p><code>.active</code> trên nav <strong>không phải tiện ích</strong> và Bootstrap không tự đoán. Ba nguồn đặt lớp này: bạn viết sẵn trong HTML cho nav tĩnh (kèm <code class="st-nowrap">aria-current="page"</code>), plugin <strong>Tab</strong> khi người dùng bấm (<code>add("active")</code> lên trigger, <code>add("active") + add("show")</code> lên panel, đồng thời ghi <code class="st-nowrap">aria-selected</code>), và plugin <strong>ScrollSpy</strong> khi cuộn trang (nó tìm <code class="st-nowrap">.nav-link</code>, <code>.nav-item &gt; .nav-link</code>, <code class="st-nowrap">.list-group-item</code>). Vì <code>.active</code> thuộc tập 20 lớp bundle thêm/bỏ lúc chạy, mã của bạn không được dựa vào nó làm trạng thái duy nhất — hãy nghe sự kiện:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;#stNavTab&#39;</span>)<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&#39;shown.bs.tab&#39;</span><span class="op">,</span> <span class="bu">event</span> <span class="kw">=&gt;</span> {</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="bu">event</span><span class="op">.</span><span class="at">target</span><span class="op">.</span><span class="at">textContent</span><span class="op">,</span> <span class="bu">event</span><span class="op">.</span><span class="at">relatedTarget</span><span class="op">?.</span><span class="at">textContent</span>)  <span class="co">// &#39;Slide&#39; &#39;Bài giảng&#39;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
@@ -384,7 +396,7 @@
 <pre class="text"><code>.nav-link                 { color: var(--bs-theme-fg, var(--bs-nav-link-color)) }
 .nav-link:hover / :focus  { color: var(--bs-theme-fg-emphasis, …); background-color: var(--bs-theme-bg-muted, …) }
 .nav-link.active / :active{ color: var(--bs-theme-fg, …); background-color: var(--bs-theme-bg-subtle, …) }</code></pre>
-<p>Nghĩa là đặt <code>.theme-primary</code> lên phần tử <code>.nav</code> khiến <strong>mọi</strong> trạng thái của link đổi theo: màu chữ thành primary, nền khi rê chuột thành <code>--bs-theme-bg-muted</code>, nền tab đang chọn thành <code>--bs-theme-bg-subtle</code>. Không cần ghi đè <code>--bs-nav-link-active-bg</code>.</p>
+<p>Nghĩa là đặt <code class="st-nowrap">.theme-primary</code> lên phần tử <code>.nav</code> khiến <strong>mọi</strong> trạng thái của link đổi theo: màu chữ thành primary, nền khi rê chuột thành <code class="st-nowrap">--bs-theme-bg-muted</code>, nền tab đang chọn thành <code class="st-nowrap">--bs-theme-bg-subtle</code>. Không cần ghi đè <code class="st-nowrap">--bs-nav-link-active-bg</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một nav, hai theme</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;nav class="nav nav-pills theme-primary mb-4"&gt;
   &lt;a class="nav-link active" aria-current="page" href="#"&gt;Đang học&lt;/a&gt;
   &lt;a class="nav-link" href="#"&gt;Đã nộp&lt;/a&gt;
@@ -396,10 +408,10 @@
   &lt;a class="nav-link" href="#"&gt;Chấm lại&lt;/a&gt;
 &lt;/nav&gt;</textarea></div></div></div><p class="st-demo__hint">Đổi màu tab đang chọn bằng .theme-* trên phần tử .nav</p></div>
 <div class="callout callout-ghi-chu">
-<p><strong>Dist alpha.2 không còn rule <code>.nav-pills .nav-link.active</code>.</strong> Biến <code>--bs-nav-pills-link-active-bg</code> vẫn được khai báo nhưng chỉ <code>.nav-pills .show &gt; .nav-link</code> (menu đang mở) dùng tới. Pill đang chọn vì thế nhận nền <code>--bs-theme-bg-subtle</code> hoặc <code>--bs-bg-2</code> — nhạt hơn nhiều so với nền đặc của v5. Muốn giống v5, đặt <code>.theme-*</code> lên <code>.nav</code> rồi ghi đè <code>--bs-theme-bg-subtle</code>, hoặc dùng <code>.nav-underline</code> và để viên gạch chân <code>currentcolor</code> làm điểm nhấn.</p>
+<p><strong>Dist alpha.2 không còn rule <code>.nav-pills .nav-link.active</code>.</strong> Biến <code>--bs-nav-pills-link-active-bg</code> vẫn được khai báo nhưng chỉ <code>.nav-pills .show &gt; .nav-link</code> (menu đang mở) dùng tới. Pill đang chọn vì thế nhận nền <code class="st-nowrap">--bs-theme-bg-subtle</code> hoặc <code class="st-nowrap">--bs-bg-2</code> — nhạt hơn nhiều so với nền đặc của v5. Muốn giống v5, đặt <code class="st-nowrap">.theme-*</code> lên <code>.nav</code> rồi ghi đè <code class="st-nowrap">--bs-theme-bg-subtle</code>, hoặc dùng <code class="st-nowrap">.nav-underline</code> và để viên gạch chân <code>currentcolor</code> làm điểm nhấn.</p>
 </div>
 <h2 id="nav-dọc-sidebar-và-filljustified">Nav dọc, sidebar và fill/justified</h2>
-<p>Ba đường cho danh sách dọc: <code>.nav.flex-column</code> (nhẹ nhất, không nền), <code>.nav-pills.nav-pills-vertical</code> (pill dọc, có dải nền bo tròn), và <code>.list-group</code> (khi mỗi mục là một khối có nội dung phụ).</p>
+<p>Ba đường cho danh sách dọc: <code class="st-nowrap">.nav.flex-column</code> (nhẹ nhất, không nền), <code>.nav-pills.nav-pills-vertical</code> (pill dọc, có dải nền bo tròn), và <code class="st-nowrap">.list-group</code> (khi mỗi mục là một khối có nội dung phụ).</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Sidebar dọc có mục đang chọn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-4"&gt;
     &lt;p class="fw-semibold mb-1"&gt;.nav.flex-column&lt;/p&gt;
@@ -417,7 +429,7 @@
   &lt;/div&gt;
   &lt;div class="col-8"&gt;&lt;p class="mb-0"&gt;Nội dung chương học ở cột bên phải. Pill dọc cần `.w-100` vì `.nav-pills` là `inline-flex`.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ: nav chuyển từ dọc sang ngang</p></div>
-<p>Ép link căng hết hàng: <code>.nav-fill</code> cho <code>flex: 1 1 auto</code> (mỗi mục rộng theo nội dung nhưng hàng luôn đầy), <code>.nav-justified</code> cho <code>flex-grow: 1; flex-basis: 0</code> (mọi mục rộng bằng nhau). Cả hai chỉ đánh vào <strong><code>.nav-item</code></strong>, nên markup dạng <code>&lt;nav class="nav nav-fill"&gt;</code> không có <code>.nav-item</code> sẽ không căng gì cả — lúc đó dùng <code>.flex-fill</code> trên từng <code>.nav-link</code>.</p>
+<p>Ép link căng hết hàng: <code class="st-nowrap">.nav-fill</code> cho <code>flex: 1 1 auto</code> (mỗi mục rộng theo nội dung nhưng hàng luôn đầy), <code class="st-nowrap">.nav-justified</code> cho <code>flex-grow: 1; flex-basis: 0</code> (mọi mục rộng bằng nhau). Cả hai chỉ đánh vào <strong><code class="st-nowrap">.nav-item</code></strong>, nên markup dạng <code>&lt;nav class="nav nav-fill"&gt;</code> không có <code class="st-nowrap">.nav-item</code> sẽ không căng gì cả — lúc đó dùng <code class="st-nowrap">.flex-fill</code> trên từng <code class="st-nowrap">.nav-link</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.nav-fill so với .nav-justified</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-4"&gt;
   &lt;div&gt;
     &lt;p class="fw-semibold mb-1"&gt;.nav-fill&lt;/p&gt;
@@ -449,7 +461,7 @@
     &lt;div class="tab-pane" id="st-card-rate-pane" role="tabpanel" aria-labelledby="st-card-rate"&gt;&lt;p class="mb-0"&gt;4,6 / 5,0 theo 218 lượt chấm của khoá trước.&lt;/p&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm tab — panel đổi ngay trong thẻ</p></div>
-<p><code>.card-header-tabs</code> là lớp <strong>đi kèm <code>.nav</code></strong>, không đứng một mình: rule thật là <code>.nav.card-header-tabs</code>, kéo nav lệch ra hai bên bằng margin âm và <code>border-block-end: 0</code> để tab dính liền vào thân thẻ. Ở v5 có cả <code>.card-header-pills</code>; dist alpha.2 <strong>không sinh lớp đó</strong>, nên pill trong đầu thẻ sẽ bị padding của <code>.card-header</code> bóp lại — muốn vậy hãy bỏ <code>.card-header</code> và đặt pill trực tiếp trong <code>.card-body</code>.</p>
+<p><code class="st-nowrap">.card-header-tabs</code> là lớp <strong>đi kèm <code>.nav</code></strong>, không đứng một mình: rule thật là <code class="st-nowrap">.nav.card-header-tabs</code>, kéo nav lệch ra hai bên bằng margin âm và <code>border-block-end: 0</code> để tab dính liền vào thân thẻ. Ở v5 có cả <code class="st-nowrap">.card-header-pills</code>; dist alpha.2 <strong>không sinh lớp đó</strong>, nên pill trong đầu thẻ sẽ bị padding của <code class="st-nowrap">.card-header</code> bóp lại — muốn vậy hãy bỏ <code class="st-nowrap">.card-header</code> và đặt pill trực tiếp trong <code class="st-nowrap">.card-body</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nav mở Menu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;ul class="nav nav-pills"&gt;
   &lt;li class="nav-item"&gt;&lt;a class="nav-link active" aria-current="page" href="#"&gt;Học kỳ&lt;/a&gt;&lt;/li&gt;
   &lt;li class="nav-item"&gt;
@@ -464,19 +476,19 @@
 &lt;/ul&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm 'Xem thêm' — menu do plugin Menu định vị</p></div>
 <h2 id="bẫy-thường-gặp">Bẫy thường gặp</h2>
 <div class="callout callout-loi">
-<p><strong><code>.nav</code> đặt trực tiếp làm con của <code>.row</code> sẽ chiếm cả hàng.</strong> Rule <code>.row &gt; *</code> gán <code>width: 100%</code> và <code>flex-shrink: 0</code> cho <strong>mọi</strong> con trực tiếp, nên nav không co lại mà đẩy cột kế tiếp xuống. Bọc nav trong <code>.col-auto</code> (hoặc <code>.col-6</code>) rồi mới đặt vào row.</p>
+<p><strong><code>.nav</code> đặt trực tiếp làm con của <code>.row</code> sẽ chiếm cả hàng.</strong> Rule <code>.row &gt; *</code> gán <code>width: 100%</code> và <code>flex-shrink: 0</code> cho <strong>mọi</strong> con trực tiếp, nên nav không co lại mà đẩy cột kế tiếp xuống. Bọc nav trong <code class="st-nowrap">.col-auto</code> (hoặc <code class="st-nowrap">.col-6</code>) rồi mới đặt vào row.</p>
 </div>
 <ul>
 <li><strong><code>ul.nav</code> mất bullet là do <code>.nav</code>, không phải reboot.</strong> Dist khai <code>list-style-type: ""</code> và <code>padding-inline-start: 0</code> ngay trong <code>.nav</code>; reboot v6 vẫn giữ bullet cho <code>ul</code> thường. Nếu bạn bỏ lớp <code>.nav</code> khỏi <code>&lt;ul&gt;</code>, bullet sẽ quay lại — đừng đổ lỗi cho reset.</li>
-<li><strong><code>.nav-link</code> có <code>white-space: nowrap</code>.</strong> Chữ dài không xuống dòng trong link; cả nav thì tự xuống dòng vì <code>.nav</code> đặt <code>flex-wrap: wrap</code>. Khi nav nằm trong thanh công cụ hẹp và bạn không muốn nó gãy đôi, dùng thành phần <a href="../thanh-phan/nav-overflow.html">Nav overflow</a> thay vì tự viết CSS giấu mục.</li>
-<li><strong>Đừng nhầm <code>.nav</code> với <code>.navbar</code>.</strong> <code>.navbar</code> là thanh có padding dọc, <code>container-type: inline-size</code> và hành vi thu gọn theo Drawer; <code>.navbar-nav</code> chỉ là <code>.nav</code> đã đổi biến (<code>--bs-nav-link-hover-bg: transparent</code>, không nền cho mục đang chọn). Xem <a href="../thanh-phan/navbar.html">Navbar</a>.</li>
+<li><strong><code class="st-nowrap">.nav-link</code> có <code>white-space: nowrap</code>.</strong> Chữ dài không xuống dòng trong link; cả nav thì tự xuống dòng vì <code>.nav</code> đặt <code>flex-wrap: wrap</code>. Khi nav nằm trong thanh công cụ hẹp và bạn không muốn nó gãy đôi, dùng thành phần <a href="../thanh-phan/nav-overflow.html">Nav overflow</a> thay vì tự viết CSS giấu mục.</li>
+<li><strong>Đừng nhầm <code>.nav</code> với <code>.navbar</code>.</strong> <code>.navbar</code> là thanh có padding dọc, <code>container-type: inline-size</code> và hành vi thu gọn theo Drawer; <code class="st-nowrap">.navbar-nav</code> chỉ là <code>.nav</code> đã đổi biến (<code>--bs-nav-link-hover-bg: transparent</code>, không nền cho mục đang chọn). Xem <a href="../thanh-phan/navbar.html">Navbar</a>.</li>
 </ul>
 <h2 id="trợ-năng">Trợ năng</h2>
 <ul>
-<li><code>role="tablist"</code>, <code>role="tab"</code>, <code>role="tabpanel"</code>, <code>aria-selected</code> <strong>chỉ thuộc về tab động</strong> — nav tĩnh dùng để điều hướng giữa các trang thì không có mấy role này, vì theo WAI-ARIA chúng mô tả giao diện tab chuyển nội dung. Thanh điều hướng dù sơn bằng <code>.nav-tabs</code> cũng không được gắn <code>role="tablist"</code>.</li>
-<li>Nav tĩnh dùng <code>aria-current="page"</code> cho mục hiện hành; Tab sẽ tự viết <code>aria-selected="true"</code> và bỏ <code>aria-current</code> ở các tab khác.</li>
+<li><code>role="tablist"</code>, <code>role="tab"</code>, <code>role="tabpanel"</code>, <code class="st-nowrap">aria-selected</code> <strong>chỉ thuộc về tab động</strong> — nav tĩnh dùng để điều hướng giữa các trang thì không có mấy role này, vì theo WAI-ARIA chúng mô tả giao diện tab chuyển nội dung. Thanh điều hướng dù sơn bằng <code class="st-nowrap">.nav-tabs</code> cũng không được gắn <code>role="tablist"</code>.</li>
+<li>Nav tĩnh dùng <code class="st-nowrap">aria-current="page"</code> cho mục hiện hành; Tab sẽ tự viết <code class="st-nowrap">aria-selected="true"</code> và bỏ <code class="st-nowrap">aria-current</code> ở các tab khác.</li>
 <li>Tab động hỗ trợ phím mũi tên, <code>Home</code>, <code>End</code> — đây là lý do trigger nên là <code>&lt;button type="button"&gt;</code> thay vì <code>&lt;a href="#"&gt;</code>.</li>
-<li>Danh sách dài nên có nhãn: <code>aria-label="Mục lục bài học"</code> trên <code>.nav</code>, hoặc bọc <code>&lt;nav&gt;</code> để thành landmark; đừng đặt role lên <code>&lt;ul&gt;</code> vì sẽ mất thông báo “danh sách”. Link bỏ qua khối điều hướng dùng <code>.visually-hidden</code> — xem <a href="../tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a>.</li>
+<li>Danh sách dài nên có nhãn: <code>aria-label="Mục lục bài học"</code> trên <code>.nav</code>, hoặc bọc <code>&lt;nav&gt;</code> để thành landmark; đừng đặt role lên <code>&lt;ul&gt;</code> vì sẽ mất thông báo “danh sách”. Link bỏ qua khối điều hướng dùng <code class="st-nowrap">.visually-hidden</code> — xem <a href="../tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a>.</li>
 </ul>
 <h2 id="bảng-đối-chiếu-v5-v6">Bảng đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -494,43 +506,43 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.nav-tabs</code>, <code>.nav-pills</code>, <code>.nav-fill</code>, <code>.nav-justified</code>, <code>.nav-underline</code></td>
+<td><code class="st-nowrap">.nav-tabs</code>, <code class="st-nowrap">.nav-pills</code>, <code class="st-nowrap">.nav-fill</code>, <code class="st-nowrap">.nav-justified</code>, <code class="st-nowrap">.nav-underline</code></td>
 <td>giữ nguyên tên, đều có trong dist</td>
 <td>không phải đổi gì</td>
 </tr>
 <tr>
-<td><code>.card-header-pills</code></td>
+<td><code class="st-nowrap">.card-header-pills</code></td>
 <td><strong>không tồn tại</strong></td>
-<td>bỏ lớp, hoặc pill đặt trong <code>.card-body</code></td>
+<td>bỏ lớp, hoặc pill đặt trong <code class="st-nowrap">.card-body</code></td>
 </tr>
 <tr>
-<td><code>.dropdown-menu</code> trong nav, <code>data-bs-toggle="dropdown"</code></td>
-<td><code>.menu</code>, <code>data-bs-toggle="menu"</code></td>
+<td><code class="st-nowrap">.dropdown-menu</code> trong nav, <code>data-bs-toggle="dropdown"</code></td>
+<td><code>.menu</code>, <code class="st-nowrap">data-bs-toggle="menu"</code></td>
 <td>đổi tên lớp và thuộc tính</td>
 </tr>
 <tr>
-<td><code>.navbar-expand-md</code></td>
-<td><code>.md:navbar-expand</code></td>
+<td><code class="st-nowrap">.navbar-expand-md</code></td>
+<td><code class="st-nowrap">.md:navbar-expand</code></td>
 <td>thêm prefix tầng, theo container chứ không theo cửa sổ</td>
 </tr>
 <tr>
 <td><code>&lt;div class="tab-pane fade show active"&gt;</code></td>
 <td><code>&lt;div class="tab-pane show active"&gt;</code></td>
-<td>bỏ <code>.fade</code>; cần tức thì thì <code>.tab-pane-instant</code></td>
+<td>bỏ <code>.fade</code>; cần tức thì thì <code class="st-nowrap">.tab-pane-instant</code></td>
 </tr>
 <tr>
 <td><code>.nav-pills .nav-link.active { background: primary }</code></td>
 <td>không còn rule này</td>
-<td>đặt <code>.theme-*</code> trên <code>.nav</code></td>
+<td>đặt <code class="st-nowrap">.theme-*</code> trên <code>.nav</code></td>
 </tr>
 <tr>
-<td><code>--bs-nav-link-transition</code> gộp</td>
+<td><code class="st-nowrap">--bs-nav-link-transition</code> gộp</td>
 <td><code>--bs-nav-link-transition-property/-duration/-timing</code></td>
 <td>ghi đè từng biến</td>
 </tr>
 <tr>
 <td>không có</td>
-<td><code>.nav-overflow</code> + plugin NavOverflow</td>
+<td><code class="st-nowrap">.nav-overflow</code> + plugin NavOverflow</td>
 <td>xem <a href="../thanh-phan/nav-overflow.html">Nav overflow</a></td>
 </tr>
 </tbody>

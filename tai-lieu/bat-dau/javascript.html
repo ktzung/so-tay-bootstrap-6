@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -278,7 +290,7 @@
   </ul>
 </div>
       <article class="st-article">
-<h2 id="bốn-tệp-script-trong-distjs">Bốn tệp script trong <code>dist/js</code></h2>
+<h2 id="bốn-tệp-script-trong-distjs">Bốn tệp script trong <code class="st-nowrap">dist/js</code></h2>
 <p>Bốn kích thước dưới đây đo bằng <code>wc -c &lt; assets/bootstrap/js/&lt;tên&gt;</code> trên bản 6.0.0-alpha.2 đã tải về (lệnh đầy đủ ở mục Nghiệm lại cuối trang):</p>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -312,13 +324,13 @@
 <td><code>bootstrap.bundle.iife.js</code></td>
 <td>268.932</td>
 <td>IIFE, gán <code>window.bootstrap</code></td>
-<td>Mở trang trực tiếp bằng <code>file://</code></td>
+<td>Mở trang trực tiếp bằng <code class="st-nowrap">file://</code></td>
 </tr>
 <tr>
 <td><code>bootstrap.min.js</code></td>
 <td>188.503</td>
 <td>ES module, KHÔNG bundle</td>
-<td>Bạn tự lo <code>@floating-ui/dom</code> và <code>vanilla-calendar-pro</code></td>
+<td>Bạn tự lo <code class="st-nowrap">@floating-ui/dom</code> và <code class="st-nowrap">vanilla-calendar-pro</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -333,19 +345,19 @@
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="im">import</span> { Tooltip } <span class="im">from</span> <span class="st">&quot;./assets/bootstrap/js/bootstrap.bundle.min.js&quot;</span><span class="op">;</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">document</span><span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">&#39;[data-bs-toggle=&quot;tooltip&quot;]&#39;</span>)<span class="op">.</span><span class="fu">forEach</span>((el) <span class="kw">=&gt;</span> <span class="kw">new</span> <span class="fu">Tooltip</span>(el))<span class="op">;</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span></code></pre></div>
-<p>Quên <code>type="module"</code> thì trình duyệt biên dịch như script thường và chết ngay ở dòng đầu: <code>Unexpected token 'export'</code>, kéo theo <code>typeof bootstrap === "undefined"</code>. Cái bẫy thật là <strong>Data API cũng chết theo</strong> — không module nào được thực thi thì không có ai nghe <code>data-bs-*</code>. Trang trắng xoá, console chỉ có một dòng lỗi.</p>
-<p>Ranh giới giữa hai bản bundle và bản không bundle cũng đáng kiểm: <code>grep -o 'from"[^"]*"' assets/bootstrap/js/bootstrap.min.js | sort -u</code> in ra đúng <strong>2</strong> dòng — <code>@floating-ui/dom</code> và <code>vanilla-calendar-pro</code>. Bundler tự giải quyết hai cái tên đó; trình duyệt cần import map; còn <code>file://</code> thì module bị từ chối theo luật CORS. Sổ tay này vì thế nạp bản IIFE — mọi khung demo ở đây chạy được khi mở tệp bằng đúp chuột.</p>
+<p>Quên <code>type="module"</code> thì trình duyệt biên dịch như script thường và chết ngay ở dòng đầu: <code>Unexpected token 'export'</code>, kéo theo <code>typeof bootstrap === "undefined"</code>. Cái bẫy thật là <strong>Data API cũng chết theo</strong> — không module nào được thực thi thì không có ai nghe <code class="st-nowrap">data-bs-*</code>. Trang trắng xoá, console chỉ có một dòng lỗi.</p>
+<p>Ranh giới giữa hai bản bundle và bản không bundle cũng đáng kiểm: <code>grep -o 'from"[^"]*"' assets/bootstrap/js/bootstrap.min.js | sort -u</code> in ra đúng <strong>2</strong> dòng — <code class="st-nowrap">@floating-ui/dom</code> và <code class="st-nowrap">vanilla-calendar-pro</code>. Bundler tự giải quyết hai cái tên đó; trình duyệt cần import map; còn <code class="st-nowrap">file://</code> thì module bị từ chối theo luật CORS. Sổ tay này vì thế nạp bản IIFE — mọi khung demo ở đây chạy được khi mở tệp bằng đúp chuột.</p>
 <h2 id="mười-chín-class-mà-bundle-xuất-ra">Mười chín class mà bundle xuất ra</h2>
 <p><code>grep -o 'export { [^}]*}' assets/bootstrap/js/bootstrap.bundle.js | tr ',' '\n' | wc -l</code> trả <strong>19</strong>. Đủ cả danh sách: <code>Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu, NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip</code>. Trong script riêng của bạn, import cả gói tiện nhưng kéo hết, còn import từng class (<code>import { Tooltip } from "bootstrap"</code>) cho phép bundler chặt bỏ phần thừa.</p>
 <h2 id="data-api-markup-đủ-không-cần-một-dòng-js">Data API: markup đủ, không cần một dòng JS</h2>
-<p>Bundle thật chỉ nghe <strong>12</strong> giá trị <code>data-bs-toggle</code> — đo bằng <code>grep -o 'data-bs-toggle=\\"[a-z-]*\\"' assets/bootstrap/js/bootstrap.bundle.js | sort -u</code>. Đó là <code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code>. Muốn biết một giá trị có được nghe hay không, đừng đoán — chạy đúng lệnh trên.</p>
+<p>Bundle thật chỉ nghe <strong>12</strong> giá trị <code class="st-nowrap">data-bs-toggle</code> — đo bằng <code>grep -o 'data-bs-toggle=\\"[a-z-]*\\"' assets/bootstrap/js/bootstrap.bundle.js | sort -u</code>. Đó là <code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code>. Muốn biết một giá trị có được nghe hay không, đừng đoán — chạy đúng lệnh trên.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba toggle, zero script</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row"&gt;
   &lt;div class="col-12 md:col-6"&gt;&lt;button type="button" class="btn btn-solid theme-primary" data-bs-toggle="tooltip" data-bs-title="Không có dòng script nào ở đây"&gt;Tooltip&lt;/button&gt; &lt;button type="button" class="btn btn-outline theme-secondary" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="Cùng một cơ chế, khác sự kiện kích hoạt."&gt;Popover&lt;/button&gt;&lt;/div&gt;
   &lt;div class="col-12 md:col-6"&gt;&lt;button type="button" class="btn btn-outline theme-secondary" data-bs-toggle="collapse" data-bs-target="#jsZero" aria-expanded="false"&gt;Mở/đóng khối&lt;/button&gt;&lt;div class="collapse mt-3" id="jsZero"&gt;&lt;div class="card card-body"&gt;&lt;p class="mb-0"&gt;Khối này là &lt;code&gt;.collapse&lt;/code&gt; thuần markup.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Di chuột vào tooltip, bấm popover, bấm nút collapse. Cả ba hành vi đều do Data API của bản IIFE đảm nhận.</p></div>
 <p>Tooltip và popover <strong>không</strong> chờ cú click. Bundle gắn <code>initTooltip</code> lên <code>focusin</code> và <code>mouseenter</code> của <code>[data-bs-toggle="tooltip"]</code>, rồi gọi <code>Tooltip.getOrCreateInstance(target)</code>; popover nghe thêm <code>click</code>. Hệ quả đo được: trước tương tác, <code>getInstance(el)</code> trả <code>null</code>; sau một cú hover thật, instance tồn tại và <code>_config.title</code> đúng như markup. Một cú click trên nút tooltip thì vẫn không tạo instance.</p>
-<div class="callout-ghi-chu">
-<p>Toàn bộ cơ chế khởi tạo theo markup nằm <strong>sau</strong> phần khai báo lớp, trong cùng một tệp bundle. Nạp CSS mà quên script thì <code>data-bs-*</code> chỉ là thuộc tính chết; <code>.collapse</code> mở toang, tooltip không hiện.</p>
+<div class="callout callout-ghi-chu">
+<p>Toàn bộ cơ chế khởi tạo theo markup nằm <strong>sau</strong> phần khai báo lớp, trong cùng một tệp bundle. Nạp CSS mà quên script thì <code class="st-nowrap">data-bs-*</code> chỉ là thuộc tính chết; <code>.collapse</code> mở toang, tooltip không hiện.</p>
 </div>
 <h2 id="vòng-đời-một-instance">Vòng đời một instance</h2>
 <p>Ba cửa vào, đều là static trên từng class:</p>
@@ -372,12 +384,12 @@
 </tr>
 <tr>
 <td>2</td>
-<td>Blob JSON trong <code>data-bs-config</code></td>
+<td>Blob JSON trong <code class="st-nowrap">data-bs-config</code></td>
 <td>Bạn, markup</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Từng thuộc tính <code>data-bs-*</code></td>
+<td>Từng thuộc tính <code class="st-nowrap">data-bs-*</code></td>
 <td>Bạn, markup</td>
 </tr>
 <tr>
@@ -389,7 +401,7 @@
 </table></div>
 <p>Đo thật trên <code>selectionMode</code> của <code>Datepicker</code> cho thứ tự đúng như bảng. Nhưng có hai chỗ vấp đã kiểm trong mã nguồn:</p>
 <ul>
-<li><strong><code>Tooltip</code> và <code>Popover</code> bỏ qua tầng 2.</strong> <code>tooltip.ts</code> tự viết lại <code>_getConfig</code> và gọi <code>_mergeConfigObj(config)</code> thiếu tham số <code>element</code>. Không có element thì <code>Manipulator.getDataAttribute(element, "config")</code> trả về <code>{}</code> — blob <code>data-bs-config</code> biến mất không một lời báo lỗi. Đo: <code>grep -o '_mergeConfigObj(config)' assets/bootstrap/js/bootstrap.bundle.js | wc -l</code> → <strong>2</strong> (lớp gốc và tooltip), <code>grep -o '_mergeConfigObj(config, this._element)' assets/bootstrap/js/bootstrap.bundle.js | wc -l</code> → <strong>1</strong> (<code>base-component.ts</code>).</li>
+<li><strong><code>Tooltip</code> và <code>Popover</code> bỏ qua tầng 2.</strong> <code>tooltip.ts</code> tự viết lại <code>_getConfig</code> và gọi <code>_mergeConfigObj(config)</code> thiếu tham số <code>element</code>. Không có element thì <code>Manipulator.getDataAttribute(element, "config")</code> trả về <code>{}</code> — blob <code class="st-nowrap">data-bs-config</code> biến mất không một lời báo lỗi. Đo: <code>grep -o '_mergeConfigObj(config)' assets/bootstrap/js/bootstrap.bundle.js | wc -l</code> → <strong>2</strong> (lớp gốc và tooltip), <code>grep -o '_mergeConfigObj(config, this._element)' assets/bootstrap/js/bootstrap.bundle.js | wc -l</code> → <strong>1</strong> (<code class="st-nowrap">base-component.ts</code>).</li>
 <li><strong>Ba class không nhận option nào.</strong> <code>Alert.Default</code>, <code>Button.Default</code>, <code>Tab.Default</code> đều là <code>{}</code> — chúng không khai báo <code>static get Default()</code> mà thừa kế trực tiếp từ lớp cấu hình gốc. Lệnh <code>grep -o 'static get Default()' assets/bootstrap/js/bootstrap.bundle.js | wc -l</code> trả <strong>19</strong>, nhưng chỉ 16 thuộc plugin xuất ra ngoài; ba còn lại nằm ở lớp cấu hình gốc và hai tiện ích nội bộ.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Blob data-bs-config bị Tooltip bỏ qua</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn btn-solid theme-primary" data-bs-toggle="tooltip" data-bs-title="Đọc từ data-bs-title" data-bs-config='{"title":"Đọc từ blob"}'&gt;Tooltip + blob&lt;/button&gt;
@@ -415,13 +427,13 @@
 &lt;/div&gt;
 &lt;div class="small mb-2"&gt;Event bắt được ở &lt;code&gt;document&lt;/code&gt;: &lt;span class="fw-bold font-monospace" id="jsEv"&gt;0&lt;/span&gt;&lt;/div&gt;
 &lt;div class="collapse" id="jsEvBox"&gt;&lt;div class="card card-body"&gt;&lt;p class="mb-0"&gt;Tên event đầy đủ là &lt;code&gt;show.bs.collapse&lt;/code&gt;, không phải &lt;code&gt;show&lt;/code&gt;.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm 'Gắn listener' một lần, rồi bấm 'Mở/đóng khối' hai lần: bộ đếm tăng 4 (show, shown, hide, hidden) dù listener gắn trên document.</p></div>
-<div class="callout-meo">
+<div class="callout callout-meo">
 <p>Chặn một hành vi bằng đúng một dòng, không cần đụng tới plugin: <code>document.addEventListener("show.bs.collapse", (e) =&gt; e.preventDefault())</code>. Muốn chặn có điều kiện, kiểm tra <code>e.target</code> ngay trong handler — vì event bubbles, bạn sẽ nhận cả event của những khối collapse lồng nhau.</p>
 </div>
 <h2 id="async-show-và-hide-trả-về-promise">Async: <code>show()</code> và <code>hide()</code> trả về Promise</h2>
 <div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;async show(&#39;</span> assets/bootstrap/js/bootstrap.bundle.js <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 6</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;async hide(&#39;</span> assets/bootstrap/js/bootstrap.bundle.js <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 7</span></span></code></pre></div>
-<p>Sáu bản <code>show()</code> async thuộc về <code>collapse</code>, <code>datepicker</code>, <code>dialog-base</code>, <code>tooltip</code>, <code>tab</code>, <code>toast</code>; bảy bản <code>hide()</code> thuộc <code>collapse</code>, <code>combobox</code>, <code>datepicker</code>, <code>dialog-base</code>, <code>menu</code>, <code>tooltip</code>, <code>toast</code>. Bên dưới là <code>_queueCallback</code>, hàm trả về <code>new Promise</code> chỉ resolve sau <code>executeAfterTransition</code>. Hệ quả thực dụng: dòng mã đặt cạnh lời gọi mà không <code>await</code> sẽ chạy <strong>trước khi</strong> hiệu ứng kết thúc.</p>
+<p>Sáu bản <code>show()</code> async thuộc về <code>collapse</code>, <code>datepicker</code>, <code class="st-nowrap">dialog-base</code>, <code>tooltip</code>, <code>tab</code>, <code>toast</code>; bảy bản <code>hide()</code> thuộc <code>collapse</code>, <code>combobox</code>, <code>datepicker</code>, <code class="st-nowrap">dialog-base</code>, <code>menu</code>, <code>tooltip</code>, <code>toast</code>. Bên dưới là <code>_queueCallback</code>, hàm trả về <code>new Promise</code> chỉ resolve sau <code>executeAfterTransition</code>. Hệ quả thực dụng: dòng mã đặt cạnh lời gọi mà không <code>await</code> sẽ chạy <strong>trước khi</strong> hiệu ứng kết thúc.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> dlg <span class="op">=</span> bootstrap<span class="op">.</span><span class="at">Dialog</span><span class="op">.</span><span class="fu">getOrCreateInstance</span>(<span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&quot;#dlgDemo&quot;</span>))<span class="op">;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> dlg<span class="op">.</span><span class="fu">show</span>()<span class="op">;</span>     <span class="co">// Promise resolve khi transition mở đã xong</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>dlg<span class="op">.</span><span class="at">_element</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&quot;input&quot;</span>)<span class="op">.</span><span class="fu">focus</span>()<span class="op">;</span></span></code></pre></div>
@@ -431,11 +443,11 @@
 <pre class="text"><code>TOOLTIP: Option &quot;animation&quot; provided type &quot;string&quot; but expected type &quot;boolean&quot;.</code></pre>
 <p><code>NAME</code> được viết HOA bằng <code>.toUpperCase()</code>, <code>provided type</code> là kết quả <code>toType()</code> áp lên giá trị bạn đưa, <code>expected type</code> là chuỗi khai trong <code>DefaultType</code> (<code>animation: "boolean"</code> nằm trong <code>DefaultType</code> của tooltip). Hai chi tiết thực dụng:</p>
 <ul>
-<li><strong>Thuộc tính <code>data-bs-*</code> đi qua <code>normalizeData</code> trước khi kiểm tra kiểu.</strong> <code>"true"</code> và <code>"false"</code> thành boolean, chuỗi số thành number. Nên <code>data-bs-animation="false"</code> thì ổn, còn <code>data-bs-animation="0"</code> bị chặn: nó thành number và ăn đúng dòng lỗi trên với <code>provided type "number"</code>.</li>
+<li><strong>Thuộc tính <code class="st-nowrap">data-bs-*</code> đi qua <code>normalizeData</code> trước khi kiểm tra kiểu.</strong> <code>"true"</code> và <code>"false"</code> thành boolean, chuỗi số thành number. Nên <code>data-bs-animation="false"</code> thì ổn, còn <code class="st-nowrap">data-bs-animation="0"</code> bị chặn: nó thành number và ăn đúng dòng lỗi trên với <code>provided type "number"</code>.</li>
 <li><strong>Lỗi ném ra lúc dựng instance, không lúc render.</strong> <code>_typeCheckConfig</code> chạy trong constructor, ngay sau bước merge config. Một cú typo kiểu làm cả dòng khởi tạo tooltip của bạn chết — và popover, class kế thừa tooltip, chết theo luôn.</li>
 </ul>
 <h2 id="nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</h2>
-<p>Chạy từ thư mục gốc sổ tay. Mọi số dưới đây tái tạo được trên <code>assets/bootstrap/js/</code> của bản 6.0.0-alpha.2.</p>
+<p>Chạy từ thư mục gốc sổ tay. Mọi số dưới đây tái tạo được trên <code class="st-nowrap">assets/bootstrap/js/</code> của bản 6.0.0-alpha.2.</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> assets/bootstrap/js</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Bốn tệp: 396623 / 268398 / 268932 / 188503 byte</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> bootstrap.bundle.js bootstrap.bundle.min.js bootstrap.bundle.iife.js bootstrap.min.js<span class="kw">;</span> <span class="cf">do</span> <span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> <span class="st">&quot;</span><span class="va">$f</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">done</span></span>
@@ -465,15 +477,15 @@
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ol type="1">
 <li><strong>Nạp bản ESM bằng <code>&lt;script&gt;</code> thường.</strong> <code>Unexpected token 'export'</code>, <code>typeof bootstrap === "undefined"</code>, Data API chết theo. Hoặc thêm <code>type="module"</code>, hoặc dùng bản IIFE.</li>
-<li><strong>Mở trang bằng <code>file://</code> mà mong module chạy.</strong> Module bị từ chối theo cơ chế origin của CORS. Sổ tay này nạp <code>bootstrap.bundle.iife.js</code> vì lý do đó — xem <a href="install.html">Cài đặt Bootstrap 6</a>.</li>
+<li><strong>Mở trang bằng <code class="st-nowrap">file://</code> mà mong module chạy.</strong> Module bị từ chối theo cơ chế origin của CORS. Sổ tay này nạp <code>bootstrap.bundle.iife.js</code> vì lý do đó — xem <a href="install.html">Cài đặt Bootstrap 6</a>.</li>
 <li><strong>Chờ sẵn <code>window.bootstrap</code> khi nạp bằng <code>type="module"</code>.</strong> Bản ESM không gán global. Muốn có global, chính bạn phải gán: <code>window.bootstrap = bootstrap;</code> trong module của mình.</li>
 <li><strong>Gọi <code>new Tooltip(el, …)</code> hai lần để “đổi option”.</strong> Lần hai dispose instance cũ; mọi listener và tooltip đang hiện biến mất. Hãy <code>getInstance(el)._config</code> để đọc, hoặc huỷ rồi tạo lại một cách tường minh.</li>
-<li><strong>Đặt option của tooltip/popover vào <code>data-bs-config</code>.</strong> Hai class này bỏ qua tầng đó. Dùng <code>data-bs-*</code> hoặc tham số hàm tạo.</li>
+<li><strong>Đặt option của tooltip/popover vào <code class="st-nowrap">data-bs-config</code>.</strong> Hai class này bỏ qua tầng đó. Dùng <code class="st-nowrap">data-bs-*</code> hoặc tham số hàm tạo.</li>
 <li><strong>Còn viết <code>popperConfig</code>.</strong> Option đã chết cùng Popper; tên mới là <code>floatingConfig</code> (13 lần xuất hiện trong bundle). Di trú giữa hai bản ở <a href="../huong-dan/migration.html">Nâng cấp v5 lên v6</a>.</li>
 </ol>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Mở một trang của sổ tay bằng <code>file://</code>, vào Console và gõ <code>typeof bootstrap</code>, <code>bootstrap.Tooltip.VERSION</code>, <code>window.bootstrap.VERSION</code>. Giải thích vì sao ba kết quả khác nhau, rồi đối chiếu với hai lệnh <code>window\.bootstrap</code> trong mục Nghiệm lại.</li>
+<li>Mở một trang của sổ tay bằng <code class="st-nowrap">file://</code>, vào Console và gõ <code>typeof bootstrap</code>, <code>bootstrap.Tooltip.VERSION</code>, <code>window.bootstrap.VERSION</code>. Giải thích vì sao ba kết quả khác nhau, rồi đối chiếu với hai lệnh <code>window\.bootstrap</code> trong mục Nghiệm lại.</li>
 <li>Viết một đoạn script <code>type="module"</code> nạp <code>Tooltip</code> và <code>Collapse</code> từ <code>bootstrap.bundle.min.js</code>, khởi tạo mọi <code>[data-bs-toggle="tooltip"]</code> bằng <code>getOrCreateInstance</code>, rồi in <code>getInstance(el)._config.title</code> ra console. Xác nhận con số 19 export và nói rõ vì sao cách import này ngắn hơn bundle.</li>
 <li>Chặn <code>hide.bs.collapse</code> của khối ở demo “Bắt bốn event” bằng <code>preventDefault()</code> khi một checkbox đang được tích. Sau đó trả lời: event có bubbles không, và listener của bạn phải gắn ở đâu để không bắt nhầm collapse lồng nhau?</li>
 </ol>
@@ -483,7 +495,7 @@
 <li><a href="../tuy-bien/options.html">Tuỳ biến option</a> — danh sách <code>Default</code>/<code>DefaultType</code> của từng plugin.</li>
 <li><a href="../thanh-phan/tooltip.html">Tooltip</a> — plugin có <code>_getConfig</code> riêng, nguồn của ngoại lệ ở trên.</li>
 <li><a href="../tien-ich/api.html">API của sổ tay</a> — những gì trang này dùng để dựng khung demo.</li>
-<li><a href="accessibility.html">Khả năng truy cập</a> — <code>aria-expanded</code>, <code>role</code>, và những thuộc tính Data API tự viết hộ bạn.</li>
+<li><a href="accessibility.html">Khả năng truy cập</a> — <code class="st-nowrap">aria-expanded</code>, <code>role</code>, và những thuộc tính Data API tự viết hộ bạn.</li>
 </ul>
 
       </article>

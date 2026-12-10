@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -282,12 +294,12 @@
 <p><strong>Ba điều phải sửa ngay nếu bạn mang markup v5 sang.</strong></p>
 <ol type="1">
 <li><code>&lt;label&gt;</code> đứng <strong>TRƯỚC</strong> điều khiển. v5 viết điều khiển trước rồi <code>~ label</code>; v6 viết <code>label:has(~ .form-control)</code>, nên nhãn đặt sau là <strong>không nổi bao giờ</strong>.</li>
-<li><code>placeholder</code> vẫn bắt buộc — máy trạng thái vẫn đọc <code>:not(:placeholder-shown)</code>.</li>
-<li><code>.form-select</code> của v5 đã bị xoá khỏi dist; <code>select</code> trong nhãn nổi dùng <code>class="form-control"</code>, selector là <code>.form-control:is(select)</code>.</li>
+<li><code>placeholder</code> vẫn bắt buộc — máy trạng thái vẫn đọc <code class="st-nowrap">:not(:placeholder-shown)</code>.</li>
+<li><code class="st-nowrap">.form-select</code> của v5 đã bị xoá khỏi dist; <code>select</code> trong nhãn nổi dùng <code class="st-nowrap">class="form-control"</code>, selector là <code class="st-nowrap">.form-control:is(select)</code>.</li>
 </ol>
 </div>
 <h2 id="máy-trạng-thái-has-thay-cho-label">Máy trạng thái: <code>:has()</code> thay cho <code>~ label</code></h2>
-<p>Họ <code>.form-floating</code> nằm trong <code>@layer forms</code> — 117 dòng chứa tên nó, trong đó 22 selector có dạng <code>&gt; label:has(...)</code>. Không có lớp trạng thái do JS bật: dist chỉ đọc pseudo-class gốc, <code>grep -c form-floating bootstrap.bundle.js</code> trả <strong>0</strong>.</p>
+<p>Họ <code class="st-nowrap">.form-floating</code> nằm trong <code>@layer forms</code> — 117 dòng chứa tên nó, trong đó 22 selector có dạng <code>&gt; label:has(...)</code>. Không có lớp trạng thái do JS bật: dist chỉ đọc pseudo-class gốc, <code>grep -c form-floating bootstrap.bundle.js</code> trả <strong>0</strong>.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -313,7 +325,7 @@
 <td>trình duyệt tự điền</td>
 </tr>
 <tr>
-<td><code>... label:has(~ .form-control[type=date])</code> (thêm <code>month</code> <code>week</code> <code>time</code> <code>datetime-local</code>)</td>
+<td><code>... label:has(~ .form-control[type=date])</code> (thêm <code>month</code> <code>week</code> <code>time</code> <code class="st-nowrap">datetime-local</code>)</td>
 <td>luôn khớp</td>
 </tr>
 <tr>
@@ -340,12 +352,12 @@
   &lt;input type="password" class="form-control" id="fl-pass" placeholder="It nhat 8 ky tu"&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào từng ô — nhãn co lên 0,1s; gõ chữ vào thì nhãn giữ nguyên vị trí</p></div>
 <h2 id="bẫy-placeholder-vẫn-phải-có-placeholder">Bẫy placeholder: vẫn phải có <code>placeholder</code></h2>
-<p>Chính vì hai nửa rời nhau, thứ tự đảo là lỗi khó phát hiện nhất: <code>class="form-control"</code> và <code>class="form-floating"</code> đều có thật nên <code>kiem_lop.py</code> im lặng, và trên Chromium markup kiểu v5 (điều khiển trước, nhãn sau) cho ra <code>padding-top</code> của input <strong>đã nhảy lên 26px</strong> trong khi <code>transform</code> của nhãn vẫn <code>none</code> — nhãn nằm giữa ô, chữ trong ô bị dồn xuống dưới.</p>
+<p>Chính vì hai nửa rời nhau, thứ tự đảo là lỗi khó phát hiện nhất: <code class="st-nowrap">class="form-control"</code> và <code class="st-nowrap">class="form-floating"</code> đều có thật nên <code>kiem_lop.py</code> im lặng, và trên Chromium markup kiểu v5 (điều khiển trước, nhãn sau) cho ra <code class="st-nowrap">padding-top</code> của input <strong>đã nhảy lên 26px</strong> trong khi <code>transform</code> của nhãn vẫn <code>none</code> — nhãn nằm giữa ô, chữ trong ô bị dồn xuống dưới.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Kiểu v5: điều khiển trước, nhãn sau</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-floating"&gt;
   &lt;input type="email" class="form-control" id="fl-wrong" placeholder="ban@truong.edu.vn"&gt;
   &lt;label for="fl-wrong"&gt;Địa chỉ email (sai thứ tự)&lt;/label&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">So sánh với khung trên: ô này không bao giờ nổi nhãn, dù padding đã đổi</p></div>
-<p><code>for</code> vẫn liên kết nhãn với ô nên trình đọc màn hình không hỏng — chỉ phần nhìn; docs 6.0 nói rõ lý do đảo thứ tự: nhãn phải được đọc trước giá trị của ô. Lỗi kế tiếp còn dai dẳng hơn: <code>:not(:placeholder-shown)</code> khớp khi điều khiển <strong>không có</strong> <code>placeholder</code> — không có gì để hiển thị thì không thể “đang hiện placeholder” — nên ô rỗng bị coi là đã có nội dung và nhãn nổi vĩnh viễn.</p>
+<p><code>for</code> vẫn liên kết nhãn với ô nên trình đọc màn hình không hỏng — chỉ phần nhìn; docs 6.0 nói rõ lý do đảo thứ tự: nhãn phải được đọc trước giá trị của ô. Lỗi kế tiếp còn dai dẳng hơn: <code class="st-nowrap">:not(:placeholder-shown)</code> khớp khi điều khiển <strong>không có</strong> <code>placeholder</code> — không có gì để hiển thị thì không thể “đang hiện placeholder” — nên ô rỗng bị coi là đã có nội dung và nhãn nổi vĩnh viễn.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Có placeholder — trạng thái nghỉ đúng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-floating mb-3"&gt;
   &lt;label for="fl-ph1"&gt;Địa chỉ email&lt;/label&gt;
   &lt;input type="email" class="form-control" id="fl-ph1" placeholder="ban@truong.edu.vn"&gt;
@@ -386,12 +398,12 @@
 <td><code>label:has(~ .form-control:focus)</code></td>
 </tr>
 <tr>
-<td><code>.form-select</code> cho <code>select</code></td>
-<td><code>select.form-control</code>; dist có <code>.form-control:is(select)</code></td>
+<td><code class="st-nowrap">.form-select</code> cho <code>select</code></td>
+<td><code class="st-nowrap">select.form-control</code>; dist có <code class="st-nowrap">.form-control:is(select)</code></td>
 </tr>
 <tr>
 <td>token khai ở <code>:root</code></td>
-<td>khai <strong>trên chính <code>.form-floating</code></strong> — đè ở <code>:root</code> không ăn</td>
+<td>khai <strong>trên chính <code class="st-nowrap">.form-floating</code></strong> — đè ở <code>:root</code> không ăn</td>
 </tr>
 <tr>
 <td>chiều cao sửa bằng <code>rows</code>/class size</td>
@@ -399,7 +411,7 @@
 </tr>
 <tr>
 <td>(không có)</td>
-<td><code>.form-floating-always</code> — nhãn nổi vĩnh viễn</td>
+<td><code class="st-nowrap">.form-floating-always</code> — nhãn nổi vĩnh viễn</td>
 </tr>
 <tr>
 <td><code>placeholder=" "</code></td>
@@ -407,7 +419,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="form-floating-always-nhãn-nổi-vĩnh-viễn"><code>.form-floating-always</code>: nhãn nổi vĩnh viễn</h2>
+<h2 id="form-floating-always-nhãn-nổi-vĩnh-viễn"><code class="st-nowrap">.form-floating-always</code>: nhãn nổi vĩnh viễn</h2>
 <p>Lớp mới so với v5, 11 dòng selector. Nó bỏ hẳn cổng <code>:has()</code>: nhãn nhận <code>transform</code> ngay trên rule <code>.form-floating-always.form-floating &gt; label</code>, và placeholder hiện ở <strong>cả hai</strong> trạng thái (<code>::placeholder</code> lẫn <code>:focus::placeholder</code> cùng trả <code>--bs-control-placeholder-color</code>). Dist khai bộ selector <strong>giống từng chữ</strong> cho hai cách dùng:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cách 1 — đặt trên chính .form-floating</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-floating form-floating-always mb-3"&gt;
   &lt;label for="fl-al1"&gt;Địa chỉ email&lt;/label&gt;
@@ -428,7 +440,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Mọi ô descendant đều nổi sẵn; kiểu đặt trên chính wrapper chỉ tác động con trực tiếp</p></div>
 <div class="callout callout-ghi-chu">
-<p><strong>Hai cách không hoàn toàn như nhau — khác nhau ở token.</strong> Bộ selector và declaration giống từng chữ, nhưng <code>.form-floating</code> luôn tự khai 15 token <code>--bs-form-floating-*</code> trên chính nó. Đặt token trên <strong>wrapper bọc</strong> thì khối <code>.form-floating</code> con ghi đè bằng giá trị mặc định; đặt trên <strong>phần tử mang cả hai lớp</strong> thì style nội tuyến thắng rule của lớp. Đo thật: wrapper bọc + <code>--bs-form-floating-height: 120px</code> cho ô cao <strong>62px</strong>; <code>.form-floating</code> mang <code>-always</code> + cùng token cho ô cao <strong>120px</strong>.</p>
+<p><strong>Hai cách không hoàn toàn như nhau — khác nhau ở token.</strong> Bộ selector và declaration giống từng chữ, nhưng <code class="st-nowrap">.form-floating</code> luôn tự khai 15 token <code class="st-nowrap">--bs-form-floating-*</code> trên chính nó. Đặt token trên <strong>wrapper bọc</strong> thì khối <code class="st-nowrap">.form-floating</code> con ghi đè bằng giá trị mặc định; đặt trên <strong>phần tử mang cả hai lớp</strong> thì style nội tuyến thắng rule của lớp. Đo thật: wrapper bọc + <code>--bs-form-floating-height: 120px</code> cho ô cao <strong>62px</strong>; <code class="st-nowrap">.form-floating</code> mang <code class="st-nowrap">-always</code> + cùng token cho ô cao <strong>120px</strong>.</p>
 </div>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chỗ đặt token khi dùng wrapper bọc</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-floating form-floating-always mb-3" style="--bs-form-floating-height: 120px"&gt;
   &lt;label for="fl-tok1"&gt;Ghi chú học phần&lt;/label&gt;
@@ -440,17 +452,17 @@
     &lt;textarea class="form-control" id="fl-tok2" placeholder="Viet ghi chu o day"&gt;&lt;/textarea&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">O tren cao 120px; o duoi van 62px vi token dat nham cho .form-floating-always chu khong cho .form-floating</p></div>
-<p>Điểm này đáng nhớ khi viết Sass của bạn: <code>.form-floating--cao { --bs-form-floating-height: 9rem; }</code> đặt trên phần tử mang lớp <code>.form-floating</code> thì thắng rule mặc định, còn khai ở <code>:root</code> thì không bao giờ tới nơi.</p>
+<p>Điểm này đáng nhớ khi viết Sass của bạn: <code>.form-floating--cao { --bs-form-floating-height: 9rem; }</code> đặt trên phần tử mang lớp <code class="st-nowrap">.form-floating</code> thì thắng rule mặc định, còn khai ở <code>:root</code> thì không bao giờ tới nơi.</p>
 <h2 id="textarea-nhãn-cần-lớp-lót-after">Textarea: nhãn cần lớp lót <code>::after</code></h2>
-<p>Với <code>input</code> một dòng, nhãn chỉ là chữ trôi trên nền ô. Với <code>textarea</code>, nhãn còn phải <strong>chặn chữ</strong>: textarea là hộp cuộn, các dòng đi lên qua vùng <code>padding-top</code> 26px — đúng dải mà nhãn chiếm. Đo: nhét 14 dòng vào textarea 62px, <code>scrollTop</code> đẩy tới <strong>256</strong> trong khi <code>clientHeight</code> chỉ <strong>60</strong>, nghĩa là nội dung chui vào cả vùng đệm phía trên.</p>
+<p>Với <code>input</code> một dòng, nhãn chỉ là chữ trôi trên nền ô. Với <code>textarea</code>, nhãn còn phải <strong>chặn chữ</strong>: textarea là hộp cuộn, các dòng đi lên qua vùng <code class="st-nowrap">padding-top</code> 26px — đúng dải mà nhãn chiếm. Đo: nhét 14 dòng vào textarea 62px, <code>scrollTop</code> đẩy tới <strong>256</strong> trong khi <code>clientHeight</code> chỉ <strong>60</strong>, nghĩa là nội dung chui vào cả vùng đệm phía trên.</p>
 <p>Dist xử lý bằng <code>::after</code> trên nhãn, chỉ bật khi nhãn nổi: <code>.form-floating &gt; label:has(~ textarea:focus)::after</code> và <code>:has(~ textarea:not(:placeholder-shown))::after</code> đặt <code>inset: var(--bs-form-floating-padding-y) calc(var(--bs-form-floating-padding-x) * 0.5)</code>, <code>height: var(--bs-form-floating-label-height)</code>, <code>z-index: -1</code>, <code>background-color: var(--bs-form-floating-label-bg)</code>. Số đo thật: <code>top</code> 16px, cao 24px, nền <code>rgb(255,255,255)</code> — đúng màu nền của ô, nên lớp lót vô hình với mắt.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Textarea cao 120px, sửa bằng token chứ không bằng rows</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-floating" style="--bs-form-floating-height: 120px"&gt;
   &lt;label for="fl-ta"&gt;Mô tả đề tài&lt;/label&gt;
   &lt;textarea class="form-control" id="fl-ta" placeholder="Tom tat de tai trong 3 dong"&gt;&lt;/textarea&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Gõ nhiều dòng rồi cuộn: chữ chui lên dưới nhãn và bị lớp lót chặn lại</p></div>
-<p>Nhánh disabled <code>.form-floating &gt; label:has(~ textarea:disabled)::after</code> <strong>chỉ đổi màu nền</strong> sang <code>--bs-form-floating-label-disabled-bg</code> (<code>var(--bs-bg-2)</code>) mà không khai <code>content</code> — đứng một mình thì vô dụng. Muốn thấy lớp lót xám phải có nhánh bật <code>::after</code> trước: <code>.form-floating-always ... label:has(~ textarea)::after</code> khai <code>content: ""</code>, đo được nền xám ngay trên textarea disabled.</p>
+<p>Nhánh disabled <code>.form-floating &gt; label:has(~ textarea:disabled)::after</code> <strong>chỉ đổi màu nền</strong> sang <code>--bs-form-floating-label-disabled-bg</code> (<code class="st-nowrap">var(--bs-bg-2)</code>) mà không khai <code>content</code> — đứng một mình thì vô dụng. Muốn thấy lớp lót xám phải có nhánh bật <code>::after</code> trước: <code>.form-floating-always ... label:has(~ textarea)::after</code> khai <code>content: ""</code>, đo được nền xám ngay trên textarea disabled.</p>
 <h2 id="select-và-các-kiểu-ngày-giờ"><code>select</code> và các kiểu ngày giờ</h2>
-<p><code>select</code> không có <code>.form-select</code> ở v6. Trong nhãn nổi nó khớp <code>.form-control:is(select)</code> — selector <strong>không điều kiện</strong>, nên nhãn nổi vĩnh viễn kể cả khi chưa chọn gì. Cùng nhóm: <code>date</code>, <code>month</code>, <code>week</code>, <code>time</code>, <code>datetime-local</code>; docs xác nhận các kiểu này bỏ qua <code>placeholder</code>, nên bạn không cần viết thuộc tính đó.</p>
+<p><code>select</code> không có <code class="st-nowrap">.form-select</code> ở v6. Trong nhãn nổi nó khớp <code class="st-nowrap">.form-control:is(select)</code> — selector <strong>không điều kiện</strong>, nên nhãn nổi vĩnh viễn kể cả khi chưa chọn gì. Cùng nhóm: <code>date</code>, <code>month</code>, <code>week</code>, <code>time</code>, <code class="st-nowrap">datetime-local</code>; docs xác nhận các kiểu này bỏ qua <code>placeholder</code>, nên bạn không cần viết thuộc tính đó.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">select và date — nhãn luôn ở vị trí nổi</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-floating mb-3"&gt;
   &lt;label for="fl-sel"&gt;Học phần&lt;/label&gt;
   &lt;select class="form-control" id="fl-sel"&gt;
@@ -464,10 +476,10 @@
   &lt;input type="date" class="form-control" id="fl-date"&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Mo dropdown roi chon mot gia tri: nhan van o tren, khong rung</p></div>
 <div class="callout callout-loi">
-<p>Docs 6.0 viết “<code>select</code> có <code>size</code> và <code>multiple</code> không được hỗ trợ”. Dist <strong>không chặn</strong> hai thuộc tính này: <code>select[multiple]</code> vẫn khớp <code>.form-control:is(select)</code> và bị bó chiều cao về <code>--bs-form-floating-height</code> (đo: 62px cho <code>size="3"</code>), đồng thời mất caret vì <code>background-image</code> bị gỡ. Kết quả là danh sách ba dòng cuộn trong ô 62px. Đừng demo — hãy dùng <code>.check</code>/<code>.radio</code> hoặc Combobox.</p>
+<p>Docs 6.0 viết “<code>select</code> có <code>size</code> và <code>multiple</code> không được hỗ trợ”. Dist <strong>không chặn</strong> hai thuộc tính này: <code>select[multiple]</code> vẫn khớp <code class="st-nowrap">.form-control:is(select)</code> và bị bó chiều cao về <code>--bs-form-floating-height</code> (đo: 62px cho <code>size="3"</code>), đồng thời mất caret vì <code class="st-nowrap">background-image</code> bị gỡ. Kết quả là danh sách ba dòng cuộn trong ô 62px. Đừng demo — hãy dùng <code>.check</code>/<code>.radio</code> hoặc Combobox.</p>
 </div>
-<h2 id="trong-.input-group-và-khi-kiểm-tra-dữ-liệu">Trong <code>.input-group</code> và khi kiểm tra dữ liệu</h2>
-<p><code>.input-group &gt; .form-floating</code> được đối xử như một ô nhập thật: <code>position: relative; flex: 1 1 auto; width: 1%; min-width: 0</code>, còn <code>:not(:focus-within)</code> là công tắc z-index (đo: <code>z-index: 5</code> khi ô bên trong nhận focus — bản thân <code>.form-floating</code> là <code>div</code> nên không bao giờ <code>:focus</code>). Bo góc do hai rule <code>.input-group &gt; .form-floating:not(:last-child) &gt; .form-control</code> và <code>:not(:first-child) &gt; .form-control</code>: <strong>điều khiển bên trong</strong>, không phải wrapper, mới là thứ bị cắt bo góc.</p>
+<h2 id="trong-.input-group-và-khi-kiểm-tra-dữ-liệu">Trong <code class="st-nowrap">.input-group</code> và khi kiểm tra dữ liệu</h2>
+<p><code>.input-group &gt; .form-floating</code> được đối xử như một ô nhập thật: <code>position: relative; flex: 1 1 auto; width: 1%; min-width: 0</code>, còn <code class="st-nowrap">:not(:focus-within)</code> là công tắc z-index (đo: <code>z-index: 5</code> khi ô bên trong nhận focus — bản thân <code class="st-nowrap">.form-floating</code> là <code>div</code> nên không bao giờ <code>:focus</code>). Bo góc do hai rule <code>.input-group &gt; .form-floating:not(:last-child) &gt; .form-control</code> và <code>:not(:first-child) &gt; .form-control</code>: <strong>điều khiển bên trong</strong>, không phải wrapper, mới là thứ bị cắt bo góc.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nhãn nổi trong .input-group</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="input-group"&gt;
   &lt;span class="input-group-text"&gt;@&lt;/span&gt;
   &lt;div class="form-floating"&gt;
@@ -483,9 +495,9 @@
   &lt;/div&gt;
   &lt;div class="invalid-feedback" id="fl-val-fb"&gt;Email phải có dạng ten@mien.&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Do gia tri sai roi click ra ngoai: bao loi nam duoi o, nhan van dung tam</p></div>
-<p>Đường thứ hai, <code>[data-bs-validate]</code>, không xuất hiện trong bundle (0 lần) — hoàn toàn là <code>:user-invalid</code>/<code>:user-valid</code> của trình duyệt: <code>[data-bs-validate] .form-floating:has(&gt; :where(.form-control):user-invalid) ~ .invalid-feedback</code>. Trong <code>.input-group</code>, <code>.is-invalid</code> trên <strong>wrapper</strong> có việc riêng: chỉnh z-index (<code>:not(:focus-within).is-invalid</code> → <code>z-index: 4</code>), nên docs đặt lớp này ở cả wrapper lẫn điều khiển.</p>
-<h2 id="token-của-.form-floating">15 token của <code>.form-floating</code></h2>
-<p>Đếm declaration trong rule <code>.form-floating</code> ở dist: <strong>15</strong> cái tên <code>--bs-form-floating-*</code>, tất cả khai trên chính lớp chứ không ở <code>:root</code>.</p>
+<p>Đường thứ hai, <code class="st-nowrap">[data-bs-validate]</code>, không xuất hiện trong bundle (0 lần) — hoàn toàn là <code class="st-nowrap">:user-invalid</code>/<code class="st-nowrap">:user-valid</code> của trình duyệt: <code>[data-bs-validate] .form-floating:has(&gt; :where(.form-control):user-invalid) ~ .invalid-feedback</code>. Trong <code class="st-nowrap">.input-group</code>, <code class="st-nowrap">.is-invalid</code> trên <strong>wrapper</strong> có việc riêng: chỉnh z-index (<code>:not(:focus-within).is-invalid</code> → <code>z-index: 4</code>), nên docs đặt lớp này ở cả wrapper lẫn điều khiển.</p>
+<h2 id="token-của-.form-floating">15 token của <code class="st-nowrap">.form-floating</code></h2>
+<p>Đếm declaration trong rule <code class="st-nowrap">.form-floating</code> ở dist: <strong>15</strong> cái tên <code class="st-nowrap">--bs-form-floating-*</code>, tất cả khai trên chính lớp chứ không ở <code>:root</code>.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -506,94 +518,94 @@
 <td>chiều cao ô (đo: 62px)</td>
 </tr>
 <tr>
-<td><code>line-height</code></td>
+<td><code class="st-nowrap">line-height</code></td>
 <td><code>1.25</code></td>
 <td>dòng chữ trong ô</td>
 </tr>
 <tr>
-<td><code>padding-x</code></td>
+<td><code class="st-nowrap">padding-x</code></td>
 <td><code>calc(var(--bs-btn-input-padding-x) * 1.25)</code></td>
 <td>đệm ngang (đo: 15px)</td>
 </tr>
 <tr>
-<td><code>padding-y</code></td>
+<td><code class="st-nowrap">padding-y</code></td>
 <td><code>1rem</code></td>
 <td>đệm dọc trạng thái nghỉ</td>
 </tr>
 <tr>
-<td><code>input-padding-t</code></td>
+<td><code class="st-nowrap">input-padding-t</code></td>
 <td><code>1.625rem</code></td>
 <td>đệm trên khi nổi (26px)</td>
 </tr>
 <tr>
-<td><code>input-padding-b</code></td>
+<td><code class="st-nowrap">input-padding-b</code></td>
 <td><code>0.625rem</code></td>
 <td>đệm dưới khi nổi (10px)</td>
 </tr>
 <tr>
-<td><code>label-height</code></td>
+<td><code class="st-nowrap">label-height</code></td>
 <td><code>1.5em</code></td>
 <td>cao lớp lót <code>::after</code> (24px)</td>
 </tr>
 <tr>
-<td><code>label-bg</code></td>
-<td><code>var(--bs-btn-input-bg)</code></td>
+<td><code class="st-nowrap">label-bg</code></td>
+<td><code class="st-nowrap">var(--bs-btn-input-bg)</code></td>
 <td>nền lớp lót</td>
 </tr>
 <tr>
-<td><code>label-disabled-bg</code></td>
-<td><code>var(--bs-bg-2)</code></td>
+<td><code class="st-nowrap">label-disabled-bg</code></td>
+<td><code class="st-nowrap">var(--bs-bg-2)</code></td>
 <td>nền lớp lót khi disabled</td>
 </tr>
 <tr>
-<td><code>label-opacity</code></td>
+<td><code class="st-nowrap">label-opacity</code></td>
 <td><code>0.65</code></td>
-<td>màu nhãn qua <code>color-mix()</code></td>
+<td>màu nhãn qua <code class="st-nowrap">color-mix()</code></td>
 </tr>
 <tr>
-<td><code>label-transform</code></td>
+<td><code class="st-nowrap">label-transform</code></td>
 <td><code>scale(0.85) translateY(-0.5rem) translateX(0.15rem)</code></td>
 <td>phép co</td>
 </tr>
 <tr>
-<td><code>label-disabled-color</code></td>
-<td><code>var(--bs-fg-3)</code></td>
+<td><code class="st-nowrap">label-disabled-color</code></td>
+<td><code class="st-nowrap">var(--bs-fg-3)</code></td>
 <td>màu nhãn khi disabled</td>
 </tr>
 <tr>
-<td><code>transition-property</code></td>
+<td><code class="st-nowrap">transition-property</code></td>
 <td><code>opacity, transform</code></td>
 <td>thứ được animate</td>
 </tr>
 <tr>
-<td><code>transition-duration</code></td>
+<td><code class="st-nowrap">transition-duration</code></td>
 <td><code>0.1s</code></td>
 <td>độ dài</td>
 </tr>
 <tr>
-<td><code>transition-timing</code></td>
-<td><code>ease-in-out</code></td>
+<td><code class="st-nowrap">transition-timing</code></td>
+<td><code class="st-nowrap">ease-in-out</code></td>
 <td>đường cong</td>
 </tr>
 </tbody>
 </table></div>
-<p>Transition chỉ bọc trong <code>@media (prefers-reduced-motion: no-preference)</code>; <code>@media (forced-colors: active)</code> cộng <code>--bs-border-width</code> vào padding của nhãn và bỏ <code>border</code> trong suốt.</p>
+<p>Transition chỉ bọc trong <code>@media (prefers-reduced-motion: no-preference)</code>; <code>@media (forced-colors: active)</code> cộng <code class="st-nowrap">--bs-border-width</code> vào padding của nhãn và bỏ <code>border</code> trong suốt.</p>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
 <li><strong>Nhãn không bao giờ nổi</strong>: <code>label</code> đặt sau điều khiển. Nghiệm nhanh: <code>getComputedStyle(label).transform</code> trả <code>none</code> trong khi <code>paddingTop</code> của input đã là <code>26px</code>.</li>
 <li><strong>Nhãn nổi sẵn dù ô rỗng</strong>: thiếu <code>placeholder</code>. Thêm placeholder có nghĩa, đừng thêm dấu cách.</li>
-<li><strong>Ô không đổi gì cả</strong>: quên <code>class="form-control"</code>. Mọi rule <code>.form-floating &gt; ...</code> đều neo trên lớp này; <code>:has(~ :disabled)</code> là ngoại lệ duy nhất.</li>
-<li><strong><code>.form-control-sm</code>/<code>-lg</code> trong <code>.form-floating</code> không nhỏ đi</strong>: wrapper ép <code>height: var(--bs-form-floating-height)</code> (đặc hiệu 0,2,0) thắng lớp kích cỡ (0,1,0). Đo: cả hai vẫn 62px, <code>padding-left</code> 15px — ngoài floating chúng là 32px/10px và 44px/16px.</li>
-<li><strong>Đè token ở <code>:root</code> không ăn</strong>: token khai trên <code>.form-floating</code>; hãy đè inline hoặc bằng một lớp riêng trên đúng phần tử đó.</li>
+<li><strong>Ô không đổi gì cả</strong>: quên <code class="st-nowrap">class="form-control"</code>. Mọi rule <code>.form-floating &gt; ...</code> đều neo trên lớp này; <code>:has(~ :disabled)</code> là ngoại lệ duy nhất.</li>
+<li><strong><code class="st-nowrap">.form-control-sm</code>/<code class="st-nowrap">-lg</code> trong <code class="st-nowrap">.form-floating</code> không nhỏ đi</strong>: wrapper ép <code>height: var(--bs-form-floating-height)</code> (đặc hiệu 0,2,0) thắng lớp kích cỡ (0,1,0). Đo: cả hai vẫn 62px, <code class="st-nowrap">padding-left</code> 15px — ngoài floating chúng là 32px/10px và 44px/16px.</li>
+<li><strong>Đè token ở <code>:root</code> không ăn</strong>: token khai trên <code class="st-nowrap">.form-floating</code>; hãy đè inline hoặc bằng một lớp riêng trên đúng phần tử đó.</li>
 <li><strong><code>textarea</code> cao bằng <code>rows</code></strong>: không rule nào đọc <code>rows</code>; chiều cao đến từ token, và nhãn <code>align-items: flex-start</code> (qua <code>label:has(~ textarea)</code>) nên luôn nằm góc trên.</li>
-<li><strong>Feedback nằm trong wrapper</strong>: nhãn lệch tâm vì <code>height: 100%</code> của wrapper đã phình. Đưa feedback ra sau wrapper, bọc cả cụm bằng <code>.form-field</code>.</li>
+<li><strong>Feedback nằm trong wrapper</strong>: nhãn lệch tâm vì <code>height: 100%</code> của wrapper đã phình. Đưa feedback ra sau wrapper, bọc cả cụm bằng <code class="st-nowrap">.form-field</code>.</li>
 </ul>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bieu-mau/form-control.html">Ô nhập (Form control)</a> — <code>.form-control</code>, kích cỡ, <code>disabled</code>/<code>readonly</code>, <code>.form-control-plaintext</code>.</li>
-<li><a href="../bieu-mau/field.html">Field — khối form chuẩn</a> — <code>.form-field</code>: nơi nhãn nổi sống cùng feedback.</li>
-<li><a href="../bieu-mau/input-group.html">Nhóm input</a> — z-index và bo góc khi nhãn nổi đứng cạnh <code>.input-group-text</code>.</li>
-<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a> — <code>is-invalid</code>/<code>is-valid</code> và <code>[data-bs-validate]</code> với <code>:user-invalid</code>.</li>
+<li><a href="../bieu-mau/form-control.html">Ô nhập (Form control)</a> — <code class="st-nowrap">.form-control</code>, kích cỡ, <code>disabled</code>/<code>readonly</code>, <code class="st-nowrap">.form-control-plaintext</code>.</li>
+<li><a href="../bieu-mau/field.html">Field — khối form chuẩn</a> — <code class="st-nowrap">.form-field</code>: nơi nhãn nổi sống cùng feedback.</li>
+<li><a href="../bieu-mau/input-group.html">Nhóm input</a> — z-index và bo góc khi nhãn nổi đứng cạnh <code class="st-nowrap">.input-group-text</code>.</li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a> — <code class="st-nowrap">is-invalid</code>/<code class="st-nowrap">is-valid</code> và <code class="st-nowrap">[data-bs-validate]</code> với <code class="st-nowrap">:user-invalid</code>.</li>
 </ul>
 
       </article>

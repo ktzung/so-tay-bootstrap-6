@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,7 +293,7 @@
 <div class="callout callout-quan-trong">
 <p><strong>Chín họ màu — không hơn, không kém.</strong> <code>grep -o -- '--bs-[a-z]*-base:' bootstrap.css | sort -u</code> trả về đúng:</p>
 <p><code>accent</code> · <code>danger</code> · <code>info</code> · <code>inverse</code> · <code>primary</code> · <code>secondary</code> · <code>success</code> · <code>theme</code> · <code>warning</code></p>
-<p><strong><code>--bs-light-*</code> = 0 token. <code>--bs-dark-*</code> = 0 token.</strong> Ở v5, <code>.bg-light</code> và <code>.text-dark</code> là hai lớp bạn dùng hàng ngày; trong dist v6 đếm được <strong>0</strong> lần xuất hiện cho mỗi lớp — dán vào là không có tác dụng gì cả. Thứ thay thế: <code>.bg-body</code> cho nền trang, <code>.bg-subtle-*</code> / <code>.bg-muted-*</code> cho bề mặt nhẹ, <code>.bg-inverse</code> cho dải trầm, và <code>.fg-inverse</code> / <code>.fg-emphasis-inverse</code> cho chữ tương phản với nền.</p>
+<p><strong><code class="st-nowrap">--bs-light-*</code> = 0 token. <code class="st-nowrap">--bs-dark-*</code> = 0 token.</strong> Ở v5, <code class="st-nowrap">.bg-light</code> và <code class="st-nowrap">.text-dark</code> là hai lớp bạn dùng hàng ngày; trong dist v6 đếm được <strong>0</strong> lần xuất hiện cho mỗi lớp — dán vào là không có tác dụng gì cả. Thứ thay thế: <code class="st-nowrap">.bg-body</code> cho nền trang, <code class="st-nowrap">.bg-subtle-*</code> / <code class="st-nowrap">.bg-muted-*</code> cho bề mặt nhẹ, <code class="st-nowrap">.bg-inverse</code> cho dải trầm, và <code class="st-nowrap">.fg-inverse</code> / <code class="st-nowrap">.fg-emphasis-inverse</code> cho chữ tương phản với nền.</p>
 </div>
 <h2 id="khuôn-chín-token">Khuôn chín token</h2>
 <p>Mỗi họ lặp lại đúng cùng một khuôn 9 token. Họ nào cũng vậy, chỉ khác màu gốc:</p>
@@ -300,53 +312,53 @@
 </thead>
 <tbody>
 <tr>
-<td><code>-base</code></td>
-<td>Màu gốc, dùng cho nền đặc và <code>accent-color</code></td>
+<td><code class="st-nowrap">-base</code></td>
+<td>Màu gốc, dùng cho nền đặc và <code class="st-nowrap">accent-color</code></td>
 <td><code>--bs-primary-base: var(--bs-blue-500)</code></td>
 </tr>
 <tr>
-<td><code>-bg</code></td>
+<td><code class="st-nowrap">-bg</code></td>
 <td>Nền đặc của thành phần</td>
 <td><code>--bs-primary-bg: var(--bs-blue-500)</code></td>
 </tr>
 <tr>
-<td><code>-bg-subtle</code></td>
+<td><code class="st-nowrap">-bg-subtle</code></td>
 <td>Nền rất nhạt</td>
 <td><code>light-dark(var(--bs-blue-100), var(--bs-blue-900))</code></td>
 </tr>
 <tr>
-<td><code>-bg-muted</code></td>
+<td><code class="st-nowrap">-bg-muted</code></td>
 <td>Nền xám nhạt, hạ cấp</td>
 <td><code>light-dark(var(--bs-blue-200), var(--bs-blue-800))</code></td>
 </tr>
 <tr>
-<td><code>-border</code></td>
+<td><code class="st-nowrap">-border</code></td>
 <td>Viền theo màu</td>
 <td><code>light-dark(var(--bs-blue-300), var(--bs-blue-600))</code></td>
 </tr>
 <tr>
-<td><code>-fg</code></td>
+<td><code class="st-nowrap">-fg</code></td>
 <td>Chữ thường trên nền trang</td>
 <td><code>light-dark(var(--bs-blue-600), var(--bs-blue-400))</code></td>
 </tr>
 <tr>
-<td><code>-fg-emphasis</code></td>
-<td>Chữ đậm nhất, đọc được trên nền <code>-bg-subtle</code></td>
+<td><code class="st-nowrap">-fg-emphasis</code></td>
+<td>Chữ đậm nhất, đọc được trên nền <code class="st-nowrap">-bg-subtle</code></td>
 <td><code>light-dark(var(--bs-blue-800), var(--bs-blue-200))</code></td>
 </tr>
 <tr>
-<td><code>-contrast</code></td>
-<td>Chữ đặt <strong>trên</strong> nền <code>-bg</code></td>
+<td><code class="st-nowrap">-contrast</code></td>
+<td>Chữ đặt <strong>trên</strong> nền <code class="st-nowrap">-bg</code></td>
 <td><code>--bs-primary-contrast: var(--bs-white)</code></td>
 </tr>
 <tr>
-<td><code>-focus-ring</code></td>
+<td><code class="st-nowrap">-focus-ring</code></td>
 <td>Màu vòng focus</td>
 <td><code>color-mix(in oklch, …, var(--bs-bg-body))</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Giá trị <code>--bs-&lt;họ&gt;-base</code> đo trực tiếp từ <code>:root</code>:</p>
+<p>Giá trị <code class="st-nowrap">--bs-&lt;họ&gt;-base</code> đo trực tiếp từ <code>:root</code>:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -356,54 +368,54 @@
 <thead>
 <tr>
 <th>Họ</th>
-<th><code>--bs-&lt;họ&gt;-base</code> trỏ tới</th>
+<th><code class="st-nowrap">--bs-&lt;họ&gt;-base</code> trỏ tới</th>
 <th>oklch suy ra</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>primary</td>
-<td><code>var(--bs-blue-500)</code></td>
+<td><code class="st-nowrap">var(--bs-blue-500)</code></td>
 <td><code>oklch(60% 0.24 240deg)</code></td>
 </tr>
 <tr>
 <td>secondary</td>
-<td><code>var(--bs-gray-200)</code></td>
+<td><code class="st-nowrap">var(--bs-gray-200)</code></td>
 <td><code>color-mix(in oklch, white 60%, oklch(60% 0.02 245deg))</code></td>
 </tr>
 <tr>
 <td>success</td>
-<td><code>var(--bs-green-500)</code></td>
+<td><code class="st-nowrap">var(--bs-green-500)</code></td>
 <td><code>oklch(64% 0.22 160deg)</code></td>
 </tr>
 <tr>
 <td>danger</td>
-<td><code>var(--bs-red-500)</code></td>
+<td><code class="st-nowrap">var(--bs-red-500)</code></td>
 <td><code>oklch(60% 0.22 20deg)</code></td>
 </tr>
 <tr>
 <td>warning</td>
-<td><code>var(--bs-yellow-500)</code></td>
+<td><code class="st-nowrap">var(--bs-yellow-500)</code></td>
 <td><code>oklch(88% 0.24 88deg)</code></td>
 </tr>
 <tr>
 <td>info</td>
-<td><code>var(--bs-cyan-500)</code></td>
+<td><code class="st-nowrap">var(--bs-cyan-500)</code></td>
 <td><code>oklch(69% 0.22 220deg)</code></td>
 </tr>
 <tr>
 <td>accent</td>
-<td><code>var(--bs-indigo-500)</code></td>
+<td><code class="st-nowrap">var(--bs-indigo-500)</code></td>
 <td><code>oklch(56% 0.26 288deg)</code></td>
 </tr>
 <tr>
 <td>inverse</td>
-<td><code>var(--bs-gray-900)</code></td>
+<td><code class="st-nowrap">var(--bs-gray-900)</code></td>
 <td><code>color-mix(in oklch, black 64%, oklch(60% 0.02 245deg))</code></td>
 </tr>
 <tr>
 <td>theme</td>
-<td><code>var(--bs-primary-base)</code></td>
+<td><code class="st-nowrap">var(--bs-primary-base)</code></td>
 <td><strong>gián tiếp</strong> — họ rỗng, nhận lại từ họ khác</td>
 </tr>
 </tbody>
@@ -418,7 +430,7 @@
   &lt;div class="col-6 md:col-3"&gt;&lt;div class="bg-accent fg-contrast-accent p-3 rounded"&gt;accent&lt;/div&gt;&lt;/div&gt;
   &lt;div class="col-6 md:col-3"&gt;&lt;div class="bg-inverse fg-contrast-inverse p-3 rounded"&gt;inverse&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
-<p><code>theme</code> không có mặt ở trên vì nó <strong>không phải một màu</strong>. <code>--bs-theme-base</code> được gán lại 8 lần ở <code>.theme-primary</code>, <code>.theme-danger</code>, <code>[data-bs-theme]</code>… Mỗi lần gán chỉ là <code>var(--bs-&lt;họ&gt;-base)</code>. Đây là cơ chế đứng sau mọi lớp <code>theme-*</code>: thành phần đọc họ <code>theme</code>, lớp <code>theme-*</code> đổi giá trị họ <code>theme</code> → đổi một lớp, cả thành phần theo. Chi tiết ở trang <a href="theme.html">Theme và token</a>.</p>
+<p><code>theme</code> không có mặt ở trên vì nó <strong>không phải một màu</strong>. <code class="st-nowrap">--bs-theme-base</code> được gán lại 8 lần ở <code class="st-nowrap">.theme-primary</code>, <code class="st-nowrap">.theme-danger</code>, <code class="st-nowrap">[data-bs-theme]</code>… Mỗi lần gán chỉ là <code class="st-nowrap">var(--bs-&lt;họ&gt;-base)</code>. Đây là cơ chế đứng sau mọi lớp <code class="st-nowrap">theme-*</code>: thành phần đọc họ <code>theme</code>, lớp <code class="st-nowrap">theme-*</code> đổi giá trị họ <code>theme</code> → đổi một lớp, cả thành phần theo. Chi tiết ở trang <a href="theme.html">Theme và token</a>.</p>
 <h2 id="oklch-không-phải-hex">oklch, không phải hex</h2>
 <p>Bốn con số đếm trên <code>assets/bootstrap/css/bootstrap.css</code>:</p>
 <div class="st-table-wrap"><table>
@@ -434,11 +446,11 @@
 <td>262</td>
 </tr>
 <tr>
-<td><code>color-mix(</code></td>
+<td><code class="st-nowrap">color-mix(</code></td>
 <td>311</td>
 </tr>
 <tr>
-<td><code>light-dark(</code></td>
+<td><code class="st-nowrap">light-dark(</code></td>
 <td>85</td>
 </tr>
 <tr>
@@ -448,13 +460,13 @@
 </tbody>
 </table></div>
 <p><code>oklch(L C H)</code> mô tả màu bằng ba trục: <strong>L</strong> là độ sáng cảm nhận (0→100%), <strong>C</strong> là độ bão hòa (chromality), <strong>H</strong> là góc màu (hue, 0–360deg). Khác biệt nằm ở chữ <em>cảm nhận</em>: trong không gian RGB, <code>#0000ff</code> và <code>#ffff00</code> có cùng số lượng ánh sáng nhưng mắt người thấy vàng sáng hơn xanh rất nhiều. Trong oklch, hai màu có cùng <code>L</code> thì <strong>thật sự</strong> sáng như nhau.</p>
-<p>Dist lợi dụng đúng tính chất đó. Cả cầu thang 100→975 của một họ được sinh bằng <code>color-mix()</code> trộn <code>white</code>/<code>black</code> vào <strong>cùng một</strong> oklch gốc:</p>
+<p>Dist lợi dụng đúng tính chất đó. Cả cầu thang 100→975 của một họ được sinh bằng <code class="st-nowrap">color-mix()</code> trộn <code>white</code>/<code>black</code> vào <strong>cùng một</strong> oklch gốc:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>--bs-blue-500<span class="in">:</span> oklch<span class="in">(</span>60% 0<span class="fu">.24</span> 240deg<span class="in">)</span>;</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>--bs-blue-100<span class="in">:</span> color-mix<span class="in">(</span>in oklch<span class="op">,</span> var<span class="in">(</span>--bs-white<span class="in">)</span> 80%<span class="op">,</span> oklch<span class="in">(</span>60% 0<span class="fu">.24</span> 240deg<span class="in">))</span>;</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>--bs-blue-900<span class="in">:</span> color-mix<span class="in">(</span>in oklch<span class="op">,</span> var<span class="in">(</span>--bs-black<span class="in">)</span> 64%<span class="op">,</span> oklch<span class="in">(</span>60% 0<span class="fu">.24</span> 240deg<span class="in">))</span>;</span></code></pre></div>
-<p>Vì <code>L</code> dịch đều trên mỗi bậc, token <code>-contrast</code> và <code>-fg-emphasis</code> giữ được độ đọc được <strong>trên mọi họ</strong> mà không phải chỉnh thủ công từng cặp như v5 (v5 phải chọn chữ đen hay trắng cho <code>warning</code> một cách cảm tính).</p>
+<p>Vì <code>L</code> dịch đều trên mỗi bậc, token <code class="st-nowrap">-contrast</code> và <code class="st-nowrap">-fg-emphasis</code> giữ được độ đọc được <strong>trên mọi họ</strong> mà không phải chỉnh thủ công từng cặp như v5 (v5 phải chọn chữ đen hay trắng cho <code>warning</code> một cách cảm tính).</p>
 <div class="callout callout-can-bao">
-<p><strong>Chỉ có đúng 1 khối <code>@supports</code> trong cả stylesheet</strong> (đếm <code>grep -o '@supports' bootstrap.css | wc -l</code>), và nó không liên quan gì tới màu. Nghĩa là Bootstrap 6 coi <code>oklch</code>, <code>color-mix</code>, <code>light-dark</code> là nền tảng đã có sẵn. Trình duyệt không hỗ trợ sẽ <strong>mất luôn màu</strong>, chứ không phải “rơi về bảng dự phòng trông xấu hơn”. Cần hỗ trợ trình duyệt cũ thì tự thêm khối <code>@supports (color: oklch(0% 0 0)) { … }</code> quanh phần định nghĩa token của bạn.</p>
+<p><strong>Chỉ có đúng 1 khối <code>@supports</code> trong cả stylesheet</strong> (đếm <code>grep -o '@supports' bootstrap.css | wc -l</code>), và nó không liên quan gì tới màu. Nghĩa là Bootstrap 6 coi <code>oklch</code>, <code class="st-nowrap">color-mix</code>, <code class="st-nowrap">light-dark</code> là nền tảng đã có sẵn. Trình duyệt không hỗ trợ sẽ <strong>mất luôn màu</strong>, chứ không phải “rơi về bảng dự phòng trông xấu hơn”. Cần hỗ trợ trình duyệt cũ thì tự thêm khối <code>@supports (color: oklch(0% 0 0)) { … }</code> quanh phần định nghĩa token của bạn.</p>
 </div>
 <h2 id="đổi-một-màu-đổi-cả-họ">Đổi một màu, đổi cả họ</h2>
 <p>Đây là chỗ dễ hiểu sai nhất, nên phải nghiệm bằng cách chạy thật.</p>
@@ -486,7 +498,7 @@
 <p>Toàn bộ khối <code>:root, :host { --bs-… }</code> nằm <strong>ngoài mọi <code>@layer</code></strong> — đo bằng bộ đếm ngoặc, layer-stack rỗng. Khai báo unlayered thắng mọi khai báo có layer, nên đè token ở <code>:root</code> luôn ăn, kể cả khi dist khai báo token của thành phần trong <code>@layer components</code>. Ngược lại, viết <code>.card { … }</code> trần lại thắng cả rule <code>.card</code> của Bootstrap. Muốn tôn trọng trật tự của framework: đặt CSS của bạn vào <code>@layer custom</code> — dist để sẵn tên này trong statement <code>@layer</code> nhưng không dùng tới nó lần nào.</p>
 </div>
 <h2 id="utility-màu">Utility màu</h2>
-<p>Đếm lớp có thật trong dist: <strong>44</strong> biến thể <code>.bg-*</code>, <strong>43</strong> biến thể <code>.fg-*</code>, và các họ <code>.bg-subtle-*</code> / <code>.bg-muted-*</code> / <code>.fg-emphasis-*</code> / <code>.fg-contrast-*</code>, mỗi họ 8.</p>
+<p>Đếm lớp có thật trong dist: <strong>44</strong> biến thể <code class="st-nowrap">.bg-*</code>, <strong>43</strong> biến thể <code class="st-nowrap">.fg-*</code>, và các họ <code class="st-nowrap">.bg-subtle-*</code> / <code class="st-nowrap">.bg-muted-*</code> / <code class="st-nowrap">.fg-emphasis-*</code> / <code class="st-nowrap">.fg-contrast-*</code>, mỗi họ 8.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">bg / fg / border đi cùng nhau</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
   &lt;div class="bg-subtle-info fg-emphasis-info border border-info p-3 rounded"&gt;
     bg-subtle-info + fg-emphasis-info
@@ -496,9 +508,9 @@
   &lt;div class="bg-warning p-3 rounded"&gt;nền warning, chưa đặt chữ&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
 <p>Bốn lớp <code>.bg-1 … .bg-4</code> và <code>.fg-1 … .fg-4</code> là tầng màu trung tính (ink/mực theo bậc), dùng khi bạn cần “chữ đậm hơn một bậc” mà không muốn gọi tên một họ cụ thể.</p>
-<p><strong>Núm chỉnh opacity đã đổi bản chất.</strong> <code>grep -o -- '--bs-bg-opacity' bootstrap.css | wc -l</code> = <strong>0</strong>: cái tên v5 không còn tồn tại. Lớp <code>.bg-opacity-50</code> vẫn có, nhưng cài đặt bằng <code>color-mix</code>:</p>
+<p><strong>Núm chỉnh opacity đã đổi bản chất.</strong> <code>grep -o -- '--bs-bg-opacity' bootstrap.css | wc -l</code> = <strong>0</strong>: cái tên v5 không còn tồn tại. Lớp <code class="st-nowrap">.bg-opacity-50</code> vẫn có, nhưng cài đặt bằng <code class="st-nowrap">color-mix</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.bg-opacity-50</span> { <span class="kw">background-color</span><span class="ch">:</span> <span class="fu">color-mix(</span><span class="dv">in oklch</span><span class="op">,</span> <span class="fu">var(</span><span class="va">--bs-bg</span><span class="fu">)</span> <span class="dv">50</span><span class="dt">%</span><span class="op">,</span> <span class="dv">transparent</span><span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
-<p>Hệ quả thực dụng: <code>.bg-opacity-*</code> chỉ trộn được màu mà token <code>--bs-bg</code> đang mang. Muốn nền trong suốt theo tỉ lệ của một màu bất kỳ, tự viết <code>color-mix(in oklch, oklch(…) 30%, transparent)</code> thì ngắn hơn.</p>
+<p>Hệ quả thực dụng: <code class="st-nowrap">.bg-opacity-*</code> chỉ trộn được màu mà token <code class="st-nowrap">--bs-bg</code> đang mang. Muốn nền trong suốt theo tỉ lệ của một màu bất kỳ, tự viết <code>color-mix(in oklch, oklch(…) 30%, transparent)</code> thì ngắn hơn.</p>
 <h2 id="màu-chữ-tự-động">Màu chữ tự động</h2>
 <p>Ba token trả lời ba câu hỏi khác nhau — nhầm lẫn giữa chúng là nguồn của phần lớn lỗi “chữ biến mất”:</p>
 <div class="st-table-wrap"><table>
@@ -516,28 +528,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-&lt;họ&gt;-contrast</code></td>
-<td>Chữ gì đặt <strong>lên trên</strong> nền <code>&lt;họ&gt;-bg</code>?</td>
+<td><code class="st-nowrap">--bs-&lt;họ&gt;-contrast</code></td>
+<td>Chữ gì đặt <strong>lên trên</strong> nền <code class="st-nowrap">&lt;họ&gt;-bg</code>?</td>
 <td>tự tô cho nút đặc, badge</td>
 </tr>
 <tr>
-<td><code>--bs-&lt;họ&gt;-fg</code></td>
+<td><code class="st-nowrap">--bs-&lt;họ&gt;-fg</code></td>
 <td>Màu <code>&lt;họ&gt;</code> nào đọc được <strong>trên nền trang</strong>?</td>
 <td>liên kết, icon, chữ lỏng</td>
 </tr>
 <tr>
-<td><code>--bs-&lt;họ&gt;-fg-emphasis</code></td>
+<td><code class="st-nowrap">--bs-&lt;họ&gt;-fg-emphasis</code></td>
 <td>Bản đậm nhất của <code>&lt;họ&gt;</code>?</td>
-<td>tiêu đề trên nền <code>-bg-subtle</code></td>
+<td>tiêu đề trên nền <code class="st-nowrap">-bg-subtle</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Cặp đã render ở demo trên: <code>.bg-primary</code> lấy <code>--bs-primary-bg</code> = <code>oklch(60% 0.24 240deg)</code>, và <code>.fg-contrast-primary</code> lấy <code>--bs-primary-contrast</code> = <code>var(--bs-white)</code> = <code>#fff</code>. Trong dist, bốn họ <code>primary / success / danger / accent</code> chọn chữ trắng (<code>var(--bs-white)</code>); hai họ <strong><code>info</code> và <code>warning</code></strong> chọn <code>var(--bs-gray-900)</code> vì <code>L = 88%</code> và <code>L = 69%</code> quá sáng để đặt chữ trắng lên; <code>secondary</code> và <code>inverse</code> dùng <code>light-dark()</code> vì nền của chúng đảo theo chế độ.</p>
-<p><code>light-dark()</code> là hàm cho phép <strong>hai giá trị trong một khai báo</strong>: giá trị đầu dùng khi chế độ sáng, giá trị sau khi chế độ tối. Đây là nguyên văn một dòng trong <code>:root</code>:</p>
+<p>Cặp đã render ở demo trên: <code class="st-nowrap">.bg-primary</code> lấy <code class="st-nowrap">--bs-primary-bg</code> = <code>oklch(60% 0.24 240deg)</code>, và <code class="st-nowrap">.fg-contrast-primary</code> lấy <code class="st-nowrap">--bs-primary-contrast</code> = <code class="st-nowrap">var(--bs-white)</code> = <code>#fff</code>. Trong dist, bốn họ <code>primary / success / danger / accent</code> chọn chữ trắng (<code class="st-nowrap">var(--bs-white)</code>); hai họ <strong><code>info</code> và <code>warning</code></strong> chọn <code class="st-nowrap">var(--bs-gray-900)</code> vì <code>L = 88%</code> và <code>L = 69%</code> quá sáng để đặt chữ trắng lên; <code>secondary</code> và <code>inverse</code> dùng <code class="st-nowrap">light-dark()</code> vì nền của chúng đảo theo chế độ.</p>
+<p><code class="st-nowrap">light-dark()</code> là hàm cho phép <strong>hai giá trị trong một khai báo</strong>: giá trị đầu dùng khi chế độ sáng, giá trị sau khi chế độ tối. Đây là nguyên văn một dòng trong <code>:root</code>:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>--bs-primary-fg-emphasis<span class="in">:</span> light-dark<span class="in">(</span>var<span class="in">(</span>--bs-blue-800<span class="in">)</span><span class="op">,</span> var<span class="in">(</span>--bs-blue-200<span class="in">))</span>;</span></code></pre></div>
-<p>Không có media query, không có khối <code>[data-bs-theme="dark"]</code> riêng cho token này — đảo chế độ là đảo <strong>cặp giá trị</strong>. Cách bật chế độ và cách tự lưu lựa chọn thuộc trang <a href="color-modes.html">Chế độ sáng / tối</a>.</p>
+<p>Không có media query, không có khối <code class="st-nowrap">[data-bs-theme="dark"]</code> riêng cho token này — đảo chế độ là đảo <strong>cặp giá trị</strong>. Cách bật chế độ và cách tự lưu lựa chọn thuộc trang <a href="color-modes.html">Chế độ sáng / tối</a>.</p>
 <div class="callout callout-ghi-chu">
-<p><code>--bs-theme-contrast</code> tồn tại và component nào cũng đọc nó theo dạng <code>var(--bs-theme-contrast, var(--bs-primary-contrast))</code>. Nghĩa là nếu bạn đặt <code>--bs-theme-bg</code> mà quên đặt <code>--bs-theme-contrast</code> kèm theo, thành phần vẫn dùng chữ contrast của primary — một cặp lệch màu không ai cố ý tạo ra. Đặt cả cặp hoặc không đặt gì.</p>
+<p><code class="st-nowrap">--bs-theme-contrast</code> tồn tại và component nào cũng đọc nó theo dạng <code>var(--bs-theme-contrast, var(--bs-primary-contrast))</code>. Nghĩa là nếu bạn đặt <code class="st-nowrap">--bs-theme-bg</code> mà quên đặt <code class="st-nowrap">--bs-theme-contrast</code> kèm theo, thành phần vẫn dùng chữ contrast của primary — một cặp lệch màu không ai cố ý tạo ra. Đặt cả cặp hoặc không đặt gì.</p>
 </div>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -556,47 +568,47 @@
 <tbody>
 <tr>
 <td><code>$theme-colors: (…)</code> map Sass, giá trị hex</td>
-<td>9 token <code>--bs-&lt;họ&gt;-base</code>, giá trị oklch</td>
+<td>9 token <code class="st-nowrap">--bs-&lt;họ&gt;-base</code>, giá trị oklch</td>
 <td>dist có <strong>0</strong> file <code>.scss</code> — Sass là nguồn của <em>build</em>, không phải thứ người dùng dist tiêu thụ</td>
 </tr>
 <tr>
 <td><code>$blue: #0d6efd</code> + bản đồ tint/shade tự sinh</td>
-<td><code>--bs-blue-500: oklch(60% 0.24 240deg)</code> + 10 bậc <code>color-mix()</code></td>
+<td><code>--bs-blue-500: oklch(60% 0.24 240deg)</code> + 10 bậc <code class="st-nowrap">color-mix()</code></td>
 <td>bậc 100→975, không còn 300-level thuần</td>
 </tr>
 <tr>
 <td>8 màu theme (có <code>light</code>, <code>dark</code>)</td>
 <td>9 họ: <code>light</code>/<code>dark</code> <strong>rời bảng</strong>, <code>inverse</code> + <code>theme</code> + <code>accent</code> vào bảng</td>
-<td><code>--bs-light-*</code> = 0, <code>--bs-dark-*</code> = 0</td>
+<td><code class="st-nowrap">--bs-light-*</code> = 0, <code class="st-nowrap">--bs-dark-*</code> = 0</td>
 </tr>
 <tr>
-<td><code>.bg-light</code></td>
-<td><code>.bg-body</code>, <code>.bg-subtle-*</code>, <code>.bg-muted-*</code></td>
-<td><code>.bg-light</code> đếm được 0</td>
+<td><code class="st-nowrap">.bg-light</code></td>
+<td><code class="st-nowrap">.bg-body</code>, <code class="st-nowrap">.bg-subtle-*</code>, <code class="st-nowrap">.bg-muted-*</code></td>
+<td><code class="st-nowrap">.bg-light</code> đếm được 0</td>
 </tr>
 <tr>
-<td><code>.text-dark</code></td>
-<td><code>.fg-inverse</code>, <code>.fg-emphasis-inverse</code>, <code>.fg-1 … .fg-4</code></td>
-<td><code>.text-dark</code> đếm được 0</td>
+<td><code class="st-nowrap">.text-dark</code></td>
+<td><code class="st-nowrap">.fg-inverse</code>, <code class="st-nowrap">.fg-emphasis-inverse</code>, <code>.fg-1 … .fg-4</code></td>
+<td><code class="st-nowrap">.text-dark</code> đếm được 0</td>
 </tr>
 <tr>
-<td><code>.text-primary</code></td>
-<td><code>.fg-primary</code></td>
-<td>bảng <code>fg-*</code> thay hẳn họ <code>text-&lt;màu&gt;</code></td>
+<td><code class="st-nowrap">.text-primary</code></td>
+<td><code class="st-nowrap">.fg-primary</code></td>
+<td>bảng <code class="st-nowrap">fg-*</code> thay hẳn họ <code>text-&lt;màu&gt;</code></td>
 </tr>
 <tr>
-<td><code>.text-primary-emphasis</code></td>
-<td><code>.fg-emphasis-primary</code></td>
-<td><code>.text-*-emphasis</code> đếm được <strong>0</strong></td>
+<td><code class="st-nowrap">.text-primary-emphasis</code></td>
+<td><code class="st-nowrap">.fg-emphasis-primary</code></td>
+<td><code class="st-nowrap">.text-*-emphasis</code> đếm được <strong>0</strong></td>
 </tr>
 <tr>
 <td><code>--bs-bg-opacity: 1</code></td>
-<td>không còn token; <code>.bg-opacity-*</code> dùng <code>color-mix()</code></td>
-<td>đếm <code>--bs-bg-opacity</code> = 0</td>
+<td>không còn token; <code class="st-nowrap">.bg-opacity-*</code> dùng <code class="st-nowrap">color-mix()</code></td>
+<td>đếm <code class="st-nowrap">--bs-bg-opacity</code> = 0</td>
 </tr>
 <tr>
-<td><code>.btn-primary</code></td>
-<td><code>.btn-solid</code> + <code>.theme-primary</code></td>
+<td><code class="st-nowrap">.btn-primary</code></td>
+<td><code class="st-nowrap">.btn-solid</code> + <code class="st-nowrap">.theme-primary</code></td>
 <td>xem <a href="../thanh-phan/button.html">Nút</a></td>
 </tr>
 </tbody>
@@ -616,24 +628,24 @@
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="at">--</span> <span class="st">&#39;--bs-bg-opacity&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                      <span class="co"># 0</span></span></code></pre></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Dán <code>.bg-light</code> hoặc <code>.text-dark</code> từ dự án cũ.</strong> Không lỗi cú pháp, không thông báo gì — phần tử đơn giản là không đổi màu. Thay bằng <code>.bg-body</code> và <code>.fg-inverse</code>.</li>
-<li><strong>Đè <code>--bs-primary-base</code> rồi thắc mắc sao nút vẫn xanh.</strong> Nền đặc đọc <code>--bs-primary-bg</code>, một token ngang hàng. Đè cả hai, hoặc đè ở lớp <code>.theme-*</code> trên phần tử bọc.</li>
-<li><strong>Đè <code>--bs-blue-500</code> rồi mong cả cầu thang 100→900 đổi theo.</strong> Mỗi bậc <code>color-mix()</code> chép lại literal <code>oklch(60% 0.24 240deg)</code>, không đọc <code>var(--bs-blue-500)</code>. Bạn chỉ đổi được đúng bậc 500.</li>
-<li><strong>Dùng <code>.bg-warning</code> mà không kèm lớp chữ.</strong> warning là bậc sáng nhất (<code>L = 88%</code>); kế thừa màu chữ của cha thường cho tương phản dưới mức đọc được. Luôn kèm <code>.fg-contrast-warning</code> hoặc <code>.fg-emphasis-warning</code>.</li>
-<li><strong>Chép <code>--bs-bg-opacity: .5</code> theo thói quen v5.</strong> Token không tồn tại; dùng lớp <code>.bg-opacity-50</code> hoặc tự viết <code>color-mix(in oklch, var(--bs-bg) 50%, transparent)</code>.</li>
+<li><strong>Dán <code class="st-nowrap">.bg-light</code> hoặc <code class="st-nowrap">.text-dark</code> từ dự án cũ.</strong> Không lỗi cú pháp, không thông báo gì — phần tử đơn giản là không đổi màu. Thay bằng <code class="st-nowrap">.bg-body</code> và <code class="st-nowrap">.fg-inverse</code>.</li>
+<li><strong>Đè <code class="st-nowrap">--bs-primary-base</code> rồi thắc mắc sao nút vẫn xanh.</strong> Nền đặc đọc <code class="st-nowrap">--bs-primary-bg</code>, một token ngang hàng. Đè cả hai, hoặc đè ở lớp <code class="st-nowrap">.theme-*</code> trên phần tử bọc.</li>
+<li><strong>Đè <code class="st-nowrap">--bs-blue-500</code> rồi mong cả cầu thang 100→900 đổi theo.</strong> Mỗi bậc <code class="st-nowrap">color-mix()</code> chép lại literal <code>oklch(60% 0.24 240deg)</code>, không đọc <code class="st-nowrap">var(--bs-blue-500)</code>. Bạn chỉ đổi được đúng bậc 500.</li>
+<li><strong>Dùng <code class="st-nowrap">.bg-warning</code> mà không kèm lớp chữ.</strong> warning là bậc sáng nhất (<code>L = 88%</code>); kế thừa màu chữ của cha thường cho tương phản dưới mức đọc được. Luôn kèm <code class="st-nowrap">.fg-contrast-warning</code> hoặc <code class="st-nowrap">.fg-emphasis-warning</code>.</li>
+<li><strong>Chép <code>--bs-bg-opacity: .5</code> theo thói quen v5.</strong> Token không tồn tại; dùng lớp <code class="st-nowrap">.bg-opacity-50</code> hoặc tự viết <code>color-mix(in oklch, var(--bs-bg) 50%, transparent)</code>.</li>
 <li><strong>Đặt màu bằng biến nội tuyến trên lớp tiện ích.</strong> <code>.bg-primary { --bs-primary-bg: … }</code> viết trong stylesheet của bạn mà không bọc <code>@layer</code> sẽ thắng cả dist — nhìn như “Bootstrap bị lỗi”, thực ra là cascade.</li>
-<li><strong>Quên <code>light-dark()</code> khi tự thêm họ màu.</strong> Nếu chỉ khai một giá trị, chế độ tối sẽ dùng nguyên màu sáng. Viết <code>light-dark(var(--bs-xam-600), var(--bs-xam-300))</code> cho mọi token <code>-fg</code>, <code>-border</code>, <code>-bg-subtle</code>.</li>
+<li><strong>Quên <code class="st-nowrap">light-dark()</code> khi tự thêm họ màu.</strong> Nếu chỉ khai một giá trị, chế độ tối sẽ dùng nguyên màu sáng. Viết <code>light-dark(var(--bs-xam-600), var(--bs-xam-300))</code> cho mọi token <code class="st-nowrap">-fg</code>, <code class="st-nowrap">-border</code>, <code class="st-nowrap">-bg-subtle</code>.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Mở DevTools, chạy <code>getComputedStyle(document.documentElement).getPropertyValue('--bs-warning-contrast')</code> và so với <code>--bs-primary-contrast</code>. Giải thích vì sao hai họ cùng độ đậm lại cần hai màu chữ khác nhau.</li>
-<li>Tạo một họ màu mới của riêng bạn bằng cách <strong>tái sử dụng</strong> khuôn 9 token: đặt <code>--bs-primary-base</code>, <code>-bg</code>, <code>-bg-subtle</code>, <code>-border</code>, <code>-fg</code>, <code>-fg-emphasis</code>, <code>-focus-ring</code>, <code>-contrast</code>, <code>-bg-muted</code> trong một khối <code>:root</code> bọc <code>@layer custom</code>, rồi kiểm tra <code>.btn-solid.theme-primary</code>, form control và liên kết.</li>
-<li>Viết lại một thẻ v5 (<code>card bg-light text-dark</code>) sang v6 sao cho cả hai chế độ sáng/tối đều đọc được, rồi xoay chế độ bằng <code>data-bs-theme</code> để chứng minh bạn không cần viết hai bản.</li>
+<li>Mở DevTools, chạy <code>getComputedStyle(document.documentElement).getPropertyValue('--bs-warning-contrast')</code> và so với <code class="st-nowrap">--bs-primary-contrast</code>. Giải thích vì sao hai họ cùng độ đậm lại cần hai màu chữ khác nhau.</li>
+<li>Tạo một họ màu mới của riêng bạn bằng cách <strong>tái sử dụng</strong> khuôn 9 token: đặt <code class="st-nowrap">--bs-primary-base</code>, <code class="st-nowrap">-bg</code>, <code class="st-nowrap">-bg-subtle</code>, <code class="st-nowrap">-border</code>, <code class="st-nowrap">-fg</code>, <code class="st-nowrap">-fg-emphasis</code>, <code class="st-nowrap">-focus-ring</code>, <code class="st-nowrap">-contrast</code>, <code class="st-nowrap">-bg-muted</code> trong một khối <code>:root</code> bọc <code>@layer custom</code>, rồi kiểm tra <code class="st-nowrap">.btn-solid.theme-primary</code>, form control và liên kết.</li>
+<li>Viết lại một thẻ v5 (<code>card bg-light text-dark</code>) sang v6 sao cho cả hai chế độ sáng/tối đều đọc được, rồi xoay chế độ bằng <code class="st-nowrap">data-bs-theme</code> để chứng minh bạn không cần viết hai bản.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="color-modes.html">Chế độ sáng / tối</a> — <code>data-bs-theme</code>, <code>light-dark()</code> và chỗ lưu lựa chọn.</li>
-<li><a href="theme.html">Theme và token</a> — cơ chế lớp <code>.theme-*</code> nối họ màu vào thành phần.</li>
+<li><a href="color-modes.html">Chế độ sáng / tối</a> — <code class="st-nowrap">data-bs-theme</code>, <code class="st-nowrap">light-dark()</code> và chỗ lưu lựa chọn.</li>
+<li><a href="theme.html">Theme và token</a> — cơ chế lớp <code class="st-nowrap">.theme-*</code> nối họ màu vào thành phần.</li>
 <li><a href="../tien-ich/colors.html">Màu: text, nền, link</a> — tra toàn bộ 44 + 43 lớp tiện ích màu.</li>
 <li><a href="../thanh-phan/button.html">Nút</a> — nơi cặp biến thể/màu thể hiện rõ nhất.</li>
 </ul>

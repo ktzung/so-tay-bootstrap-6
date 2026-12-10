@@ -244,6 +244,10 @@ html[data-bs-theme="dark"] .st-tag-new { background: color-mix(in oklab, #14562f
 
 .st-main { min-width: 0; padding: 0 clamp(1rem, 3vw, 3.2rem); }
 .st-col { max-width: 63rem; margin-inline: auto; padding-bottom: 4rem; }
+/* Trang `layout: rong` (hai trang Studio): cột mục-lục-phải hy sinh để khung xem có bề rộng thật.
+   63rem không đủ — trình dựng cần ~1090px ở màn 1440px để khung 1280px co về tỉ lệ đọc được. */
+.st-shell--khong-rail { grid-template-columns: var(--st-sidebar-w) minmax(0, 1fr); }
+.st-col--rong { max-width: 78rem; }
 
 .st-masthead { padding: 2.4rem 0 1.5rem; border-bottom: 1px solid var(--st-keyline); margin-bottom: 1.8rem; position: relative; }
 .st-masthead::after {
@@ -252,7 +256,7 @@ html[data-bs-theme="dark"] .st-tag-new { background: color-mix(in oklab, #14562f
 }
 .st-masthead__crumb { font-size: var(--st-fs-2); color: var(--st-ink-3); margin-bottom: .55rem; letter-spacing: .01em; }
 .st-masthead__crumb a { color: inherit; text-decoration: none; }
-.st-masthead__title { font-size: clamp(1.9rem, 1.4rem + 1.9vw, 2.7rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.14; margin: 0 0 .7rem; max-width: var(--st-chu-w); }
+.st-masthead__title { font-size: clamp(1.9rem, 1.4rem + 1.9vw, 2.7rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.14; margin: 0 0 .7rem; max-width: var(--st-chu-w); text-wrap: balance; }
 .st-masthead__lead { font-size: var(--st-fs-8); color: var(--st-ink-2); max-width: var(--st-chu-w); line-height: 1.6; }
 .st-masthead__meta { display: flex; flex-wrap: wrap; gap: 1.6rem; list-style: none; padding: 0; margin: 1.1rem 0 0; }
 .st-masthead__meta li { font-size: var(--st-fs-3); display: grid; gap: .1rem; }
@@ -266,15 +270,15 @@ html[data-bs-theme="dark"] .st-tag-new { background: color-mix(in oklab, #14562f
 .st-article h2 {
   font-size: clamp(1.25rem, 1.1rem + .5vw, var(--st-fs-9)); font-weight: 700; letter-spacing: -.02em;
   margin: 3rem 0 1rem; padding-top: .5rem; scroll-margin-top: calc(var(--st-topbar-h) + 18px);
-  position: relative;
+  position: relative; text-wrap: balance;
 }
 .st-article h2::before {
   content: ""; position: absolute; left: -.9rem; top: .62em; width: 5px; height: 5px; border-radius: 50%;
   background: var(--st-mau); box-shadow: 0 0 0 3px var(--st-mau-soft);
 }
-.st-article h3 { font-size: var(--st-fs-8); font-weight: 700; letter-spacing: -.012em; margin: 2.2rem 0 .8rem; scroll-margin-top: calc(var(--st-topbar-h) + 18px); }
+.st-article h3 { font-size: var(--st-fs-8); font-weight: 700; letter-spacing: -.012em; margin: 2.2rem 0 .8rem; scroll-margin-top: calc(var(--st-topbar-h) + 18px); text-wrap: balance; }
 .st-article h4 { font-size: var(--st-fs-6); font-weight: 700; margin: 1.6rem 0 .6rem; }
-.st-article p { margin: 0 0 1.05rem; max-width: var(--st-chu-w); }
+.st-article p { margin: 0 0 1.05rem; max-width: var(--st-chu-w); text-wrap: pretty; }
 .st-article a { color: var(--st-mau); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: color-mix(in oklab, var(--st-mau) 40%, transparent); }
 .st-article a:hover { text-decoration-color: var(--st-mau); }
 .st-article ul, .st-article ol { margin: 0 0 1.15rem; padding-left: 1.35rem; max-width: var(--st-chu-w); }
@@ -296,7 +300,22 @@ html[data-bs-theme="dark"] .st-tag-new { background: color-mix(in oklab, #14562f
   font-family: var(--st-mono); font-size: .85em; padding: .12em .38em; border-radius: 6px;
   background: var(--st-surface-3); color: color-mix(in oklab, var(--st-mau) 78%, var(--st-ink));
   border: 1px solid color-mix(in oklab, var(--st-keyline) 60%, transparent);
-  overflow-wrap: anywhere;
+  /* `anywhere` cho phép cắt `.alert-dismissible` giữa token KỂ CẢ khi tên đó đứng vừa
+     dòng. `break-word` chỉ cắt khi tên không tự mình nằm hết một dòng (ô bảng hẹp ở
+     390px), và không đổi min-content nên cột không bị kéo co lại. */
+  overflow-wrap: break-word;
+  /* Chip dài (`.row > *`, `aria-atomic="true"`) vốn phải xuống dòng: mỗi đoạn được bo
+     và đệm riêng thay vì một khung vỡ đôi. */
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* `st-nowrap` do build/filter.lua gắn — chỉ cho chip mã NGẮN, không chứa khoảng trắng và
+   có dấu gạch ngang/gạch chéo (những chỗ UAX#14 mở điểm đứt dòng). nowrap thắng cả
+   `break-word`, nên chip nguyên khối sẽ nhảy xuống dòng thay vì bị cắt làm hai; bộ sinh
+   loại chip dài vì đã đo: nowrap tràn lan làm badge.html +213px, close-button +118px,
+   password-strength +92px ở 390px. Chip dài vẫn dùng break-word + box-decoration-break ở
+   trên. DOM text không đổi nên copy tên lớp vẫn sạch. */
+.st-article :not(pre) > code.st-nowrap, td code.st-nowrap, li code.st-nowrap, p code.st-nowrap {
+  white-space: nowrap;
 }
 html[data-bs-theme="dark"] .st-article :not(pre) > code { color: color-mix(in oklab, var(--st-mau) 55%, #eef0fa); background: var(--st-surface-2); }
 
@@ -330,6 +349,7 @@ html[data-bs-theme="dark"] .st-article :not(pre) > code { color: color-mix(in ok
   background: var(--st-c);
 }
 .callout p:last-child { margin-bottom: 0; }
+.callout p { text-wrap: pretty; }
 .callout > :first-child { margin-top: 0; }
 .callout > strong:first-child { display: block; font-size: var(--st-fs-1); text-transform: uppercase; letter-spacing: .08em; color: color-mix(in oklab, var(--st-c) 72%, var(--st-ink)); margin-bottom: .25rem; }
 .callout-ghi-chu, .callout-note { --st-c: #0d94c4; }
@@ -755,4 +775,146 @@ html[data-bs-theme="dark"] .st-hero__glow { opacity: .5; }
   .st-article a { color: #000; text-decoration: none; }
   .st-article h2, .st-article h3 { break-after: avoid; }
   .st-table-wrap { overflow: visible; }
+}
+
+/* ── 14. Bootstrap Studio ───────────────────────────────────────────────── */
+/* Bàn dựng trang: khác mọi khung demo ở chỗ nó điều khiển một <iframe> thật nên cần
+   vùng hiển thị rộng hơn cột văn bản. Ba mảng — kho khối (trái), sân khấu (giữa), núm xoay
+   (dưới). Không dùng grid 3 cột dọc vì ở 390px sân khấu phải còn đủ ~330px cho iframe. */
+.st-studio { display: grid; gap: .9rem; margin: 1.6rem 0 2rem; }
+/* `min-width: 0` cho hai cột: grid item có min-width:auto nên khi iframe mang bề rộng thật
+   1280px, cột phải phình tới min-content và `clientWidth` của panel trả về chính 1280 —
+   studio.js đo số đó để tính tỉ lệ co, nên tỉ lệ luôn ra ~1:1 và khung bị CẮT thay vì co.
+   Panel đã có overflow:hidden (tự động về 0); bọc trơ trọi ở cột phải thì không. */
+.st-studio > * { min-width: 0; }
+/* Hai cột chỉ từ 1200px: bên dưới mức đó cột phải quá hẹp, bản 1280px co xuống dưới 30% và
+   không đọc được nữa — thà xếp chồng để khung xem lấy hết bề rộng còn hơn. */
+@media (min-width: 1200px) { .st-studio { grid-template-columns: 16.5rem minmax(0, 1fr); align-items: start; } }
+
+.st-studio__panel {
+  border: 1px solid var(--st-keyline); border-radius: var(--st-radius-sm);
+  background: var(--st-surface); box-shadow: var(--st-shadow-1); overflow: hidden;
+}
+.st-studio__head {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  padding: .55rem .7rem; background: linear-gradient(180deg, var(--st-surface-2), var(--st-surface));
+  border-bottom: 1px solid var(--st-keyline);
+  font-size: var(--st-fs-1); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--st-ink-3);
+}
+.st-studio__body { padding: .6rem; }
+
+/* Ô tìm khối */
+.st-studio__loc {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: var(--st-fs-3);
+  padding: .42rem .6rem; margin: 0 0 .5rem; border-radius: 8px;
+  border: 1px solid var(--st-keyline); background: var(--st-surface-2); color: var(--st-ink);
+}
+.st-studio__loc:focus-visible { outline: 2px solid var(--st-mau); outline-offset: 1px; }
+
+.st-studio__group { margin: .7rem .15rem .3rem; font-size: var(--st-fs-1); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--st-ink-3); }
+.st-studio__block {
+  display: block; width: 100%; text-align: start; cursor: pointer; font: inherit;
+  padding: .5rem .6rem; margin-bottom: .3rem; border-radius: 9px;
+  border: 1px solid transparent; background: transparent; color: var(--st-ink);
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.st-studio__block strong { display: block; font-size: var(--st-fs-3); font-weight: 600; }
+.st-studio__block span { display: block; font-size: var(--st-fs-1); color: var(--st-ink-3); margin-top: .1rem; }
+.st-studio__block:hover { background: var(--st-surface-2); border-color: var(--st-keyline); transform: translateY(-1px); }
+.st-studio__empty { margin: .6rem .2rem; font-size: var(--st-fs-3); color: var(--st-ink-3); }
+/* Mẫu dựng sẵn: hai cột hẹp, tên đậm một dòng, mô tả lặn xuống. Cùng họ hình ảnh với `.st-studio__block`
+   nhưng đặc hơn vì chúng nằm ở cột phải cạnh sân khấu chứ không phải danh sách cuộn. */
+#st-mau { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
+.st-studio__preset {
+  display: grid; gap: .1rem; text-align: start; cursor: pointer; font: inherit;
+  padding: .45rem .55rem; border-radius: 9px; min-width: 0;
+  border: 1px solid var(--st-keyline); background: var(--st-surface-2); color: var(--st-ink);
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.st-studio__preset strong { font-size: var(--st-fs-3); font-weight: 600; }
+.st-studio__preset span { font-size: var(--st-fs-1); line-height: 1.35; color: var(--st-ink-3); text-wrap: pretty; }
+.st-studio__preset:hover { background: var(--st-surface-3); border-color: color-mix(in oklab, var(--st-mau) 35%, var(--st-keyline)); transform: translateY(-1px); }
+.st-studio__preset.is-on { border-color: var(--st-mau); background: color-mix(in oklab, var(--st-mau) 8%, var(--st-surface)); }
+.st-studio__preset.is-on strong { color: var(--st-mau); }
+
+/* Sân khấu */
+.st-studio__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .5rem .6rem; border-bottom: 1px solid var(--st-keyline); background: var(--st-surface-2); }
+.st-studio__seg { display: flex; gap: .2rem; padding: .15rem; border-radius: 9px; background: var(--st-surface-3); }
+.st-studio__seg button {
+  font: inherit; font-size: var(--st-fs-2); cursor: pointer; padding: .25rem .55rem;
+  border: 0; border-radius: 7px; background: transparent; color: var(--st-ink-2);
+}
+.st-studio__seg button.is-on { background: var(--st-surface); color: var(--st-ink); font-weight: 600; box-shadow: var(--st-shadow-1); }
+/* Nhãn tỉ lệ do studio.js viết: "1280px co còn 61%" — nói thẳng để người đọc không đoán
+   rằng chữ nhỏ nghĩa là khối bị vỡ. */
+.st-studio__tile { margin-inline-start: auto; font-size: var(--st-fs-1); color: var(--st-ink-3); font-variant-numeric: tabular-nums; }
+/* `overflow: auto` chứ không hidden: iframe mang bề rộng thật (1280px) rồi mới co bằng transform.
+   Khi tỉ lệ chạm sàn 0,42 (cửa sổ rất hẹp) phần thừa được cuộn ngang thay vì bị cắt mất. */
+.st-viewport { flex: 1 1 auto; position: relative; overflow: auto; min-height: 26rem; max-height: 74rem; padding: .9rem; background:
+  repeating-linear-gradient(45deg, var(--st-surface-2) 0 10px, var(--st-surface) 10px 20px); }
+#st-canvas {
+  /* content-box để con số khổ xem (1280/768/375) là đúng *layout viewport* bên trong iframe.
+     Với border-box, viền 2px ăn mất chiều rộng và bản 1280px rơi ngay dưới ngưỡng xl của v6
+     (1280px) — lưới `xl:` im lặng không bật. */
+  box-sizing: content-box;
+  display: block; width: 100%; margin-inline: auto; min-height: 25rem; height: auto;
+  border: 1px solid var(--st-keyline); border-radius: 10px; background: #fff;
+  box-shadow: 0 12px 34px -18px rgba(15, 23, 42, .35);
+  transform-origin: top left;
+  /* chỉ transition `transform`: chuyển đổi `width` khiến offsetWidth giữa chừng trả giá trị
+     trung gian, và bất kỳ phép đo tỉ lệ nào đọc lúc đó đều sai (xem studio.js). */
+  transition: transform .25s ease;
+}
+@media (prefers-color-scheme: dark) { #st-canvas { background: #0b0f1a; } }
+
+/* Danh sách khối đã chèn */
+#st-danh-sach { list-style: none; margin: 0; padding: .5rem; display: flex; flex-direction: column; gap: .28rem; }
+.st-studio__lop { display: flex; align-items: center; gap: .5rem; padding: .34rem .5rem; border-radius: 9px; background: var(--st-surface-2); font-size: var(--st-fs-3); }
+.st-studio__so { width: 1.35rem; height: 1.35rem; flex: 0 0 auto; display: grid; place-items: center; border-radius: 6px; background: var(--st-surface-3); font-size: var(--st-fs-1); font-weight: 700; color: var(--st-ink-3); }
+.st-studio__ten { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-studio__hanh { display: flex; gap: .1rem; }
+.st-studio__hanh button { font: inherit; font-size: var(--st-fs-2); line-height: 1; cursor: pointer; width: 1.4rem; height: 1.4rem; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--st-ink-3); }
+.st-studio__hanh button:hover { background: var(--st-surface); border-color: var(--st-keyline); color: var(--st-ink); }
+
+/* Núm xoay */
+.st-knob { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .55rem .6rem; }
+.st-knob + .st-knob { border-top: 1px solid var(--st-keyline); }
+.st-knob__ten { flex: 0 0 5.4rem; font-size: var(--st-fs-1); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--st-ink-3); }
+.st-sw { width: 1.5rem; height: 1.5rem; border-radius: 50%; cursor: pointer; border: 2px solid transparent; box-shadow: 0 0 0 1px var(--st-keyline) inset; padding: 0; transition: transform .15s; }
+.st-sw:hover { transform: scale(1.12); }
+.st-sw.is-on { border-color: var(--st-ink); box-shadow: 0 0 0 2px var(--st-surface) inset, 0 0 0 1px var(--st-keyline); }
+.st-btn {
+  font: inherit; font-size: var(--st-fs-2); cursor: pointer; padding: .32rem .6rem; border-radius: 8px;
+  border: 1px solid var(--st-keyline); background: var(--st-surface); color: var(--st-ink-2);
+  transition: background .15s, color .15s, border-color .15s;
+}
+.st-btn:hover { background: var(--st-surface-2); color: var(--st-ink); }
+.st-btn.is-on { background: var(--st-mau); border-color: var(--st-mau); color: #fff; font-weight: 600; }
+.st-btn--go { background: var(--st-mau); border-color: var(--st-mau); color: #fff; font-weight: 600; }
+.st-btn--go:hover { filter: brightness(1.07); color: #fff; }
+
+/* Mã xuất ra */
+.st-studio__ma textarea {
+  width: 100%; box-sizing: border-box; min-height: 12rem; max-height: 26rem; resize: vertical;
+  margin: 0; padding: .7rem .8rem; border: 0; border-top: 1px solid var(--st-keyline);
+  background: var(--st-surface-2); color: var(--st-ink-2);
+  font-family: var(--st-mono); font-size: var(--st-fs-3); line-height: 1.6; tab-size: 2;
+}
+.st-studio__chan { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .5rem .6rem; border-top: 1px solid var(--st-keyline); }
+.st-studio__dem { font-size: var(--st-fs-1); color: var(--st-ink-3); margin-inline-start: auto; }
+#st-bao {
+  position: fixed; inset-inline-end: 1.1rem; inset-block-end: 1.1rem; z-index: 60;
+  padding: .55rem .85rem; border-radius: 10px; font-size: var(--st-fs-3); font-weight: 600;
+  background: var(--st-ink); color: var(--st-surface); box-shadow: 0 14px 30px -14px rgba(15, 23, 42, .6);
+  opacity: 0; transform: translateY(.6rem); pointer-events: none; transition: opacity .2s, transform .2s;
+}
+#st-bao.is-on { opacity: 1; transform: none; }
+
+/* Thư viện khối: mỗi khối có nút gửi thẳng sang Studio */
+.st-khoi-thi { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.6rem 0 1.4rem; }
+
+@media print {
+  .st-studio__panel--ken, .st-knob, .st-studio__bar, .st-studio__chan, #st-bao { display: none !important; }
+  .st-studio { grid-template-columns: 1fr; }
+  #st-canvas { border: 0; min-height: 0; height: 40rem; width: 100% !important; box-shadow: none; }
 }

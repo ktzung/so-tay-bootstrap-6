@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,10 +291,10 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn thứ mất, ba thứ thế chỗ.</strong> v6 không còn <code>.form-row</code>, <code>.form-inline</code>, <code>.form-select</code>, <code>.form-check</code> / <code>.form-check-input</code> / <code>.form-check-label</code> (grep trong dist: <strong>0</strong> kết quả cho từng cái). Thay vào đó: <code>.form-field</code> bọc <strong>một</strong> field, <code>.form-group</code> bọc <strong>nhiều</strong> control chung nhãn, <code>.row</code> + <code>.md:col-6</code> chia cột, và ô kiểm dùng <code>.check</code> / <code>.radio</code> / <code>.switch</code> gắn thẳng trên <code>&lt;input&gt;</code>. Đừng mở đầu biểu mẫu bằng <code>div.mb-3</code> như thói quen v5 — lớp đó vẫn tồn tại nhưng không còn làm nhiệm vụ nhóm field.</p>
+<p><strong>Bốn thứ mất, ba thứ thế chỗ.</strong> v6 không còn <code class="st-nowrap">.form-row</code>, <code class="st-nowrap">.form-inline</code>, <code class="st-nowrap">.form-select</code>, <code class="st-nowrap">.form-check</code> / <code class="st-nowrap">.form-check-input</code> / <code class="st-nowrap">.form-check-label</code> (grep trong dist: <strong>0</strong> kết quả cho từng cái). Thay vào đó: <code class="st-nowrap">.form-field</code> bọc <strong>một</strong> field, <code class="st-nowrap">.form-group</code> bọc <strong>nhiều</strong> control chung nhãn, <code>.row</code> + <code class="st-nowrap">.md:col-6</code> chia cột, và ô kiểm dùng <code>.check</code> / <code>.radio</code> / <code>.switch</code> gắn thẳng trên <code>&lt;input&gt;</code>. Đừng mở đầu biểu mẫu bằng <code class="st-nowrap">div.mb-3</code> như thói quen v5 — lớp đó vẫn tồn tại nhưng không còn làm nhiệm vụ nhóm field.</p>
 </div>
 <h2 id="ba-lớp-gánh-toàn-bộ-bố-cục">Ba lớp gánh toàn bộ bố cục</h2>
-<p>Đếm họ <code>.form-*</code> trong bản dựng: đúng <strong>25 cái tên</strong>, không hơn.</p>
+<p>Đếm họ <code class="st-nowrap">.form-*</code> trong bản dựng: đúng <strong>25 cái tên</strong>, không hơn.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="st">&#39;\.form[-a-z]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 25</span></span></code></pre></div>
 <pre class="text"><code>form-adorn  form-adorn-end  form-adorn-icon  form-adorn-text
 form-control  form-control-caret  form-control-color  form-control-lg
@@ -292,7 +304,7 @@ form-floating  form-floating-always
 form-ghost  form-group  form-label  form-text
 form-range  form-range-bubble  form-range-input  form-range-tick
 form-range-tick-label  form-range-ticks</code></pre>
-<p>Chỉ ba lớp trong danh sách đó nói về <strong>bố cục</strong>: <code>.form-field</code> (<code>position: relative; display: grid; gap: 0.5rem</code>), <code>.form-group</code> (<code>display: grid; gap: 0.5rem</code>), và <code>.form-field-content</code> (<code>display: flex; flex-direction: column; align-items: flex-start</code>). Vì sao một field không cần <code>.row</code>/<code>.col</code>? Vì lưới của <code>.form-field</code> đã làm ba việc cùng lúc: <code>gap: 0.5rem</code> tạo nhịp dọc, <code>&gt; label, &gt; .form-label { justify-self: start }</code> kéo nhãn về bề rộng nội dung thay vì căng cả hàng, và <code>display: grid</code> blockify mọi con trực tiếp — <code>.form-control</code> vốn đã <code>width: 100%</code> nên nó tự lấp cột.</p>
+<p>Chỉ ba lớp trong danh sách đó nói về <strong>bố cục</strong>: <code class="st-nowrap">.form-field</code> (<code>position: relative; display: grid; gap: 0.5rem</code>), <code class="st-nowrap">.form-group</code> (<code>display: grid; gap: 0.5rem</code>), và <code class="st-nowrap">.form-field-content</code> (<code>display: flex; flex-direction: column; align-items: flex-start</code>). Vì sao một field không cần <code>.row</code>/<code>.col</code>? Vì lưới của <code class="st-nowrap">.form-field</code> đã làm ba việc cùng lúc: <code>gap: 0.5rem</code> tạo nhịp dọc, <code>&gt; label, &gt; .form-label { justify-self: start }</code> kéo nhãn về bề rộng nội dung thay vì căng cả hàng, và <code>display: grid</code> blockify mọi con trực tiếp — <code class="st-nowrap">.form-control</code> vốn đã <code>width: 100%</code> nên nó tự lấp cột.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Một field chuẩn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field" style="max-width:22rem"&gt;
   &lt;label class="form-label" for="lyEmail"&gt;Email&lt;/label&gt;
   &lt;input type="email" class="form-control" id="lyEmail" placeholder="ban@cdn.vn"&gt;
@@ -314,33 +326,33 @@ form-range-tick-label  form-range-ticks</code></pre>
 </thead>
 <tbody>
 <tr>
-<td><code>.form-row</code></td>
+<td><code class="st-nowrap">.form-row</code></td>
 <td><code>.row</code> trong <code>&lt;form&gt;</code></td>
-<td><code>.form-row</code> = 0 kết quả trong dist</td>
+<td><code class="st-nowrap">.form-row</code> = 0 kết quả trong dist</td>
 </tr>
 <tr>
-<td><code>.form-inline</code></td>
+<td><code class="st-nowrap">.form-inline</code></td>
 <td><code>.row .lg:row-cols-auto .g-3 .align-items-center</code></td>
 <td>không có lớp biểu mẫu riêng nữa</td>
 </tr>
 <tr>
-<td><code>.form-group</code> = wrapper có margin</td>
-<td><code>.form-group</code> = lưới gom control chung nhãn</td>
-<td>v6 chỉ còn <strong>2 rule</strong>, không còn <code>margin-bottom</code></td>
+<td><code class="st-nowrap">.form-group</code> = wrapper có margin</td>
+<td><code class="st-nowrap">.form-group</code> = lưới gom control chung nhãn</td>
+<td>v6 chỉ còn <strong>2 rule</strong>, không còn <code class="st-nowrap">margin-bottom</code></td>
 </tr>
 <tr>
-<td><code>.form-check</code>, <code>.form-check-input</code>, <code>.form-check-label</code></td>
+<td><code class="st-nowrap">.form-check</code>, <code class="st-nowrap">.form-check-input</code>, <code class="st-nowrap">.form-check-label</code></td>
 <td><code>.check</code> / <code>.radio</code> / <code>.switch</code> trên <code>&lt;input&gt;</code> + <code>&lt;label&gt;</code> trần</td>
 <td>không có phần tử bọc</td>
 </tr>
 <tr>
-<td><code>.form-select</code>, <code>.form-select-lg</code></td>
-<td><code>select.form-control</code></td>
-<td>caret gắn qua <code>background-image</code></td>
+<td><code class="st-nowrap">.form-select</code>, <code class="st-nowrap">.form-select-lg</code></td>
+<td><code class="st-nowrap">select.form-control</code></td>
+<td>caret gắn qua <code class="st-nowrap">background-image</code></td>
 </tr>
 <tr>
-<td><code>div.mb-3</code> quanh mỗi field</td>
-<td><code>.form-field</code></td>
+<td><code class="st-nowrap">div.mb-3</code> quanh mỗi field</td>
+<td><code class="st-nowrap">.form-field</code></td>
 <td>xem mục “Số đo thật”</td>
 </tr>
 </tbody>
@@ -356,8 +368,8 @@ form-range-tick-label  form-range-ticks</code></pre>
 <thead>
 <tr>
 <th>Tiêu chí</th>
-<th><code>.form-field</code></th>
-<th><code>.form-group</code></th>
+<th><code class="st-nowrap">.form-field</code></th>
+<th><code class="st-nowrap">.form-group</code></th>
 </tr>
 </thead>
 <tbody>
@@ -368,7 +380,7 @@ form-range-tick-label  form-range-ticks</code></pre>
 </tr>
 <tr>
 <td>Số rule bố cục trong dist</td>
-<td>6 rule (cộng nhánh validation <code>:has()</code> nối nhãn với <code>.is-invalid</code>)</td>
+<td>6 rule (cộng nhánh validation <code>:has()</code> nối nhãn với <code class="st-nowrap">.is-invalid</code>)</td>
 <td>đúng 2 rule</td>
 </tr>
 <tr>
@@ -383,12 +395,12 @@ form-range-tick-label  form-range-ticks</code></pre>
 </tr>
 <tr>
 <td><code>position</code></td>
-<td><code>relative</code> (để <code>.form-field-card</code> và overlay bám vào)</td>
+<td><code>relative</code> (để <code class="st-nowrap">.form-field-card</code> và overlay bám vào)</td>
 <td>không đặt</td>
 </tr>
 <tr>
 <td>Nhãn cỡ chữ</td>
-<td>theo <code>.form-label</code> = 16 px</td>
+<td>theo <code class="st-nowrap">.form-label</code> = 16 px</td>
 <td><code>&lt;legend&gt;</code> trần = 24 px (<code>--bs-legend-font-size: 1.5rem</code>)</td>
 </tr>
 </tbody>
@@ -400,14 +412,14 @@ form-range-tick-label  form-range-ticks</code></pre>
   &lt;input class="form-control" type="text" placeholder="Tỉnh, thành"&gt;
   &lt;div class="form-text"&gt;legend là nhãn thật của fieldset — trình đọc màn hình gộp cả nhóm.&lt;/div&gt;
 &lt;/fieldset&gt;</textarea></div></div></div><p class="st-demo__hint">legend 24 px; giữa các control hở đúng 8 px</p></div>
-<p>Hai điểm phải nhớ khi dùng <code>.form-group</code>: <strong>thứ nhất</strong>, đây là cách v6 hỗ trợ <code>&lt;legend&gt;</code> thật, thay vì <code>&lt;label&gt;</code> + <code>role="group"</code> thủ công. <strong>Thứ hai</strong>, rule <code>.form-group &gt; legend</code> đặt <code>justify-self: start</code> nhưng reboot đã ghi <code>legend { width: 100% }</code>, nên hộp legend vẫn đo <strong>576 px</strong> trong khối 576 px — <code>justify-self</code> chỉ cắt <code>margin-bottom</code> về 0, không bó nhãn lại gọn như <code>.form-label</code>. Muốn cỡ chữ nhỏ xuống 16 px thì thêm <code>.form-label</code> lên <code>&lt;legend&gt;</code>; đã đo: 24 px → 16 px.</p>
+<p>Hai điểm phải nhớ khi dùng <code class="st-nowrap">.form-group</code>: <strong>thứ nhất</strong>, đây là cách v6 hỗ trợ <code>&lt;legend&gt;</code> thật, thay vì <code>&lt;label&gt;</code> + <code>role="group"</code> thủ công. <strong>Thứ hai</strong>, rule <code>.form-group &gt; legend</code> đặt <code>justify-self: start</code> nhưng reboot đã ghi <code>legend { width: 100% }</code>, nên hộp legend vẫn đo <strong>576 px</strong> trong khối 576 px — <code class="st-nowrap">justify-self</code> chỉ cắt <code class="st-nowrap">margin-bottom</code> về 0, không bó nhãn lại gọn như <code class="st-nowrap">.form-label</code>. Muốn cỡ chữ nhỏ xuống 16 px thì thêm <code class="st-nowrap">.form-label</code> lên <code>&lt;legend&gt;</code>; đã đo: 24 px → 16 px.</p>
 <h2 id="field-có-ô-kiểm-lưới-tự-sinh">Field có ô kiểm: lưới tự sinh</h2>
-<p>Branch quan trọng nhất của <code>.form-field</code>:</p>
+<p>Branch quan trọng nhất của <code class="st-nowrap">.form-field</code>:</p>
 <pre class="text"><code>.form-field:has(&gt; .check, &gt; .radio, &gt; .switch) { grid-template-columns: auto 1fr; column-gap: 0.5rem; align-items: start }
 .form-field:has(&gt; .check, &gt; .radio, &gt; .switch) &gt; .check, ... &gt; .radio, ... &gt; .switch { grid-column: 1 }
 .form-field:has(&gt; .check, &gt; .radio, &gt; .switch) &gt; :not(.check, .radio, .switch) { grid-column: 2 }
 .form-field:has(&gt; .check, &gt; .radio, &gt; .switch) &gt; .form-label { grid-column: 1 / -1 }</code></pre>
-<p>Đo trên Chromium với checkbox 20 px: <code>grid-template-columns</code> ra <strong><code>20px 548px</code></strong>, control nằm ở <code>left: 0</code>, <code>&lt;label&gt;</code> và <code>.form-text</code> rơi vào <code>left: 28px</code> (= 20 + 8 gap). Đó là lý do không cần <code>.row</code>/<code>.col</code> cho một field kể cả khi field là checkbox.</p>
+<p>Đo trên Chromium với checkbox 20 px: <code class="st-nowrap">grid-template-columns</code> ra <strong><code>20px 548px</code></strong>, control nằm ở <code>left: 0</code>, <code>&lt;label&gt;</code> và <code class="st-nowrap">.form-text</code> rơi vào <code>left: 28px</code> (= 20 + 8 gap). Đó là lý do không cần <code>.row</code>/<code>.col</code> cho một field kể cả khi field là checkbox.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Checkbox và radio: cột tự chia</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field" style="max-width:24rem"&gt;
   &lt;input type="checkbox" class="check" id="lyTos"&gt;
   &lt;label for="lyTos"&gt;Tôi đồng ý với điều khoản sử dụng&lt;/label&gt;
@@ -420,11 +432,11 @@ form-range-tick-label  form-range-ticks</code></pre>
   &lt;label for="lyStd"&gt;Giao tiêu chuẩn (3 ngày)&lt;/label&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Nhãn trần, không gắn .form-label — xem hộp cảnh báo bên dưới</p></div>
 <div class="callout callout-loi">
-<p><strong>Đừng gắn <code>.form-label</code> lên nhãn của field checkbox.</strong> Rule <code>.form-field:has(...) &gt; .form-label { grid-column: 1/-1 }</code> ép nhãn chiếm cả hai cột, còn control đã giữ <code>grid-column: 1</code> ở hàng đầu — auto-placement đẩy nhãn <strong>xuống hàng dưới</strong>. Đo thật: dùng <code>&lt;label for&gt;</code> trần thì nhãn ở <code>left: 28px</code>, ngang control; gắn thêm <code>.form-label</code> thì nhãn nhảy xuống <code>left: 0</code>, tụt <strong>30 px</strong> dưới control. Ví dụ chính thức của docs trong <code>forms--layout.md</code> cũng viết <code>&lt;label for="gridCheck"&gt;</code> không lớp.</p>
+<p><strong>Đừng gắn <code class="st-nowrap">.form-label</code> lên nhãn của field checkbox.</strong> Rule <code>.form-field:has(...) &gt; .form-label { grid-column: 1/-1 }</code> ép nhãn chiếm cả hai cột, còn control đã giữ <code>grid-column: 1</code> ở hàng đầu — auto-placement đẩy nhãn <strong>xuống hàng dưới</strong>. Đo thật: dùng <code>&lt;label for&gt;</code> trần thì nhãn ở <code>left: 28px</code>, ngang control; gắn thêm <code class="st-nowrap">.form-label</code> thì nhãn nhảy xuống <code>left: 0</code>, tụt <strong>30 px</strong> dưới control. Ví dụ chính thức của docs trong <code class="st-nowrap">forms--layout.md</code> cũng viết <code>&lt;label for="gridCheck"&gt;</code> không lớp.</p>
 </div>
 <h2 id="thẻ-chọn-bấm-được-cả-khối">Thẻ chọn bấm được cả khối</h2>
-<p><code>.form-field-card</code> có đúng <strong>4 rule</strong>: <code>cursor: pointer</code> + <code>border: var(--bs-border-width) solid transparent</code> + <code>padding: calc(var(--bs-spacer) * 0.75)</code> + <code>border-radius: var(--bs-radius-7)</code>; <code>:hover</code> đổi <code>background-color</code>; <code>:has(:checked)</code> (kể cả <code>:has([type=checkbox]:indeterminate)</code>) đổi nền và viền; cuối cùng là <code>.form-field-card label::before { position: absolute; inset: 0; content: "" }</code>.</p>
-<p>Cơ chế ở dòng cuối đáng hiểu kỹ, vì nó giải thích vì sao trang <code>radio</code> chỉ cần nhắc lớp này còn ở đây phải giải thích. <code>&lt;label&gt;</code> bên trong thẻ <strong>không</strong> được định vị (<code>position: static</code>), nên <code>::before</code> tuyệt đối của nó phân giải theo tổ tiên gần nhất có <code>position</code> — tức chính cái thẻ (<code>.form-field-card</code> và <code>.form-field</code> đều khai <code>position: relative</code>). Kết quả đo: hộp <code>&lt;label&gt;</code> chỉ <strong>39,06 × 24 px</strong>, nhưng <code>offsetParent</code> của nó là thẻ và vùng phủ <code>inset: 0</code> là <strong>576 × 71 px</strong>. <code>document.elementFromPoint()</code> ở góc trên-trái và dưới-phải của thẻ đều trả về <code>LABEL for="..."</code> — bấm vào khoảng trắng vẫn tick được ô, không cần bọc <code>&lt;input&gt;</code> vào trong <code>&lt;label&gt;</code>.</p>
+<p><code class="st-nowrap">.form-field-card</code> có đúng <strong>4 rule</strong>: <code>cursor: pointer</code> + <code>border: var(--bs-border-width) solid transparent</code> + <code>padding: calc(var(--bs-spacer) * 0.75)</code> + <code>border-radius: var(--bs-radius-7)</code>; <code>:hover</code> đổi <code class="st-nowrap">background-color</code>; <code>:has(:checked)</code> (kể cả <code>:has([type=checkbox]:indeterminate)</code>) đổi nền và viền; cuối cùng là <code>.form-field-card label::before { position: absolute; inset: 0; content: "" }</code>.</p>
+<p>Cơ chế ở dòng cuối đáng hiểu kỹ, vì nó giải thích vì sao trang <code>radio</code> chỉ cần nhắc lớp này còn ở đây phải giải thích. <code>&lt;label&gt;</code> bên trong thẻ <strong>không</strong> được định vị (<code>position: static</code>), nên <code>::before</code> tuyệt đối của nó phân giải theo tổ tiên gần nhất có <code>position</code> — tức chính cái thẻ (<code class="st-nowrap">.form-field-card</code> và <code class="st-nowrap">.form-field</code> đều khai <code>position: relative</code>). Kết quả đo: hộp <code>&lt;label&gt;</code> chỉ <strong>39,06 × 24 px</strong>, nhưng <code>offsetParent</code> của nó là thẻ và vùng phủ <code>inset: 0</code> là <strong>576 × 71 px</strong>. <code>document.elementFromPoint()</code> ở góc trên-trái và dưới-phải của thẻ đều trả về <code>LABEL for="..."</code> — bấm vào khoảng trắng vẫn tick được ô, không cần bọc <code>&lt;input&gt;</code> vào trong <code>&lt;label&gt;</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nhóm thẻ chọn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-group" style="max-width:24rem"&gt;
   &lt;label class="form-label" for="lyPlanB"&gt;Chọn gói dịch vụ&lt;/label&gt;
   &lt;div class="vstack gap-2"&gt;
@@ -444,9 +456,9 @@ form-range-tick-label  form-range-ticks</code></pre>
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào khoảng trắng cạnh chữ — lớp phủ làm cả thẻ ăn click</p></div>
-<p>Trạng thái “được chọn” đến từ <code>:has(:checked)</code> của CSS, không phải JS: thẻ đang chọn đo được <code>background-color: oklch(0.976 0.001 245)</code> (= <code>--bs-bg-1</code>) và <code>border-color: oklch(0.84 0.008 245)</code> (= <code>--bs-border-color</code>); thẻ chưa chọn ra <code>rgba(0, 0, 0, 0)</code> cho cả hai. Hệ quả cần biết: vì <code>::before</code> phủ kín thẻ, <strong>đừng nhét nút hay link vào trong thẻ</strong> — nó nằm dưới lớp phủ và không bấm được.</p>
+<p>Trạng thái “được chọn” đến từ <code>:has(:checked)</code> của CSS, không phải JS: thẻ đang chọn đo được <code>background-color: oklch(0.976 0.001 245)</code> (= <code class="st-nowrap">--bs-bg-1</code>) và <code>border-color: oklch(0.84 0.008 245)</code> (= <code class="st-nowrap">--bs-border-color</code>); thẻ chưa chọn ra <code>rgba(0, 0, 0, 0)</code> cho cả hai. Hệ quả cần biết: vì <code>::before</code> phủ kín thẻ, <strong>đừng nhét nút hay link vào trong thẻ</strong> — nó nằm dưới lớp phủ và không bấm được.</p>
 <h2 id="nhiều-cột-vẫn-là-lưới-.row">Nhiều cột: vẫn là lưới <code>.row</code></h2>
-<p>v6 không có <code>.form-row</code>; muốn hai field cạnh nhau thì đặt mỗi <code>.form-field</code> vào một cột của <code>.row</code>. Kiểm chứng lại hai thói quen v5: <code>.row</code> ở v6 là <code>display: flex; flex-wrap: wrap; gap: var(--bs-gutter-y) var(--bs-gutter-x)</code> — <strong>không còn margin âm</strong> (đo <code>margin-left: 0px</code>), cột <strong>không còn padding đệm</strong> (đo <code>padding-left: 0px</code>). Vì <code>.row &gt; *</code> đặt <code>width: 100%</code>, một <code>div</code> trần mang <code>md:col-6</code> đã tự chiếm cả hàng dưới 768 px — không cần viết <code>.col-12</code>.</p>
+<p>v6 không có <code class="st-nowrap">.form-row</code>; muốn hai field cạnh nhau thì đặt mỗi <code class="st-nowrap">.form-field</code> vào một cột của <code>.row</code>. Kiểm chứng lại hai thói quen v5: <code>.row</code> ở v6 là <code>display: flex; flex-wrap: wrap; gap: var(--bs-gutter-y) var(--bs-gutter-x)</code> — <strong>không còn margin âm</strong> (đo <code>margin-left: 0px</code>), cột <strong>không còn padding đệm</strong> (đo <code>padding-left: 0px</code>). Vì <code>.row &gt; *</code> đặt <code>width: 100%</code>, một <code>div</code> trần mang <code class="st-nowrap">md:col-6</code> đã tự chiếm cả hàng dưới 768 px — không cần viết <code class="st-nowrap">.col-12</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Biểu mẫu hai cột</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form class="row g-3"&gt;
   &lt;div class="md:col-6"&gt;
     &lt;div class="form-field"&gt;&lt;label class="form-label" for="lyFirst"&gt;Họ&lt;/label&gt;&lt;input class="form-control" type="text" id="lyFirst"&gt;&lt;/div&gt;
@@ -471,9 +483,9 @@ form-range-tick-label  form-range-ticks</code></pre>
   &lt;div class="col-12"&gt;&lt;button type="submit" class="btn-solid theme-primary"&gt;Lưu địa chỉ&lt;/button&gt;&lt;/div&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ trình duyệt qua 768 px — lớp md:col-6 bám bề rộng cửa sổ</p></div>
 <div class="callout callout-meo">
-<p><strong>Quên <code>g-3</code> là hàng dính hàng.</strong> <code>.row</code> đặt mặc định <code>--bs-gutter-x: 1.5rem</code> nhưng <code>--bs-gutter-y: 0</code>, nên một <code>.row</code> trần đo ra <code>column-gap: 24px / row-gap: 0px</code> — hai cột cạnh nhau thì đẹp, còn khi co về một cột trên mobile thì field dưới <strong>áp sát</strong> field trên. Biểu mẫu nhiều hàng thì luôn thêm <code>.g-3</code> (8 px cho cả hai chiều) hoặc cặp <code>.gx-3 .gy-3</code>.</p>
+<p><strong>Quên <code class="st-nowrap">g-3</code> là hàng dính hàng.</strong> <code>.row</code> đặt mặc định <code>--bs-gutter-x: 1.5rem</code> nhưng <code>--bs-gutter-y: 0</code>, nên một <code>.row</code> trần đo ra <code>column-gap: 24px / row-gap: 0px</code> — hai cột cạnh nhau thì đẹp, còn khi co về một cột trên mobile thì field dưới <strong>áp sát</strong> field trên. Biểu mẫu nhiều hàng thì luôn thêm <code class="st-nowrap">.g-3</code> (8 px cho cả hai chiều) hoặc cặp <code>.gx-3 .gy-3</code>.</p>
 </div>
-<p>Muốn nhãn đứng bên trái control (kiểu horizontal form của v5), dùng <code>.row</code> + <code>.{tầng}:col-*</code> + <code>.col-form-label</code>:</p>
+<p>Muốn nhãn đứng bên trái control (kiểu horizontal form của v5), dùng <code>.row</code> + <code class="st-nowrap">.{tầng}:col-*</code> + <code class="st-nowrap">.col-form-label</code>:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nhãn bên trái</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form&gt;
   &lt;div class="row g-3"&gt;
     &lt;label class="sm:col-2 col-form-label" for="lyHMail"&gt;Email&lt;/label&gt;
@@ -491,9 +503,9 @@ form-range-tick-label  form-range-ticks</code></pre>
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">.col-form-label thêm padding-top 7 px để chữ giữa ô 38 px</p></div>
-<p>Đo ở cửa sổ 1440 px: cột nhãn <code>sm:col-2</code> rộng <strong>75,98 px</strong>, <code>padding-top: 7px</code>, đỉnh nhãn trùng đỉnh control (<code>0px</code>) — chữ giữa ô cao 38 px. Ở cửa sổ 375 px, <code>sm:col-2</code> nhả (đúng bản chất <code>@media</code>), nhãn tràn 576 px và tụt lên <strong>trên</strong> control.</p>
+<p>Đo ở cửa sổ 1440 px: cột nhãn <code class="st-nowrap">sm:col-2</code> rộng <strong>75,98 px</strong>, <code>padding-top: 7px</code>, đỉnh nhãn trùng đỉnh control (<code>0px</code>) — chữ giữa ô cao 38 px. Ở cửa sổ 375 px, <code class="st-nowrap">sm:col-2</code> nhả (đúng bản chất <code>@media</code>), nhãn tràn 576 px và tụt lên <strong>trên</strong> control.</p>
 <h2 id="hàng-nút-submitcancel">Hàng nút Submit/Cancel</h2>
-<p><code>.form-group</code> cũng gom được phần tử cuối biểu mẫu, còn <code>.stack-container</code> + <code>vstack md:hstack</code> lo hướng xếp nút:</p>
+<p><code class="st-nowrap">.form-group</code> cũng gom được phần tử cuối biểu mẫu, còn <code class="st-nowrap">.stack-container</code> + <code>vstack md:hstack</code> lo hướng xếp nút:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hàng nút cuối biểu mẫu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form class="row g-3"&gt;
   &lt;div class="col-12"&gt;
     &lt;div class="form-field"&gt;
@@ -511,9 +523,9 @@ form-range-tick-label  form-range-ticks</code></pre>
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn khung xem — stack đổi hướng theo khối cha, không theo cửa sổ</p></div>
-<p>Đo thật: trong <code>.stack-container</code> rộng <strong>260 px</strong> thì <code>flex-direction: column</code>; rộng <strong>800 px</strong> thì <code>row</code> — và khi thu cửa sổ xuống 375 px, khối 800 px vẫn là <code>row</code>. Đó là bằng chứng họ stack nằm trong <code>@container (width &gt;= 768px)</code> chứ không phải <code>@media</code>, nên muốn dùng <code>.md:hstack</code> phải có tổ tiên <code>.stack-container</code> (<code>container-type: inline-size</code>). Rule <code>[class*=vstack]</code> cũng <strong>không đặt <code>gap</code></strong> — khe hở 6 px ở demo trên đến từ <code>.gap-2</code>. Muốn cụm nút dồn sang phải thì bọc bằng <code>.hstack</code> rồi thêm <code>.justify-content-end</code>, hoặc cho <code>.form-text</code> đứng riêng một dòng như ví dụ.</p>
+<p>Đo thật: trong <code class="st-nowrap">.stack-container</code> rộng <strong>260 px</strong> thì <code>flex-direction: column</code>; rộng <strong>800 px</strong> thì <code>row</code> — và khi thu cửa sổ xuống 375 px, khối 800 px vẫn là <code>row</code>. Đó là bằng chứng họ stack nằm trong <code>@container (width &gt;= 768px)</code> chứ không phải <code>@media</code>, nên muốn dùng <code>.md:hstack</code> phải có tổ tiên <code class="st-nowrap">.stack-container</code> (<code>container-type: inline-size</code>). Rule <code>[class*=vstack]</code> cũng <strong>không đặt <code>gap</code></strong> — khe hở 6 px ở demo trên đến từ <code class="st-nowrap">.gap-2</code>. Muốn cụm nút dồn sang phải thì bọc bằng <code>.hstack</code> rồi thêm <code class="st-nowrap">.justify-content-end</code>, hoặc cho <code class="st-nowrap">.form-text</code> đứng riêng một dòng như ví dụ.</p>
 <h2 id="số-đo-thật-markup-đúng-vs-markup-v5-copy-sang">Số đo thật: markup đúng vs markup v5 copy sang</h2>
-<p>Cùng ba phần tử (nhãn, <code>input.form-control</code>, ghi chú <code>.form-text</code>), hai cách bọc. Cỡ chữ gốc 16 px, <code>--bs-spacer: 1rem</code>.</p>
+<p>Cùng ba phần tử (nhãn, <code class="st-nowrap">input.form-control</code>, ghi chú <code class="st-nowrap">.form-text</code>), hai cách bọc. Cỡ chữ gốc 16 px, <code>--bs-spacer: 1rem</code>.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -523,8 +535,8 @@ form-range-tick-label  form-range-ticks</code></pre>
 <thead>
 <tr>
 <th>Đại lượng</th>
-<th><code>.form-field</code> (v6)</th>
-<th><code>div.mb-3</code> kiểu v5 (đo)</th>
+<th><code class="st-nowrap">.form-field</code> (v6)</th>
+<th><code class="st-nowrap">div.mb-3</code> kiểu v5 (đo)</th>
 </tr>
 </thead>
 <tbody>
@@ -539,51 +551,51 @@ form-range-tick-label  form-range-ticks</code></pre>
 <td>8 px (do <code>.form-label { margin-bottom: calc(--bs-spacer / 2) }</code>)</td>
 </tr>
 <tr>
-<td>Control → <code>.form-text</code></td>
+<td>Control → <code class="st-nowrap">.form-text</code></td>
 <td><strong>8 px</strong> (cùng một <code>gap</code>)</td>
 <td><strong>4 px</strong>, và 4 px này đến từ line box chứ không lớp nào đặt</td>
 </tr>
 <tr>
 <td>Hộp nhãn</td>
 <td><code>justify-self: start</code>, rộng 39,83 px</td>
-<td><code>inline-block</code>, co giãn theo chữ xuống dòng</td>
+<td><code class="st-nowrap">inline-block</code>, co giãn theo chữ xuống dòng</td>
 </tr>
 <tr>
-<td><code>display</code> của <code>.form-text</code></td>
+<td><code>display</code> của <code class="st-nowrap">.form-text</code></td>
 <td><code>block</code> (grid blockify con trực tiếp)</td>
-<td><code>inline</code> — dist không đặt <code>display</code> cho <code>.form-text</code></td>
+<td><code>inline</code> — dist không đặt <code>display</code> cho <code class="st-nowrap">.form-text</code></td>
 </tr>
 <tr>
 <td>Nhịp giữa hai field</td>
 <td>một <code>gap</code> duy nhất, không cần lớp</td>
-<td>phụ thuộc <code>.mb-3</code> = <strong>8 px</strong> (thang spacer mới, v5 là 16 px)</td>
+<td>phụ thuộc <code class="st-nowrap">.mb-3</code> = <strong>8 px</strong> (thang spacer mới, v5 là 16 px)</td>
 </tr>
 <tr>
 <td>Control cao</td>
-<td>38 px (<code>.form-control</code>), <code>.form-control-sm</code> 32 px, <code>.form-control-lg</code> 44 px</td>
+<td>38 px (<code class="st-nowrap">.form-control</code>), <code class="st-nowrap">.form-control-sm</code> 32 px, <code class="st-nowrap">.form-control-lg</code> 44 px</td>
 <td>như nhau</td>
 </tr>
 </tbody>
 </table></div>
 <div class="callout callout-ghi-chu">
-<p><strong><code>div.mb-3</code> vẫn chạy, chỉ là không còn là cách chuẩn.</strong> Dist không gỡ <code>.mb-3</code>, nhưng biểu mẫu viết kiểu v5 sẽ có hai nhịp khác nhau trong cùng một field (8 px trên, 4 px dưới) và nhãn/cột không thẳng hàng khi chữ xuống dòng. Đổi sang <code>.form-field</code> thì một <code>gap: 0.5rem</code> quyết định hết. Docs 6.0 ở mục <em>Utilities</em> vẫn khuyên dùng margin utility — bản alpha.2 đã có <code>.form-field</code>, nên hãy theo <code>.form-field</code>.</p>
+<p><strong><code class="st-nowrap">div.mb-3</code> vẫn chạy, chỉ là không còn là cách chuẩn.</strong> Dist không gỡ <code class="st-nowrap">.mb-3</code>, nhưng biểu mẫu viết kiểu v5 sẽ có hai nhịp khác nhau trong cùng một field (8 px trên, 4 px dưới) và nhãn/cột không thẳng hàng khi chữ xuống dòng. Đổi sang <code class="st-nowrap">.form-field</code> thì một <code>gap: 0.5rem</code> quyết định hết. Docs 6.0 ở mục <em>Utilities</em> vẫn khuyên dùng margin utility — bản alpha.2 đã có <code class="st-nowrap">.form-field</code>, nên hãy theo <code class="st-nowrap">.form-field</code>.</p>
 </div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Viết <code>.form-row</code>, <code>.form-check</code>, <code>.form-select</code>.</strong> Cả ba đều 0 kết quả trong dist; biểu mẫu vẫn “chạy” nhưng mất toàn bộ style. Dùng <code>.row</code>, <code>.check</code>/<code>.radio</code>/<code>.switch</code>, <code>select.form-control</code>.</li>
-<li><strong>Nhét <code>.form-field</code> vào <code>.col</code> rồi bọc thêm <code>.row</code> một lần nữa.</strong> <code>.form-field</code> không cần <code>.row</code>; <code>.col</code> (hoặc <code>md:col-6</code>) là đủ. Lồng <code>.row</code> thừa tạo <code>--bs-gutter-x: 1.5rem</code> thứ hai và làm cột hẹp hơn dự kiến.</li>
-<li><strong>Gắn <code>.form-label</code> lên nhãn của field checkbox</strong> — nhãn tụt xuống hàng dưới, lệch 30 px đã đo ở trên.</li>
-<li><strong>Quên <code>.stack-container</code></strong> khi dùng <code>md:hstack</code>: không có tổ tiên khai <code>container-type</code> thì query bất lực, cụm nút nằm dọc vĩnh viễn và bạn tưởng bug của v6.</li>
-<li><strong>Kéo giãn ô chọn bề rộng trên thanh công cụ để thử <code>md:col-6</code>.</strong> Lưới bám <strong>cửa sổ</strong>; chỉ stack, <code>.grid</code>, <code>.card-group</code>… bám <strong>container</strong>. Muốn thấy cột đổi, hãy thay đổi bề rộng cửa sổ thật.</li>
-<li><strong>Dùng <code>.mt-n3</code>/<code>.me-n2</code> để tinh chỉnh vị trí field.</strong> Margin âm kiểu v5 không tồn tại ở alpha; dist chỉ sinh <code>ms--1 ms--2 me--1 me--2</code>. Tăng/giảm nhịp thì sửa <code>gap</code> của <code>.form-field</code> qua <code>.gap-&lt;n&gt;</code>.</li>
+<li><strong>Viết <code class="st-nowrap">.form-row</code>, <code class="st-nowrap">.form-check</code>, <code class="st-nowrap">.form-select</code>.</strong> Cả ba đều 0 kết quả trong dist; biểu mẫu vẫn “chạy” nhưng mất toàn bộ style. Dùng <code>.row</code>, <code>.check</code>/<code>.radio</code>/<code>.switch</code>, <code class="st-nowrap">select.form-control</code>.</li>
+<li><strong>Nhét <code class="st-nowrap">.form-field</code> vào <code>.col</code> rồi bọc thêm <code>.row</code> một lần nữa.</strong> <code class="st-nowrap">.form-field</code> không cần <code>.row</code>; <code>.col</code> (hoặc <code class="st-nowrap">md:col-6</code>) là đủ. Lồng <code>.row</code> thừa tạo <code>--bs-gutter-x: 1.5rem</code> thứ hai và làm cột hẹp hơn dự kiến.</li>
+<li><strong>Gắn <code class="st-nowrap">.form-label</code> lên nhãn của field checkbox</strong> — nhãn tụt xuống hàng dưới, lệch 30 px đã đo ở trên.</li>
+<li><strong>Quên <code class="st-nowrap">.stack-container</code></strong> khi dùng <code>md:hstack</code>: không có tổ tiên khai <code class="st-nowrap">container-type</code> thì query bất lực, cụm nút nằm dọc vĩnh viễn và bạn tưởng bug của v6.</li>
+<li><strong>Kéo giãn ô chọn bề rộng trên thanh công cụ để thử <code class="st-nowrap">md:col-6</code>.</strong> Lưới bám <strong>cửa sổ</strong>; chỉ stack, <code>.grid</code>, <code class="st-nowrap">.card-group</code>… bám <strong>container</strong>. Muốn thấy cột đổi, hãy thay đổi bề rộng cửa sổ thật.</li>
+<li><strong>Dùng <code class="st-nowrap">.mt-n3</code>/<code class="st-nowrap">.me-n2</code> để tinh chỉnh vị trí field.</strong> Margin âm kiểu v5 không tồn tại ở alpha; dist chỉ sinh <code>ms--1 ms--2 me--1 me--2</code>. Tăng/giảm nhịp thì sửa <code>gap</code> của <code class="st-nowrap">.form-field</code> qua <code class="st-nowrap">.gap-&lt;n&gt;</code>.</li>
 </ul>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bieu-mau/field.html"><code>.form-field</code> và nhãn</a> — từng chi tiết của một field, gồm <code>.form-field-content</code>.</li>
-<li><a href="../bieu-mau/radio.html">Radio</a> — cùng họ lớp <code>.radio</code>, nói về <code>.form-field-card</code> ở phía trạng thái chọn.</li>
-<li><a href="../bo-cuc/grid.html">Lưới 12 cột</a> — <code>.row</code>, <code>.col</code>, <code>.{tầng}:col-*</code> và <code>g-*</code>.</li>
-<li><a href="../tro-giup/stacks.html">Stack</a> — <code>vstack</code>/<code>hstack</code> và <code>.stack-container</code> cho hàng nút.</li>
-<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a> — nhánh <code>:has()</code> nối validation với nhãn trong <code>.form-field</code>.</li>
+<li><a href="../bieu-mau/field.html"><code class="st-nowrap">.form-field</code> và nhãn</a> — từng chi tiết của một field, gồm <code class="st-nowrap">.form-field-content</code>.</li>
+<li><a href="../bieu-mau/radio.html">Radio</a> — cùng họ lớp <code>.radio</code>, nói về <code class="st-nowrap">.form-field-card</code> ở phía trạng thái chọn.</li>
+<li><a href="../bo-cuc/grid.html">Lưới 12 cột</a> — <code>.row</code>, <code>.col</code>, <code class="st-nowrap">.{tầng}:col-*</code> và <code class="st-nowrap">g-*</code>.</li>
+<li><a href="../tro-giup/stacks.html">Stack</a> — <code>vstack</code>/<code>hstack</code> và <code class="st-nowrap">.stack-container</code> cho hàng nút.</li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a> — nhánh <code>:has()</code> nối validation với nhãn trong <code class="st-nowrap">.form-field</code>.</li>
 </ul>
 
       </article>

@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,19 +291,19 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Năm thứ phải đổi khi chuyển markup v5 sang.</strong> (1) <code>data-bs-toggle="modal"</code> → <code>"dialog"</code>; bundle v6 chỉ nhận đúng 12 giá trị toggle, không còn <code>modal</code> lẫn <code>dropdown</code>. (2) Ba lớp bọc <code>.modal</code> &gt; <code>.modal-dialog</code> &gt; <code>.modal-content</code> dồn lại thành <strong>một</strong> thẻ <code>&lt;dialog class="dialog"&gt;</code>. (3) <code>.modal-xxl</code> → <code>.dialog-2xl</code> (v6 đổi luôn tên tầng). (4) <code>.modal-backdrop</code> biến mất — nền tối giờ là <code>::backdrop</code> của trình duyệt. (5) <code>.modal-open</code> trên <code>&lt;body&gt;</code> → <code>.dialog-open</code> trên <code>&lt;html&gt;</code>.</p>
+<p><strong>Năm thứ phải đổi khi chuyển markup v5 sang.</strong> (1) <code class="st-nowrap">data-bs-toggle="modal"</code> → <code>"dialog"</code>; bundle v6 chỉ nhận đúng 12 giá trị toggle, không còn <code>modal</code> lẫn <code>dropdown</code>. (2) Ba lớp bọc <code>.modal</code> &gt; <code class="st-nowrap">.modal-dialog</code> &gt; <code class="st-nowrap">.modal-content</code> dồn lại thành <strong>một</strong> thẻ <code>&lt;dialog class="dialog"&gt;</code>. (3) <code class="st-nowrap">.modal-xxl</code> → <code class="st-nowrap">.dialog-2xl</code> (v6 đổi luôn tên tầng). (4) <code class="st-nowrap">.modal-backdrop</code> biến mất — nền tối giờ là <code>::backdrop</code> của trình duyệt. (5) <code class="st-nowrap">.modal-open</code> trên <code>&lt;body&gt;</code> → <code class="st-nowrap">.dialog-open</code> trên <code>&lt;html&gt;</code>.</p>
 </div>
 <h2 id="vì-sao-v6-bỏ-modal-để-dùng-dialog-gốc">Vì sao v6 bỏ Modal để dùng <code>&lt;dialog&gt;</code> gốc</h2>
 <p>Bốn việc khó nhất của modal do trình duyệt lo hẳn, không cần plugin:</p>
 <ul>
-<li><code>showModal()</code> đẩy phần tử lên <strong>top layer</strong> — khối cuối cùng trong cây render, nằm trên mọi <code>z-index</code> thường.</li>
-<li><code>::backdrop</code> là phần tử nền thật, do trình duyệt vẽ và tự xoá khi đóng, nên không còn cảnh <code>.modal-backdrop</code> chết đọng trong DOM.</li>
+<li><code>showModal()</code> đẩy phần tử lên <strong>top layer</strong> — khối cuối cùng trong cây render, nằm trên mọi <code class="st-nowrap">z-index</code> thường.</li>
+<li><code>::backdrop</code> là phần tử nền thật, do trình duyệt vẽ và tự xoá khi đóng, nên không còn cảnh <code class="st-nowrap">.modal-backdrop</code> chết đọng trong DOM.</li>
 <li>Focus bị nhốt trong dialog và <strong>trả về</strong> phần tử kích hoạt khi đóng; mọi thứ ngoài dialog trở nên <code>inert</code>.</li>
 <li>Phím Esc phát sinh sự kiện <code>cancel</code> — Bootstrap chỉ cần chặn hoặc tiếp quản.</li>
 </ul>
-<p>Bootstrap vẫn làm ba việc mà native không có: khoá cuộn trang kèm bù trừ chiều rộng scrollbar, chạy sự kiện <code>show/shown/hide/hidden</code> trả về promise, và phối hợp lớp <code>.hiding</code> để <strong>cả lúc đóng</strong> cũng có animation — native <code>close()</code> ẩn phần tử ngay, không kịp chạy transition. Phần JS chỉ gọi <code>showModal()</code>/<code>show()</code>/<code>close()</code>, ghi <code>closedby</code> và dò <code>:modal</code>; <code>inert</code> cho toàn trang là trình duyệt tự làm — <code>DialogBase</code> không có dòng nào đụng tới thuộc tính <code>inert</code>.</p>
+<p>Bootstrap vẫn làm ba việc mà native không có: khoá cuộn trang kèm bù trừ chiều rộng scrollbar, chạy sự kiện <code class="st-nowrap">show/shown/hide/hidden</code> trả về promise, và phối hợp lớp <code>.hiding</code> để <strong>cả lúc đóng</strong> cũng có animation — native <code>close()</code> ẩn phần tử ngay, không kịp chạy transition. Phần JS chỉ gọi <code>showModal()</code>/<code>show()</code>/<code>close()</code>, ghi <code>closedby</code> và dò <code>:modal</code>; <code>inert</code> cho toàn trang là trình duyệt tự làm — <code>DialogBase</code> không có dòng nào đụng tới thuộc tính <code>inert</code>.</p>
 <h2 id="lớp-.dialog-trong-dist">19 lớp <code>.dialog*</code> trong dist</h2>
-<p>Đếm bằng <code>grep -o '\.dialog[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> — ra đúng <strong>19 tên</strong>, cộng 5 biến thể prefix <code>-down:</code>. Phân tầng như sau:</p>
+<p>Đếm bằng <code>grep -o '\.dialog[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> — ra đúng <strong>19 tên</strong>, cộng 5 biến thể prefix <code class="st-nowrap">-down:</code>. Phân tầng như sau:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -309,37 +321,37 @@
 <tr>
 <td><code>.dialog</code></td>
 <td>gốc</td>
-<td><code>&lt;dialog&gt;</code>: <code>display:none</code>, <code>[open]</code> → <code>display:flex</code>, <code>flex-direction:column</code>, rộng <code>var(--bs-dialog-width)</code> (500px), bo <code>--bs-radius-7</code>, đổ <code>--bs-box-shadow-xl</code></td>
+<td><code>&lt;dialog&gt;</code>: <code>display:none</code>, <code>[open]</code> → <code>display:flex</code>, <code class="st-nowrap">flex-direction:column</code>, rộng <code class="st-nowrap">var(--bs-dialog-width)</code> (500px), bo <code class="st-nowrap">--bs-radius-7</code>, đổ <code class="st-nowrap">--bs-box-shadow-xl</code></td>
 </tr>
 <tr>
-<td><code>.dialog-header</code></td>
+<td><code class="st-nowrap">.dialog-header</code></td>
 <td>cấu trúc</td>
-<td><code>flex-shrink:0</code>, viền chân; <code>.btn-close</code> bên trong tự đẩy ra mép cuối</td>
+<td><code class="st-nowrap">flex-shrink:0</code>, viền chân; <code class="st-nowrap">.btn-close</code> bên trong tự đẩy ra mép cuối</td>
 </tr>
 <tr>
-<td><code>.dialog-title</code></td>
+<td><code class="st-nowrap">.dialog-title</code></td>
 <td>cấu trúc</td>
-<td><code>font-size: var(--bs-font-size-md)</code>, <code>line-height:1.25</code>, <code>margin-bottom:0</code></td>
+<td><code>font-size: var(--bs-font-size-md)</code>, <code class="st-nowrap">line-height:1.25</code>, <code class="st-nowrap">margin-bottom:0</code></td>
 </tr>
 <tr>
-<td><code>.dialog-body</code></td>
+<td><code class="st-nowrap">.dialog-body</code></td>
 <td>cấu trúc</td>
 <td><code>position:relative</code>, <code>flex:1 1 auto</code>, <code>padding: var(--bs-dialog-padding)</code> = 1rem</td>
 </tr>
 <tr>
-<td><code>.dialog-footer</code></td>
+<td><code class="st-nowrap">.dialog-footer</code></td>
 <td>cấu trúc</td>
-<td><code>flex-shrink:0</code>, <code>flex-wrap:wrap</code>, <code>justify-content:flex-end</code>, <code>gap:.5rem</code></td>
+<td><code class="st-nowrap">flex-shrink:0</code>, <code class="st-nowrap">flex-wrap:wrap</code>, <code class="st-nowrap">justify-content:flex-end</code>, <code>gap:.5rem</code></td>
 </tr>
 <tr>
-<td><code>.dialog-sm</code> / <code>.dialog-lg</code> / <code>.dialog-xl</code> / <code>.dialog-2xl</code></td>
+<td><code class="st-nowrap">.dialog-sm</code> / <code class="st-nowrap">.dialog-lg</code> / <code class="st-nowrap">.dialog-xl</code> / <code class="st-nowrap">.dialog-2xl</code></td>
 <td><strong>kích thước</strong></td>
-<td>Từng lớp chỉ gán <code>--bs-dialog-width</code>: 280 / 800 / 1140 / 1440px. <code>.dialog-2xl</code> thay cho <code>.modal-xxl</code>, mặc định 500px không có lớp riêng</td>
+<td>Từng lớp chỉ gán <code class="st-nowrap">--bs-dialog-width</code>: 280 / 800 / 1140 / 1440px. <code class="st-nowrap">.dialog-2xl</code> thay cho <code class="st-nowrap">.modal-xxl</code>, mặc định 500px không có lớp riêng</td>
 </tr>
 <tr>
-<td><code>.dialog-fullscreen</code></td>
+<td><code class="st-nowrap">.dialog-fullscreen</code></td>
 <td><strong>kích thước</strong></td>
-<td>width 100vw, <code>--bs-dialog-margin:0</code>, radius 0, <strong>border-width 0</strong>, <code>max-height:none</code></td>
+<td>width 100vw, <code class="st-nowrap">--bs-dialog-margin:0</code>, radius 0, <strong>border-width 0</strong>, <code class="st-nowrap">max-height:none</code></td>
 </tr>
 <tr>
 <td><code>.sm-down:dialog-fullscreen</code> … <code>.2xl-down:dialog-fullscreen</code></td>
@@ -347,49 +359,49 @@
 <td>Như trên nhưng bọc trong <code>@media (width &lt; 576/768/1024/1280/1536px)</code>; <strong>thiếu</strong> <code>--bs-dialog-border-width: 0</code></td>
 </tr>
 <tr>
-<td><code>.dialog-scrollable</code></td>
+<td><code class="st-nowrap">.dialog-scrollable</code></td>
 <td>hành vi</td>
-<td><code>.dialog-scrollable[open]</code> ghim <code>max-height: calc(100% - 2×margin)</code>, <code>.dialog-body</code> thành <code>overflow-y:auto</code></td>
+<td><code class="st-nowrap">.dialog-scrollable[open]</code> ghim <code>max-height: calc(100% - 2×margin)</code>, <code class="st-nowrap">.dialog-body</code> thành <code class="st-nowrap">overflow-y:auto</code></td>
 </tr>
 <tr>
-<td><code>.dialog-instant</code></td>
+<td><code class="st-nowrap">.dialog-instant</code></td>
 <td>hành vi</td>
-<td>Tắt transition: mọi rule fade/slide đều gắn <code>:not(.dialog-instant)</code></td>
+<td>Tắt transition: mọi rule fade/slide đều gắn <code class="st-nowrap">:not(.dialog-instant)</code></td>
 </tr>
 <tr>
-<td><code>.dialog-slide-up</code> / <code>.dialog-slide-down</code></td>
+<td><code class="st-nowrap">.dialog-slide-up</code> / <code class="st-nowrap">.dialog-slide-down</code></td>
 <td>hành vi</td>
-<td>Điểm xuất phát <code>translateY(3rem)</code> / <code>translateY(-3rem)</code>, có cả trong <code>@starting-style</code></td>
+<td>Điểm xuất phát <code>translateY(3rem)</code> / <code class="st-nowrap">translateY(-3rem)</code>, có cả trong <code class="st-nowrap">@starting-style</code></td>
 </tr>
 <tr>
-<td><code>.dialog-static</code></td>
+<td><code class="st-nowrap">.dialog-static</code></td>
 <td>hành vi</td>
 <td><strong>JS thêm tạm</strong>: <code>[open].dialog-static:not(.hiding) { transform: scale(1.02) }</code> — cú nảy khi nền bị khóa</td>
 </tr>
 <tr>
-<td><code>.dialog-nonmodal</code></td>
+<td><code class="st-nowrap">.dialog-nonmodal</code></td>
 <td>hành vi</td>
 <td><strong>JS thêm</strong> khi <code>modal:false</code>: <code>position:fixed</code>, <code>inset:0</code>, <code>z-index: var(--bs-z-dialog)</code></td>
 </tr>
 <tr>
-<td><code>.dialog-no-backdrop</code></td>
+<td><code class="st-nowrap">.dialog-no-backdrop</code></td>
 <td>hành vi</td>
 <td><strong>JS thêm</strong> khi <code>backdrop:false</code>: <code>::backdrop</code> → <code>background-color:transparent !important; backdrop-filter:none !important</code></td>
 </tr>
 <tr>
-<td><code>.dialog-swap-in</code></td>
+<td><code class="st-nowrap">.dialog-swap-in</code></td>
 <td>hành vi</td>
-<td><strong>JS thêm tạm</strong> cho dialog mới khi đổi dialog, để <code>@starting-style</code> không làm nền chớp trắng</td>
+<td><strong>JS thêm tạm</strong> cho dialog mới khi đổi dialog, để <code class="st-nowrap">@starting-style</code> không làm nền chớp trắng</td>
 </tr>
 <tr>
-<td><code>.dialog-open</code></td>
+<td><code class="st-nowrap">.dialog-open</code></td>
 <td>hành vi</td>
 <td><strong>JS thêm lên <code>&lt;html&gt;</code></strong>: <code>:root.dialog-open { overflow:hidden }</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Bốn lớp <code>.dialog-static</code>, <code>.dialog-nonmodal</code>, <code>.dialog-no-backdrop</code>, <code>.dialog-swap-in</code> thuộc về trạng thái chạy — đừng viết tay vào markup.</p>
-<h2 id="markup-tối-thiểu-và-bộ-thuộc-tính-data-bs-">Markup tối thiểu và bộ thuộc tính <code>data-bs-*</code></h2>
+<p>Bốn lớp <code class="st-nowrap">.dialog-static</code>, <code class="st-nowrap">.dialog-nonmodal</code>, <code class="st-nowrap">.dialog-no-backdrop</code>, <code class="st-nowrap">.dialog-swap-in</code> thuộc về trạng thái chạy — đừng viết tay vào markup.</p>
+<h2 id="markup-tối-thiểu-và-bộ-thuộc-tính-data-bs-">Markup tối thiểu và bộ thuộc tính <code class="st-nowrap">data-bs-*</code></h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Dialog đầu tiên</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#dBan"&gt;Xin mở dialog&lt;/button&gt;
 
 &lt;dialog class="dialog" id="dBan" aria-labelledby="dBanLabel"&gt;
@@ -412,39 +424,39 @@
 </thead>
 <tbody>
 <tr>
-<td><code>data-bs-toggle="dialog"</code></td>
+<td><code class="st-nowrap">data-bs-toggle="dialog"</code></td>
 <td>nút</td>
-<td>Delegated <code>click.bs.dialog.data-api</code> trên <code>document</code>; chọn dialog qua <code>getElementFromSelector</code></td>
+<td>Delegated <code class="st-nowrap">click.bs.dialog.data-api</code> trên <code>document</code>; chọn dialog qua <code>getElementFromSelector</code></td>
 </tr>
 <tr>
-<td><code>data-bs-target="#id"</code></td>
+<td><code class="st-nowrap">data-bs-target="#id"</code></td>
 <td>nút</td>
 <td>Bắt buộc — <code>new HTMLDialogElement</code> không khớp thì handler <code>return</code> luôn</td>
 </tr>
 <tr>
-<td><code>data-bs-dismiss="dialog"</code></td>
+<td><code class="st-nowrap">data-bs-dismiss="dialog"</code></td>
 <td>nút trong dialog</td>
-<td><code>enableDismissTrigger(Dialog)</code> → đích là <code>closest('.dialog, [class*=":dialog"]')</code> nếu không ghi <code>data-bs-target</code></td>
+<td><code>enableDismissTrigger(Dialog)</code> → đích là <code>closest('.dialog, [class*=":dialog"]')</code> nếu không ghi <code class="st-nowrap">data-bs-target</code></td>
 </tr>
 <tr>
-<td><code>data-bs-backdrop</code></td>
+<td><code class="st-nowrap">data-bs-backdrop</code></td>
 <td><strong>nút</strong></td>
 <td><code>true</code> (mặc định) / <code>false</code> / <code>"static"</code></td>
 </tr>
 <tr>
-<td><code>data-bs-modal="false"</code></td>
+<td><code class="st-nowrap">data-bs-modal="false"</code></td>
 <td><strong>nút</strong></td>
 <td>Mở bằng <code>show()</code> thay vì <code>showModal()</code></td>
 </tr>
 <tr>
-<td><code>data-bs-keyboard="false"</code></td>
+<td><code class="st-nowrap">data-bs-keyboard="false"</code></td>
 <td><strong>nút</strong></td>
 <td>Esc không đóng nữa, thay bằng cú nảy</td>
 </tr>
 <tr>
-<td><code>aria-labelledby</code> / <code>aria-describedby</code></td>
+<td><code class="st-nowrap">aria-labelledby</code> / <code class="st-nowrap">aria-describedby</code></td>
 <td><code>&lt;dialog&gt;</code></td>
-<td>Trỏ id của <code>.dialog-title</code> và khối mô tả trong <code>.dialog-body</code>; không có tiêu đề hiển thị thì dùng <code>aria-label</code></td>
+<td>Trỏ id của <code class="st-nowrap">.dialog-title</code> và khối mô tả trong <code class="st-nowrap">.dialog-body</code>; không có tiêu đề hiển thị thì dùng <code class="st-nowrap">aria-label</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -453,7 +465,7 @@
 <p>Token nền dựng sẵn khác v5 ở chỗ có blur:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>--bs-dialog-backdrop-bg<span class="in">:</span> light-dark<span class="in">(</span>rgba<span class="in">(</span>0<span class="op">,</span> 0<span class="op">,</span> 0<span class="op">,</span> <span class="fu">.5</span><span class="in">)</span><span class="op">,</span> rgba<span class="in">(</span>0<span class="op">,</span> 0<span class="op">,</span> 0<span class="op">,</span> <span class="fu">.65</span><span class="in">))</span>;</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>--bs-dialog-backdrop-blur<span class="in">:</span> 8px;   <span class="co">/* v5 không có lớp nhoè nào */</span></span></code></pre></div>
-<p>Vì dùng <code>light-dark()</code> nên chỉ cần <code>data-bs-theme="dark"</code> trên thẻ <code>&lt;dialog&gt;</code> là nền tối đi theo. <code>backdrop-filter</code> được transition cùng <code>background-color</code>, có <code>allow-discrete</code> cho <code>display</code>/<code>overlay</code> — đó là lý do nền fade mượt cả khi đóng.</p>
+<p>Vì dùng <code class="st-nowrap">light-dark()</code> nên chỉ cần <code class="st-nowrap">data-bs-theme="dark"</code> trên thẻ <code>&lt;dialog&gt;</code> là nền tối đi theo. <code class="st-nowrap">backdrop-filter</code> được transition cùng <code class="st-nowrap">background-color</code>, có <code class="st-nowrap">allow-discrete</code> cho <code>display</code>/<code>overlay</code> — đó là lý do nền fade mượt cả khi đóng.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nền tĩnh — bấm ra ngoài không đóng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#dStatic" data-bs-backdrop="static"&gt;Dialog nền tĩnh&lt;/button&gt;
 
 &lt;dialog class="dialog" id="dStatic" aria-labelledby="dStaticLabel"&gt;
@@ -469,11 +481,11 @@
 &lt;/dialog&gt;</textarea></div></div></div><p class="st-demo__hint">Dialog phụ không chặn trang: vẫn bấm được nút bên dưới nó</p></div>
 <p>Cơ chế click-ngoài-nền không phải <code>::backdrop</code> nhận sự kiện: <code>DialogBase</code> ghi <code>pointerdown</code> trên chính thẻ dialog, đo <code>getBoundingClientRect()</code> để chắc toạ độ nằm ngoài hộp, rồi mới xét <code>backdrop</code>. Muốn chặn một hide do Bootstrap phát ra, nghe <code>hide.bs.dialog</code> và gọi <code>preventDefault()</code>.</p>
 <div class="callout callout-loi">
-<p>Docs 6.0 viết bảng kích thước “kick in at certain breakpoints” và gọi cột là <em>Dialog max-width</em>. Cả hai đều lệch dist: <code>.dialog-sm/.dialog-lg/.dialog-xl/.dialog-2xl</code> nằm ở <strong>gốc</strong>, không bọc trong <code>@media</code> hay <code>@container</code> nào, và token chúng gán là <code>--bs-dialog-width</code> (<strong>width</strong>), không phải max-width. Trình duyệt chỉ còn kẹp bởi <code>max-width: calc(100% - var(--bs-dialog-margin) * 2)</code>, tức hẹp hơn màn hình bao nhiêu cũng co lại vừa.</p>
+<p>Docs 6.0 viết bảng kích thước “kick in at certain breakpoints” và gọi cột là <em>Dialog max-width</em>. Cả hai đều lệch dist: <code>.dialog-sm/.dialog-lg/.dialog-xl/.dialog-2xl</code> nằm ở <strong>gốc</strong>, không bọc trong <code>@media</code> hay <code>@container</code> nào, và token chúng gán là <code class="st-nowrap">--bs-dialog-width</code> (<strong>width</strong>), không phải max-width. Trình duyệt chỉ còn kẹp bởi <code>max-width: calc(100% - var(--bs-dialog-margin) * 2)</code>, tức hẹp hơn màn hình bao nhiêu cũng co lại vừa.</p>
 </div>
 <h3 id="khóa-cuộn-trang-và-in-ấn">Khóa cuộn trang và in ấn</h3>
-<p><code>lockScroll()</code> thêm <code>.dialog-open</code> lên <code>documentElement</code> cho dialog cuộn-khoá <strong>đầu tiên</strong>, đếm chủ sở hữu trong một <code>Map</code>, và chỉ gỡ khi cái cuối cùng đóng. Vì v6 không còn đặt <code>scrollbar-gutter: stable</code> toàn cục (<code>grep</code> trong dist chỉ còn <strong>1</strong> lần, nằm ở rule <code>pre</code>), nó đo <code>offsetWidth</code> trước/sau rồi đắp <code>padding-inline</code> cho <code>&lt;html&gt;</code> và <code>margin-inline</code> cho các phần tử <code>.fixed-top, .fixed-bottom, .is-fixed</code> đang <code>position:fixed</code> và rộng bằng viewport. Lưu ý <code>.is-fixed</code> <strong>không có rule nào trong dist CSS</strong> (<code>grep -c</code> = 0): đó là cái mốc JS dò theo, bạn tự đặt lớp lên thanh nổi của mình.</p>
-<p>Chuyện in ấn thì dist bỏ hẳn: <code>@media print</code> xuất hiện <strong>0</strong> lần trong <code>bootstrap.css</code> alpha.2, nên không có quy tắc nào đưa dialog từ top layer về dòng chảy trang giấy. Muốn in biên lai hay phiếu khảo sát thì tự viết <code>@media print</code>, tự đổi <code>position</code>/<code>max-height</code> cho <code>.dialog</code>, và cân nhắc in một khối nội dung thường thay vì in dialog.</p>
+<p><code>lockScroll()</code> thêm <code class="st-nowrap">.dialog-open</code> lên <code>documentElement</code> cho dialog cuộn-khoá <strong>đầu tiên</strong>, đếm chủ sở hữu trong một <code>Map</code>, và chỉ gỡ khi cái cuối cùng đóng. Vì v6 không còn đặt <code>scrollbar-gutter: stable</code> toàn cục (<code>grep</code> trong dist chỉ còn <strong>1</strong> lần, nằm ở rule <code>pre</code>), nó đo <code>offsetWidth</code> trước/sau rồi đắp <code class="st-nowrap">padding-inline</code> cho <code>&lt;html&gt;</code> và <code class="st-nowrap">margin-inline</code> cho các phần tử <code>.fixed-top, .fixed-bottom, .is-fixed</code> đang <code>position:fixed</code> và rộng bằng viewport. Lưu ý <code class="st-nowrap">.is-fixed</code> <strong>không có rule nào trong dist CSS</strong> (<code>grep -c</code> = 0): đó là cái mốc JS dò theo, bạn tự đặt lớp lên thanh nổi của mình.</p>
+<p>Chuyện in ấn thì dist bỏ hẳn: <code>@media print</code> xuất hiện <strong>0</strong> lần trong <code>bootstrap.css</code> alpha.2, nên không có quy tắc nào đưa dialog từ top layer về dòng chảy trang giấy. Muốn in biên lai hay phiếu khảo sát thì tự viết <code>@media print</code>, tự đổi <code>position</code>/<code class="st-nowrap">max-height</code> cho <code>.dialog</code>, và cân nhắc in một khối nội dung thường thay vì in dialog.</p>
 <h2 id="chuyển-động-và-kích-thước">Chuyển động và kích thước</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Fade mặc định, slide, instant</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#dUp"&gt;Slide up&lt;/button&gt;&lt;button type="button" class="btn-solid theme-secondary" data-bs-toggle="dialog" data-bs-target="#dDown"&gt;Slide down&lt;/button&gt;&lt;button type="button" class="btn-outline theme-secondary" data-bs-toggle="dialog" data-bs-target="#dInst"&gt;Instant&lt;/button&gt;
 
@@ -523,10 +535,10 @@
   &lt;div class="dialog-body"&gt;&lt;p&gt;Dưới 768px thì áp sát biên, từ 768px trở lên quay về bề rộng token. Khác biệt duy nhất với &lt;code&gt;.dialog-fullscreen&lt;/code&gt;: biến thể &lt;code&gt;-down:&lt;/code&gt; không đặt &lt;code&gt;--bs-dialog-border-width: 0&lt;/code&gt;, nên vẫn còn một đường viền.&lt;/p&gt;&lt;/div&gt;
 &lt;/dialog&gt;</textarea></div></div></div><p class="st-demo__hint">Dialog dưới chỉ fullscreen khi cửa sổ hẹp hơn 768px — phải kéo giãn cửa sổ trình duyệt</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><code>getOrCreateInstance(target, config)</code> trả instance <strong>cũ</strong> nếu thẻ dialog đã từng mở, và nhánh đó bỏ luôn tham số <code>config</code>. Nút A đặt <code>data-bs-backdrop="static"</code> rồi thì nút B cùng đích đặt <code>data-bs-backdrop="false"</code> không thay đổi được gì. Muốn một nội dung có hai hành vi, dùng hai thẻ <code>&lt;dialog&gt;</code> — hoặc đặt tuỳ chọn ở nút được bấm đầu tiên.</p>
+<p><code>getOrCreateInstance(target, config)</code> trả instance <strong>cũ</strong> nếu thẻ dialog đã từng mở, và nhánh đó bỏ luôn tham số <code>config</code>. Nút A đặt <code>data-bs-backdrop="static"</code> rồi thì nút B cùng đích đặt <code class="st-nowrap">data-bs-backdrop="false"</code> không thay đổi được gì. Muốn một nội dung có hai hành vi, dùng hai thẻ <code>&lt;dialog&gt;</code> — hoặc đặt tuỳ chọn ở nút được bấm đầu tiên.</p>
 </div>
 <h2 id="top-layer-overlay-dialog-lồng-nhau-và-z-index">Top layer: overlay, dialog lồng nhau và z-index</h2>
-<p><code>showModal()</code> đặt dialog vào top layer — vị trí đứng <strong>trên mọi</strong> <code>z-index</code> thường, kể cả toast 1070. Hệ quả thực dụng: toast, tooltip, popover, menu tạo ở ngoài dialog sẽ bị chìm. Trang docs khuyên đưa <code>.toast-container</code> vào <strong>bên trong</strong> thẻ dialog, và dist đã nghiệm sẵn <code>tooltip</code>/<code>popover</code> tự đổi container: <code>_show()</code> của Tooltip chạy <code>closest("dialog[open]")</code> — nếu có và container đang là <code>document.body</code> thì chuyển đích về chính dialog đó.</p>
+<p><code>showModal()</code> đặt dialog vào top layer — vị trí đứng <strong>trên mọi</strong> <code class="st-nowrap">z-index</code> thường, kể cả toast 1070. Hệ quả thực dụng: toast, tooltip, popover, menu tạo ở ngoài dialog sẽ bị chìm. Trang docs khuyên đưa <code class="st-nowrap">.toast-container</code> vào <strong>bên trong</strong> thẻ dialog, và dist đã nghiệm sẵn <code>tooltip</code>/<code>popover</code> tự đổi container: <code>_show()</code> của Tooltip chạy <code>closest("dialog[open]")</code> — nếu có và container đang là <code>document.body</code> thì chuyển đích về chính dialog đó.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -542,22 +554,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-z-menu</code> / <code>--bs-z-sticky</code> / <code>--bs-z-fixed</code></td>
+<td><code class="st-nowrap">--bs-z-menu</code> / <code class="st-nowrap">--bs-z-sticky</code> / <code class="st-nowrap">--bs-z-fixed</code></td>
 <td>1000 / 1010 / 1020</td>
 <td>Thường → bị dialog đè</td>
 </tr>
 <tr>
-<td><code>--bs-z-drawer</code></td>
+<td><code class="st-nowrap">--bs-z-drawer</code></td>
 <td>1030</td>
 <td>Cũng là <code>&lt;dialog&gt;</code> — ai <code>showModal()</code> sau thì nổi hơn</td>
 </tr>
 <tr>
-<td><code>--bs-z-dialog</code></td>
+<td><code class="st-nowrap">--bs-z-dialog</code></td>
 <td>1040</td>
-<td><strong>Chỉ <code>.dialog-nonmodal</code> dùng</strong>; dialog modal không cần tới nó</td>
+<td><strong>Chỉ <code class="st-nowrap">.dialog-nonmodal</code> dùng</strong>; dialog modal không cần tới nó</td>
 </tr>
 <tr>
-<td><code>--bs-z-popover</code> / <code>--bs-z-tooltip</code> / <code>--bs-z-toast</code></td>
+<td><code class="st-nowrap">--bs-z-popover</code> / <code class="st-nowrap">--bs-z-tooltip</code> / <code class="st-nowrap">--bs-z-toast</code></td>
 <td>1050 / 1060 / 1070</td>
 <td>Chìm nếu render ngoài dialog</td>
 </tr>
@@ -600,7 +612,7 @@
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>el<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&#39;shown.bs.dialog&#39;</span><span class="op">,</span> () <span class="kw">=&gt;</span> <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&#39;đã hiện, sau transition&#39;</span>))</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="cf">await</span> d<span class="op">.</span><span class="fu">hide</span>()   <span class="co">// promise resolve ở hidden.bs.dialog</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>d<span class="op">.</span><span class="fu">dispose</span>()      <span class="co">// gỡ listener, xoá data key bs.dialog</span></span></code></pre></div>
-<p>Mặc định của <code>Dialog</code>: <code>backdrop: true</code>, <code>keyboard: true</code>, <code>modal: true</code>; <code>DefaultType</code> khai <code>backdrop</code> là <code>(boolean|string)</code> — hai cái kia là <code>boolean</code> thuần. Cả ba đọc qua <code>Manipulator.getDataAttributes</code>, mà hàm này quét <strong>mọi</strong> key <code>data-bs-*</code> của nút rồi bỏ prefix <code>bs</code>, nên <code>data-bs-backdrop</code> hay <code>data-bs-modal</code> chạy dù bundle không chứa literal nào trong số chúng; <code>normalizeData</code> đổi chuỗi <code>"false"</code> thành boolean <code>false</code>. <code>show() / hide() / toggle()</code> <strong>trả về promise</strong> từ alpha.2 (v5 trả <code>undefined</code>); <code>handleUpdate()</code> là hàm rỗng giữ cho API khớp Modal cũ, vì native tự lo định vị.</p>
+<p>Mặc định của <code>Dialog</code>: <code>backdrop: true</code>, <code>keyboard: true</code>, <code>modal: true</code>; <code>DefaultType</code> khai <code>backdrop</code> là <code>(boolean|string)</code> — hai cái kia là <code>boolean</code> thuần. Cả ba đọc qua <code>Manipulator.getDataAttributes</code>, mà hàm này quét <strong>mọi</strong> key <code class="st-nowrap">data-bs-*</code> của nút rồi bỏ prefix <code>bs</code>, nên <code class="st-nowrap">data-bs-backdrop</code> hay <code class="st-nowrap">data-bs-modal</code> chạy dù bundle không chứa literal nào trong số chúng; <code>normalizeData</code> đổi chuỗi <code>"false"</code> thành boolean <code>false</code>. <code>show() / hide() / toggle()</code> <strong>trả về promise</strong> từ alpha.2 (v5 trả <code>undefined</code>); <code>handleUpdate()</code> là hàm rỗng giữ cho API khớp Modal cũ, vì native tự lo định vị.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 50%" />
@@ -658,7 +670,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>&lt;div class="modal"&gt;</code> + <code>.modal-dialog</code> + <code>.modal-content</code></td>
+<td><code>&lt;div class="modal"&gt;</code> + <code class="st-nowrap">.modal-dialog</code> + <code class="st-nowrap">.modal-content</code></td>
 <td><code>&lt;dialog class="dialog"&gt;</code></td>
 <td>Hai lớp bọc bị gỡ hoàn toàn</td>
 </tr>
@@ -668,13 +680,13 @@
 <td>Đổi tên máy móc, markup giữ nguyên</td>
 </tr>
 <tr>
-<td><code>.modal-sm/-lg/-xl/-xxl</code></td>
-<td><code>.dialog-sm/-lg/-xl/-2xl</code></td>
-<td><code>.dialog-2xl</code> = 1440px, mới ở alpha.2</td>
+<td><code class="st-nowrap">.modal-sm/-lg/-xl/-xxl</code></td>
+<td><code class="st-nowrap">.dialog-sm/-lg/-xl/-2xl</code></td>
+<td><code class="st-nowrap">.dialog-2xl</code> = 1440px, mới ở alpha.2</td>
 </tr>
 <tr>
-<td><code>.modal-dialog-scrollable</code></td>
-<td><code>.dialog-scrollable</code></td>
+<td><code class="st-nowrap">.modal-dialog-scrollable</code></td>
+<td><code class="st-nowrap">.dialog-scrollable</code></td>
 <td>Đặt thẳng trên thẻ dialog</td>
 </tr>
 <tr>
@@ -683,19 +695,19 @@
 <td>Đủ <code>sm</code>…<code>2xl</code></td>
 </tr>
 <tr>
-<td><code>.modal.fade</code>, <code>.modal.show</code>, <code>.modal-static</code></td>
-<td>mặc định fade + <code>@starting-style</code>, <code>.dialog-instant</code> (tắt), <code>.dialog-static</code> (JS)</td>
+<td><code>.modal.fade</code>, <code>.modal.show</code>, <code class="st-nowrap">.modal-static</code></td>
+<td>mặc định fade + <code class="st-nowrap">@starting-style</code>, <code class="st-nowrap">.dialog-instant</code> (tắt), <code class="st-nowrap">.dialog-static</code> (JS)</td>
 <td>Không còn <code>.show</code> cho dialog</td>
 </tr>
 <tr>
-<td><code>data-bs-toggle="modal"</code>, <code>data-bs-dismiss="modal"</code></td>
-<td><code>data-bs-toggle="dialog"</code>, <code>data-bs-dismiss="dialog"</code></td>
-<td><code>data-bs-target</code>/<code>href</code> giữ nguyên</td>
+<td><code class="st-nowrap">data-bs-toggle="modal"</code>, <code class="st-nowrap">data-bs-dismiss="modal"</code></td>
+<td><code class="st-nowrap">data-bs-toggle="dialog"</code>, <code class="st-nowrap">data-bs-dismiss="dialog"</code></td>
+<td><code class="st-nowrap">data-bs-target</code>/<code>href</code> giữ nguyên</td>
 </tr>
 <tr>
-<td><code>data-bs-backdrop</code>, <code>data-bs-keyboard</code></td>
+<td><code class="st-nowrap">data-bs-backdrop</code>, <code class="st-nowrap">data-bs-keyboard</code></td>
 <td>giữ nguyên tên, <strong>đọc từ nút</strong></td>
-<td>Thêm <code>data-bs-modal</code></td>
+<td>Thêm <code class="st-nowrap">data-bs-modal</code></td>
 </tr>
 <tr>
 <td><code>show.bs.modal</code> … <code>hidePrevented.bs.modal</code></td>
@@ -703,23 +715,23 @@
 <td>Thêm <code>cancel.bs.dialog</code></td>
 </tr>
 <tr>
-<td><code>data key bs.modal</code> → <code>bs.dialog</code>; <code>--bs-modal-*</code> → <code>--bs-dialog-*</code></td>
+<td><code>data key bs.modal</code> → <code>bs.dialog</code>; <code class="st-nowrap">--bs-modal-*</code> → <code class="st-nowrap">--bs-dialog-*</code></td>
 <td>đổi theo tên</td>
-<td>22 token + <code>--bs-z-dialog</code></td>
+<td>22 token + <code class="st-nowrap">--bs-z-dialog</code></td>
 </tr>
 <tr>
-<td><code>.modal-backdrop</code> (phần tử DIV)</td>
+<td><code class="st-nowrap">.modal-backdrop</code> (phần tử DIV)</td>
 <td><code>::backdrop</code> (pseudo)</td>
 <td>Không còn phần tử DOM để dò hay gỡ</td>
 </tr>
 <tr>
-<td><code>util/backdrop</code>, <code>util/focustrap</code>, <code>util/scrollbar</code></td>
-<td><code>util/scroll-lock</code> + native</td>
+<td><code class="st-nowrap">util/backdrop</code>, <code class="st-nowrap">util/focustrap</code>, <code class="st-nowrap">util/scrollbar</code></td>
+<td><code class="st-nowrap">util/scroll-lock</code> + native</td>
 <td>Ba module cũ đã bị xoá</td>
 </tr>
 <tr>
-<td><code>.modal-open</code> trên <code>&lt;body&gt;</code></td>
-<td><code>.dialog-open</code> trên <code>&lt;html&gt;</code></td>
+<td><code class="st-nowrap">.modal-open</code> trên <code>&lt;body&gt;</code></td>
+<td><code class="st-nowrap">.dialog-open</code> trên <code>&lt;html&gt;</code></td>
 <td></td>
 </tr>
 <tr>
@@ -735,7 +747,7 @@
 <li><a href="../thanh-phan/drawer.html">Drawer</a> — cùng nền tảng <code>DialogBase</code>, thay cho offcanvas của v5.</li>
 <li><a href="../bo-cuc/z-index.html">z-index</a> — bảng token 1000→1070 và bẫy stacking context.</li>
 <li><a href="../thanh-phan/menu.html">Menu</a> — dropdown mở được bên trong dialog.</li>
-<li><a href="../thanh-phan/close-button.html">Nút đóng</a> — <code>.btn-close</code> và token <code>--bs-btn-close-*</code>.</li>
+<li><a href="../thanh-phan/close-button.html">Nút đóng</a> — <code class="st-nowrap">.btn-close</code> và token <code class="st-nowrap">--bs-btn-close-*</code>.</li>
 <li><a href="../huong-dan/migration.html">Hướng dẫn di trú</a> — mục <em>Dialog and Drawer</em> của bản chính thức.</li>
 </ul>
 

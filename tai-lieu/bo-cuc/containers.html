@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,20 +291,20 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Điểm đổi lớn nhất so với v5:</strong> kiểu cũ <code>.container-sm</code>, <code>.container-md</code> không còn. v6 đặt prefix breakpoint <strong>trước</strong> tên lớp: <code>.sm:container</code>, <code>.md:container</code>, <code>.2xl:container</code>. Cùng quy tắc này áp cho cả hệ (<code>md:col-6</code>, <code>lg:d-flex</code>), nên container không còn là ngoại lệ hậu tố phải học riêng.</p>
+<p><strong>Điểm đổi lớn nhất so với v5:</strong> kiểu cũ <code class="st-nowrap">.container-sm</code>, <code class="st-nowrap">.container-md</code> không còn. v6 đặt prefix breakpoint <strong>trước</strong> tên lớp: <code>.sm:container</code>, <code>.md:container</code>, <code>.2xl:container</code>. Cùng quy tắc này áp cho cả hệ (<code class="st-nowrap">md:col-6</code>, <code class="st-nowrap">lg:d-flex</code>), nên container không còn là ngoại lệ hậu tố phải học riêng.</p>
 </div>
 <h2 id="container-làm-gì">Container làm gì</h2>
 <p>Bạn dùng container để <em>chứa (contain)</em>, <em>đệm (pad)</em> và <em>căn giữa (center)</em> nội dung trong một thiết bị hoặc vùng nhìn (viewport). Đặt lưới mà không có container là sai hệ thống — <code>.row</code> cần khung cha để canh lề và nhận đệm ngang. Bootstrap có ba loại:</p>
 <ul>
-<li><code>.container</code>: đặt <code>max-width</code> cố định tại từng <em>điểm ngắt (breakpoint)</em>.</li>
-<li><code>.{tầng}:container</code>: rộng 100% cho tới khi đạt tầng chỉ định, từ đó trở lên dùng <code>max-width</code>.</li>
-<li><code>.container-fluid</code>: rộng 100% ở mọi tầng.</li>
+<li><code>.container</code>: đặt <code class="st-nowrap">max-width</code> cố định tại từng <em>điểm ngắt (breakpoint)</em>.</li>
+<li><code>.{tầng}:container</code>: rộng 100% cho tới khi đạt tầng chỉ định, từ đó trở lên dùng <code class="st-nowrap">max-width</code>.</li>
+<li><code class="st-nowrap">.container-fluid</code>: rộng 100% ở mọi tầng.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.container — khung mặc định</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="container"&gt;
   &lt;div class="st-cell"&gt;.container — nội dung của bạn&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Thu phóng cửa sổ và quan sát biên phải–trái: chúng giãn tới ngưỡng max-width của tầng hiện tại rồi dừng.</p></div>
 <h2 id="bảng-max-width-theo-từng-tầng">Bảng max-width theo từng tầng</h2>
-<p>Số liệu dưới đây nghiệm từ dist v6.0.0-alpha.2; cột tầng đối chiếu biến <code>--bs-breakpoint-*</code>: <code>sm</code> 576px, <code>md</code> 768px, <code>lg</code> <strong>1024px</strong>, <code>xl</code> <strong>1280px</strong>, <code>2xl</code> 1536px. So với v5, hai tầng <code>lg</code> (992 → 1024) và <code>xl</code> (1200 → 1280) lùi xa hơn, nên một trang “vừa khít 1280” ngày xưa nay đã nằm ở tầng khác.</p>
+<p>Số liệu dưới đây nghiệm từ dist v6.0.0-alpha.2; cột tầng đối chiếu biến <code class="st-nowrap">--bs-breakpoint-*</code>: <code>sm</code> 576px, <code>md</code> 768px, <code>lg</code> <strong>1024px</strong>, <code>xl</code> <strong>1280px</strong>, <code>2xl</code> 1536px. So với v5, hai tầng <code>lg</code> (992 → 1024) và <code>xl</code> (1200 → 1280) lùi xa hơn, nên một trang “vừa khít 1280” ngày xưa nay đã nằm ở tầng khác.</p>
 <div class="st-table-wrap"><table style="width:100%;">
 <colgroup>
 <col style="width: 14%" />
@@ -370,7 +382,7 @@
 <td>1440px</td>
 </tr>
 <tr>
-<td><code>.container-fluid</code></td>
+<td><code class="st-nowrap">.container-fluid</code></td>
 <td>100%</td>
 <td>100%</td>
 <td>100%</td>
@@ -380,7 +392,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Chú ý hai điều: dưới 576px, <code>.container</code> không có <code>max-width</code> (coi như <code>auto</code>, tràn 100% trừ đệm ngang); và hàng <code>.container</code> giống hệt <code>.sm:container</code> — vì <code>.container</code> vốn bắt đầu cố định từ <code>sm</code>.</p>
+<p>Chú ý hai điều: dưới 576px, <code>.container</code> không có <code class="st-nowrap">max-width</code> (coi như <code>auto</code>, tràn 100% trừ đệm ngang); và hàng <code>.container</code> giống hệt <code>.sm:container</code> — vì <code>.container</code> vốn bắt đầu cố định từ <code>sm</code>.</p>
 <h2 id="responsive-container-.smcontainer-đến-.2xlcontainer">Responsive container: .sm:container đến .2xl:container</h2>
 <p>Hành vi của <code>.{tầng}:container</code>: <strong>fluid dưới tầng đó, cố định từ tầng đó trở lên</strong>. Ví dụ <code>.md:container</code> rộng 100% ở mobile và tablet nhỏ, tới ≥768px mới khóa <code>max-width: 720px</code> rồi tiếp tục lớn dần theo các tầng cao hơn.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.md:container — 100% dưới 768px</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="md:container"&gt;
@@ -400,7 +412,7 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Hai khối dùng container khác tầng nên chạm ngưỡng co giãn ở hai bề rộng cửa sổ khác nhau.</p></div>
 <p>Vì sao cú pháp prefix thuận hơn khi responsive:</p>
 <ul>
-<li>Một mẫu hình duy nhất: muốn lớp nào đáp ứng theo tầng, bạn thêm <code>md:</code> — không cần nhớ hậu tố đặt giữa (<code>.col-md-6</code>) hay cuối tên (<code>.container-md</code>) tùy loại lớp như v5.</li>
+<li>Một mẫu hình duy nhất: muốn lớp nào đáp ứng theo tầng, bạn thêm <code>md:</code> — không cần nhớ hậu tố đặt giữa (<code class="st-nowrap">.col-md-6</code>) hay cuối tên (<code class="st-nowrap">.container-md</code>) tùy loại lớp như v5.</li>
 <li>Thêm/bớt tầng bằng cách sửa đúng phần đầu lớp, dễ đọc nhanh khi classlist dài.</li>
 <li>Bộ prefix mở rộng được: v6 có sẵn sáu tầng tới tận <code>2xl:</code> (viết <code>2xl:container</code> trần trong <code>class</code>; chỉ trong CSS/JS mới phải escape dấu <code>2</code>).</li>
 </ul>
@@ -411,12 +423,12 @@
 &lt;div class="container-fluid"&gt;
   &lt;div class="st-cell"&gt;.container-fluid — 100% mọi tầng&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Khung trên khóa max-width nên hai lề lõm vào; khung dưới tràn mép ở mọi kích thước.</p></div>
-<p>Chọn <code>.container</code> cho trang nội dung thường gặp (bài viết, biểu mẫu, dashboard) vì dòng chữ không kéo dài vô hạn trên màn 2K–4K. Chọn <code>.container-fluid</code> khi thiết kế tràn mép: banner, landing, gallery toàn chiều ngang, hoặc khi bạn tự kiểm soát chiều rộng bằng spacing.</p>
+<p>Chọn <code>.container</code> cho trang nội dung thường gặp (bài viết, biểu mẫu, dashboard) vì dòng chữ không kéo dài vô hạn trên màn 2K–4K. Chọn <code class="st-nowrap">.container-fluid</code> khi thiết kế tràn mép: banner, landing, gallery toàn chiều ngang, hoặc khi bạn tự kiểm soát chiều rộng bằng spacing.</p>
 <div class="callout callout-can-bao">
-<p><code>.container-none</code> <strong>không tồn tại</strong> trong dist v6.0.0-alpha.2 (đã nghiệm bằng cổng kiểm lớp — lớp này bị báo lỗi). Muốn một khối “không có gì cả”, đừng đi tìm lớp tương tự: dùng <code>&lt;div&gt;</code> thường, hoặc tạo lại container bằng mixin <code>make-container()</code> ở mục Sass bên dưới.</p>
+<p><code class="st-nowrap">.container-none</code> <strong>không tồn tại</strong> trong dist v6.0.0-alpha.2 (đã nghiệm bằng cổng kiểm lớp — lớp này bị báo lỗi). Muốn một khối “không có gì cả”, đừng đi tìm lớp tương tự: dùng <code>&lt;div&gt;</code> thường, hoặc tạo lại container bằng mixin <code class="st-nowrap">make-container()</code> ở mục Sass bên dưới.</p>
 </div>
 <h2 id="bên-trong-container-là-row-không-phải-col-trần">Bên trong container là row, không phải col trần</h2>
-<p><code>.col</code> chỉ hoạt động đúng khi là con trực tiếp của <code>.row</code>: <code>.row</code> tạo ngữ cảnh <code>display: flex; flex-wrap: wrap</code> và cấp khoảng đệm (gutter) qua <code>gap</code>. Đặt <code>.col-6</code> chèn thẳng vào <code>.container</code> thì nó là khối thường — rộng khoảng nửa nhưng xếp chồng dọc, không cạnh nhau.</p>
+<p><code>.col</code> chỉ hoạt động đúng khi là con trực tiếp của <code>.row</code>: <code>.row</code> tạo ngữ cảnh <code>display: flex; flex-wrap: wrap</code> và cấp khoảng đệm (gutter) qua <code>gap</code>. Đặt <code class="st-nowrap">.col-6</code> chèn thẳng vào <code>.container</code> thì nó là khối thường — rộng khoảng nửa nhưng xếp chồng dọc, không cạnh nhau.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đúng: container → row → col</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="container"&gt;
   &lt;div class="row g-3"&gt;
     &lt;div class="col-6 st-cell"&gt;.col-6&lt;/div&gt;
@@ -431,12 +443,12 @@
 <h2 id="đừng-lồng-container">Đừng lồng container</h2>
 <p>Tài liệu chính thức nói rõ: container <em>có thể</em> lồng nhau nhưng hầu hết bố cục không cần. Trên thực tế, lồng container gây hai khoản thiệt cộng dồn:</p>
 <ul>
-<li><strong>Đệm nhân đôi</strong>: mỗi tầng container thêm <code>padding-inline</code> của riêng nó, nội dung lồng bị thụt vào hai lần mà bạn không kiểm soát được.</li>
-<li><strong>Max-width tầng trong bị trần tầng ngoài cắt</strong>: <code>.container</code> lồng trong <code>.container</code> ở tầng <code>lg</code> có 960px khả dụng, nên <code>max-width</code> của khối con không bao giờ phát huy — bố cục trông “lệch pha” khó giải thích.</li>
+<li><strong>Đệm nhân đôi</strong>: mỗi tầng container thêm <code class="st-nowrap">padding-inline</code> của riêng nó, nội dung lồng bị thụt vào hai lần mà bạn không kiểm soát được.</li>
+<li><strong>Max-width tầng trong bị trần tầng ngoài cắt</strong>: <code>.container</code> lồng trong <code>.container</code> ở tầng <code>lg</code> có 960px khả dụng, nên <code class="st-nowrap">max-width</code> của khối con không bao giờ phát huy — bố cục trông “lệch pha” khó giải thích.</li>
 </ul>
 <p>Quy tắc thực dụng: <strong>mỗi section một container</strong>. Muốn dải màu chạy tràn mép nhưng chữ vẫn căn theo cột, đặt <code>background</code> trên <code>&lt;section&gt;</code> cha rồi mới tới <code>.container</code> bên trong — đừng mở container tràn rồi nhét container cố định vào.</p>
 <h2 id="đổi-đệm-ngang-và-max-width-trong-sass">Đổi đệm ngang và max-width trong Sass</h2>
-<p>Đệm ngang của mọi container sinh từ biến <code>$container-padding-x</code> (Mixin <code>make-container()</code> dùng nó làm tham số mặc định), còn bảng <code>max-width</code> sinh từ map <code>$container-max-widths</code> trong <code>scss/_config.scss</code>. Muốn đổi, khai báo <strong>trước</strong> khi nạp Bootstrap:</p>
+<p>Đệm ngang của mọi container sinh từ biến <code class="st-nowrap">$container-padding-x</code> (Mixin <code class="st-nowrap">make-container()</code> dùng nó làm tham số mặc định), còn bảng <code class="st-nowrap">max-width</code> sinh từ map <code class="st-nowrap">$container-max-widths</code> trong <code class="st-nowrap">scss/_config.scss</code>. Muốn đổi, khai báo <strong>trước</strong> khi nạp Bootstrap:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Đặt TRƯỚC @import/@use bootstrap</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">$container-padding-x</span><span class="ch">:</span> <span class="dv">1.25</span><span class="dt">rem</span><span class="op">;</span> <span class="co">// đệm ngang — mặc định lấy từ _config.scss</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -458,7 +470,7 @@
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <h2 id="đo-container-thật-trong-devtools">Đo container thật trong DevTools</h2>
 <div class="callout callout-meo">
-<p>Không cần đoán mình đang ở tầng nào: chọn phần tử <code>.container</code> trong DevTools, mở bảng <strong>Computed</strong>, đọc <code>max-width</code> đang áp dụng rồi chiếu ngược về bảng ở trên — 960px nghĩa là bạn đang ở tầng <code>lg</code>, 100% nghĩa là chưa tới <code>sm</code>.</p>
+<p>Không cần đoán mình đang ở tầng nào: chọn phần tử <code>.container</code> trong DevTools, mở bảng <strong>Computed</strong>, đọc <code class="st-nowrap">max-width</code> đang áp dụng rồi chiếu ngược về bảng ở trên — 960px nghĩa là bạn đang ở tầng <code>lg</code>, 100% nghĩa là chưa tới <code>sm</code>.</p>
 </div>
 <div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Dán vào Console khi đang xem trang thật</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> c <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&quot;.container&quot;</span>)<span class="op">;</span></span>
@@ -468,10 +480,10 @@
 <p>Mẹo thêm: thu hẹp cửa sổ tới 1023px rồi xem <code>maxWidth</code> nhảy từ 960px lên 720px — đó là lúc bạn thấy <code>--bs-breakpoint-lg: 1024px</code> làm việc thật sự, và là cách nhanh nhất để giải thích vì sao layout “tự đứt gãy” ở giữa màn hình.</p>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bo-cuc/breakpoints.html">Điểm ngắt (breakpoints)</a> — sáu tầng và biến <code>--bs-breakpoint-*</code>.</li>
-<li><a href="../bo-cuc/columns.html">Cột (columns)</a> — <code>.col</code>, <code>.col-*</code> và cú pháp prefix.</li>
+<li><a href="../bo-cuc/breakpoints.html">Điểm ngắt (breakpoints)</a> — sáu tầng và biến <code class="st-nowrap">--bs-breakpoint-*</code>.</li>
+<li><a href="../bo-cuc/columns.html">Cột (columns)</a> — <code>.col</code>, <code class="st-nowrap">.col-*</code> và cú pháp prefix.</li>
 <li><a href="../bo-cuc/grid.html">Grid system (lưới)</a> — <code>.row</code>, <code>gap</code> và cách cột định chiều rộng.</li>
-<li><a href="../bo-cuc/gutters.html">Gutter (khoảng đệm lưới)</a> — điều khiển <code>--bs-gutter-*</code>.</li>
+<li><a href="../bo-cuc/gutters.html">Gutter (khoảng đệm lưới)</a> — điều khiển <code class="st-nowrap">--bs-gutter-*</code>.</li>
 </ul>
 
       </article>

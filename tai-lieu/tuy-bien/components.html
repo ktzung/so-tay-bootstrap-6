@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -280,13 +292,13 @@
       <article class="st-article">
 <h2 id="hợp-đồng-token-của-.btn">Hợp đồng token của <code>.btn</code></h2>
 <div class="callout callout-quan-trong">
-<p>Đếm trên <code>assets/bootstrap/css/bootstrap.css</code> (6.0.0-alpha.2): họ <code>--bs-btn-*</code> có <strong>72 token khác nhau được khai báo</strong> (<code>grep -oE -- '--bs-btn-[a-z0-9-]+:' | sort -u</code>) và <strong>170 dòng đọc lại</strong> chúng (<code>grep -c 'var(--bs-btn'</code>). Rule nền ở dòng 6.239 — selector <code>.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text</code> — gán tại chỗ <strong>17 token</strong> (<code>gap, min-height, padding-x, padding-y, font-size, font-weight, line-height, color, white-space, border-width, border-color, border-radius, hover-border-color, disabled-opacity</code> và bộ ba <code>transition-*</code>), nhưng <strong>không gán <code>--bs-btn-bg</code></strong>. Nó chỉ vẽ: <code>background-color: var(--bs-btn-bg, var(--bs-bg-2))</code>. Vì <code>--bs-btn-bg</code> không tồn tại trên phần tử, một nút <code>.btn theme-primary</code> trần rơi về <code>--bs-bg-2</code> — nền <strong>trung tính</strong>, theme không chạm tới nó. Chính <code>.btn-solid</code> (dòng 6.312) gán <code>--bs-btn-bg: var(--bs-theme-bg)</code>; <code>.btn-subtle</code> (6.370) gán <code>--bs-btn-bg: var(--bs-theme-bg-subtle)</code>; <code>.btn-outline</code> và <code>.btn-text</code> giữ <code>transparent</code>. Bài học phổ quát: <strong>đa số núm vặn của thành phần là custom property — đè token sạch hơn đè rule</strong>, vì token nằm ngoài mọi <code>@layer</code> còn rule thì nằm trong <code>@layer components</code> với cả họ biến thể chia sẻ selector.</p>
+<p>Đếm trên <code>assets/bootstrap/css/bootstrap.css</code> (6.0.0-alpha.2): họ <code class="st-nowrap">--bs-btn-*</code> có <strong>72 token khác nhau được khai báo</strong> (<code>grep -oE -- '--bs-btn-[a-z0-9-]+:' | sort -u</code>) và <strong>170 dòng đọc lại</strong> chúng (<code>grep -c 'var(--bs-btn'</code>). Rule nền ở dòng 6.239 — selector <code>.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text</code> — gán tại chỗ <strong>17 token</strong> (<code>gap, min-height, padding-x, padding-y, font-size, font-weight, line-height, color, white-space, border-width, border-color, border-radius, hover-border-color, disabled-opacity</code> và bộ ba <code class="st-nowrap">transition-*</code>), nhưng <strong>không gán <code class="st-nowrap">--bs-btn-bg</code></strong>. Nó chỉ vẽ: <code>background-color: var(--bs-btn-bg, var(--bs-bg-2))</code>. Vì <code class="st-nowrap">--bs-btn-bg</code> không tồn tại trên phần tử, một nút <code>.btn theme-primary</code> trần rơi về <code class="st-nowrap">--bs-bg-2</code> — nền <strong>trung tính</strong>, theme không chạm tới nó. Chính <code class="st-nowrap">.btn-solid</code> (dòng 6.312) gán <code>--bs-btn-bg: var(--bs-theme-bg)</code>; <code class="st-nowrap">.btn-subtle</code> (6.370) gán <code>--bs-btn-bg: var(--bs-theme-bg-subtle)</code>; <code class="st-nowrap">.btn-outline</code> và <code class="st-nowrap">.btn-text</code> giữ <code>transparent</code>. Bài học phổ quát: <strong>đa số núm vặn của thành phần là custom property — đè token sạch hơn đè rule</strong>, vì token nằm ngoài mọi <code>@layer</code> còn rule thì nằm trong <code>@layer components</code> với cả họ biến thể chia sẻ selector.</p>
 </div>
 <p>Chuỗi dẫn màu của v6 dài ba nhịp, và mỗi nhịp đếm được:</p>
 <ol type="1">
-<li><code>.theme-danger</code> (một trong <strong>13</strong> lớp <code>theme-*</code>, tổng <strong>84</strong> lần gán <code>--bs-theme-*:</code> — tất cả nằm trong <code>@layer helpers</code>) viết lại họ gián tiếp <code>--bs-theme-bg</code>, <code>--bs-theme-fg</code>, <code>--bs-theme-border</code>…</li>
-<li>Lớp biến thể (<code>.btn-solid</code>, <code>.badge</code>, cạnh <code>.card</code>) đọc <code>var(--bs-theme-*)</code> — <strong>201</strong> lần đọc trong cả dist, đó là lý do một lớp đổi màu cả cụm nút + badge + viền card cùng lúc.</li>
-<li>Rule nền của <code>.btn</code> đọc <code>var(--bs-btn-bg, …)</code> rồi vẽ thật lên <code>background-color</code>.</li>
+<li><code class="st-nowrap">.theme-danger</code> (một trong <strong>13</strong> lớp <code class="st-nowrap">theme-*</code>, tổng <strong>84</strong> lần gán <code class="st-nowrap">--bs-theme-*:</code> — tất cả nằm trong <code>@layer helpers</code>) viết lại họ gián tiếp <code class="st-nowrap">--bs-theme-bg</code>, <code class="st-nowrap">--bs-theme-fg</code>, <code class="st-nowrap">--bs-theme-border</code>…</li>
+<li>Lớp biến thể (<code class="st-nowrap">.btn-solid</code>, <code>.badge</code>, cạnh <code>.card</code>) đọc <code class="st-nowrap">var(--bs-theme-*)</code> — <strong>201</strong> lần đọc trong cả dist, đó là lý do một lớp đổi màu cả cụm nút + badge + viền card cùng lúc.</li>
+<li>Rule nền của <code>.btn</code> đọc <code>var(--bs-btn-bg, …)</code> rồi vẽ thật lên <code class="st-nowrap">background-color</code>.</li>
 </ol>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn biến thể, cùng một theme — chỉ biến thể mới vẽ nền</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="hstack gap-3 flex-wrap"&gt;
   &lt;button type="button" class="btn theme-primary"&gt;.btn theme-primary&lt;/button&gt;
@@ -316,23 +328,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-btn-border-radius</code></td>
-<td><code>var(--bs-radius-5)</code></td>
+<td><code class="st-nowrap">--bs-btn-border-radius</code></td>
+<td><code class="st-nowrap">var(--bs-radius-5)</code></td>
 <td><code>999px</code> → thuôn hai đầu</td>
 </tr>
 <tr>
-<td><code>--bs-btn-padding-x</code></td>
+<td><code class="st-nowrap">--bs-btn-padding-x</code></td>
 <td><code>var(--bs-btn-input-padding-x)</code></td>
 <td><code>2rem</code> → ngang hơn hẳn</td>
 </tr>
 <tr>
-<td><code>--bs-btn-hover-bg</code></td>
+<td><code class="st-nowrap">--bs-btn-hover-bg</code></td>
 <td>theo biến thể</td>
 <td><code>var(--bs-theme-bg-subtle)</code> → hover <strong>sáng hơn</strong> nền</td>
 </tr>
 </tbody>
 </table></div>
-<p>Đè <strong>từ tổ tiên</strong> thì phải cẩn thận với hợp đồng: vì rule nền gán <code>--bs-btn-padding-x: var(--bs-btn-input-padding-x)</code> ngay trên nút, giá trị bạn đặt trên div cha <strong>bị chính rule đó ghi đè</strong>. Muốn một cụm cùng cỡ mà không chạm từng nút, hãy nhắm vào tầng dưới — họ <code>--bs-btn-input-*</code> không bị gán lại ở cấp phần tử:</p>
+<p>Đè <strong>từ tổ tiên</strong> thì phải cẩn thận với hợp đồng: vì rule nền gán <code>--bs-btn-padding-x: var(--bs-btn-input-padding-x)</code> ngay trên nút, giá trị bạn đặt trên div cha <strong>bị chính rule đó ghi đè</strong>. Muốn một cụm cùng cỡ mà không chạm từng nút, hãy nhắm vào tầng dưới — họ <code class="st-nowrap">--bs-btn-input-*</code> không bị gán lại ở cấp phần tử:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đè từ tổ tiên: nhắm đúng tầng --bs-btn-input-*</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="hstack gap-2 flex-wrap" style="--bs-btn-input-padding-x: 2.25rem; --bs-btn-input-font-size: 1.05rem"&gt;
   &lt;button type="button" class="btn btn-solid theme-warning"&gt;Cả cụm to ra&lt;/button&gt;
   &lt;button type="button" class="btn btn-outline theme-warning"&gt;theo tổ tiên&lt;/button&gt;
@@ -353,24 +365,24 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Quy tắc CSS trên quét mọi .btn-solid trong card; demo mô phỏng kết quả bằng token tại chỗ</p></div>
 <div class="callout callout-loi">
-<p><strong>Unlayered thắng mọi layer.</strong> Một dòng <code>.btn { padding: 1rem 2rem }</code> viết trần ngoài <code>@style</code> của bạn sẽ chèn ép <strong>cả</strong> rule <code>.btn</code> trong <code>@layer components</code> của dist — kể cả khi nó nằm cuối file hay không. Demo kiểu này trông chạy đúng cho tới khi <code>--bs-btn-*</code> của bạn “tự nhiên” bị bỏ qua ở trạng thái hover/disabled, vì bạn đã phá trật tự layer mà thư viện dựa vào. Quy tắc: CSS của dự án đặt trong <code>@layer custom</code>, trừ khi có lý do cụ thể để thắng tuyệt đối. Xem thêm <a href="../bat-dau/css-variables.html">css-variables</a>.</p>
+<p><strong>Unlayered thắng mọi layer.</strong> Một dòng <code>.btn { padding: 1rem 2rem }</code> viết trần ngoài <code>@style</code> của bạn sẽ chèn ép <strong>cả</strong> rule <code>.btn</code> trong <code>@layer components</code> của dist — kể cả khi nó nằm cuối file hay không. Demo kiểu này trông chạy đúng cho tới khi <code class="st-nowrap">--bs-btn-*</code> của bạn “tự nhiên” bị bỏ qua ở trạng thái hover/disabled, vì bạn đã phá trật tự layer mà thư viện dựa vào. Quy tắc: CSS của dự án đặt trong <code>@layer custom</code>, trừ khi có lý do cụ thể để thắng tuyệt đối. Xem thêm <a href="../bat-dau/css-variables.html">css-variables</a>.</p>
 </div>
 <h3 id="mot-bien-the-rieng-cua-ban">3. Mot bien the rieng cua ban</h3>
-<p>Ba biến thể gốc của v6 (<code>solid/subtle/outline</code>) chỉ là những khối nhỏ gán token. Bạn có thể mở nguyên khuôn đó cho một biến thể riêng — viết trong <code>text</code> vì <code>.btn-pill</code> chưa tồn tại trong class store:</p>
+<p>Ba biến thể gốc của v6 (<code class="st-nowrap">solid/subtle/outline</code>) chỉ là những khối nhỏ gán token. Bạn có thể mở nguyên khuôn đó cho một biến thể riêng — viết trong <code>text</code> vì <code class="st-nowrap">.btn-pill</code> chưa tồn tại trong class store:</p>
 <pre class="text"><code>@layer custom {
   .btn-pill {                      /* biến thể tự chế — grep = 0 trong dist */
     --bs-btn-border-radius: 999px; /* chỉ gán token, không đụng property vẽ */
     --bs-btn-gap: .375rem;
   }
 }</code></pre>
-<p>Demo dưới dùng token tại chỗ để tái hiện đúng những gì <code>.btn-pill</code> sẽ làm (nút này <strong>không</strong> tự vẽ nền — vẫn phải kèm <code>.btn-solid</code> hoặc <code>.btn-outline</code>, đúng hợp đồng ở đầu trang):</p>
+<p>Demo dưới dùng token tại chỗ để tái hiện đúng những gì <code class="st-nowrap">.btn-pill</code> sẽ làm (nút này <strong>không</strong> tự vẽ nền — vẫn phải kèm <code class="st-nowrap">.btn-solid</code> hoặc <code class="st-nowrap">.btn-outline</code>, đúng hợp đồng ở đầu trang):</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Biến thể tự chế (mô phỏng bằng token tại chỗ) × theme khác nhau</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="hstack gap-3 flex-wrap"&gt;
   &lt;button type="button" class="btn btn-solid theme-warning" style="--bs-btn-border-radius: 999px; --bs-btn-gap: .375rem"&gt;Lưu nháp&lt;/button&gt;
   &lt;button type="button" class="btn btn-solid theme-danger" style="--bs-btn-border-radius: 999px; --bs-btn-gap: .375rem"&gt;Xoá&lt;/button&gt;
   &lt;button type="button" class="btn btn-outline theme-danger" style="--bs-btn-border-radius: 999px"&gt;outline giữ nguyên&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Đổi theme-warning ↔ theme-danger: radius không đổi, màu đổi — hai trục độc lập</p></div>
 <h2 id="thêm-một-cỡ-mà-bootstrap-không-có">Thêm một cỡ mà Bootstrap không có</h2>
-<p>Dist có đúng ba cỡ (ngoài cỡ chuẩn): <code>.btn-xs</code>, <code>.btn-sm</code>, <code>.btn-lg</code>, mỗi rule gán <strong>cùng bảy sub-token</strong> và trỏ vào họ <code>--bs-btn-input-&lt;size&gt;-*</code>:</p>
+<p>Dist có đúng ba cỡ (ngoài cỡ chuẩn): <code class="st-nowrap">.btn-xs</code>, <code class="st-nowrap">.btn-sm</code>, <code class="st-nowrap">.btn-lg</code>, mỗi rule gán <strong>cùng bảy sub-token</strong> và trỏ vào họ <code class="st-nowrap">--bs-btn-input-&lt;size&gt;-*</code>:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -386,23 +398,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.btn-xs</code></td>
+<td><code class="st-nowrap">.btn-xs</code></td>
 <td><code>gap, min-height, padding-y, padding-x, font-size, line-height, border-radius</code></td>
 <td>~6.447</td>
 </tr>
 <tr>
-<td><code>.btn-sm</code> + <code>.btn-group-sm &gt; [class*=btn-]</code></td>
-<td>cùng bảy token, hệ <code>-sm</code></td>
+<td><code class="st-nowrap">.btn-sm</code> + <code>.btn-group-sm &gt; [class*=btn-]</code></td>
+<td>cùng bảy token, hệ <code class="st-nowrap">-sm</code></td>
 <td>6.455</td>
 </tr>
 <tr>
-<td><code>.btn-lg</code> + <code>.btn-group-lg &gt; [class*=btn-]</code></td>
-<td>cùng bảy token, hệ <code>-lg</code></td>
+<td><code class="st-nowrap">.btn-lg</code> + <code>.btn-group-lg &gt; [class*=btn-]</code></td>
+<td>cùng bảy token, hệ <code class="st-nowrap">-lg</code></td>
 <td>6.465</td>
 </tr>
 </tbody>
 </table></div>
-<p>Hai điểm phải bắt chước khi viết cỡ của riêng bạn: <strong>đủ bảy token</strong> (thiếu <code>border-radius</code> là cỡ mới lệch nhà ngay), và kèm <strong>hook cho <code>.btn-group-&lt;size&gt;</code></strong> để nút ghép nhóm không rớt cỡ:</p>
+<p>Hai điểm phải bắt chước khi viết cỡ của riêng bạn: <strong>đủ bảy token</strong> (thiếu <code class="st-nowrap">border-radius</code> là cỡ mới lệch nhà ngay), và kèm <strong>hook cho <code class="st-nowrap">.btn-group-&lt;size&gt;</code></strong> để nút ghép nhóm không rớt cỡ:</p>
 <pre class="text"><code>@layer custom {
   .btn-xl,
   .btn-group-xl &gt; [class*=btn-] {
@@ -431,7 +443,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">theme-warning trên card kéo badge + nút cùng màu; --bs-btn-min-height là token thật của rule nền</p></div>
 <div class="callout callout-meo">
-<p>Bạn có quyền đặt tên gì tuỳ thích — mọi class bạn nghĩ ra đều <strong>là của bạn</strong>, dist không chứa nó. Kiểm tra thành thật mất 2 giây: <code>grep -c '\.btn-xl' assets/bootstrap/css/bootstrap.css</code> trả về <strong>0</strong>, tức nếu demo chạy được mà bạn chưa kịp định nghĩa <code>.btn-xl</code> thì có lớp khác đang tình cờ làm hộ — và nó sẽ đổi hành vi khi nâng cấp.</p>
+<p>Bạn có quyền đặt tên gì tuỳ thích — mọi class bạn nghĩ ra đều <strong>là của bạn</strong>, dist không chứa nó. Kiểm tra thành thật mất 2 giây: <code>grep -c '\.btn-xl' assets/bootstrap/css/bootstrap.css</code> trả về <strong>0</strong>, tức nếu demo chạy được mà bạn chưa kịp định nghĩa <code class="st-nowrap">.btn-xl</code> thì có lớp khác đang tình cờ làm hộ — và nó sẽ đổi hành vi khi nâng cấp.</p>
 </div>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -450,13 +462,13 @@
 <tbody>
 <tr>
 <td><code>@mixin button-variant(...)</code> — phải sửa SCX rồi build lại</td>
-<td>Gán/đè <code>--bs-btn-*</code> hoặc <code>--bs-theme-*</code> lúc chạy</td>
-<td>72 token <code>--bs-btn-*</code>, không cần compile</td>
+<td>Gán/đè <code class="st-nowrap">--bs-btn-*</code> hoặc <code class="st-nowrap">--bs-theme-*</code> lúc chạy</td>
+<td>72 token <code class="st-nowrap">--bs-btn-*</code>, không cần compile</td>
 </tr>
 <tr>
-<td>Một lớp màu cho mỗi nút: <code>.btn-primary</code>, <code>.btn-danger</code>…</td>
-<td><strong>0</strong> lần <code>.btn-primary</code> trong dist; dùng <code>.btn-solid</code> + <code>.theme-primary</code></td>
-<td><code>grep -c '\.btn-primary'</code> = 0; 13 lớp <code>theme-*</code></td>
+<td>Một lớp màu cho mỗi nút: <code class="st-nowrap">.btn-primary</code>, <code class="st-nowrap">.btn-danger</code>…</td>
+<td><strong>0</strong> lần <code class="st-nowrap">.btn-primary</code> trong dist; dùng <code class="st-nowrap">.btn-solid</code> + <code class="st-nowrap">.theme-primary</code></td>
+<td><code>grep -c '\.btn-primary'</code> = 0; 13 lớp <code class="st-nowrap">theme-*</code></td>
 </tr>
 <tr>
 <td>Utility mang <code>!important</code> để thắng rule thành phần</td>
@@ -465,12 +477,12 @@
 </tr>
 <tr>
 <td>Selector cấu trúc <code>.card &gt; .btn-group { align-self: … }</code> khâu nút vào card</td>
-<td>v6 không còn rule nào nối <code>.card</code> với <code>.btn</code>: <code>grep -n '\.card.*\.btn'</code> = <strong>0</strong>; khoảng cách do <code>.hstack</code>/<code>gap-*</code> và token lo</td>
+<td>v6 không còn rule nào nối <code>.card</code> với <code>.btn</code>: <code>grep -n '\.card.*\.btn'</code> = <strong>0</strong>; khoảng cách do <code>.hstack</code>/<code class="st-nowrap">gap-*</code> và token lo</td>
 <td>số dòng 0</td>
 </tr>
 <tr>
-<td><code>$theme-colors</code> map ở Sass</td>
-<td>Token <code>--bs-theme-*</code> gán bởi lớp, đọc 201 lần</td>
+<td><code class="st-nowrap">$theme-colors</code> map ở Sass</td>
+<td>Token <code class="st-nowrap">--bs-theme-*</code> gán bởi lớp, đọc 201 lần</td>
 <td>xem <a href="theme.html">theme</a>, <a href="sass.html">sass</a></td>
 </tr>
 </tbody>
@@ -485,23 +497,23 @@ grep -c &#39;\.btn-primary&#39; assets/bootstrap/css/bootstrap.css              
 grep -n &#39;\.card.*\.btn&#39; assets/bootstrap/css/bootstrap.css                                  # (không kết quả)</code></pre>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong><code>.btn theme-primary</code> rồi kết luận “theme không ăn”</strong>. Nút trần không có <code>--bs-btn-bg</code>; phải kèm <code>.btn-solid</code> / <code>.btn-subtle</code> / <code>.btn-outline</code>. Đây là bẫy trang này cảnh báo ba lần.</li>
-<li><strong>Đè <code>--bs-btn-*</code> trên phần tử cha</strong> và thấy vô hiệu: rule nền gán lại 17 token ngay trên nút — từ cha chỉ đè được tầng <code>--bs-btn-input-*</code> (hoặc dùng selector chạm đúng phần tử).</li>
-<li><strong>Tin rằng <code>-base</code> dẫn cả họ.</strong> <code>--bs-primary-bg</code>, <code>-fg</code>, <code>-border</code> trỏ thẳng token dải thô (<code>var(--bs-blue-500)</code>, <code>light-dark(...)</code>), không đọc <code>--bs-primary-base</code>; đổi <code>-base</code> chỉ ăn links và controls. Chi tiết ở <a href="color.html">color</a>.</li>
+<li><strong><code>.btn theme-primary</code> rồi kết luận “theme không ăn”</strong>. Nút trần không có <code class="st-nowrap">--bs-btn-bg</code>; phải kèm <code class="st-nowrap">.btn-solid</code> / <code class="st-nowrap">.btn-subtle</code> / <code class="st-nowrap">.btn-outline</code>. Đây là bẫy trang này cảnh báo ba lần.</li>
+<li><strong>Đè <code class="st-nowrap">--bs-btn-*</code> trên phần tử cha</strong> và thấy vô hiệu: rule nền gán lại 17 token ngay trên nút — từ cha chỉ đè được tầng <code class="st-nowrap">--bs-btn-input-*</code> (hoặc dùng selector chạm đúng phần tử).</li>
+<li><strong>Tin rằng <code class="st-nowrap">-base</code> dẫn cả họ.</strong> <code class="st-nowrap">--bs-primary-bg</code>, <code class="st-nowrap">-fg</code>, <code class="st-nowrap">-border</code> trỏ thẳng token dải thô (<code class="st-nowrap">var(--bs-blue-500)</code>, <code class="st-nowrap">light-dark(...)</code>), không đọc <code class="st-nowrap">--bs-primary-base</code>; đổi <code class="st-nowrap">-base</code> chỉ ăn links và controls. Chi tiết ở <a href="color.html">color</a>.</li>
 <li><strong>Viết CSS dự án trần, ngoài mọi layer</strong> — thắng tuyệt đối cả <code>:disabled</code>, rồi hoảng khi nút không bao giờ mờ đi. Đưa hết vào <code>@layer custom</code>.</li>
-<li><strong>Cỡ mới thiếu hook <code>btn-group-*</code></strong>: nút rời đúng cỡ, ghép nhóm lại rớt về chuẩn.</li>
+<li><strong>Cỡ mới thiếu hook <code class="st-nowrap">btn-group-*</code></strong>: nút rời đúng cỡ, ghép nhóm lại rớt về chuẩn.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Mở devtools, chọn một nút <code>.btn-solid theme-primary</code>, đếm bao nhiêu khai báo <code>--bs-btn-*</code> đang áp lên nó từ rule nền, từ biến thể, và từ bạn. Xếp theo layer và giải thích vì sao giá trị cuối cùng là vậy.</li>
-<li>Viết <code>.btn-ghost</code> trong <code>@layer custom</code>: chỉ gán token (transparent + border + hover), không dùng một property vẽ nào. Kiểm bằng <code>grep -c '\.btn-ghost' assets/bootstrap/css/bootstrap.css</code> và bằng cách thử nút này trong <code>.btn-group</code> với <code>.btn-group-ghost</code> — bạn có cần thêm hook không?</li>
-<li>Tạo hai theme tự chế song song (mỗi bên một div cha gán <code>--bs-theme-*</code> trực tiếp) rồi đặt cùng một nút <code>.btn-solid</code> vào. Vì sao nút đổi màu mà <strong>không</strong> cần lớp <code>.theme-*</code> nào? Liên hệ với 84/201 con số ở mục hợp đồng token.</li>
+<li>Mở devtools, chọn một nút <code>.btn-solid theme-primary</code>, đếm bao nhiêu khai báo <code class="st-nowrap">--bs-btn-*</code> đang áp lên nó từ rule nền, từ biến thể, và từ bạn. Xếp theo layer và giải thích vì sao giá trị cuối cùng là vậy.</li>
+<li>Viết <code class="st-nowrap">.btn-ghost</code> trong <code>@layer custom</code>: chỉ gán token (transparent + border + hover), không dùng một property vẽ nào. Kiểm bằng <code>grep -c '\.btn-ghost' assets/bootstrap/css/bootstrap.css</code> và bằng cách thử nút này trong <code class="st-nowrap">.btn-group</code> với <code class="st-nowrap">.btn-group-ghost</code> — bạn có cần thêm hook không?</li>
+<li>Tạo hai theme tự chế song song (mỗi bên một div cha gán <code class="st-nowrap">--bs-theme-*</code> trực tiếp) rồi đặt cùng một nút <code class="st-nowrap">.btn-solid</code> vào. Vì sao nút đổi màu mà <strong>không</strong> cần lớp <code class="st-nowrap">.theme-*</code> nào? Liên hệ với 84/201 con số ở mục hợp đồng token.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="options.html">Options</a> — phần JS của tuỳ biến: <code>data-bs-*</code>, thứ tự merge, API <code>getInstance</code>.</li>
-<li><a href="theme.html">theme</a> — 13 lớp <code>.theme-*</code> và họ token gián tiếp đứng sau mọi ví dụ ở trang này.</li>
-<li><a href="color.html">color</a> — token gốc của các họ màu, <code>light-dark()</code> và vì sao <code>-base</code> không dẫn cả họ.</li>
+<li><a href="options.html">Options</a> — phần JS của tuỳ biến: <code class="st-nowrap">data-bs-*</code>, thứ tự merge, API <code>getInstance</code>.</li>
+<li><a href="theme.html">theme</a> — 13 lớp <code class="st-nowrap">.theme-*</code> và họ token gián tiếp đứng sau mọi ví dụ ở trang này.</li>
+<li><a href="color.html">color</a> — token gốc của các họ màu, <code class="st-nowrap">light-dark()</code> và vì sao <code class="st-nowrap">-base</code> không dẫn cả họ.</li>
 <li><a href="../bat-dau/css-variables.html">css-variables</a> — đọc/đè custom property trong dự án.</li>
 <li><a href="../thanh-phan/button.html">Button</a> — markup và hành vi chuẩn của nút.</li>
 <li><a href="../tien-ich/api.html">API tiện ích</a> — những hook JS để đổi token theo sự kiện.</li>

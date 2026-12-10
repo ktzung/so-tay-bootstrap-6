@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -284,7 +296,7 @@
 <h2 id="vì-sao-lại-là-vite">Vì sao lại là Vite</h2>
 <p>Theo tài liệu Bootstrap 6, Vite là lộ trình được khuyên dùng nhất vì ba lý do: nó <strong>không cần cấu hình</strong> cho một dự án HTML tĩnh (<code>vite.config.js</code> của docs đúng ba khoá), phục vụ JS bằng <strong>ESM nguyên bản</strong> — cùng hệ mô-đun mà trình duyệt nói, nên <code>import * as bootstrap from 'bootstrap'</code> chạy mà không cần trình biên dịch phụ trợ — và có <strong>HMR</strong>: sửa CSS/SCSS được bơm thẳng vào trang đang chạy thay vì tải lại.</p>
 <p>Tiền đề chỉ có một: <strong>Node.js</strong> kèm <code>npm</code>. Không có Node thì không có <code>vite</code>, không có <code>sass</code>, và cũng không có thư mục <code>node_modules/bootstrap/scss/</code> — thứ mà bước nhập CSS thật sự cần. Nếu bạn chỉ nạp <code>bootstrap.min.css</code> từ CDN rồi viết HTML, cả quy trình dưới đây là quá nặng; xem <a href="../bat-dau/install.html">cài đặt</a>.</p>
-<p>Docs kèm sẵn hai đường tắt, đều đã kiểm còn sống: dự án mẫu hoàn chỉnh ở <a  href="https://github.com/twbs/examples/tree/main/vite" target="_blank" rel="noopener"><code>twbs/examples/tree/main/vite</code></a> (mở thẳng trong StackBlitz từ trang đó), và một agent skill cho cùng quy trình ở <a  href="https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-vite" target="_blank" rel="noopener"><code>skills/bootstrap-vite</code></a> — cài mọi skill của Bootstrap bằng <code>npx skills add twbs/bootstrap</code>. Có skill vẫn phải đối chiếu kết quả với docs.</p>
+<p>Docs kèm sẵn hai đường tắt, đều đã kiểm còn sống: dự án mẫu hoàn chỉnh ở <a  href="https://github.com/twbs/examples/tree/main/vite" target="_blank" rel="noopener"><code>twbs/examples/tree/main/vite</code></a> (mở thẳng trong StackBlitz từ trang đó), và một agent skill cho cùng quy trình ở <a  href="https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-vite" target="_blank" rel="noopener"><code class="st-nowrap">skills/bootstrap-vite</code></a> — cài mọi skill của Bootstrap bằng <code>npx skills add twbs/bootstrap</code>. Có skill vẫn phải đối chiếu kết quả với docs.</p>
 <h2 id="dựng-dự-án-đúng-thứ-tự-lệnh-của-docs">Dựng dự án: đúng thứ tự lệnh của docs</h2>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> my-project <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> my-project</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> init <span class="at">-y</span></span>
@@ -313,16 +325,16 @@
 </tr>
 <tr>
 <td><code>bootstrap</code></td>
-<td><strong>cả hai</strong>: mã JS ESM và toàn bộ thư mục <code>scss/</code> để <code>@use</code> chạy được</td>
+<td><strong>cả hai</strong>: mã JS ESM và toàn bộ thư mục <code class="st-nowrap">scss/</code> để <code>@use</code> chạy được</td>
 <td>không</td>
 </tr>
 <tr>
-<td><code>@floating-ui/dom</code></td>
+<td><code class="st-nowrap">@floating-ui/dom</code></td>
 <td>định vị phần tử nổi (<code>computePosition</code>) — nền của menu, popover, tooltip</td>
 <td>có, nếu bạn không dùng menu/popover/tooltip</td>
 </tr>
 <tr>
-<td><code>vanilla-calendar-pro</code></td>
+<td><code class="st-nowrap">vanilla-calendar-pro</code></td>
 <td>lịch cho datepicker</td>
 <td>có, nếu không dùng datepicker</td>
 </tr>
@@ -346,8 +358,8 @@
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">server</span><span class="op">:</span> { <span class="dt">port</span><span class="op">:</span> <span class="dv">8080</span> }<span class="op">,</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <ul>
-<li><strong><code>root: resolve(__dirname, 'src')</code></strong> — gốc dự án thành <code>src</code>, nên <code>index.html</code> được tìm ở <code>src/index.html</code> và URL dev là <code>http://localhost:8080/</code> (không có <code>/src/</code>). Bỏ khoá này thì Vite tìm <code>index.html</code> ngay cạnh <code>vite.config.js</code>. Vite compile chính tệp cấu hình trước khi chạy, nên <code>__dirname</code> có sẵn dù viết theo kiểu nào.</li>
-<li><strong><code>build: { outDir: '../dist' }</code></strong> — đường dẫn này <strong>tương đối với <code>root</code></strong>, tức ra <code>my-project/dist</code>. Vì nó nằm ngoài <code>root</code>, Vite sẽ cảnh báo và <strong>không tự xoá</strong> nội dung <code>dist</code> giữa hai lần build; muốn sạch mỗi lần thì thêm <code>emptyOutDir: true</code>. Quên dấu <code>../</code> là bạn có <code>src/dist</code>.</li>
+<li><strong><code>root: resolve(__dirname, 'src')</code></strong> — gốc dự án thành <code>src</code>, nên <code>index.html</code> được tìm ở <code class="st-nowrap">src/index.html</code> và URL dev là <code class="st-nowrap">http://localhost:8080/</code> (không có <code class="st-nowrap">/src/</code>). Bỏ khoá này thì Vite tìm <code>index.html</code> ngay cạnh <code>vite.config.js</code>. Vite compile chính tệp cấu hình trước khi chạy, nên <code>__dirname</code> có sẵn dù viết theo kiểu nào.</li>
+<li><strong><code>build: { outDir: '../dist' }</code></strong> — đường dẫn này <strong>tương đối với <code>root</code></strong>, tức ra <code class="st-nowrap">my-project/dist</code>. Vì nó nằm ngoài <code>root</code>, Vite sẽ cảnh báo và <strong>không tự xoá</strong> nội dung <code>dist</code> giữa hai lần build; muốn sạch mỗi lần thì thêm <code>emptyOutDir: true</code>. Quên dấu <code class="st-nowrap">../</code> là bạn có <code class="st-nowrap">src/dist</code>.</li>
 <li><strong><code>server: { port: 8080 }</code></strong> — đổi cổng mặc định 5173 của Vite; hữu ích khi 5173 đã bị tiến trình khác giữ. Muốn chắc chắn lấy đúng cổng thì thêm <code>strictPort: true</code> để Vite báo lỗi ngay thay vì nhảy sang cổng kế.</li>
 </ul>
 <p>Hai khoá tuỳ chọn <strong>không nằm trong docs</strong> nhưng thuộc API của Vite và hay cần: <code>base: '/du-an/'</code> khi site nằm trong thư mục con của domain, và <code>server.proxy</code> khi bạn gọi API cùng origin để tránh CORS lúc dev.</p>
@@ -356,11 +368,11 @@
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">@use</span> <span class="st">&quot;bootstrap/scss/bootstrap&quot;</span><span class="op">;</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// cách gọn hơn, không cần gói sass</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="st">&quot;bootstrap/dist/css/bootstrap.min.css&quot;</span><span class="op">;</span></span></code></pre></div>
-<p>Khác biệt thật, đo trên <code>assets/bootstrap/css/</code> của sổ tay (6.0.0-alpha.2):</p>
+<p>Khác biệt thật, đo trên <code class="st-nowrap">assets/bootstrap/css/</code> của sổ tay (6.0.0-alpha.2):</p>
 <ul>
-<li><strong>CSS không tree-shake.</strong> Bản dist khai báo <strong>4.713 rule block</strong> trong <code>@layer</code>. Con đường <code>@use</code> <code>bootstrap.scss</code> biên dịch <strong>cùng tập đó</strong> — bạn không mất đi block nào bằng cách chỉ dùng vài class. Muốn bớt thật sự thì phải ngừng <code>@use</code> cả cụm mà chọn từng phần (<code>bootstrap/scss/…</code>), tức Sass mới có giá trị.</li>
-<li><strong>Bạn nhận chuỗi token.</strong> <code>bootstrap.css</code> chứa <strong>1.119</strong> token <code>--bs-*</code>; biên dịch từ SCSS cũng sinh ra đúng chuỗi token ấy. Nếu nhu cầu của bạn chỉ là <em>đổi giá trị</em>, nhập <code>dist/css/bootstrap.min.css</code> rồi đè token là đủ và rẻ hơn — xem <a href="../tuy-bien/sass.html">Sass</a>.</li>
-<li><strong>Thứ tự tầng vẫn nhạy với layer.</strong> Dist mở <strong>27 khối ở cấp cao nhất ngoài mọi <code>@layer</code></strong>: 11 khối selector (3 <code>:root,</code> — dist viết tách dòng <code>:root,</code> rồi <code>:host {</code> —, 2 <code>[data-bs-theme=…]</code>, 6 <code>.fade</code>/<code>.collapse</code>) và 16 at-rule (8 <code>@property</code>, 3 <code>@keyframes</code>, 3 <code>@media</code>, 2 <code>@starting-style</code>). Rule trần của bạn vì thế <strong>thắng cả</strong> <code>@layer custom</code>, kể cả khi build bằng Vite. Dist để sẵn tên tầng <code>custom</code> trong statement <code>@layer</code> mà chưa dùng block nào: đó là chỗ của bạn.</li>
+<li><strong>CSS không tree-shake.</strong> Bản dist khai báo <strong>4.713 rule block</strong> trong <code>@layer</code>. Con đường <code>@use</code> <code>bootstrap.scss</code> biên dịch <strong>cùng tập đó</strong> — bạn không mất đi block nào bằng cách chỉ dùng vài class. Muốn bớt thật sự thì phải ngừng <code>@use</code> cả cụm mà chọn từng phần (<code class="st-nowrap">bootstrap/scss/…</code>), tức Sass mới có giá trị.</li>
+<li><strong>Bạn nhận chuỗi token.</strong> <code>bootstrap.css</code> chứa <strong>1.119</strong> token <code class="st-nowrap">--bs-*</code>; biên dịch từ SCSS cũng sinh ra đúng chuỗi token ấy. Nếu nhu cầu của bạn chỉ là <em>đổi giá trị</em>, nhập <code>dist/css/bootstrap.min.css</code> rồi đè token là đủ và rẻ hơn — xem <a href="../tuy-bien/sass.html">Sass</a>.</li>
+<li><strong>Thứ tự tầng vẫn nhạy với layer.</strong> Dist mở <strong>27 khối ở cấp cao nhất ngoài mọi <code>@layer</code></strong>: 11 khối selector (3 <code>:root,</code> — dist viết tách dòng <code>:root,</code> rồi <code>:host {</code> —, 2 <code class="st-nowrap">[data-bs-theme=…]</code>, 6 <code>.fade</code>/<code>.collapse</code>) và 16 at-rule (8 <code>@property</code>, 3 <code>@keyframes</code>, 3 <code>@media</code>, 2 <code class="st-nowrap">@starting-style</code>). Rule trần của bạn vì thế <strong>thắng cả</strong> <code>@layer custom</code>, kể cả khi build bằng Vite. Dist để sẵn tên tầng <code>custom</code> trong statement <code>@layer</code> mà chưa dùng block nào: đó là chỗ của bạn.</li>
 <li><strong>Min hoá lời ít hơn tưởng.</strong> brotli -q 11 trên dist: <code>bootstrap.min.css</code> = <strong>38.921 B</strong>, <code>bootstrap.css</code> = <strong>40.743 B</strong> — chênh ~1,8 KB brotli dù raw lệch 126 KB. Con đường SCSS không tệ như kích thước thô gợi ý.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Markup docs đưa vào src/index.html</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="container py-4 px-3 mx-auto"&gt;
@@ -370,7 +382,7 @@
 <div class="sourceCode" id="cb6"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// src/js/main.js — cách của docs</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="st">&#39;../scss/styles.scss&#39;</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="op">*</span> <span class="im">as</span> bootstrap <span class="im">from</span> <span class="st">&#39;bootstrap&#39;</span></span></code></pre></div>
-<p>Docs ghi rõ <code>@floating-ui/dom</code> và <code>vanilla-calendar-pro</code> “được nạp theo” — không phải phép màu, mà vì các tệp ESM trong package Bootstrap tham chiếu <strong>bare specifier</strong>: đo trong <code>assets/bootstrap/js/bootstrap.min.js</code>, chuỗi <code>@floating-ui/dom</code> và <code>vanilla-calendar-pro</code> mỗi cái xuất hiện <strong>1</strong> lần. Bundler phải giải được hai tên đó, tức bạn phải cài chúng.</p>
+<p>Docs ghi rõ <code class="st-nowrap">@floating-ui/dom</code> và <code class="st-nowrap">vanilla-calendar-pro</code> “được nạp theo” — không phải phép màu, mà vì các tệp ESM trong package Bootstrap tham chiếu <strong>bare specifier</strong>: đo trong <code>assets/bootstrap/js/bootstrap.min.js</code>, chuỗi <code class="st-nowrap">@floating-ui/dom</code> và <code class="st-nowrap">vanilla-calendar-pro</code> mỗi cái xuất hiện <strong>1</strong> lần. Bundler phải giải được hai tên đó, tức bạn phải cài chúng.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -403,11 +415,11 @@
 <td>3. Từng class</td>
 <td><code>import Alert from 'bootstrap/js/dist/alert'</code> hoặc <code>import { Tooltip, Toast, Popover } from 'bootstrap'</code></td>
 <td>chỉ thứ bạn nhập, cộng dependency riêng của nó</td>
-<td><strong>không đo được trên máy này</strong> — <code>assets/bootstrap/js/</code> chỉ có 4 tệp gộp, không có <code>js/dist/*.js</code> rời</td>
+<td><strong>không đo được trên máy này</strong> — <code class="st-nowrap">assets/bootstrap/js/</code> chỉ có 4 tệp gộp, không có <code class="st-nowrap">js/dist/*.js</code> rời</td>
 </tr>
 </tbody>
 </table></div>
-<p>Hiệu đo đáng chú ý nhất: <strong>61.226 − 40.077 ≈ 21,1 KB brotli</strong> là giá của Floating UI cộng lịch — toàn bộ lý do bạn cài thêm hai package. Cấp 3 rẻ hơn bao nhiêu phụ thuộc số plugin dùng thật; muốn tự đo thì <code>npm i bootstrap</code> rồi build với Vite và so tệp <code>dist/assets/*.js</code>.</p>
+<p>Hiệu đo đáng chú ý nhất: <strong>61.226 − 40.077 ≈ 21,1 KB brotli</strong> là giá của Floating UI cộng lịch — toàn bộ lý do bạn cài thêm hai package. Cấp 3 rẻ hơn bao nhiêu phụ thuộc số plugin dùng thật; muốn tự đo thì <code>npm i bootstrap</code> rồi build với Vite và so tệp <code class="st-nowrap">dist/assets/*.js</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn lớp bạn vừa nạp bằng một dòng @use</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;div&gt;
     &lt;button class="btn-solid theme-primary" type="button"&gt;btn-solid&lt;/button&gt;
@@ -417,12 +429,12 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Nút solid/outline, badge và alert đều tới từ cùng một stylesheet chưa tree-shake — đổi nội dung không làm CSS nhỏ lại</p></div>
 <h2 id="hmr-và-ba-điểm-đau-thật">HMR và ba điểm đau thật</h2>
 <ul>
-<li><strong>Sửa SCSS có làm mất popup đang mở?</strong> Không. Sửa <code>src/scss/styles.scss</code> chỉ vô hiệu hoá mô-đun CSS: Vite thay nội dung style đang bật, DOM không bị đụng tới — menu/tab/collapse đang mở vẫn nguyên trạng. Cái <strong>không</strong> cập nhật là <strong>vị trí</strong> của phần tử nổi: Floating UI tính lúc mở (đo: <code>computePosition</code> xuất hiện <strong>8</strong> lần trong <code>assets/bootstrap/js/bootstrap.bundle.js</code>, <code>createPopper</code> = <strong>0</strong>), nên đổi padding/kích thước rồi nhìn popup cũ thì nó lệch cho tới khi bạn đóng và mở lại. Đây là điểm dễ kết luận nhầm là “HMR hỏng”.</li>
+<li><strong>Sửa SCSS có làm mất popup đang mở?</strong> Không. Sửa <code class="st-nowrap">src/scss/styles.scss</code> chỉ vô hiệu hoá mô-đun CSS: Vite thay nội dung style đang bật, DOM không bị đụng tới — menu/tab/collapse đang mở vẫn nguyên trạng. Cái <strong>không</strong> cập nhật là <strong>vị trí</strong> của phần tử nổi: Floating UI tính lúc mở (đo: <code>computePosition</code> xuất hiện <strong>8</strong> lần trong <code>assets/bootstrap/js/bootstrap.bundle.js</code>, <code>createPopper</code> = <strong>0</strong>), nên đổi padding/kích thước rồi nhìn popup cũ thì nó lệch cho tới khi bạn đóng và mở lại. Đây là điểm dễ kết luận nhầm là “HMR hỏng”.</li>
 <li><strong>Sửa <code>main.js</code> thì trang tải lại.</strong> Module nguồn của bạn không tự nhận cập nhật, và theo tài liệu Vite thì hai dependency đã được prebundle — sửa mã trong <code>node_modules</code> cũng không có HMR. Thấy “mất state sau mỗi lần lưu”, hãy kiểm tra mình vừa lưu tệp <code>.js</code> hay <code>.scss</code>.</li>
-<li><strong><code>type="module"</code> là bắt buộc, không phải gợi ý.</strong> Trong <code>src/index.html</code>: <code>&lt;script type="module" src="./js/main.js"&gt;&lt;/script&gt;</code>. Vite chỉ biến đổi/theo dõi đồ thị mô-đun của script module; script thường được phục vụ nguyên văn và <code>import</code> trở thành <code>SyntaxError</code>. Chiều ngược lại cũng thật: vì Bootstrap giao ESM đúng nghĩa (<code>bootstrap.bundle.js</code> kết thúc bằng dòng <code>export { Alert, Button, … }</code> — <strong>19</strong> class), bạn chạy được mà không cần bundler, kể cả qua <code>file://</code> — đây chính xác là cách site sổ tay này hoạt động.</li>
+<li><strong><code>type="module"</code> là bắt buộc, không phải gợi ý.</strong> Trong <code class="st-nowrap">src/index.html</code>: <code>&lt;script type="module" src="./js/main.js"&gt;&lt;/script&gt;</code>. Vite chỉ biến đổi/theo dõi đồ thị mô-đun của script module; script thường được phục vụ nguyên văn và <code>import</code> trở thành <code>SyntaxError</code>. Chiều ngược lại cũng thật: vì Bootstrap giao ESM đúng nghĩa (<code>bootstrap.bundle.js</code> kết thúc bằng dòng <code>export { Alert, Button, … }</code> — <strong>19</strong> class), bạn chạy được mà không cần bundler, kể cả qua <code class="st-nowrap">file://</code> — đây chính xác là cách site sổ tay này hoạt động.</li>
 </ul>
 <div class="callout callout-ghi-chu">
-<p><strong>Sourcemap treo.</strong> Mỗi tệp JS trong <code>assets/bootstrap/js/</code> đều có <code>//# sourceMappingURL=</code>, nhưng <code>find assets/bootstrap -name '*.map' | wc -l</code> = <strong>0</strong>. Cài <code>bootstrap</code> qua npm thật thì map đi kèm package; với tệp vendored, dev tool báo không tìm thấy sourcemap — không ảnh hưởng lúc chạy, chỉ bẩn console.</p>
+<p><strong>Sourcemap treo.</strong> Mỗi tệp JS trong <code class="st-nowrap">assets/bootstrap/js/</code> đều có <code>//# sourceMappingURL=</code>, nhưng <code>find assets/bootstrap -name '*.map' | wc -l</code> = <strong>0</strong>. Cài <code>bootstrap</code> qua npm thật thì map đi kèm package; với tệp vendored, dev tool báo không tìm thấy sourcemap — không ảnh hưởng lúc chạy, chỉ bẩn console.</p>
 </div>
 <h2 id="nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</h2>
 <div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># trên dist vendored của sổ tay (6.0.0-alpha.2)</span></span>
@@ -447,17 +459,17 @@
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
 <li><strong><code>Preprocessor dependency "sass" not found</code></strong> — quên <code>npm i --save-dev sass</code>. Vite không tự kèm trình biên dịch Sass; <code>@use "bootstrap/scss/bootstrap"</code> là mã Sass, không phải CSS.</li>
-<li><strong>Mở <code>src/index.html</code> bằng <code>file://</code> và thắc mắc vì sao không thấy gì</strong> — lộ trình Vite phải chạy qua <code>npm start</code> (docs đặt script <code>"start": "vite"</code>) rồi mở <code>http://localhost:8080/</code>; vào nhầm <code>/src/index.html</code> cũng trắng trang, vì với <code>root: src</code> điểm phục vụ đã là <code>src</code>.</li>
+<li><strong>Mở <code class="st-nowrap">src/index.html</code> bằng <code class="st-nowrap">file://</code> và thắc mắc vì sao không thấy gì</strong> — lộ trình Vite phải chạy qua <code>npm start</code> (docs đặt script <code>"start": "vite"</code>) rồi mở <code class="st-nowrap">http://localhost:8080/</code>; vào nhầm <code class="st-nowrap">/src/index.html</code> cũng trắng trang, vì với <code>root: src</code> điểm phục vụ đã là <code>src</code>.</li>
 <li><strong><code>dist</code> không sạch giữa hai lần build</strong> — do <code>outDir: '../dist'</code> nằm ngoài <code>root</code>; thêm <code>emptyOutDir: true</code>.</li>
 <li><strong><code>Cannot use import statement outside a module</code></strong> — thiếu <code>type="module"</code> trong <code>index.html</code>.</li>
 <li><strong>CSS bị nhân đôi</strong> — hai tệp cùng <code>@use "bootstrap/scss/bootstrap"</code> (ví dụ <code>styles.scss</code> và một partial được nạp riêng) sẽ biên dịch nguyên khối 4.713 block <strong>hai lần</strong>.</li>
-<li><strong>Dán <code>$grid-breakpoints: (...)</code> vào dự án chỉ nhập <code>dist/css</code></strong> — không ai đọc, không cảnh báo.</li>
+<li><strong>Dán <code>$grid-breakpoints: (...)</code> vào dự án chỉ nhập <code class="st-nowrap">dist/css</code></strong> — không ai đọc, không cảnh báo.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
 <li>Cài <code>bootstrap</code> qua npm, build hai bản: một nhập <code>dist/css/bootstrap.min.css</code>, một <code>@use "bootstrap/scss/bootstrap"</code>. Đo brotli hai tệp CSS đầu ra và giải thích vì sao lệch nhỏ hơn bạn đoán.</li>
-<li>Bỏ <code>vanilla-calendar-pro</code> khỏi <code>package.json</code> và chuyển sang <code>import { Tooltip } from 'bootstrap'</code>. Lỗi nào Vite báo (nếu còn tham chiếu datepicker), và tệp JS sau build nhẹ đi bao nhiêu so với mốc 21,1 KB brotli đo ở trên?</li>
-<li>Mở một tooltip, sửa <code>--bs-spacer</code> trong SCSS rồi lưu. Ghi lại: tooltip còn mở không, vị trí đúng hay lệch, và vì sao. Đối chiếu với nhận định ở mục HMR.</li>
+<li>Bỏ <code class="st-nowrap">vanilla-calendar-pro</code> khỏi <code>package.json</code> và chuyển sang <code>import { Tooltip } from 'bootstrap'</code>. Lỗi nào Vite báo (nếu còn tham chiếu datepicker), và tệp JS sau build nhẹ đi bao nhiêu so với mốc 21,1 KB brotli đo ở trên?</li>
+<li>Mở một tooltip, sửa <code class="st-nowrap">--bs-spacer</code> trong SCSS rồi lưu. Ghi lại: tooltip còn mở không, vị trí đúng hay lệch, và vì sao. Đối chiếu với nhận định ở mục HMR.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>

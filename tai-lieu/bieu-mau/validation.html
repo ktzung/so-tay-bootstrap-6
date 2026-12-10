@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,14 +291,14 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba lớp v5 đã chết sạch, và không có plugin thay thế.</strong> Đo trên <code>assets/bootstrap/</code> của 6.0.0-alpha.2: <code>was-validated</code> = <strong>0</strong>, <code>needs-validation</code> = <strong>0</strong>, <code>novalidate</code> = <strong>0</strong> (cả CSS lẫn bundle). Trục mới là <strong>thuộc tính <code>data-bs-validate</code></strong> trên form: 40 bộ chọn <code>[data-bs-validate]</code> cho <em>pha lỗi</em>, 40 bộ chọn <code>[data-bs-validate~=valid]</code> cho <em>pha đúng</em>. Trong bundle, chuỗi <code>data-bs-validate</code> xuất hiện <strong>0</strong> lần — không plugin, không khởi tạo, không sự kiện: CSS thuần gặp Constraint Validation API của trình duyệt.</p>
+<p><strong>Ba lớp v5 đã chết sạch, và không có plugin thay thế.</strong> Đo trên <code class="st-nowrap">assets/bootstrap/</code> của 6.0.0-alpha.2: <code class="st-nowrap">was-validated</code> = <strong>0</strong>, <code class="st-nowrap">needs-validation</code> = <strong>0</strong>, <code>novalidate</code> = <strong>0</strong> (cả CSS lẫn bundle). Trục mới là <strong>thuộc tính <code class="st-nowrap">data-bs-validate</code></strong> trên form: 40 bộ chọn <code class="st-nowrap">[data-bs-validate]</code> cho <em>pha lỗi</em>, 40 bộ chọn <code>[data-bs-validate~=valid]</code> cho <em>pha đúng</em>. Trong bundle, chuỗi <code class="st-nowrap">data-bs-validate</code> xuất hiện <strong>0</strong> lần — không plugin, không khởi tạo, không sự kiện: CSS thuần gặp Constraint Validation API của trình duyệt.</p>
 </div>
 <h2 id="hai-đường-song-song-một-công-tắc">Hai đường song song, một công tắc</h2>
 <pre class="text"><code>grep -o &#39;\[data-bs-validate\]&#39; bootstrap.css | wc -l        → 40  (31 khối rule)
 grep -o &#39;\[data-bs-validate~=valid\]&#39; bootstrap.css | wc -l  → 40  (31 khối rule)
 grep -o &#39;:user-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l               → 40
 grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l                → 43</code></pre>
-<p>Đọc bảng ra ba điều. <strong>(1)</strong> <code>:invalid</code> / <code>:valid</code> <strong>trần</strong> không còn rule nào (<code>grep -o ':invalid'</code> = <strong>0</strong>, <code>.form-feedback</code> = <strong>0</strong>), nên thói quen v5 <code>form:invalid .invalid-feedback { display: block }</code> chết im lặng — v6 dùng <code>:user-invalid</code>, pseudo <strong>chỉ khớp sau khi người dùng tương tác</strong>, nhờ vậy ô <code>required</code> không đỏ rực ngay khi tải trang. <strong>(2)</strong> Đường native cần một tổ tiên mang <code>data-bs-validate</code>; đã nghiệm bằng cách đặt thuộc tính trên <code>&lt;div&gt;</code> thay <code>&lt;form&gt;</code> — feedback vẫn hiện, vì bộ chọn là quan hệ <strong>con cháu</strong>, không phải form. <strong>(3)</strong> Đường tay <code>is-invalid</code> / <code>is-valid</code> <strong>không cần</strong> <code>data-bs-validate</code>: không rule nào kết hợp hai thứ này.</p>
+<p>Đọc bảng ra ba điều. <strong>(1)</strong> <code>:invalid</code> / <code>:valid</code> <strong>trần</strong> không còn rule nào (<code>grep -o ':invalid'</code> = <strong>0</strong>, <code class="st-nowrap">.form-feedback</code> = <strong>0</strong>), nên thói quen v5 <code>form:invalid .invalid-feedback { display: block }</code> chết im lặng — v6 dùng <code class="st-nowrap">:user-invalid</code>, pseudo <strong>chỉ khớp sau khi người dùng tương tác</strong>, nhờ vậy ô <code>required</code> không đỏ rực ngay khi tải trang. <strong>(2)</strong> Đường native cần một tổ tiên mang <code class="st-nowrap">data-bs-validate</code>; đã nghiệm bằng cách đặt thuộc tính trên <code>&lt;div&gt;</code> thay <code>&lt;form&gt;</code> — feedback vẫn hiện, vì bộ chọn là quan hệ <strong>con cháu</strong>, không phải form. <strong>(3)</strong> Đường tay <code class="st-nowrap">is-invalid</code> / <code class="st-nowrap">is-valid</code> <strong>không cần</strong> <code class="st-nowrap">data-bs-validate</code>: không rule nào kết hợp hai thứ này.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đường native, pha lỗi: chỉ data-bs-validate</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form data-bs-validate novalidate onsubmit="event.preventDefault()"&gt;
   &lt;div class="form-field"&gt;
     &lt;label for="va-Msu" class="form-label"&gt;Mã số sinh viên&lt;/label&gt;
@@ -305,9 +317,9 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
 <p>Hai demo trên khác nhau đúng một từ, và đây là hai rule đối nhau nguyên văn trong dist:</p>
 <pre class="text"><code>[data-bs-validate] :user-invalid ~ .invalid-feedback      { display: block }
 [data-bs-validate~=valid] :user-valid ~ .valid-feedback   { display: block }</code></pre>
-<p><code>~=</code> nghĩa là “trong danh sách từ khoá của thuộc tính”, nên <code>data-bs-validate="valid"</code>, <code>data-bs-validate="valid server"</code> hay <code>"server valid"</code> đều bật pha xanh; <code>data-bs-validate="wrong"</code> thì chỉ có pha lỗi. Muốn pha xanh mà không có pha lỗi thì ngược lại, không cách nào — mọi rule <code>~=valid</code> đều đòi <code>:user-valid</code>, mà <code>:user-valid</code> không khớp khi điều khiển đang sai.</p>
+<p><code>~=</code> nghĩa là “trong danh sách từ khoá của thuộc tính”, nên <code class="st-nowrap">data-bs-validate="valid"</code>, <code>data-bs-validate="valid server"</code> hay <code>"server valid"</code> đều bật pha xanh; <code class="st-nowrap">data-bs-validate="wrong"</code> thì chỉ có pha lỗi. Muốn pha xanh mà không có pha lỗi thì ngược lại, không cách nào — mọi rule <code>~=valid</code> đều đòi <code class="st-nowrap">:user-valid</code>, mà <code class="st-nowrap">:user-valid</code> không khớp khi điều khiển đang sai.</p>
 <h2 id="quy-tắc-vị-trí-feedback-phải-nằm-đâu">Quy tắc vị trí: feedback phải nằm đâu</h2>
-<p>Đây là chỗ làm người ta mất hàng giờ. Máy kích hoạt feedback <strong>không</strong> nhìn toàn form, nó nhìn hình dáng DOM quanh điều khiển. Nguyên văn các bộ chọn bật <code>.invalid-feedback</code> (bản <code>is-invalid</code>; mỗi dòng đều có anh em song sinh dùng <code>:user-invalid</code> kèm <code>[data-bs-validate]</code>):</p>
+<p>Đây là chỗ làm người ta mất hàng giờ. Máy kích hoạt feedback <strong>không</strong> nhìn toàn form, nó nhìn hình dáng DOM quanh điều khiển. Nguyên văn các bộ chọn bật <code class="st-nowrap">.invalid-feedback</code> (bản <code class="st-nowrap">is-invalid</code>; mỗi dòng đều có anh em song sinh dùng <code class="st-nowrap">:user-invalid</code> kèm <code class="st-nowrap">[data-bs-validate]</code>):</p>
 <pre class="text"><code>.is-invalid ~ .invalid-feedback                                             anh em đứng SAU
 .form-field:has(.check / .radio / .switch input.is-invalid) .invalid-feedback   con cháu trong field
 .form-field:has(.input-group .form-control.is-invalid) .invalid-feedback         con cháu trong field
@@ -315,7 +327,7 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
 .form-adorn:has(.form-ghost.is-invalid) ~ .invalid-feedback                 anh em đứng SAU .form-adorn
 .combobox-control:has(.form-ghost.is-invalid) ~ .invalid-feedback           anh em đứng SAU .combobox-control
 .form-range:has(.form-range-input.is-invalid) ~ .invalid-feedback           anh em đứng SAU .form-range</code></pre>
-<p>Suy ra ba quy tắc cầm tay. <strong>(1)</strong> Ô nhập thường: feedback là <strong>anh em</strong> của chính <code>&lt;input&gt;</code> — đặt <em>trước</em> điều khiển là vô hiệu. <strong>(2)</strong> <code>check</code> / <code>radio</code> / <code>switch</code> / <code>input-group</code>: feedback là <strong>con cháu</strong> của <code>.form-field</code>, đặt trong <code>.form-field-content</code> vẫn sáng vì rule dùng <code>:has()</code> rồi descendent. <strong>(3)</strong> <code>form-floating</code>, <code>form-adorn</code>, <code>form-range</code>, <code>combobox-control</code>: điều khiển lồng một tầng nên feedback phải là anh em của <strong>cái khối bọc</strong>.</p>
+<p>Suy ra ba quy tắc cầm tay. <strong>(1)</strong> Ô nhập thường: feedback là <strong>anh em</strong> của chính <code>&lt;input&gt;</code> — đặt <em>trước</em> điều khiển là vô hiệu. <strong>(2)</strong> <code>check</code> / <code>radio</code> / <code>switch</code> / <code class="st-nowrap">input-group</code>: feedback là <strong>con cháu</strong> của <code class="st-nowrap">.form-field</code>, đặt trong <code class="st-nowrap">.form-field-content</code> vẫn sáng vì rule dùng <code>:has()</code> rồi descendent. <strong>(3)</strong> <code class="st-nowrap">form-floating</code>, <code class="st-nowrap">form-adorn</code>, <code class="st-nowrap">form-range</code>, <code class="st-nowrap">combobox-control</code>: điều khiển lồng một tầng nên feedback phải là anh em của <strong>cái khối bọc</strong>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thứ tự ĐÚNG — feedback sau input, sau khối bọc</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form data-bs-validate="valid" novalidate onsubmit="event.preventDefault()"&gt;
   &lt;div class="form-field"&gt;
     &lt;label for="va-Ok1" class="form-label"&gt;Họ và tên&lt;/label&gt;
@@ -343,10 +355,10 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
     &lt;div&gt;&lt;div class="invalid-feedback"&gt;Bạn cũng không thấy dòng này.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Hai dòng đỏ dưới đây KHÔNG BAO GIỜ hiện: một cái đứng trước input, một cái bị bọc thêm một tầng div</p></div>
 <div class="callout callout-loi">
-<p><strong>docs ≠ dist — <code>novalidate</code> không phải móc nối của Bootstrap, và JS example của v5 đã bị gỡ.</strong> Trang docs 6.0 vẫn viết “add <code>data-bs-validate</code> and the <code>novalidate</code> boolean attribute” rồi tham chiếu <code>/static/docs/6.0/assets/js/validate-forms.js</code>. Trong bản vendored: <code>novalidate</code> = <strong>0</strong> rule CSS (nó là thuộc tính HTML gốc, tắt bubble native), còn <code>validate-forms.js</code> <strong>không tồn tại</strong>, và bundle cũng không chứa chuỗi nào trong ba cái tên <code>was-validated</code> / <code>needs-validation</code> / <code>data-bs-validate</code>. Tức thứ từng là “JS của Bootstrap validation” giờ là việc của <strong>bạn</strong> — mà việc duy nhất còn lại là gán <code>aria-invalid</code> cùng đổi chữ thông báo.</p>
+<p><strong>docs ≠ dist — <code>novalidate</code> không phải móc nối của Bootstrap, và JS example của v5 đã bị gỡ.</strong> Trang docs 6.0 vẫn viết “add <code class="st-nowrap">data-bs-validate</code> and the <code>novalidate</code> boolean attribute” rồi tham chiếu <code>/static/docs/6.0/assets/js/validate-forms.js</code>. Trong bản vendored: <code>novalidate</code> = <strong>0</strong> rule CSS (nó là thuộc tính HTML gốc, tắt bubble native), còn <code class="st-nowrap">validate-forms.js</code> <strong>không tồn tại</strong>, và bundle cũng không chứa chuỗi nào trong ba cái tên <code class="st-nowrap">was-validated</code> / <code class="st-nowrap">needs-validation</code> / <code class="st-nowrap">data-bs-validate</code>. Tức thứ từng là “JS của Bootstrap validation” giờ là việc của <strong>bạn</strong> — mà việc duy nhất còn lại là gán <code class="st-nowrap">aria-invalid</code> cùng đổi chữ thông báo.</p>
 </div>
 <h2 id="bốn-khối-phản-hồi">Bốn khối phản hồi</h2>
-<p>Không có <code>.form-feedback</code> chung nào (0 bộ chọn). Chỉ có bốn khối, và hai khối tooltip đòi thêm lớp <code>.tooltip</code>:</p>
+<p>Không có <code class="st-nowrap">.form-feedback</code> chung nào (0 bộ chọn). Chỉ có bốn khối, và hai khối tooltip đòi thêm lớp <code>.tooltip</code>:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 25%" />
@@ -364,26 +376,26 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
 </thead>
 <tbody>
 <tr>
-<td><code>.invalid-feedback</code></td>
+<td><code class="st-nowrap">.invalid-feedback</code></td>
 <td><code>display: none; width: 100%; font-size: var(--bs-font-size-sm); color: var(--bs-danger-fg); overflow-wrap: anywhere</code></td>
 <td><code>~</code> hoặc <code>:has()</code> ở mục trên</td>
 <td>Lỗi, chữ chạy theo dòng của field</td>
 </tr>
 <tr>
-<td><code>.valid-feedback</code></td>
-<td>như trên, <code>color: var(--bs-success-fg)</code>, nằm trong <code>@layer components</code> — còn <code>.tooltip.valid-tooltip</code> đổi nền sang <code>var(--bs-success-bg)</code></td>
-<td>cần <code>data-bs-validate~=valid</code> hoặc <code>.is-valid</code></td>
+<td><code class="st-nowrap">.valid-feedback</code></td>
+<td>như trên, <code>color: var(--bs-success-fg)</code>, nằm trong <code>@layer components</code> — còn <code class="st-nowrap">.tooltip.valid-tooltip</code> đổi nền sang <code class="st-nowrap">var(--bs-success-bg)</code></td>
+<td>cần <code class="st-nowrap">data-bs-validate~=valid</code> hoặc <code class="st-nowrap">.is-valid</code></td>
 <td>Xác nhận đã nhập đúng · dạng tooltip: ít dùng</td>
 </tr>
 <tr>
-<td><code>.invalid-tooltip</code></td>
+<td><code class="st-nowrap">.invalid-tooltip</code></td>
 <td><code>.tooltip.invalid-tooltip { position: absolute; inset-block-start: 100%; inset-inline-start: 0; z-index: 5; display: none; ... background-color: var(--bs-danger-bg); color: var(--bs-danger-contrast) }</code></td>
 <td>cùng bộ kích hoạt, nhưng là <code>~</code></td>
 <td>Form chật, chấp nhận khối đè lên nội dung dưới</td>
 </tr>
 </tbody>
 </table></div>
-<p><code>position: absolute</code> kéo theo hai hệ quả: khối tooltip <strong>không chiếm chỗ</strong> trong grid của <code>.form-field</code> (nó trùm lên field kế bên), và cần tổ tiên <code>position: relative</code> — <code>.form-field</code> có sẵn, nên đừng bọc field trong khối <code>overflow: hidden</code>. Vì <code>inset-block-start: 100%</code>, không có mũi tên: đây là chip dán dưới điều khiển.</p>
+<p><code>position: absolute</code> kéo theo hai hệ quả: khối tooltip <strong>không chiếm chỗ</strong> trong grid của <code class="st-nowrap">.form-field</code> (nó trùm lên field kế bên), và cần tổ tiên <code>position: relative</code> — <code class="st-nowrap">.form-field</code> có sẵn, nên đừng bọc field trong khối <code>overflow: hidden</code>. Vì <code>inset-block-start: 100%</code>, không có mũi tên: đây là chip dán dưới điều khiển.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Feedback dạng tooltip, cần hai lớp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form data-bs-validate novalidate onsubmit="event.preventDefault()"&gt;
   &lt;div class="form-field"&gt;
     &lt;label for="va-Tp1" class="form-label"&gt;Mã lớp&lt;/label&gt;
@@ -392,7 +404,7 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
   &lt;/div&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Gõ 4 ký tự rồi Tab — khối đỏ tràn đè xuống nội dung dưới, có chủ đích</p></div>
 <h2 id="constraint-api-để-trình-duyệt-tự-chấm">Constraint API: để trình duyệt tự chấm</h2>
-<p>Bốn ràng buộc native phủ gần hết biểu mẫu sinh viên hay gặp, và cả bốn đều đi thẳng tới <code>:user-invalid</code>:</p>
+<p>Bốn ràng buộc native phủ gần hết biểu mẫu sinh viên hay gặp, và cả bốn đều đi thẳng tới <code class="st-nowrap">:user-invalid</code>:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -459,7 +471,7 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
   &lt;button type="submit" class="btn-solid theme-primary justify-self-start"&gt;Nộp đơn&lt;/button&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm Nộp mà không gõ gì: cả form đỏ lên cùng lúc. Mỗi ô sửa xong là hết đỏ</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Bấm Nộp là cách đáng tin nhất để “bóp” cả form hiện lỗi.</strong> Đo trên Chromium headless: sau một cú bấm <code>type="submit"</code>, các ô <strong>chưa từng được gõ</strong> cũng khớp <code>:user-invalid</code> — kể cả khi form mang <code>novalidate</code> và handler gọi <code>event.preventDefault()</code>; còn gọi <code>reportValidity()</code> từ JS thì <strong>không</strong>. Dựng nút “Kiểm tra nhanh” thì dùng nút submit thật rồi chặn điều hướng, đừng thay bằng <code>reportValidity()</code>.</p>
+<p><strong>Bấm Nộp là cách đáng tin nhất để “bóp” cả form hiện lỗi.</strong> Đo trên Chromium headless: sau một cú bấm <code>type="submit"</code>, các ô <strong>chưa từng được gõ</strong> cũng khớp <code class="st-nowrap">:user-invalid</code> — kể cả khi form mang <code>novalidate</code> và handler gọi <code>event.preventDefault()</code>; còn gọi <code>reportValidity()</code> từ JS thì <strong>không</strong>. Dựng nút “Kiểm tra nhanh” thì dùng nút submit thật rồi chặn điều hướng, đừng thay bằng <code>reportValidity()</code>.</p>
 </div>
 <p>Còn đoạn JS mà docs 6.0 nhắc tới? Bản của bạn chỉ cần đúng phần <em>trợ năng</em>, vì CSS đã tự chạy:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> gán <span class="op">=</span> el <span class="kw">=&gt;</span> el<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">&quot;aria-invalid&quot;</span><span class="op">,</span> el<span class="op">.</span><span class="fu">matches</span>(<span class="st">&quot;:user-invalid&quot;</span>) <span class="op">?</span> <span class="st">&quot;true&quot;</span> <span class="op">:</span> <span class="st">&quot;false&quot;</span>)<span class="op">;</span></span>
@@ -468,7 +480,7 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  form<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;submit&quot;</span><span class="op">,</span> () <span class="kw">=&gt;</span> [<span class="op">...</span>form<span class="op">.</span><span class="at">elements</span>]<span class="op">.</span><span class="fu">forEach</span>(el <span class="kw">=&gt;</span> (el<span class="op">.</span><span class="at">name</span> <span class="op">||</span> el<span class="op">.</span><span class="at">required</span>) <span class="op">&amp;&amp;</span> <span class="fu">gán</span>(el)))<span class="op">;</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <h2 id="đường-tay-is-invalid-và-is-valid">Đường tay: is-invalid và is-valid</h2>
-<p>Hai lớp này <strong>không cần</strong> <code>data-bs-validate</code> và hiện ngay khi tải trang — dùng khi máy chủ trả về kết quả, khi bạn tự chấm bằng thư viện riêng, hoặc khi trạng thái không diễn tả được bằng ràng buộc HTML (<code>mã sinh viên này đã tồn tại</code>). Mỗi bên có 43 bộ chọn, gương nhau: <code>.is-invalid ~ .invalid-feedback</code> đối đầu <code>.is-valid ~ .valid-feedback</code>, <code>.form-field:has(.check.is-invalid) label { color: var(--bs-danger-fg) }</code> đối đầu nhánh <code>is-valid</code> đổi sang <code>var(--bs-success-fg)</code>.</p>
+<p>Hai lớp này <strong>không cần</strong> <code class="st-nowrap">data-bs-validate</code> và hiện ngay khi tải trang — dùng khi máy chủ trả về kết quả, khi bạn tự chấm bằng thư viện riêng, hoặc khi trạng thái không diễn tả được bằng ràng buộc HTML (<code>mã sinh viên này đã tồn tại</code>). Mỗi bên có 43 bộ chọn, gương nhau: <code>.is-invalid ~ .invalid-feedback</code> đối đầu <code>.is-valid ~ .valid-feedback</code>, <code>.form-field:has(.check.is-invalid) label { color: var(--bs-danger-fg) }</code> đối đầu nhánh <code class="st-nowrap">is-valid</code> đổi sang <code class="st-nowrap">var(--bs-success-fg)</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">API trả về rồi mới render</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
   &lt;label for="va-Sv1" class="form-label"&gt;Mã sinh viên&lt;/label&gt;
   &lt;input type="text" id="va-Sv1" class="form-control is-invalid" value="21520000" aria-invalid="true" aria-describedby="va-Sv1Err"&gt;
@@ -481,9 +493,9 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
     &lt;div class="invalid-feedback"&gt;Thiếu xác nhận này.&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Không cần data-bs-validate, không cần tương tác: ô đỏ và switch đỏ hiện sẵn</p></div>
-<p>Chọn đường nào: ràng buộc <strong>đo được bằng HTML</strong> (<code>required</code>, <code>minlength</code>, <code>pattern</code>, <code>type</code>) → native, zero JS. Ràng buộc <strong>cần ngữ cảnh</strong> (tồn tại trong CSDL, hai mật khẩu khớp nhau) → <code>is-invalid</code>. Đừng trộn: form vừa có <code>data-bs-validate</code> vừa bị gán <code>is-valid</code> sẽ hiện cả hai khối, vì hai bộ kích hoạt không triệt tiêu nhau.</p>
+<p>Chọn đường nào: ràng buộc <strong>đo được bằng HTML</strong> (<code>required</code>, <code>minlength</code>, <code>pattern</code>, <code>type</code>) → native, zero JS. Ràng buộc <strong>cần ngữ cảnh</strong> (tồn tại trong CSDL, hai mật khẩu khớp nhau) → <code class="st-nowrap">is-invalid</code>. Đừng trộn: form vừa có <code class="st-nowrap">data-bs-validate</code> vừa bị gán <code class="st-nowrap">is-valid</code> sẽ hiện cả hai khối, vì hai bộ kích hoạt không triệt tiêu nhau.</p>
 <h2 id="trợ-năng-css-không-tự-lo">Trợ năng: CSS không tự lo</h2>
-<p>Bootstrap chỉ đổi màu; mọi thứ máy đọc màn hình cần đều do bạn gắn. Kiểm chứng nhanh: <code>grep -o 'aria-[a-z]*' assets/bootstrap/css/bootstrap.css | sort | uniq -c</code> chỉ ra <code>aria-disabled</code> <strong>6</strong> lần và <strong>0</strong> lần <code>aria-invalid</code> — không selector nào dựa vào ARIA để đổi giao diện.</p>
+<p>Bootstrap chỉ đổi màu; mọi thứ máy đọc màn hình cần đều do bạn gắn. Kiểm chứng nhanh: <code>grep -o 'aria-[a-z]*' assets/bootstrap/css/bootstrap.css | sort | uniq -c</code> chỉ ra <code class="st-nowrap">aria-disabled</code> <strong>6</strong> lần và <strong>0</strong> lần <code class="st-nowrap">aria-invalid</code> — không selector nào dựa vào ARIA để đổi giao diện.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bộ ba aria trên một field đang lỗi</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form data-bs-validate="valid" novalidate onsubmit="event.preventDefault()"&gt;
   &lt;div class="form-field"&gt;
     &lt;label for="va-Ar1" class="form-label"&gt;Mã thẻ sinh viên&lt;/label&gt;
@@ -494,7 +506,7 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
   &lt;/div&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Máy đọc màn hình lấy nội dung aria-describedby làm mô tả, ngay cả khi khối lỗi đang ẩn</p></div>
 <div class="callout callout-can-bao">
-<p><strong><code>aria-describedby</code> trỏ vào khối ẩn vẫn được đọc.</strong> Theo HTML-AAM, phần tử <code>display: none</code> được tham chiếu vẫn góp vào <em>accessible description</em> — người dùng máy đọc màn hình nghe “Cần tích chọn để nộp” cả khi form chưa sai. Chọn một ba cách: dồn <code>aria-describedby</code> về <code>.form-text</code> rồi thêm id feedback khi lỗi (như vòng lặp JS ở trên), dùng <code>aria-invalid="true"</code> làm tín hiệu chính, hoặc đặt text lỗi vào vùng <code>aria-live="polite"</code> riêng. <code>role="alert"</code> chỉ đáng thêm khi bạn <strong>đổi nội dung</strong> khối lúc đang chạy; khối có sẵn từ đầu không tự reo.</p>
+<p><strong><code class="st-nowrap">aria-describedby</code> trỏ vào khối ẩn vẫn được đọc.</strong> Theo HTML-AAM, phần tử <code>display: none</code> được tham chiếu vẫn góp vào <em>accessible description</em> — người dùng máy đọc màn hình nghe “Cần tích chọn để nộp” cả khi form chưa sai. Chọn một ba cách: dồn <code class="st-nowrap">aria-describedby</code> về <code class="st-nowrap">.form-text</code> rồi thêm id feedback khi lỗi (như vòng lặp JS ở trên), dùng <code class="st-nowrap">aria-invalid="true"</code> làm tín hiệu chính, hoặc đặt text lỗi vào vùng <code class="st-nowrap">aria-live="polite"</code> riêng. <code>role="alert"</code> chỉ đáng thêm khi bạn <strong>đổi nội dung</strong> khối lúc đang chạy; khối có sẵn từ đầu không tự reo.</p>
 </div>
 <h2 id="từ-v5-chuyển-sang">Từ v5 chuyển sang</h2>
 <div class="st-table-wrap"><table>
@@ -511,51 +523,51 @@ grep -o &#39;\.is-invalid&#39; assets/bootstrap/css/bootstrap.css | wc -l       
 <tbody>
 <tr>
 <td><code>form.classList.add("was-validated")</code> trong JS example</td>
-<td>Gỡ hẳn. Viết <code>data-bs-validate</code> trên form, không cần JS</td>
+<td>Gỡ hẳn. Viết <code class="st-nowrap">data-bs-validate</code> trên form, không cần JS</td>
 </tr>
 <tr>
 <td><code>.was-validated :invalid ~ .invalid-feedback</code></td>
 <td><code>[data-bs-validate] :user-invalid ~ .invalid-feedback</code></td>
 </tr>
 <tr>
-<td><code>.needs-validation</code> + chặn submit bằng JS · <code>:invalid</code> / <code>:valid</code> trần</td>
-<td>Không còn lớp này (0 rule); dùng <code>novalidate</code> gốc HTML và <code>:user-invalid</code> / <code>:user-valid</code> (40 + 40 bộ chọn)</td>
+<td><code class="st-nowrap">.needs-validation</code> + chặn submit bằng JS · <code>:invalid</code> / <code>:valid</code> trần</td>
+<td>Không còn lớp này (0 rule); dùng <code>novalidate</code> gốc HTML và <code class="st-nowrap">:user-invalid</code> / <code class="st-nowrap">:user-valid</code> (40 + 40 bộ chọn)</td>
 </tr>
 <tr>
-<td>Muốn xanh phải có JS thêm <code>.is-valid</code></td>
-<td><code>data-bs-validate="valid"</code> — CSS tự xanh sau khi gõ đúng</td>
+<td>Muốn xanh phải có JS thêm <code class="st-nowrap">.is-valid</code></td>
+<td><code class="st-nowrap">data-bs-validate="valid"</code> — CSS tự xanh sau khi gõ đúng</td>
 </tr>
 <tr>
-<td><code>.is-invalid</code> / <code>.is-valid</code></td>
-<td>Giữ nguyên tên, 43 bộ chọn mỗi bên, không cần <code>data-bs-validate</code></td>
+<td><code class="st-nowrap">.is-invalid</code> / <code class="st-nowrap">.is-valid</code></td>
+<td>Giữ nguyên tên, 43 bộ chọn mỗi bên, không cần <code class="st-nowrap">data-bs-validate</code></td>
 </tr>
 <tr>
-<td><code>&lt;div class="form-check"&gt;&lt;input class="form-check-input"&gt;</code> · <code>.invalid-tooltip</code> đứng một mình</td>
+<td><code>&lt;div class="form-check"&gt;&lt;input class="form-check-input"&gt;</code> · <code class="st-nowrap">.invalid-tooltip</code> đứng một mình</td>
 <td><code>&lt;input class="check"&gt;</code> trực tiếp, switch vẫn bọc; tooltip phải kèm lớp nền <code>class="tooltip invalid-tooltip"</code></td>
 </tr>
 <tr>
-<td>Icon đỏ/xanh vẽ bằng <code>background-image</code></td>
-<td>Đã gỡ (<code>$enable-validation-icons</code> bị bỏ) — chỉ còn viền, focus ring, chữ</td>
+<td>Icon đỏ/xanh vẽ bằng <code class="st-nowrap">background-image</code></td>
+<td>Đã gỡ (<code class="st-nowrap">$enable-validation-icons</code> bị bỏ) — chỉ còn viền, focus ring, chữ</td>
 </tr>
 <tr>
-<td><code>$form-validation-states</code></td>
-<td><code>$validation-states</code>, nối tên trạng thái với khóa theme</td>
+<td><code class="st-nowrap">$form-validation-states</code></td>
+<td><code class="st-nowrap">$validation-states</code>, nối tên trạng thái với khóa theme</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Quên <code>data-bs-validate</code></strong> — <code>:user-invalid</code> không có rule trần nào (0/40), form gõ sai tới đâu cũng im re.</li>
+<li><strong>Quên <code class="st-nowrap">data-bs-validate</code></strong> — <code class="st-nowrap">:user-invalid</code> không có rule trần nào (0/40), form gõ sai tới đâu cũng im re.</li>
 <li><strong>Muốn báo “đúng” mà thiếu từ <code>valid</code></strong> — rule pha xanh là <code>[data-bs-validate~=valid]</code>; ghi <code>="true"</code> hay <code>=""</code> thì chỉ có đỏ.</li>
-<li><strong>Đặt feedback trước điều khiển, hoặc bọc thêm một <code>&lt;div&gt;</code>.</strong> Cả hai đều đã đo: <code>display</code> ở nguyên <code>none</code>. Feedback phải là anh em đứng sau, hoặc con cháu trực tiếp của <code>.form-field</code> với nhóm <code>:has()</code>.</li>
-<li>**Gán <code>is-invalid</code> lên <code>&lt;div class="switch"&gt;** — selector thật là</code>.form-field:has(.switch input.is-invalid)<code>, lớp trạng thái nằm trên</code><input><code>bên trong. Và **quên</code>novalidate<code>**: bạn nhận cả bubble native lẫn</code>.invalid-feedback`, hai thông báo trùng nội dung.</li>
-<li><strong>Trông chờ Bootstrap sửa <code>aria-invalid</code> hộ</strong> — bundle không có dòng nào đụng validation. Ô lồng trong <code>input-group</code> mà đặt feedback trong <code>input-group</code>: <code>.is-invalid ~ .invalid-feedback</code> vẫn khớp (nó là anh em!), nhưng khối nằm <em>giữa</em> các phần tử nối và làm vỡ hàng. Rule <code>.form-field:has(.input-group .form-control.is-invalid) .invalid-feedback</code> tồn tại chính để bạn đặt feedback ngoài khối nối.</li>
-<li><strong>Ngỡ <code>data-bs-validate</code> gây ra hiệu ứng focus.</strong> Có một selector rộng hơn dự kiến trong dist: <code>[data-bs-validate] .input-group &gt; .form-control:not(:focus) { z-index: 4 }</code> khớp <strong>mọi</strong> ô không focus trong <code>input-group</code> của form có validation, không kèm <code>:user-invalid</code>. Nếu thấy viền của ô đứng cạnh bị đè, đó là lý do — sửa bằng <code>z-index</code> của bạn trên <code>.input-group</code>.</li>
+<li><strong>Đặt feedback trước điều khiển, hoặc bọc thêm một <code>&lt;div&gt;</code>.</strong> Cả hai đều đã đo: <code>display</code> ở nguyên <code>none</code>. Feedback phải là anh em đứng sau, hoặc con cháu trực tiếp của <code class="st-nowrap">.form-field</code> với nhóm <code>:has()</code>.</li>
+<li>**Gán <code class="st-nowrap">is-invalid</code> lên <code>&lt;div class="switch"&gt;** — selector thật là</code>.form-field:has(.switch input.is-invalid)<code>, lớp trạng thái nằm trên</code><input><code>bên trong. Và **quên</code>novalidate<code>**: bạn nhận cả bubble native lẫn</code>.invalid-feedback`, hai thông báo trùng nội dung.</li>
+<li><strong>Trông chờ Bootstrap sửa <code class="st-nowrap">aria-invalid</code> hộ</strong> — bundle không có dòng nào đụng validation. Ô lồng trong <code class="st-nowrap">input-group</code> mà đặt feedback trong <code class="st-nowrap">input-group</code>: <code>.is-invalid ~ .invalid-feedback</code> vẫn khớp (nó là anh em!), nhưng khối nằm <em>giữa</em> các phần tử nối và làm vỡ hàng. Rule <code>.form-field:has(.input-group .form-control.is-invalid) .invalid-feedback</code> tồn tại chính để bạn đặt feedback ngoài khối nối.</li>
+<li><strong>Ngỡ <code class="st-nowrap">data-bs-validate</code> gây ra hiệu ứng focus.</strong> Có một selector rộng hơn dự kiến trong dist: <code>[data-bs-validate] .input-group &gt; .form-control:not(:focus) { z-index: 4 }</code> khớp <strong>mọi</strong> ô không focus trong <code class="st-nowrap">input-group</code> của form có validation, không kèm <code class="st-nowrap">:user-invalid</code>. Nếu thấy viền của ô đứng cạnh bị đè, đó là lý do — sửa bằng <code class="st-nowrap">z-index</code> của bạn trên <code class="st-nowrap">.input-group</code>.</li>
 </ul>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bieu-mau/field.html">Field — khối form chuẩn <code>.form-field</code></a></li>
-<li><a href="../bieu-mau/form-control.html">Ô nhập <code>.form-control</code>: input, textarea, select</a></li>
+<li><a href="../bieu-mau/field.html">Field — khối form chuẩn <code class="st-nowrap">.form-field</code></a></li>
+<li><a href="../bieu-mau/form-control.html">Ô nhập <code class="st-nowrap">.form-control</code>: input, textarea, select</a></li>
 <li><a href="../bieu-mau/input-group.html">Nhóm input và chỗ đặt feedback</a></li>
 <li><a href="../tro-giup/visually-hidden.html">Visually hidden cho thông báo chỉ dành cho máy đọc</a></li>
 </ul>

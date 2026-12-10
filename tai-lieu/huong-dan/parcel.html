@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,11 +291,11 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba điều làm hỏng quy trình ngay từ đầu.</strong> Một: <code>index.html</code> phải nạp JS bằng <code>&lt;script type="module"&gt;</code> — thiếu chữ <code>module</code> thì <code>import * as bootstrap from 'bootstrap'</code> là lỗi cú pháp và mọi plugin chết im lặng. Hai: <code>@use "bootstrap/scss/bootstrap"</code> chỉ chạy khi Bootstrap đến từ <strong>npm</strong>; bản dist vendored không giao tệp <code>.scss</code> nào (đo: <code>find assets/bootstrap -name '*.scss' | wc -l</code> = <strong>0</strong>). Ba: không còn Popper — engine định vị của v6 là Floating UI, nên <code>@floating-ui/dom</code> là dependency thật mà Parcel phải giải hộ bạn. Máy soạn thảo này <strong>không cài Parcel</strong>: các lệnh build ở dưới theo tài liệu chính thức, còn số đo thì đo thẳng trên dist.</p>
+<p><strong>Ba điều làm hỏng quy trình ngay từ đầu.</strong> Một: <code>index.html</code> phải nạp JS bằng <code>&lt;script type="module"&gt;</code> — thiếu chữ <code>module</code> thì <code>import * as bootstrap from 'bootstrap'</code> là lỗi cú pháp và mọi plugin chết im lặng. Hai: <code>@use "bootstrap/scss/bootstrap"</code> chỉ chạy khi Bootstrap đến từ <strong>npm</strong>; bản dist vendored không giao tệp <code>.scss</code> nào (đo: <code>find assets/bootstrap -name '*.scss' | wc -l</code> = <strong>0</strong>). Ba: không còn Popper — engine định vị của v6 là Floating UI, nên <code class="st-nowrap">@floating-ui/dom</code> là dependency thật mà Parcel phải giải hộ bạn. Máy soạn thảo này <strong>không cài Parcel</strong>: các lệnh build ở dưới theo tài liệu chính thức, còn số đo thì đo thẳng trên dist.</p>
 </div>
 <h2 id="vì-sao-chọn-parcel-khi-nào-thì-không">Vì sao chọn Parcel, khi nào thì không</h2>
 <p>Docs mô tả Parcel là bundler “zero-configuration”: bạn đưa cho nó một tệp HTML, nó tự dựng đồ thị phụ thuộc, tự biên dịch Sass, tự nén, tự gắn fingerprint. Với Bootstrap 6, cái giá bạn trả gần bằng <strong>không</strong>: recipe chính thức chỉ gồm một dependency build, một cây thư mục ba nhánh và hai dòng <code>import</code>. Đó là lý do Parcel hợp với prototype, trang chiến dịch, bài tập, hoặc dự án nhỏ mà bạn không muốn bảo trì tệp cấu hình.</p>
-<p>Ba việc sau thì nên sang trang khác: bạn cần kiểm soát chi tiết đầu ra (tách chunk, đặt tên tệp, alias, loader riêng cho từng loại asset) → <a href="webpack.html">webpack</a>; bạn cần dev server quen thuộc trên repo lớn đã có hệ plugin → <a href="vite.html">vite</a>; bạn không dùng bundler nào cả, chỉ nạp tệp dựng sẵn → <a href="../bat-dau/install.html">cài đặt</a>. Còn nếu câu hỏi là “mở <code>file://</code> hay chạy server”, Parcel không phải câu trả lời — xem <a href="quickstart.html">quickstart</a>.</p>
+<p>Ba việc sau thì nên sang trang khác: bạn cần kiểm soát chi tiết đầu ra (tách chunk, đặt tên tệp, alias, loader riêng cho từng loại asset) → <a href="webpack.html">webpack</a>; bạn cần dev server quen thuộc trên repo lớn đã có hệ plugin → <a href="vite.html">vite</a>; bạn không dùng bundler nào cả, chỉ nạp tệp dựng sẵn → <a href="../bat-dau/install.html">cài đặt</a>. Còn nếu câu hỏi là “mở <code class="st-nowrap">file://</code> hay chạy server”, Parcel không phải câu trả lời — xem <a href="quickstart.html">quickstart</a>.</p>
 <h2 id="cài-đặt-và-cây-thư-mục">Cài đặt và cây thư mục</h2>
 <p>Docs chạy đúng bốn lệnh, theo thứ tự này:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> my-project <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> my-project</span>
@@ -312,16 +324,16 @@
 </tr>
 <tr>
 <td><code>bootstrap</code></td>
-<td>mã JS ESM <strong>và</strong> toàn bộ thư mục <code>scss/</code> để <code>@use</code> biên dịch được</td>
+<td>mã JS ESM <strong>và</strong> toàn bộ thư mục <code class="st-nowrap">scss/</code> để <code>@use</code> biên dịch được</td>
 <td>không</td>
 </tr>
 <tr>
-<td><code>@floating-ui/dom</code></td>
+<td><code class="st-nowrap">@floating-ui/dom</code></td>
 <td>định vị phần tử nổi cho menu, popover, tooltip</td>
 <td>có, nếu không dùng ba thứ đó</td>
 </tr>
 <tr>
-<td><code>vanilla-calendar-pro</code></td>
+<td><code class="st-nowrap">vanilla-calendar-pro</code></td>
 <td>lịch cho datepicker</td>
 <td>có, nếu không dùng datepicker</td>
 </tr>
@@ -338,7 +350,7 @@
 ├── package.json
 └── package-lock.json</code></pre>
 <h2 id="entry-point-và-npm-scripts">Entry point và npm scripts</h2>
-<p>Docs không đưa tệp cấu hình Parcel nào — “Parcel itself requires no configuration file by design”. Thứ Parcel cần là <strong>một trang HTML</strong> và <strong>một npm script</strong>. Nguyên văn <code>src/index.html</code> của docs:</p>
+<p>Docs không đưa tệp cấu hình Parcel nào — “Parcel itself requires no configuration file by design”. Thứ Parcel cần là <strong>một trang HTML</strong> và <strong>một npm script</strong>. Nguyên văn <code class="st-nowrap">src/index.html</code> của docs:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!doctype</span> html<span class="dt">&gt;</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="ot"> lang</span><span class="op">=</span><span class="st">&quot;en&quot;</span><span class="dt">&gt;</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
@@ -368,21 +380,21 @@
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
 <p><code>--public-url /</code> đặt gốc URL cho mọi đường dẫn Parcel sinh ra trong HTML đầu ra — thiếu nó mà site nằm trong thư mục con thì asset 404; <code>--dist-dir dist</code> chốt chỗ đặt sản phẩm. Docs chỉ thêm script <code>start</code>; bản production dùng lệnh <code>npx parcel build src/index.html --dist-dir dist</code> trên cùng entry.</p>
 <h2 id="nạp-css-use-sass-hay-nhập-thẳng-dist">Nạp CSS: <code>@use</code> Sass hay nhập thẳng dist</h2>
-<p>Docs nối CSS bằng một dòng trong <code>src/scss/styles.scss</code>:</p>
+<p>Docs nối CSS bằng một dòng trong <code class="st-nowrap">src/scss/styles.scss</code>:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Import all of Bootstrap&#39;s CSS</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">@use</span> <span class="st">&quot;bootstrap/scss/bootstrap&quot;</span><span class="op">;</span></span></code></pre></div>
-<p>Đường kia ngắn hơn và <strong>không cần Sass</strong>: nhập thẳng tệp dựng sẵn từ npm package bằng <code>import "bootstrap/dist/css/bootstrap.min.css";</code>. Chọn đường nào là chọn xem bạn mua cái gì. Con đường <code>@use</code> mua <strong>quyền chọn từng phần</strong> — ngừng <code>@use</code> cả cụm mà nhập từng partial thì số block sinh ra giảm thật. Nó <strong>không</strong> mua tree-shaking: không có khâu nào đọc HTML của bạn để cắt selector không dùng, nên <code>@use "bootstrap/scss/bootstrap"</code> vẫn biên dịch nguyên khối <strong>4.713 rule block</strong> mà dist khai báo. Nếu nhu cầu chỉ là <em>đổi giá trị</em> thì Sass là thừa: <code>bootstrap.css</code> đã chứa <strong>1.119</strong> token <code>--bs-*</code>, nạp <code>dist/css/bootstrap.min.css</code> rồi đè token là đủ và rẻ hơn — xem <a href="../tuy-bien/sass.html">Sass</a>.</p>
+<p>Đường kia ngắn hơn và <strong>không cần Sass</strong>: nhập thẳng tệp dựng sẵn từ npm package bằng <code>import "bootstrap/dist/css/bootstrap.min.css";</code>. Chọn đường nào là chọn xem bạn mua cái gì. Con đường <code>@use</code> mua <strong>quyền chọn từng phần</strong> — ngừng <code>@use</code> cả cụm mà nhập từng partial thì số block sinh ra giảm thật. Nó <strong>không</strong> mua tree-shaking: không có khâu nào đọc HTML của bạn để cắt selector không dùng, nên <code>@use "bootstrap/scss/bootstrap"</code> vẫn biên dịch nguyên khối <strong>4.713 rule block</strong> mà dist khai báo. Nếu nhu cầu chỉ là <em>đổi giá trị</em> thì Sass là thừa: <code>bootstrap.css</code> đã chứa <strong>1.119</strong> token <code class="st-nowrap">--bs-*</code>, nạp <code>dist/css/bootstrap.min.css</code> rồi đè token là đủ và rẻ hơn — xem <a href="../tuy-bien/sass.html">Sass</a>.</p>
 <div class="callout callout-can-bao">
 <p><strong>Parcel tự cài transformer nghĩa là Parcel tự đi mua đồ lúc build.</strong> Trên máy cá nhân thì tiện; trên CI kín mạng thì đó là bước nhảy không ai hẹn trước. Docs gợi ý đường an toàn: tự chạy <code>npm i --save-dev @parcel/transformer-sass</code> ngay từ đầu, để transformer nằm sẵn trong <code>node_modules</code> và build không phải hỏi ai.</p>
 </div>
 <h2 id="nạp-js-bare-specifier-và-19-class">Nạp JS: bare specifier và 19 class</h2>
-<p>Docs nối JS bằng một dòng trong <code>src/js/main.js</code>, và <strong>chỉ</strong> một dòng — CSS đã vào qua thẻ <code>&lt;link&gt;</code>, nên khác trang Vite ở đây:</p>
+<p>Docs nối JS bằng một dòng trong <code class="st-nowrap">src/js/main.js</code>, và <strong>chỉ</strong> một dòng — CSS đã vào qua thẻ <code>&lt;link&gt;</code>, nên khác trang Vite ở đây:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Import all of Bootstrap&#39;s JS</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="op">*</span> <span class="im">as</span> bootstrap <span class="im">from</span> <span class="st">&#39;bootstrap&#39;</span></span></code></pre></div>
-<p>“Floating UI and Vanilla Calendar Pro will be imported automatically through Bootstrap” — không phải phép màu. Các tệp ESM trong package Bootstrap tham chiếu <strong>bare specifier</strong>: đo trong <code>assets/bootstrap/js/bootstrap.min.js</code>, chuỗi <code>@floating-ui/dom</code> và <code>vanilla-calendar-pro</code> mỗi cái xuất hiện <strong>1</strong> lần. Trình duyệt không tự giải hai tên đó (nó cần import map), Parcel thì giải được vì chúng nằm trong <code>node_modules</code>. Đây chính xác là chỗ bundler trả tiền cho bạn. Muốn cắt kích thước, docs đưa hai dòng sau — lưu ý <code>assets/bootstrap/js/</code> của sổ tay chỉ có bốn tệp gộp, không có <code>js/dist/*.js</code> rời, nên cách nhập lẻ này chỉ chạy khi Bootstrap đến từ npm:</p>
+<p>“Floating UI and Vanilla Calendar Pro will be imported automatically through Bootstrap” — không phải phép màu. Các tệp ESM trong package Bootstrap tham chiếu <strong>bare specifier</strong>: đo trong <code>assets/bootstrap/js/bootstrap.min.js</code>, chuỗi <code class="st-nowrap">@floating-ui/dom</code> và <code class="st-nowrap">vanilla-calendar-pro</code> mỗi cái xuất hiện <strong>1</strong> lần. Trình duyệt không tự giải hai tên đó (nó cần import map), Parcel thì giải được vì chúng nằm trong <code>node_modules</code>. Đây chính xác là chỗ bundler trả tiền cho bạn. Muốn cắt kích thước, docs đưa hai dòng sau — lưu ý <code class="st-nowrap">assets/bootstrap/js/</code> của sổ tay chỉ có bốn tệp gộp, không có <code class="st-nowrap">js/dist/*.js</code> rời, nên cách nhập lẻ này chỉ chạy khi Bootstrap đến từ npm:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> Alert <span class="im">from</span> <span class="st">&#39;bootstrap/js/dist/alert&#39;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { Tooltip<span class="op">,</span> Toast<span class="op">,</span> Popover } <span class="im">from</span> <span class="st">&#39;bootstrap&#39;</span></span></code></pre></div>
-<p>Nhập cả namespace thì bạn giữ nguyên <strong>19 class</strong> mà bundle export: <code>Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu, NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip</code>. Cả hai cách nhập đều để lại cùng một hệ quả lúc chạy: <code>data-bs-toggle</code> chỉ nhận <strong>12</strong> giá trị (<code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code>), và với bản ESM thì <code>type="module"</code> là bắt buộc, không phải gợi ý.</p>
+<p>Nhập cả namespace thì bạn giữ nguyên <strong>19 class</strong> mà bundle export: <code>Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu, NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip</code>. Cả hai cách nhập đều để lại cùng một hệ quả lúc chạy: <code class="st-nowrap">data-bs-toggle</code> chỉ nhận <strong>12</strong> giá trị (<code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code>), và với bản ESM thì <code>type="module"</code> là bắt buộc, không phải gợi ý.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Data API chạy sau một dòng import</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#parcelJs"&gt;Bấm để mở collapse&lt;/button&gt;
   &lt;div class="collapse" id="parcelJs"&gt;
@@ -395,13 +407,13 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm dấu × — alert biến mất, phát close.bs.alert rồi closed.bs.alert; data-bs-dismiss chỉ có Alert, Dialog, Drawer, Toast nghe</p></div>
 <h2 id="dev-server-cache-fingerprint-và-hmr">Dev server, cache, fingerprint và HMR</h2>
 <ul>
-<li><strong>Cache.</strong> Parcel giữ đồ thị mô-đun đã biên dịch trong <code>.parcel-cache</code> ở gốc dự án, nên lần build sau chỉ làm lại phần thay đổi. Thêm <code>.parcel-cache/</code> và <code>dist/</code> vào <code>.gitignore</code>.</li>
-<li><strong>Fingerprint.</strong> Bản build production gắn hash nội dung vào tên asset, nhờ đó đặt <code>Cache-Control</code> dài hạn mà không sợ trình duyệt giữ tệp cũ. Muốn biết Parcel xuất tên nào thì <code>ls dist/</code> sau khi build, đừng đoán trước.</li>
+<li><strong>Cache.</strong> Parcel giữ đồ thị mô-đun đã biên dịch trong <code class="st-nowrap">.parcel-cache</code> ở gốc dự án, nên lần build sau chỉ làm lại phần thay đổi. Thêm <code class="st-nowrap">.parcel-cache/</code> và <code class="st-nowrap">dist/</code> vào <code>.gitignore</code>.</li>
+<li><strong>Fingerprint.</strong> Bản build production gắn hash nội dung vào tên asset, nhờ đó đặt <code class="st-nowrap">Cache-Control</code> dài hạn mà không sợ trình duyệt giữ tệp cũ. Muốn biết Parcel xuất tên nào thì <code>ls dist/</code> sau khi build, đừng đoán trước.</li>
 <li><strong>HMR.</strong> Parcel bơm cập nhật vào trang đang chạy: sửa stylesheet thì style bị thay còn DOM nguyên, nghĩa là tab đang bật và collapse đang mở vẫn còn. Cái <strong>không</strong> cập nhật là <strong>vị trí</strong> phần tử nổi — Floating UI tính lúc mở (đo: <code>computePosition</code> <strong>8</strong> lần, <code>floatingConfig</code> <strong>13</strong> lần, còn <code>Popper</code>, <code>createPopper</code>, <code>popperConfig</code> gộp lại <strong>0</strong> lần trong <code>assets/bootstrap/js/bootstrap.bundle.js</code>), nên popup đang mở sẽ lệch cho tới khi bạn đóng rồi mở lại. Đó là hành vi đúng, không phải HMR hỏng.</li>
 <li><strong>Watch.</strong> <code>parcel serve</code> theo dõi đúng những tệp bước vào đồ thị. Một tệp không được nhắc tới trong HTML lẫn trong bất kỳ <code>import</code> nào thì nằm ngoài — Parcel không đoán, khác bundler khai <code>entry</code> tường minh.</li>
 </ul>
 <div class="callout callout-meo">
-<p><strong>Nghiệm nhanh xem JS có thật sự vào trang.</strong> Mở console trên dev server và gõ <code>bootstrap.Tooltip.VERSION</code> — ra <code>"6.0.0-alpha.2"</code> nghĩa là đồ thị mô-đun đã nối xong. Muốn in số phiên bản thì phải đi qua một class: <code>bootstrap.VERSION</code> <strong>không tồn tại</strong>. Ra <code>ReferenceError: bootstrap is not defined</code> thì gần như luôn do thiếu <code>type="module"</code>, không phải do Parcel.</p>
+<p><strong>Nghiệm nhanh xem JS có thật sự vào trang.</strong> Mở console trên dev server và gõ <code>bootstrap.Tooltip.VERSION</code> — ra <code class="st-nowrap">"6.0.0-alpha.2"</code> nghĩa là đồ thị mô-đun đã nối xong. Muốn in số phiên bản thì phải đi qua một class: <code>bootstrap.VERSION</code> <strong>không tồn tại</strong>. Ra <code>ReferenceError: bootstrap is not defined</code> thì gần như luôn do thiếu <code>type="module"</code>, không phải do Parcel.</p>
 </div>
 <h2 id="parcel-so-với-vite-và-webpack">Parcel so với Vite và webpack</h2>
 <div class="st-table-wrap"><table>
@@ -430,13 +442,13 @@
 <td>Dependency build</td>
 <td>chỉ <code>parcel</code></td>
 <td><code>vite</code>, cộng <code>sass</code> nếu dùng SCSS</td>
-<td><code>webpack</code> + <code>webpack-cli</code> + loader</td>
+<td><code>webpack</code> + <code class="st-nowrap">webpack-cli</code> + loader</td>
 </tr>
 <tr>
 <td>Đọc <code>.scss</code></td>
-<td>Parcel tự cài <code>@parcel/transformer-sass</code></td>
+<td>Parcel tự cài <code class="st-nowrap">@parcel/transformer-sass</code></td>
 <td>bạn phải cài <code>sass</code></td>
-<td>bạn cài <code>sass</code> + <code>sass-loader</code></td>
+<td>bạn cài <code>sass</code> + <code class="st-nowrap">sass-loader</code></td>
 </tr>
 <tr>
 <td>Entry</td>
@@ -453,10 +465,10 @@
 </tbody>
 </table></div>
 <div class="callout callout-ghi-chu">
-<p><strong>Đo ở đâu, đọc ở đâu.</strong> Các con số byte, <code>find</code> và <code>grep</code> ở mục dưới chạy trên <code>assets/bootstrap/</code> của sổ tay (6.0.0-alpha.2) và tái tạo được ngay. Ngược lại, trang này <strong>không</strong> có số nào về Parcel: không thời gian <code>parcel serve</code> khởi động, không dung lượng <code>dist/</code> sau build, không tốc độ HMR — vì máy soạn không có Parcel và không có <code>node_modules</code>; bảng so sánh trên vì thế so bằng <strong>tính chất</strong>. Recipe, cây thư mục và bốn lệnh cài đặt lấy từ <a  href="../../tai-lieu/huong-dan/parcel.html">Bootstrap and Parcel</a> (nghiệm ngày 10-12-2026); cơ chế cache, fingerprint và HMR lấy từ tài liệu Parcel.</p>
+<p><strong>Đo ở đâu, đọc ở đâu.</strong> Các con số byte, <code>find</code> và <code>grep</code> ở mục dưới chạy trên <code class="st-nowrap">assets/bootstrap/</code> của sổ tay (6.0.0-alpha.2) và tái tạo được ngay. Ngược lại, trang này <strong>không</strong> có số nào về Parcel: không thời gian <code>parcel serve</code> khởi động, không dung lượng <code class="st-nowrap">dist/</code> sau build, không tốc độ HMR — vì máy soạn không có Parcel và không có <code>node_modules</code>; bảng so sánh trên vì thế so bằng <strong>tính chất</strong>. Recipe, cây thư mục và bốn lệnh cài đặt lấy từ <a  href="../../tai-lieu/huong-dan/parcel.html">Bootstrap and Parcel</a> (nghiệm ngày 10-12-2026); cơ chế cache, fingerprint và HMR lấy từ tài liệu Parcel.</p>
 </div>
 <h2 id="nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</h2>
-<p>Kết quả trong dấu bình luận là <strong>số byte</strong>; tôi ghi kèm dạng phân cách hàng nghìn cho khớp phần còn lại của trang. Chạy từ gốc sổ tay, trên <code>assets/bootstrap/</code> của 6.0.0-alpha.2.</p>
+<p>Kết quả trong dấu bình luận là <strong>số byte</strong>; tôi ghi kèm dạng phân cách hàng nghìn cho khớp phần còn lại của trang. Chạy từ gốc sổ tay, trên <code class="st-nowrap">assets/bootstrap/</code> của 6.0.0-alpha.2.</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> assets/bootstrap/js/bootstrap.bundle.js       <span class="co"># 396623  = 396.623 B</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> assets/bootstrap/js/bootstrap.bundle.min.js   <span class="co"># 268398  = 268.398 B</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> assets/bootstrap/js/bootstrap.min.js          <span class="co"># 188503  = 188.503 B</span></span>
@@ -479,17 +491,17 @@
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
 <li><strong><code>Unexpected token 'export'</code> kèm <code>typeof bootstrap === "undefined"</code></strong> — quên <code>type="module"</code>. Bootstrap 6 giao ESM đúng nghĩa, thẻ <code>&lt;script&gt;</code> trần không đọc được.</li>
-<li><strong>Tin rằng Parcel cần plugin Sass cho CSS dựng sẵn</strong> — không. Nhập <code>dist/css/bootstrap.min.css</code> thì chẳng có <code>.scss</code> nào bước vào đồ thị, Parcel không gọi transformer nào, và bạn cũng không cần <code>@parcel/transformer-sass</code>.</li>
+<li><strong>Tin rằng Parcel cần plugin Sass cho CSS dựng sẵn</strong> — không. Nhập <code>dist/css/bootstrap.min.css</code> thì chẳng có <code>.scss</code> nào bước vào đồ thị, Parcel không gọi transformer nào, và bạn cũng không cần <code class="st-nowrap">@parcel/transformer-sass</code>.</li>
 <li><strong>Vẫn khai <code>popperConfig</code> cho tooltip</strong> — option của v5 đã chết, tên của v6 là <code>floatingConfig</code>; chuỗi <code>popperConfig</code> xuất hiện <strong>0</strong> lần trong bundle.</li>
-<li><strong>Sửa <code>$theme-colors</code> trong <code>styles.scss</code> rồi thắc mắc vì sao không đổi</strong> — nếu bạn <em>nhập</em> CSS dist thì không ai đọc biến Sass đó. Sass chỉ ăn khi <code>@use "bootstrap/scss/bootstrap"</code> và package đến từ npm; bản vendored không ship <code>.scss</code> (đo: 0 tệp).</li>
+<li><strong>Sửa <code class="st-nowrap">$theme-colors</code> trong <code>styles.scss</code> rồi thắc mắc vì sao không đổi</strong> — nếu bạn <em>nhập</em> CSS dist thì không ai đọc biến Sass đó. Sass chỉ ăn khi <code>@use "bootstrap/scss/bootstrap"</code> và package đến từ npm; bản vendored không ship <code>.scss</code> (đo: 0 tệp).</li>
 <li><strong><code>Failed to resolve module specifier "@floating-ui/dom"</code></strong> — dấu hiệu bạn đang mở tệp ESM bằng trình duyệt thay vì qua bundler. Qua Parcel thì lỗi này biến mất vì dependency đã nằm trong <code>node_modules</code>.</li>
-<li><strong>Trang trắng khi mở <code>src/index.html</code> bằng <code>file://</code></strong> — lộ trình Parcel phục vụ từ <code>dist/</code> qua dev server; hãy mở đúng URL mà <code>parcel serve</code> in ra.</li>
+<li><strong>Trang trắng khi mở <code class="st-nowrap">src/index.html</code> bằng <code class="st-nowrap">file://</code></strong> — lộ trình Parcel phục vụ từ <code class="st-nowrap">dist/</code> qua dev server; hãy mở đúng URL mà <code>parcel serve</code> in ra.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Build hai bản từ cùng một dự án Parcel: một nhập <code>@use "bootstrap/scss/bootstrap"</code>, một nhập <code>dist/css/bootstrap.min.css</code>. Đo <code>wc -c</code> hai tệp CSS trong <code>dist/</code>, giải thích vì sao lệch nhỏ hơn bạn đoán, và chỉ ra điều duy nhất bản Sass làm được mà bản dist không làm được.</li>
-<li>Bỏ <code>vanilla-calendar-pro</code> khỏi <code>package.json</code> rồi chuyển sang <code>import { Tooltip } from 'bootstrap'</code>. Parcel báo gì, và <code>bootstrap.Tooltip.VERSION</code> in ra gì trong console của dev server?</li>
-<li>Mở một tooltip trên dev server, sửa <code>--bs-spacer</code> trong <code>styles.scss</code> rồi lưu. Ghi lại: tooltip còn mở không, vị trí đúng hay lệch, vì sao — đối chiếu với mục Dev server, cache, fingerprint và HMR.</li>
+<li>Build hai bản từ cùng một dự án Parcel: một nhập <code>@use "bootstrap/scss/bootstrap"</code>, một nhập <code>dist/css/bootstrap.min.css</code>. Đo <code>wc -c</code> hai tệp CSS trong <code class="st-nowrap">dist/</code>, giải thích vì sao lệch nhỏ hơn bạn đoán, và chỉ ra điều duy nhất bản Sass làm được mà bản dist không làm được.</li>
+<li>Bỏ <code class="st-nowrap">vanilla-calendar-pro</code> khỏi <code>package.json</code> rồi chuyển sang <code>import { Tooltip } from 'bootstrap'</code>. Parcel báo gì, và <code>bootstrap.Tooltip.VERSION</code> in ra gì trong console của dev server?</li>
+<li>Mở một tooltip trên dev server, sửa <code class="st-nowrap">--bs-spacer</code> trong <code>styles.scss</code> rồi lưu. Ghi lại: tooltip còn mở không, vị trí đúng hay lệch, vì sao — đối chiếu với mục Dev server, cache, fingerprint và HMR.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>

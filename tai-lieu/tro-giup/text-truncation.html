@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,10 +291,10 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba điều đổi so với v5.</strong> Họ utility của v6 không còn dán <code>!important</code>, nên CSS của bạn ghi đè được trực tiếp. <code>.text-truncate</code> vẫn đúng ba thuộc tính của v5, nằm trong <code>@layer helpers</code>. Trợ giúp <code>line-clamp</code> nhiều dòng bị bỏ từ v5 và <strong>bản alpha 6 vẫn không sinh lại</strong> — đừng gõ <code>.line-clamp-3</code>, lớp đó không tồn tại.</p>
+<p><strong>Ba điều đổi so với v5.</strong> Họ utility của v6 không còn dán <code>!important</code>, nên CSS của bạn ghi đè được trực tiếp. <code class="st-nowrap">.text-truncate</code> vẫn đúng ba thuộc tính của v5, nằm trong <code>@layer helpers</code>. Trợ giúp <code class="st-nowrap">line-clamp</code> nhiều dòng bị bỏ từ v5 và <strong>bản alpha 6 vẫn không sinh lại</strong> — đừng gõ <code class="st-nowrap">.line-clamp-3</code>, lớp đó không tồn tại.</p>
 </div>
 <h2 id="ba-thuộc-tính-phía-sau-.text-truncate">Ba thuộc tính phía sau .text-truncate</h2>
-<p>Nghiệm trực tiếp từ <code>bootstrap.css</code> của bản alpha, <code>.text-truncate</code> chỉ chứa ba khai báo:</p>
+<p>Nghiệm trực tiếp từ <code>bootstrap.css</code> của bản alpha, <code class="st-nowrap">.text-truncate</code> chỉ chứa ba khai báo:</p>
 <pre class="text"><code>.text-truncate {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -291,10 +303,10 @@
 <p>Thiếu một trong ba là cơ chế sụp, vì mỗi thuộc tính gánh một vai trò:</p>
 <ul>
 <li><code>white-space: nowrap</code> — ellipsis chỉ áp dụng cho <strong>dòng không thể xuống dòng</strong>. Chữ còn wrapping thì browser ưu tiên xuống dòng, không cắt bao giờ.</li>
-<li><code>overflow: hidden</code> — nếu content tràn không bị cắt invisibly, <code>text-overflow</code> không có “phần tràn” để thay bằng dấu <code>…</code>; <code>text-overflow: ellipsis</code> chỉ có tác dụng khi overflow khác <code>visible</code>.</li>
+<li><code>overflow: hidden</code> — nếu content tràn không bị cắt invisibly, <code class="st-nowrap">text-overflow</code> không có “phần tràn” để thay bằng dấu <code>…</code>; <code>text-overflow: ellipsis</code> chỉ có tác dụng khi overflow khác <code>visible</code>.</li>
 <li><code>text-overflow: ellipsis</code> — bảo browser vẽ <code>…</code> thay vì cắt cụt nét chữ giữa ký tự.</li>
 </ul>
-<p>Docs còn ghi rõ điều kiện thứ tư không nằm trong lớp: phần tử phải là <code>display: block</code> hoặc <code>inline-block</code>. Phần tử <code>inline</code> thuần có thể trải trên nhiều dòng nên không có “một hộp duy nhất” để cắt — với <code>&lt;span&gt;</code> phải thêm <code>d-inline-block</code> và một bề rộng tối đa.</p>
+<p>Docs còn ghi rõ điều kiện thứ tư không nằm trong lớp: phần tử phải là <code>display: block</code> hoặc <code class="st-nowrap">inline-block</code>. Phần tử <code>inline</code> thuần có thể trải trên nhiều dòng nên không có “một hộp duy nhất” để cắt — với <code>&lt;span&gt;</code> phải thêm <code class="st-nowrap">d-inline-block</code> và một bề rộng tối đa.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Block và inline</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row"&gt;
   &lt;div class="col-2 text-truncate"&gt;
     Học phí học kỳ I năm học 2026–2027 hệ chính quy
@@ -304,8 +316,8 @@
   Lịch thi học phần Nhập môn Lập trình (CSE101) thay đổi so với thông báo trước
 &lt;/span&gt;</textarea></div></div></div><p class="st-demo__hint">Cột cắt theo bề rộng cột; span cần d-inline-block cộng max-width tự đặt</p></div>
 <h2 id="bẫy-số-một-trong-flex-min-width-0">Bẫy số một trong flex: min-width: 0</h2>
-<p>Con trực tiếp của <code>.d-flex</code> là <em>flex item</em>, và flex item có <code>min-width: auto</code> — sàn tối thiểu theo <strong>nội dung</strong>. Mà nội dung ở đây là chữ <code>nowrap</code>, nên min-content của nó là <strong>cả câu</strong>. Kết quả: item không chịu co lại, chữ tràn ra ngoài, ellipsis không bao giờ kích hoạt.</p>
-<p>Vấn đề nằm ở <strong>ai là flex item</strong>. Nếu chính phần tử mang <code>.text-truncate</code> là con trực tiếp của <code>.d-flex</code>, thì <code>overflow: hidden</code> của nó biến nó thành scroll container — automatic minimum size về 0 và cắt chạy. Nhưng layout thật hầu như luôn có lớp trung gian (<code>div</code> bao tiêu đề + mô tả, <code>.card-body</code>,…). Lúc đó <code>overflow: hidden</code> nằm ở <strong>cháu</strong>, còn sàn <code>min-width: auto</code> nằm ở <strong>con</strong> — cái van đặt đúng chỗ nhưng không chặn được chỗ rò. Sửa: đặt <code>min-width: 0</code> (lớp <code>.min-w-0</code> có sẵn trong dist) lên <strong>mọi flex item dọc đường</strong> từ <code>.d-flex</code> tới phần tử truncate.</p>
+<p>Con trực tiếp của <code class="st-nowrap">.d-flex</code> là <em>flex item</em>, và flex item có <code>min-width: auto</code> — sàn tối thiểu theo <strong>nội dung</strong>. Mà nội dung ở đây là chữ <code>nowrap</code>, nên min-content của nó là <strong>cả câu</strong>. Kết quả: item không chịu co lại, chữ tràn ra ngoài, ellipsis không bao giờ kích hoạt.</p>
+<p>Vấn đề nằm ở <strong>ai là flex item</strong>. Nếu chính phần tử mang <code class="st-nowrap">.text-truncate</code> là con trực tiếp của <code class="st-nowrap">.d-flex</code>, thì <code>overflow: hidden</code> của nó biến nó thành scroll container — automatic minimum size về 0 và cắt chạy. Nhưng layout thật hầu như luôn có lớp trung gian (<code>div</code> bao tiêu đề + mô tả, <code class="st-nowrap">.card-body</code>,…). Lúc đó <code>overflow: hidden</code> nằm ở <strong>cháu</strong>, còn sàn <code>min-width: auto</code> nằm ở <strong>con</strong> — cái van đặt đúng chỗ nhưng không chặn được chỗ rò. Sửa: đặt <code>min-width: 0</code> (lớp <code class="st-nowrap">.min-w-0</code> có sẵn trong dist) lên <strong>mọi flex item dọc đường</strong> từ <code class="st-nowrap">.d-flex</code> tới phần tử truncate.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Không sửa / có sửa</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-6"&gt;
     &lt;div class="small fg-secondary mb-2"&gt;Thiếu min-w-0 — tràn khung&lt;/div&gt;
@@ -329,10 +341,10 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cùng một markup, khác nhau ở lớp min-w-0 trên bọc trung gian</p></div>
 <div class="callout callout-can-bao">
-<p>Bẫy này tái xuất trong <code>.card</code>, <code>.list-group-item</code>, <code>.navbar</code> — mọi nơi chữ nằm sau <strong>ít nhất một lớp div</strong> bên trong <code>d-flex</code>. Quy tắc bỏ túi: dọc chuỗi cha của phần tử truncate, flex item nào cũng xứng đáng có <code>min-w-0</code>; thừa một lớp không chết, thiếu một lớp là hỏng cả hàng.</p>
+<p>Bẫy này tái xuất trong <code>.card</code>, <code class="st-nowrap">.list-group-item</code>, <code>.navbar</code> — mọi nơi chữ nằm sau <strong>ít nhất một lớp div</strong> bên trong <code class="st-nowrap">d-flex</code>. Quy tắc bỏ túi: dọc chuỗi cha của phần tử truncate, flex item nào cũng xứng đáng có <code class="st-nowrap">min-w-0</code>; thừa một lớp không chết, thiếu một lớp là hỏng cả hàng.</p>
 </div>
 <h2 id="nhiều-dòng-bootstrap-6-không-sinh-clamp-tự-viết">Nhiều dòng: Bootstrap 6 không sinh clamp, tự viết</h2>
-<p>v4 có <code>.line-clamp-1</code> đến <code>.line-clamp-3</code>; v5 bỏ vì đòi <code>display: -webkit-box</code> — một lớp đặt <code>display</code> sẽ xung đột với mọi lớp display khác trong hệ utility. Bản alpha 6 <strong>chưa sinh lại</strong>: <code>grep</code> trong <code>bootstrap.css</code> cho zero kết quả với <code>line-clamp</code>. Bạn tự viết ba dòng CSS:</p>
+<p>v4 có <code class="st-nowrap">.line-clamp-1</code> đến <code class="st-nowrap">.line-clamp-3</code>; v5 bỏ vì đòi <code>display: -webkit-box</code> — một lớp đặt <code>display</code> sẽ xung đột với mọi lớp display khác trong hệ utility. Bản alpha 6 <strong>chưa sinh lại</strong>: <code>grep</code> trong <code>bootstrap.css</code> cho zero kết quả với <code class="st-nowrap">line-clamp</code>. Bạn tự viết ba dòng CSS:</p>
 <pre class="text"><code>.clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;   /* số dòng hiển thị */
@@ -347,7 +359,7 @@
     nợ học phí sẽ bị tạm hoãn kết quả học tập cho tới khi tất toán.
   &lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Dùng style nội dòng nên chạy ngay; ngoài dự án thật nên đưa vào lớp riêng</p></div>
-<p>Nếu dự án của bạn biên dịch Sass riêng, dùng mixin <code>line-clamp</code> của v4 làm tham chiếu chứ đừng mong <code>@include</code> có sẵn ở alpha.</p>
+<p>Nếu dự án của bạn biên dịch Sass riêng, dùng mixin <code class="st-nowrap">line-clamp</code> của v4 làm tham chiếu chứ đừng mong <code>@include</code> có sẵn ở alpha.</p>
 <h2 id="ba-lớp-ba-vấn-đề-text-wrap-text-break-text-truncate">Ba lớp, ba vấn đề: text-wrap, text-break, text-truncate</h2>
 <p>Đọc từ dist:</p>
 <div class="st-table-wrap"><table>
@@ -365,17 +377,17 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.text-wrap</code></td>
+<td><code class="st-nowrap">.text-wrap</code></td>
 <td><code>text-wrap: wrap</code></td>
-<td>Trả lại hành vi xuống dòng mặc định sau <code>.text-nowrap</code>; chữ dài vẫn tràn nếu cả một token dài hơn hộp.</td>
+<td>Trả lại hành vi xuống dòng mặc định sau <code class="st-nowrap">.text-nowrap</code>; chữ dài vẫn tràn nếu cả một token dài hơn hộp.</td>
 </tr>
 <tr>
-<td><code>.text-truncate</code></td>
+<td><code class="st-nowrap">.text-truncate</code></td>
 <td><code>overflow: hidden; text-overflow: ellipsis; white-space: nowrap</code></td>
 <td>Tiêu đề, tên file, caption <strong>phải gọn trong một dòng</strong> để hàng không vỡ.</td>
 </tr>
 <tr>
-<td><code>.text-break</code></td>
+<td><code class="st-nowrap">.text-break</code></td>
 <td><code>word-wrap: break-word; word-break: break-word</code></td>
 <td>URL dài, mã hash, chuỗi không dấu cách — chấp nhận <strong>hy sinh từ</strong> để không tràn container.</td>
 </tr>
@@ -400,7 +412,7 @@
 <p>Hai điểm kỹ thuật đáng nhớ khi text Việt nằm trong hộp co giãn:</p>
 <ul>
 <li>Nếu nguồn chữ là <strong>NFD</strong> (dấu là ký tự tổ hợp rời ghép sau nguyên âm), cắt theo byte/codepoint có thể để dấu treo sau dấu <code>…</code>. Chuẩn hoá NFC trước khi render là cách phòng duy nhất; UTF-8 trên web mặc định an toàn.</li>
-<li><code>word-break: break-word</code> (bên trong <code>.text-break</code>) phá token dài nhưng <strong>không</strong> đổi min-content của hộp. Muốn một flex item co xuống dưới bề rộng từ dài nhất, dùng <code>overflow-wrap: anywhere</code> — giá trị duy nhất tham gia tính min-content:</li>
+<li><code>word-break: break-word</code> (bên trong <code class="st-nowrap">.text-break</code>) phá token dài nhưng <strong>không</strong> đổi min-content của hộp. Muốn một flex item co xuống dưới bề rộng từ dài nhất, dùng <code>overflow-wrap: anywhere</code> — giá trị duy nhất tham gia tính min-content:</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Token Việt dài trong hộp hẹp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex gap-3" style="max-width: 340px"&gt;
   &lt;div class="border p-2 flex-fill min-w-0" style="overflow-wrap: anywhere"&gt;
@@ -431,7 +443,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Ba thuộc tính của <code>.text-truncate</code></td>
+<td>Ba thuộc tính của <code class="st-nowrap">.text-truncate</code></td>
 <td>giống hệt</td>
 <td>giống hệt</td>
 </tr>
@@ -443,31 +455,31 @@
 <tr>
 <td>Vị trí trong CSS</td>
 <td>sinh lẫn vào utilities</td>
-<td><code>.text-truncate</code> ở <code>@layer helpers</code>, họ <code>text-wrap</code> ở <code>@layer utilities</code></td>
+<td><code class="st-nowrap">.text-truncate</code> ở <code>@layer helpers</code>, họ <code class="st-nowrap">text-wrap</code> ở <code>@layer utilities</code></td>
 </tr>
 <tr>
-<td><code>.text-break</code></td>
-<td><code>word-wrap</code> + <code>overflow-wrap</code> kèm <code>!important</code></td>
+<td><code class="st-nowrap">.text-break</code></td>
+<td><code class="st-nowrap">word-wrap</code> + <code class="st-nowrap">overflow-wrap</code> kèm <code>!important</code></td>
 <td><code>word-wrap: break-word; word-break: break-word</code></td>
 </tr>
 <tr>
-<td>Họ <code>.line-clamp-*</code></td>
+<td>Họ <code class="st-nowrap">.line-clamp-*</code></td>
 <td>đã bỏ (từ v5)</td>
 <td><strong>vẫn không có</strong></td>
 </tr>
 <tr>
 <td>Biến thể breakpoint cho truncate</td>
 <td>không có</td>
-<td>không có — <code>md:text-truncate</code> không tồn tại trong dist</td>
+<td>không có — <code class="st-nowrap">md:text-truncate</code> không tồn tại trong dist</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../thanh-phan/tooltip.html">Tooltip</a> — cách đúng để hoàn văn xuất hiện khi hover và focus.</li>
-<li><a href="../tien-ich/type.html">Kiểu chữ</a> — họ <code>text-wrap</code>, <code>text-balance</code>, <code>text-pretty</code> và cỡ chữ.</li>
-<li><a href="../tien-ich/flex-grid.html">Flex và grid</a> — <code>flex-fill</code>, <code>flex-shrink-0</code> và các sàn co giãn khác.</li>
-<li><a href="../tien-ich/sizing.html">Kích thước</a> — <code>min-w-0</code>, <code>w-*</code> để đặt trần bề rộng cho hộp chữ.</li>
+<li><a href="../tien-ich/type.html">Kiểu chữ</a> — họ <code class="st-nowrap">text-wrap</code>, <code class="st-nowrap">text-balance</code>, <code class="st-nowrap">text-pretty</code> và cỡ chữ.</li>
+<li><a href="../tien-ich/flex-grid.html">Flex và grid</a> — <code class="st-nowrap">flex-fill</code>, <code class="st-nowrap">flex-shrink-0</code> và các sàn co giãn khác.</li>
+<li><a href="../tien-ich/sizing.html">Kích thước</a> — <code class="st-nowrap">min-w-0</code>, <code class="st-nowrap">w-*</code> để đặt trần bề rộng cho hộp chữ.</li>
 <li><a href="../tro-giup/visually-hidden.html">Visually hidden</a> — giấu bản đầy đủ cho trình đọc màn hình.</li>
 </ul>
 

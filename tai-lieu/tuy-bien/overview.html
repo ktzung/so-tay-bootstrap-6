@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -286,7 +298,7 @@
 <p>Hai hệ quả cascade phải nắm trước khi viết một dòng CSS nào:</p>
 <ul>
 <li>Hai khối <code>:root, :host { --bs-… }</code> đầu tiên có layer-stack <strong>rỗng</strong> (đo bằng bộ đếm ngoặc), kể cả khối token trong <code>@media (prefers-color-scheme: dark)</code>. Muốn đổi một token thì không cần <code>@layer</code>, không cần <code>!important</code>, không cần build lại gì cả.</li>
-<li>Vì dist đặt thành phần trong <code>@layer components</code>, một rule <strong>unlayered</strong> <code>.btn { … }</code> của bạn thắng cả rule <code>.btn</code> của Bootstrap — dù nó đứng cuối stylesheet hay đầu stylesheet. Đây không phải ưu đãi, đây là cái bẫy: nó làm bạn mất khả năng ghi đè bằng lớp <code>.theme-*</code> và khiến nâng cấp thành phần thành vỡ trận. Muốn tôn trọng trật tự của Bootstrap, hãy bọc CSS của bạn: <code>@layer custom { .btn { … } }</code>.</li>
+<li>Vì dist đặt thành phần trong <code>@layer components</code>, một rule <strong>unlayered</strong> <code>.btn { … }</code> của bạn thắng cả rule <code>.btn</code> của Bootstrap — dù nó đứng cuối stylesheet hay đầu stylesheet. Đây không phải ưu đãi, đây là cái bẫy: nó làm bạn mất khả năng ghi đè bằng lớp <code class="st-nowrap">.theme-*</code> và khiến nâng cấp thành phần thành vỡ trận. Muốn tôn trọng trật tự của Bootstrap, hãy bọc CSS của bạn: <code>@layer custom { .btn { … } }</code>.</li>
 </ul>
 <h2 id="ba-tầng-tuỳ-biến">Ba tầng tuỳ biến</h2>
 <div class="st-table-wrap"><table>
@@ -307,7 +319,7 @@
 <tbody>
 <tr>
 <td>1 — đổi token</td>
-<td><code>--bs-*</code> tại <code>:root</code> hoặc inline</td>
+<td><code class="st-nowrap">--bs-*</code> tại <code>:root</code> hoặc inline</td>
 <td>Không</td>
 <td>Thấp: token đổi tên thì rule im lặng mất tác dụng</td>
 </tr>
@@ -326,7 +338,7 @@
 </tbody>
 </table></div>
 <h3 id="tầng-1-đổi-token-không-fork-không-build">Tầng 1 — đổi token, không fork, không build</h3>
-<p><strong>1.119</strong> token <code>--bs-*</code> khác nhau được <strong>khai báo</strong> (tức có dấu hai chấm), tổng cộng <strong>1.954</strong> lần gán. Một token hợp lệ là một điểm nối dây: mọi rule đọc <code>var(--bs-…)</code> sẽ thấy giá trị mới, kể cả rule nằm sâu trong <code>@layer components</code>.</p>
+<p><strong>1.119</strong> token <code class="st-nowrap">--bs-*</code> khác nhau được <strong>khai báo</strong> (tức có dấu hai chấm), tổng cộng <strong>1.954</strong> lần gán. Một token hợp lệ là một điểm nối dây: mọi rule đọc <code class="st-nowrap">var(--bs-…)</code> sẽ thấy giá trị mới, kể cả rule nằm sâu trong <code>@layer components</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đè token trong phạm vi một card</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card p-3" style="--bs-theme-bg: #0f766e; --bs-theme-fg: #ffffff; --bs-theme-border: #115e59"&gt;
   &lt;button class="btn btn-solid"&gt;btn-solid đọc --bs-theme-bg&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Con trỏ chuột vào nút: chỉ card này đổi nền, phần còn lại giữ nguyên</p></div>
@@ -346,11 +358,11 @@ find assets/bootstrap -name &#39;package.json&#39; | wc -l   # 0</code></pre>
 <li><a href="sass.html">Sass — còn cần nữa không</a>: Sass mua gì cho ai, khi dist chỉ giao CSS?</li>
 <li><a href="options.html">Tuỳ chọn toàn cục</a>: những khoá cấu hình đặt được mà không đụng CSS.</li>
 <li><a href="color.html">Hệ thống màu</a>: chín họ màu <code>oklch</code>, khuôn nine-token, vì sao không có <code>light</code>/<code>dark</code>.</li>
-<li><a href="theme.html">Họ <code>.theme-*</code></a>: lớp đổi token hay đổi màu, và <code>.theme-reset</code> cứu gì.</li>
-<li><a href="color-modes.html">Chế độ sáng / tối</a>: <code>data-bs-theme</code>, <code>color-scheme</code>, <code>light-dark()</code> thật sự hoạt động thế nào.</li>
+<li><a href="theme.html">Họ <code class="st-nowrap">.theme-*</code></a>: lớp đổi token hay đổi màu, và <code class="st-nowrap">.theme-reset</code> cứu gì.</li>
+<li><a href="color-modes.html">Chế độ sáng / tối</a>: <code class="st-nowrap">data-bs-theme</code>, <code class="st-nowrap">color-scheme</code>, <code class="st-nowrap">light-dark()</code> thật sự hoạt động thế nào.</li>
 <li><a href="components.html">Tuỳ biến thành phần</a>: đè cấu trúc và trạng thái của từng thành phần.</li>
-<li><a href="transitions.html">Chuyển động</a>: sáu token <code>--bs-transition-*</code> và các hiệu ứng do CSS gánh.</li>
-<li><a href="rtl.html">RTL</a>: <code>dir="rtl"</code> có đủ không, và những chỗ còn <code>left/right</code> vật lý không lật theo.</li>
+<li><a href="transitions.html">Chuyển động</a>: sáu token <code class="st-nowrap">--bs-transition-*</code> và các hiệu ứng do CSS gánh.</li>
+<li><a href="rtl.html">RTL</a>: <code>dir="rtl"</code> có đủ không, và những chỗ còn <code class="st-nowrap">left/right</code> vật lý không lật theo.</li>
 <li><a href="optimize.html">Tối ưu kích thước bản dựng</a>: byte thật của từng tệp, nén bao nhiêu, tree-shake được gì.</li>
 </ul>
 <h2 id="bốn-kiểu-đè-kiểu-nào-nên-dùng">Bốn kiểu đè, kiểu nào nên dùng</h2>
@@ -374,7 +386,7 @@ find assets/bootstrap -name &#39;package.json&#39; | wc -l   # 0</code></pre>
 <td>Đè token toàn cục</td>
 <td><code>:root { --bs-primary-bg: … }</code></td>
 <td>Đổi bảng màu của cả ứng dụng</td>
-<td>Các họ màu <strong>không</strong> dẫn xuất từ <code>-base</code> — chỉ đổi một mắt xích</td>
+<td>Các họ màu <strong>không</strong> dẫn xuất từ <code class="st-nowrap">-base</code> — chỉ đổi một mắt xích</td>
 </tr>
 <tr>
 <td>Đè token cục bộ</td>
@@ -384,7 +396,7 @@ find assets/bootstrap -name &#39;package.json&#39; | wc -l   # 0</code></pre>
 </tr>
 <tr>
 <td>Lớp có phạm vi</td>
-<td><code>.theme-danger</code> / lớp của bạn trong <code>@layer custom</code></td>
+<td><code class="st-nowrap">.theme-danger</code> / lớp của bạn trong <code>@layer custom</code></td>
 <td>Nhiều phần tử cùng chung một biến thể</td>
 <td>Bạn phải tự bảo trì tên lớp và thứ tự layer</td>
 </tr>
@@ -397,22 +409,22 @@ find assets/bootstrap -name &#39;package.json&#39; | wc -l   # 0</code></pre>
 </tbody>
 </table></div>
 <h2 id="ba-cạm-bẫy-đo-được">Ba cạm bẫy đo được</h2>
-<h3 id="a-data-bs-theme-không-gán-một-token-màu-nào">(a) <code>data-bs-theme</code> không gán một token màu nào</h3>
-<p>Nguyên văn hai khối trong dist: <code>[data-bs-theme=dark] { --bs-shadow-strength: 2.4; color-scheme: dark }</code> và khối <code>light</code> tương ứng với <code>1</code> / <code>light</code>. <strong>0 token <code>--bs-theme-*</code>, 0 token màu</strong>, cả tệp chỉ <strong>7</strong> chỗ nhắc <code>data-bs-theme</code>. Chế độ tối đến từ <strong><code>color-scheme</code> + 85 lời gọi <code>light-dark(a, b)</code></strong>, còn bảng màu tối nằm trong khối token ngoài layer của <code>@media (prefers-color-scheme: dark)</code>. Hệ quả thực dụng: nếu bạn tự viết màu bằng hex/oklch trần, thuộc tính đó <strong>chẳng làm gì cả</strong>.</p>
+<h3 id="a-data-bs-theme-không-gán-một-token-màu-nào">(a) <code class="st-nowrap">data-bs-theme</code> không gán một token màu nào</h3>
+<p>Nguyên văn hai khối trong dist: <code>[data-bs-theme=dark] { --bs-shadow-strength: 2.4; color-scheme: dark }</code> và khối <code>light</code> tương ứng với <code>1</code> / <code>light</code>. <strong>0 token <code class="st-nowrap">--bs-theme-*</code>, 0 token màu</strong>, cả tệp chỉ <strong>7</strong> chỗ nhắc <code class="st-nowrap">data-bs-theme</code>. Chế độ tối đến từ <strong><code class="st-nowrap">color-scheme</code> + 85 lời gọi <code>light-dark(a, b)</code></strong>, còn bảng màu tối nằm trong khối token ngoài layer của <code>@media (prefers-color-scheme: dark)</code>. Hệ quả thực dụng: nếu bạn tự viết màu bằng hex/oklch trần, thuộc tính đó <strong>chẳng làm gì cả</strong>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">data-bs-theme lật màu qua light-dark()</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card p-3" data-bs-theme="light"&gt;
   &lt;span class="badge"&gt;badge trong khối sáng&lt;/span&gt;
 &lt;/div&gt;
 &lt;div class="card p-3" data-bs-theme="dark"&gt;
   &lt;span class="badge"&gt;badge trong khối tối&lt;/span&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cả hai card cùng một markup — khác nhau ở color-scheme kế thừa</p></div>
-<h3 id="b-một-họ-màu-không-dẫn-xuất-từ---bs-fam-base">(b) Một họ màu không dẫn xuất từ <code>--bs-&lt;fam&gt;-base</code></h3>
-<p>Các thành viên trỏ <strong>thẳng vào dải thô</strong>: <code>--bs-primary-bg: var(--bs-blue-500)</code>, <code>--bs-primary-fg: light-dark(var(--bs-blue-600), var(--bs-blue-400))</code>, <code>--bs-primary-border: light-dark(var(--bs-blue-300), var(--bs-blue-600))</code>. Trong dist, chỉ <code>--bs-link-color</code>, <code>--bs-control-checked-bg</code>, <code>--bs-control-active-bg</code> và <code>accent-color</code> là <strong>đọc</strong> <code>--bs-primary-base</code>. Nên gán <code>-base</code> chỉ recolour liên kết và điều khiển form — nút vẫn giữ nền cũ.</p>
+<h3 id="b-một-họ-màu-không-dẫn-xuất-từ---bs-fam-base">(b) Một họ màu không dẫn xuất từ <code class="st-nowrap">--bs-&lt;fam&gt;-base</code></h3>
+<p>Các thành viên trỏ <strong>thẳng vào dải thô</strong>: <code>--bs-primary-bg: var(--bs-blue-500)</code>, <code>--bs-primary-fg: light-dark(var(--bs-blue-600), var(--bs-blue-400))</code>, <code>--bs-primary-border: light-dark(var(--bs-blue-300), var(--bs-blue-600))</code>. Trong dist, chỉ <code class="st-nowrap">--bs-link-color</code>, <code class="st-nowrap">--bs-control-checked-bg</code>, <code class="st-nowrap">--bs-control-active-bg</code> và <code class="st-nowrap">accent-color</code> là <strong>đọc</strong> <code class="st-nowrap">--bs-primary-base</code>. Nên gán <code class="st-nowrap">-base</code> chỉ recolour liên kết và điều khiển form — nút vẫn giữ nền cũ.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đè -base: được gì, mất gì</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card p-3" style="--bs-primary-base: #b91c1c"&gt;
   &lt;a href="#toi"&gt;Liên kết đọc --bs-primary-base&lt;/a&gt;
   &lt;button class="btn btn-solid"&gt;Nút đọc --bs-theme-bg&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Liên kết đổi màu, nút vẫn là xanh gốc vì -bg trỏ thẳng --bs-blue-500</p></div>
-<h3 id="c-.btn-trần-không-có-background-color">(c) <code>.btn</code> trần không có <code>background-color</code></h3>
-<p>Rule gộp <code>.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text</code> chỉ khai token cỡ chữ/khoảng cách cùng <code>--bs-btn-color: var(--bs-fg-body)</code> và <code>--bs-btn-border-color: transparent</code>. Chính <code>.btn-solid</code> gán <code>--bs-btn-bg: var(--bs-theme-bg)</code>, <code>.btn-subtle</code> gán <code>var(--bs-theme-bg-subtle)</code>, còn <code>.btn-outline</code> / <code>.btn-text</code> giữ <code>transparent</code>. Muốn nút đổi theo theme thì dùng <code>.btn-solid</code>, đừng viết demo <code>.btn theme-primary</code> rồi khẳng định “nền đổi màu”.</p>
+<h3 id="c-.btn-trần-không-có-background-color">(c) <code>.btn</code> trần không có <code class="st-nowrap">background-color</code></h3>
+<p>Rule gộp <code>.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-subtle, .btn-text</code> chỉ khai token cỡ chữ/khoảng cách cùng <code>--bs-btn-color: var(--bs-fg-body)</code> và <code>--bs-btn-border-color: transparent</code>. Chính <code class="st-nowrap">.btn-solid</code> gán <code>--bs-btn-bg: var(--bs-theme-bg)</code>, <code class="st-nowrap">.btn-subtle</code> gán <code>var(--bs-theme-bg-subtle)</code>, còn <code class="st-nowrap">.btn-outline</code> / <code class="st-nowrap">.btn-text</code> giữ <code>transparent</code>. Muốn nút đổi theo theme thì dùng <code class="st-nowrap">.btn-solid</code>, đừng viết demo <code>.btn theme-primary</code> rồi khẳng định “nền đổi màu”.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn biến thể nút, hai biến thể có nền</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="card p-3 theme-danger"&gt;
   &lt;button class="btn"&gt;btn&lt;/button&gt;
   &lt;button class="btn btn-solid"&gt;btn-solid&lt;/button&gt;
@@ -455,9 +467,9 @@ find assets/bootstrap -name &#39;package.json&#39; | wc -l   # 0</code></pre>
 <td><strong>0</strong> tệp RTL trong dist</td>
 </tr>
 <tr>
-<td><code>.bg-light</code> / <code>.text-dark</code></td>
+<td><code class="st-nowrap">.bg-light</code> / <code class="st-nowrap">.text-dark</code></td>
 <td>Họ <code>light</code>/<code>dark</code> không tồn tại</td>
-<td><strong>0</strong> token <code>--bs-light-*</code>, <code>--bs-dark-*</code></td>
+<td><strong>0</strong> token <code class="st-nowrap">--bs-light-*</code>, <code class="st-nowrap">--bs-dark-*</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -477,25 +489,25 @@ grep -c &#39;!important&#39; assets/bootstrap/css/bootstrap.css              # 1
 find assets/bootstrap -name &#39;*.scss&#39; | wc -l                         # 0</code></pre>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li>Quên bọc CSS vào <code>@layer custom</code>: rule unlayered của bạn thắng mọi thành phần của Bootstrap, và bạn sẽ không giải thích được vì sao utility <code>.p-3</code> của chính mình lại không ăn.</li>
-<li>Đè <code>--bs-primary-base</code> rồi kết luận “token không hoạt động” — nó có hoạt động, chỉ là họ màu không đọc nó.</li>
-<li>Coi <code>data-bs-theme="dark"</code> như một công tắc palette: nó lật <code>color-scheme</code>, không gán màu.</li>
-<li><code>.btn</code> một mình rồi đòi nút đổi màu theo theme: thiếu <code>.btn-solid</code> / <code>.btn-subtle</code> / <code>.btn-outline</code>.</li>
-<li>Dùng <code>.bg-light</code>, <code>.text-dark</code> kiểu v5: hai họ token đó đã biến mất khỏi dist.</li>
-<li>Đếm token bằng regex chỉ-chữ-cái (<code>--bs-[a-z-]*:</code> → 864) và so với 1.119 như thể hai con số mâu thuẫn: khác nhau vì <strong>46</strong> token chứa chữ số.</li>
+<li>Quên bọc CSS vào <code>@layer custom</code>: rule unlayered của bạn thắng mọi thành phần của Bootstrap, và bạn sẽ không giải thích được vì sao utility <code class="st-nowrap">.p-3</code> của chính mình lại không ăn.</li>
+<li>Đè <code class="st-nowrap">--bs-primary-base</code> rồi kết luận “token không hoạt động” — nó có hoạt động, chỉ là họ màu không đọc nó.</li>
+<li>Coi <code class="st-nowrap">data-bs-theme="dark"</code> như một công tắc palette: nó lật <code class="st-nowrap">color-scheme</code>, không gán màu.</li>
+<li><code>.btn</code> một mình rồi đòi nút đổi màu theo theme: thiếu <code class="st-nowrap">.btn-solid</code> / <code class="st-nowrap">.btn-subtle</code> / <code class="st-nowrap">.btn-outline</code>.</li>
+<li>Dùng <code class="st-nowrap">.bg-light</code>, <code class="st-nowrap">.text-dark</code> kiểu v5: hai họ token đó đã biến mất khỏi dist.</li>
+<li>Đếm token bằng regex chỉ-chữ-cái (<code class="st-nowrap">--bs-[a-z-]*:</code> → 864) và so với 1.119 như thể hai con số mâu thuẫn: khác nhau vì <strong>46</strong> token chứa chữ số.</li>
 </ul>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
 <li>Đổi nền của <strong>một</strong> card sang màu bạn chọn mà không viết một lớp CSS mới, không dùng <code>!important</code>. Ghi lại những thành phần bên trong card đã đổi theo.</li>
 <li>Viết <code>@layer custom { … }</code> làm mọi <code>.badge</code> trong trang mỏng hơn viền. Sau đó bỏ lớp <code>@layer</code> đi và giải thích bằng cascade vì sao hành vi đổi.</li>
-<li>Đặt <code>data-bs-theme="dark"</code> lên một card, nhét vào trong đó một khối dùng màu hex trần do bạn tự gán qua token. Đối chiếu với một khối dùng token gốc và viết lại cơ chế thật (<code>color-scheme</code> + <code>light-dark()</code>).</li>
+<li>Đặt <code class="st-nowrap">data-bs-theme="dark"</code> lên một card, nhét vào trong đó một khối dùng màu hex trần do bạn tự gán qua token. Đối chiếu với một khối dùng token gốc và viết lại cơ chế thật (<code class="st-nowrap">color-scheme</code> + <code class="st-nowrap">light-dark()</code>).</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../bat-dau/css-variables.html">CSS variables — nền tảng</a>: cách trình duyệt giải <code>var()</code> và kế thừa token.</li>
 <li><a href="../tien-ich/api.html">API tuỳ chọn</a>: những gì tinh chỉnh được từ phía JavaScript.</li>
 <li><a href="options.html">Tuỳ chọn toàn cục</a>: các khoá cấu hình của cả hệ thống.</li>
-<li><a href="color.html">Hệ thống màu</a> và <a href="theme.html">Họ <code>.theme-*</code></a>: hai trang trả lời câu “đổi màu thì đổi gì”.</li>
+<li><a href="color.html">Hệ thống màu</a> và <a href="theme.html">Họ <code class="st-nowrap">.theme-*</code></a>: hai trang trả lời câu “đổi màu thì đổi gì”.</li>
 </ul>
 
       </article>

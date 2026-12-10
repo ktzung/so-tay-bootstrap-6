@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,17 +291,17 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba lệch tên phải nhớ trước khi gõ.</strong> Trang tài liệu và danh mục gọi là <em>Chips</em>, còn dist chỉ khai báo số ít: <strong><code>.chip</code> <code>.chip-dismiss</code> <code>.chip-icon</code> <code>.chip-img</code></strong> (4 lớp, không có biến thể cỡ, không có prefix breakpoint). Bundle <code>bootstrap.bundle.js</code> <strong>không có plugin Chips</strong> — <code>window.bootstrap</code> vẫn đúng 19 plugin như cũ. Và mọi code <code>chip-input</code> / <code>data-bs-chips</code> bạn gặp ở bản alpha trước đều đã chết: <code>grep -c -- '.chip-input' assets/bootstrap/css/bootstrap.css</code> ra <strong>0</strong>.</p>
+<p><strong>Ba lệch tên phải nhớ trước khi gõ.</strong> Trang tài liệu và danh mục gọi là <em>Chips</em>, còn dist chỉ khai báo số ít: <strong><code>.chip</code> <code class="st-nowrap">.chip-dismiss</code> <code class="st-nowrap">.chip-icon</code> <code class="st-nowrap">.chip-img</code></strong> (4 lớp, không có biến thể cỡ, không có prefix breakpoint). Bundle <code>bootstrap.bundle.js</code> <strong>không có plugin Chips</strong> — <code>window.bootstrap</code> vẫn đúng 19 plugin như cũ. Và mọi code <code class="st-nowrap">chip-input</code> / <code class="st-nowrap">data-bs-chips</code> bạn gặp ở bản alpha trước đều đã chết: <code>grep -c -- '.chip-input' assets/bootstrap/css/bootstrap.css</code> ra <strong>0</strong>.</p>
 </div>
 <h2 id="bốn-lớp-của-chip">Bốn lớp của chip</h2>
-<p><code>.chip</code> là <code>inline-flex</code> cao cố định, nên nó giữ nguyên cỡ khi nằm trong chữ to — khác hẳn <code>.badge</code>.</p>
+<p><code>.chip</code> là <code class="st-nowrap">inline-flex</code> cao cố định, nên nó giữ nguyên cỡ khi nằm trong chữ to — khác hẳn <code>.badge</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn biến thể</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
   &lt;span class="chip"&gt;Chip cơ bản&lt;/span&gt;
   &lt;span class="chip"&gt;&lt;img src="../../assets/anh/bench-1.svg" class="chip-img" width="16" height="16" alt=""&gt;Có ảnh&lt;/span&gt;
   &lt;span class="chip"&gt;&lt;span class="chip-icon"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"&gt;&lt;path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/&gt;&lt;/svg&gt;&lt;/span&gt;Có icon&lt;/span&gt;
   &lt;span class="chip"&gt;Bỏ được&lt;button type="button" class="chip-dismiss" aria-label="Bỏ"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;line x1="4" y1="4" x2="12" y2="12"/&gt;&lt;line x1="12" y1="4" x2="4" y2="12"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm × ở đây chưa xoá được — chip đứng một mình không có JS</p></div>
-<p>Màu <strong>không</strong> lấy từ lớp riêng nào của chip mà lấy từ token <code>.theme-*</code> đang kế thừa. Đọc nguyên văn rule <code>.chip</code> trong dist:</p>
+<p>Màu <strong>không</strong> lấy từ lớp riêng nào của chip mà lấy từ token <code class="st-nowrap">.theme-*</code> đang kế thừa. Đọc nguyên văn rule <code>.chip</code> trong dist:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -305,27 +317,27 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-chip-color</code> / <code>-bg</code> / <code>-border-color</code></td>
-<td><code>--bs-theme-fg</code>, <code>--bs-theme-bg-subtle</code> (dự phòng <code>--bs-bg-2</code>), <code>transparent</code></td>
+<td><code class="st-nowrap">--bs-chip-color</code> / <code class="st-nowrap">-bg</code> / <code class="st-nowrap">-border-color</code></td>
+<td><code class="st-nowrap">--bs-theme-fg</code>, <code class="st-nowrap">--bs-theme-bg-subtle</code> (dự phòng <code class="st-nowrap">--bs-bg-2</code>), <code>transparent</code></td>
 <td>hover đổi <code>bg</code> (chỉ chip tương tác); <code>.active</code> đổi cả ba</td>
 </tr>
 <tr>
-<td><code>--bs-chip-selected-color</code> / <code>-bg</code> / <code>-border-color</code></td>
-<td><code>--bs-theme-contrast</code>, <code>--bs-theme-bg</code>, <code>--bs-theme-bg</code></td>
+<td><code class="st-nowrap">--bs-chip-selected-color</code> / <code class="st-nowrap">-bg</code> / <code class="st-nowrap">-border-color</code></td>
+<td><code class="st-nowrap">--bs-theme-contrast</code>, <code class="st-nowrap">--bs-theme-bg</code>, <code class="st-nowrap">--bs-theme-bg</code></td>
 <td><code>.chip.active</code> đọc lại ba token này</td>
 </tr>
 <tr>
-<td><code>--bs-chip-height</code> / <code>-padding-x</code> / <code>-gap</code></td>
+<td><code class="st-nowrap">--bs-chip-height</code> / <code class="st-nowrap">-padding-x</code> / <code class="st-nowrap">-gap</code></td>
 <td><code>1.75rem</code> / <code>0.625rem</code> / <code>0.3125rem</code></td>
 <td><code>.combobox-control &gt; .chip</code> ghi đè chiều cao</td>
 </tr>
 <tr>
-<td><code>--bs-chip-img-size</code> / <code>-icon-size</code> / <code>-dismiss-size</code></td>
+<td><code class="st-nowrap">--bs-chip-img-size</code> / <code class="st-nowrap">-icon-size</code> / <code class="st-nowrap">-dismiss-size</code></td>
 <td><code>1.25rem</code> / <code>1rem</code> / <code>1rem</code></td>
 <td>—</td>
 </tr>
 <tr>
-<td><code>--bs-chip-font-size</code> / <code>-font-weight</code> / <code>-line-height</code></td>
+<td><code class="st-nowrap">--bs-chip-font-size</code> / <code class="st-nowrap">-font-weight</code> / <code class="st-nowrap">-line-height</code></td>
 <td><strong>không được gán</strong>, chỉ đọc với dự phòng <code>0.875rem</code> / <code>400</code> / <code>1.25rem</code></td>
 <td>đây là ba đường thoát cho CSS của bạn</td>
 </tr>
@@ -333,7 +345,7 @@
 </table></div>
 <p>Tổng cộng <code>grep -oE -- '--bs-chip-[a-z-]*'</code> ra <strong>18</strong> tên; 15 cái gán ngay trong <code>.chip</code>, 3 cái chỉ đọc.</p>
 <h2 id="tương-tác-màu-và-trạng-thái">Tương tác, màu và trạng thái</h2>
-<p>Rule cursor/hover của dist là <code>:is(:any-link, button, [role=button], [role=link])</code>. Nghĩa hẹp và gắt: <code>&lt;span class="chip"&gt;</code> đứng một mình <strong>không</strong> đổi màu khi rê chuột, dù bạn gắn <code>onclick</code> tay. <code>.active</code> đảo chip sang nền đặc; <code>.disabled</code> (hoặc <code>disabled</code> thật trên <code>&lt;button&gt;</code>) đặt <code>pointer-events:none</code> và mờ <code>0.65</code>.</p>
+<p>Rule cursor/hover của dist là <code>:is(:any-link, button, [role=button], [role=link])</code>. Nghĩa hẹp và gắt: <code>&lt;span class="chip"&gt;</code> đứng một mình <strong>không</strong> đổi màu khi rê chuột, dù bạn gắn <code>onclick</code> tay. <code>.active</code> đảo chip sang nền đặc; <code>.disabled</code> (hoặc <code>disabled</code> thật trên <code>&lt;button&gt;</code>) đặt <code class="st-nowrap">pointer-events:none</code> và mờ <code>0.65</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tương tác, active, disabled</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
   &lt;span class="chip theme-success"&gt;span — không hover&lt;/span&gt;
   &lt;a class="chip theme-danger" href="#"&gt;a — có hover&lt;/a&gt;
@@ -341,7 +353,7 @@
   &lt;button type="button" class="chip theme-primary active" onclick="this.classList.toggle('active')"&gt;Đã chọn&lt;/button&gt;
   &lt;button type="button" class="chip theme-primary active disabled"&gt;Disabled&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Rê chuột rồi bấm: span trần đứng yên, ba button bật/tắt .active</p></div>
-<p>Về màu, docs 6.0 nói chip mặc định dùng token <code>subtle</code> và <code>text</code>. Bản alpha.2 chỉ có nửa đầu: nền lấy <code>--bs-theme-bg-subtle</code>, chữ lấy <code>--bs-theme-fg</code> — <strong>không có <code>.theme-text</code></strong> (<code>grep -o '\.theme-text'</code> = 0). Vì <code>.theme-*</code> chỉ gán biến CSS chứ không vẽ gì, bạn có thể tô cả một nhóm chip bằng cách đặt nó trên phần tử cha:</p>
+<p>Về màu, docs 6.0 nói chip mặc định dùng token <code>subtle</code> và <code>text</code>. Bản alpha.2 chỉ có nửa đầu: nền lấy <code class="st-nowrap">--bs-theme-bg-subtle</code>, chữ lấy <code class="st-nowrap">--bs-theme-fg</code> — <strong>không có <code class="st-nowrap">.theme-text</code></strong> (<code>grep -o '\.theme-text'</code> = 0). Vì <code class="st-nowrap">.theme-*</code> chỉ gán biến CSS chứ không vẽ gì, bạn có thể tô cả một nhóm chip bằng cách đặt nó trên phần tử cha:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Một theme cho cả nhóm</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2 theme-accent"&gt;
   &lt;span class="chip"&gt;Học kỳ 1&lt;/span&gt;
   &lt;span class="chip"&gt;Học kỳ 2&lt;/span&gt;
@@ -349,10 +361,10 @@
   &lt;span class="badge"&gt;Badge cùng hàng cũng đổi màu theo&lt;/span&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chỉ phần tử cha mang .theme-accent; chip kế thừa biến --bs-theme-*</p></div>
 <div class="callout callout-loi">
-<p><strong><code>.chip-dismiss</code> không tự ẩn chip.</strong> <code>enableDismissTrigger()</code> trong bundle chỉ được gọi cho 4 thành phần — <code>Alert</code>, <code>Dialog</code>, <code>Drawer</code>, <code>Toast</code> — nên <code>data-bs-dismiss="chip"</code> là mã chết. Các handler <code>.chip-dismiss</code> duy nhất tồn tại đăng ký trên <code>this._element</code> của <strong>Combobox</strong> (<code>EventHandler.on(this._element, 'click.bs.combobox', '.chip-dismiss', …)</code>), tức ngoài <code>.combobox-control</code> thì chẳng ai nghe. Nút × của bạn phải tự bind, hoặc dùng một dòng inline: <code>onclick="this.closest('.chip').remove()"</code>.</p>
+<p><strong><code class="st-nowrap">.chip-dismiss</code> không tự ẩn chip.</strong> <code>enableDismissTrigger()</code> trong bundle chỉ được gọi cho 4 thành phần — <code>Alert</code>, <code>Dialog</code>, <code>Drawer</code>, <code>Toast</code> — nên <code class="st-nowrap">data-bs-dismiss="chip"</code> là mã chết. Các handler <code class="st-nowrap">.chip-dismiss</code> duy nhất tồn tại đăng ký trên <code>this._element</code> của <strong>Combobox</strong> (<code>EventHandler.on(this._element, 'click.bs.combobox', '.chip-dismiss', …)</code>), tức ngoài <code class="st-nowrap">.combobox-control</code> thì chẳng ai nghe. Nút × của bạn phải tự bind, hoặc dùng một dòng inline: <code>onclick="this.closest('.chip').remove()"</code>.</p>
 </div>
 <h2 id="chip-đại-diện-sinh-viên">Chip đại diện sinh viên</h2>
-<p><code>.chip-img</code> bo tròn và kéo sát mép trái bằng <code>margin-inline-start: -0.375rem</code>. Nếu muốn dùng <code>.avatar</code> cho đồng bộ với phần còn lại của giao diện, chú ý chiều cao: chip <code>1.75rem</code> (28px) còn <code>.avatar-sm</code> là <code>2rem</code> (32px) — avatar sẽ tràn khung. Hạ bằng token, đừng hạ bằng <code>height</code>.</p>
+<p><code class="st-nowrap">.chip-img</code> bo tròn và kéo sát mép trái bằng <code>margin-inline-start: -0.375rem</code>. Nếu muốn dùng <code>.avatar</code> cho đồng bộ với phần còn lại của giao diện, chú ý chiều cao: chip <code>1.75rem</code> (28px) còn <code class="st-nowrap">.avatar-sm</code> là <code>2rem</code> (32px) — avatar sẽ tràn khung. Hạ bằng token, đừng hạ bằng <code>height</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chip sinh viên</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
   &lt;span class="chip theme-primary"&gt;&lt;img src="../../assets/anh/bench-1.svg" class="chip-img" width="20" height="20" alt=""&gt;Lê Minh Anh · 22010234&lt;/span&gt;
   &lt;span class="chip theme-info"&gt;&lt;span class="avatar avatar-sm" style="--bs-avatar-size: 1.25rem"&gt;&lt;img src="../../assets/anh/bench-1.svg" class="avatar-img" alt=""&gt;&lt;/span&gt;Trần Quốc Bảo · 22010517&lt;/span&gt;
@@ -360,7 +372,7 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cả ba chip cùng cao 28px — avatar phải ép về 1.25rem qua --bs-avatar-size</p></div>
 <p>Xem thêm cỡ và trạng thái trực tuyến trong <a href="../thanh-phan/avatar.html">Avatar</a>.</p>
 <h2 id="chọn-nhiều-giá-trị-để-lọc">Chọn nhiều giá trị để lọc</h2>
-<p>Câu hỏi quyết định thiết kế: dist báo “đã chọn” bằng gì? Trả lời bằng số liệu — CSS có <strong>10</strong> rule <code>:has(input:checked)</code>, nhưng tất cả thuộc <code>.btn-check</code> và <code>.switch</code>; <strong>không có rule nào cho <code>.chip</code></strong>. Vậy <code>checkbox</code> ẩn kiểu <code>.btn-check</code> sẽ <em>không</em> tô màu chip. Chip chỉ sáng lên khi có lớp <code>.active</code>, và lớp đó do bạn bật — đúng như những gì Combobox làm nội bộ (<code>chip.classList.toggle("active", selected)</code>).</p>
+<p>Câu hỏi quyết định thiết kế: dist báo “đã chọn” bằng gì? Trả lời bằng số liệu — CSS có <strong>10</strong> rule <code>:has(input:checked)</code>, nhưng tất cả thuộc <code class="st-nowrap">.btn-check</code> và <code>.switch</code>; <strong>không có rule nào cho <code>.chip</code></strong>. Vậy <code>checkbox</code> ẩn kiểu <code class="st-nowrap">.btn-check</code> sẽ <em>không</em> tô màu chip. Chip chỉ sáng lên khi có lớp <code>.active</code>, và lớp đó do bạn bật — đúng như những gì Combobox làm nội bộ (<code>chip.classList.toggle("active", selected)</code>).</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chip lọc học phần</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2 mb-3" data-chip-loc&gt;
   &lt;button type="button" class="chip theme-primary" data-loai="web" onclick="this.classList.toggle('active')"&gt;Web&lt;/button&gt;
   &lt;button type="button" class="chip theme-primary" data-loai="mobile" onclick="this.classList.toggle('active')"&gt;Mobile&lt;/button&gt;
@@ -386,9 +398,9 @@
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    mon<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> chon<span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>chon<span class="op">.</span><span class="fu">some</span>((l) <span class="kw">=&gt;</span> co<span class="op">.</span><span class="fu">includes</span>(l))<span class="op">;</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  }</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
-<p>Đoạn mã dùng <code>data-*</code> thay vì <code>id</code>. Lý do thực dụng: khung demo nhúng markup bằng <code>innerHTML</code> vào <strong>cùng tài liệu</strong> với các demo khác, nên hai khối cùng <code>id="loc"</code> sẽ khiến <code>getElementById</code> luôn trả khối đầu tiên và bộ lọc khối thứ hai im lặng không chạy. Nếu buộc phải dùng id, luôn xuất phát từ <code>event.target.closest('[data-chip-loc]')</code> rồi <code>querySelector</code> trong đó.</p>
+<p>Đoạn mã dùng <code class="st-nowrap">data-*</code> thay vì <code>id</code>. Lý do thực dụng: khung demo nhúng markup bằng <code>innerHTML</code> vào <strong>cùng tài liệu</strong> với các demo khác, nên hai khối cùng <code>id="loc"</code> sẽ khiến <code>getElementById</code> luôn trả khối đầu tiên và bộ lọc khối thứ hai im lặng không chạy. Nếu buộc phải dùng id, luôn xuất phát từ <code>event.target.closest('[data-chip-loc]')</code> rồi <code>querySelector</code> trong đó.</p>
 <h2 id="chip-nhập-liệu-tạo-động">Chip nhập liệu tạo động</h2>
-<p>Đừng tự viết lại cái này. <a href="../bieu-mau/combobox.html">Combobox</a> chế độ nhiều giá trị render đúng <code>.chip</code> bên trong <code>.combobox-control</code>, kèm điều hướng bàn phím (mũi tên, <code>Shift</code> kéo vùng, <code>Ctrl+A</code>, <code>Backspace</code> xoá chip cuối), <code>role="group"</code> + <code>aria-label</code> cho từng chip, và submit một field per value. Đây là chỗ duy nhất <code>.chip-dismiss</code> có hành vi thật.</p>
+<p>Đừng tự viết lại cái này. <a href="../bieu-mau/combobox.html">Combobox</a> chế độ nhiều giá trị render đúng <code>.chip</code> bên trong <code class="st-nowrap">.combobox-control</code>, kèm điều hướng bàn phím (mũi tên, <code>Shift</code> kéo vùng, <code>Ctrl+A</code>, <code>Backspace</code> xoá chip cuối), <code>role="group"</code> + <code class="st-nowrap">aria-label</code> cho từng chip, và submit một field per value. Đây là chỗ duy nhất <code class="st-nowrap">.chip-dismiss</code> có hành vi thật.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chip tạo bằng Enter</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2 align-items-center"&gt;
   &lt;span class="chip theme-info"&gt;HTML&lt;button type="button" class="chip-dismiss" aria-label="Bỏ HTML" onclick="this.closest('.chip').remove()"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;line x1="4" y1="4" x2="12" y2="12"/&gt;&lt;line x1="12" y1="4" x2="4" y2="12"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;
   &lt;span class="chip theme-info"&gt;CSS&lt;/span&gt;
@@ -440,24 +452,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.badge.rounded-pill</code> + CSS tay cho <code>height</code>/<code>padding</code></td>
+<td><code class="st-nowrap">.badge.rounded-pill</code> + CSS tay cho <code>height</code>/<code>padding</code></td>
 <td><code>.chip</code></td>
 </tr>
 <tr>
-<td><code>.badge</code> + <code>.btn-close</code> + <code>float-end</code></td>
-<td><code>.chip-dismiss</code> (nút trần, tự canh)</td>
+<td><code>.badge</code> + <code class="st-nowrap">.btn-close</code> + <code class="st-nowrap">float-end</code></td>
+<td><code class="st-nowrap">.chip-dismiss</code> (nút trần, tự canh)</td>
 </tr>
 <tr>
-<td><code>.btn .btn-outline-primary</code> + <code>.btn-check</code> để toggle</td>
+<td><code>.btn .btn-outline-primary</code> + <code class="st-nowrap">.btn-check</code> để toggle</td>
 <td><code>.chip.active</code> — nhưng tự bind JS</td>
 </tr>
 <tr>
-<td><code>img.rounded-circle</code> trong badge</td>
-<td><code>.chip-img</code> (tự thụt <code>-0.375rem</code> vào mép trái)</td>
+<td><code class="st-nowrap">img.rounded-circle</code> trong badge</td>
+<td><code class="st-nowrap">.chip-img</code> (tự thụt <code class="st-nowrap">-0.375rem</code> vào mép trái)</td>
 </tr>
 <tr>
 <td>plugin tagify/select2 bên thứ ba</td>
-<td>Combobox <code>data-bs-multiple="true"</code></td>
+<td>Combobox <code class="st-nowrap">data-bs-multiple="true"</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -479,12 +491,12 @@
 <tr>
 <td>Đếm số tin nhắn, nhãn trạng thái “Đang học”</td>
 <td><code>.badge</code></td>
-<td><code>.badge</code> co theo <code>font-size</code> cha (<code>clamp(12px, 0.75em, 0.75em)</code>), nên nó nằm vừa trong heading</td>
+<td><code>.badge</code> co theo <code class="st-nowrap">font-size</code> cha (<code>clamp(12px, 0.75em, 0.75em)</code>), nên nó nằm vừa trong heading</td>
 </tr>
 <tr>
 <td>Danh sách tag người dùng chọn/bỏ được</td>
 <td><code>.chip</code></td>
-<td>có <code>.active</code>, <code>.disabled</code>, <code>.chip-dismiss</code>; cao cố định nên các chip cùng hàng thẳng hàng tuyệt đối</td>
+<td>có <code>.active</code>, <code>.disabled</code>, <code class="st-nowrap">.chip-dismiss</code>; cao cố định nên các chip cùng hàng thẳng hàng tuyệt đối</td>
 </tr>
 <tr>
 <td>Hiển thị giá trị đã chọn cạnh ô nhập</td>
@@ -498,17 +510,17 @@
   &lt;span class="chip theme-danger"&gt;&lt;span&gt;Phương pháp nghiên cứu khoa học ngành CNTT — học phần tự chọn nhóm 7&lt;/span&gt;&lt;/span&gt;
   &lt;span class="chip theme-primary min-w-0"&gt;&lt;span class="text-truncate min-w-0"&gt;Phương pháp nghiên cứu khoa học ngành CNTT — học phần tự chọn nhóm 7&lt;/span&gt;&lt;button type="button" class="chip-dismiss" aria-label="Bỏ" onclick="this.closest('.chip').remove()"&gt;&amp;#215;&lt;/button&gt;&lt;/span&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn 375 px ở ô bề rộng trên thanh công cụ: chip trên tràn, chip dưới cắt dấu ba chấm</p></div>
-<p><code>min-w-0</code> là mấu chốt: <code>.chip</code> là flex item với <code>min-width:auto</code> nên từ chối co dưới bề rộng nội dung; cả chip lẫn nhãn bên trong đều phải gỡ trần tối thiểu đó. Cơ chế đầy đủ ở <a href="../tro-giup/text-truncation.html">Cắt text</a>.</p>
+<p><code class="st-nowrap">min-w-0</code> là mấu chốt: <code>.chip</code> là flex item với <code class="st-nowrap">min-width:auto</code> nên từ chối co dưới bề rộng nội dung; cả chip lẫn nhãn bên trong đều phải gỡ trần tối thiểu đó. Cơ chế đầy đủ ở <a href="../tro-giup/text-truncation.html">Cắt text</a>.</p>
 <div class="callout callout-can-bao">
-<p>Chip chỉ khác “chọn/không chọn” bằng màu nền và viền. Đừng bắt người đọc đoán: bật thêm <code>aria-pressed</code> (khối JS ở trên) hoặc đổi nội dung nhãn. Ngược lại, <code>role="group"</code> mà Combobox gán cho chip là để nút × bên trong có tên đọc được — đừng nhân bản nó lên chip tĩnh không có nút nào.</p>
+<p>Chip chỉ khác “chọn/không chọn” bằng màu nền và viền. Đừng bắt người đọc đoán: bật thêm <code class="st-nowrap">aria-pressed</code> (khối JS ở trên) hoặc đổi nội dung nhãn. Ngược lại, <code>role="group"</code> mà Combobox gán cho chip là để nút × bên trong có tên đọc được — đừng nhân bản nó lên chip tĩnh không có nút nào.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../thanh-phan/badge.html">Badge</a> — khi nào đếm và trạng thái nên dùng badge.</li>
-<li><a href="../thanh-phan/avatar.html">Avatar</a> — token <code>--bs-avatar-size</code> và các cỡ.</li>
+<li><a href="../thanh-phan/avatar.html">Avatar</a> — token <code class="st-nowrap">--bs-avatar-size</code> và các cỡ.</li>
 <li><a href="../bieu-mau/combobox.html">Combobox</a> — chủ sở hữu thật của chip nhập liệu.</li>
 <li><a href="../thanh-phan/button-group.html">Nhóm nút</a> — lựa chọn thay thế khi tag là hành động chứ không phải giá trị.</li>
-<li><a href="../tro-giup/text-truncation.html">Cắt text</a> — <code>text-truncate</code> trong flex.</li>
+<li><a href="../tro-giup/text-truncation.html">Cắt text</a> — <code class="st-nowrap">text-truncate</code> trong flex.</li>
 </ul>
 
       </article>

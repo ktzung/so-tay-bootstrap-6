@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,10 +293,10 @@
 <div class="callout callout-quan-trong">
 <p><strong>Bốn điều đổi so với v5, đã đếm trong dist.</strong></p>
 <ul>
-<li>Heading map vào thang chung: <code>h1</code> → <code>--bs-font-size-3xl</code>, <code>h2</code> → <code>2xl</code>, <code>h3</code> → <code>xl</code>, <code>h4</code> → <code>lg</code>, <code>h5</code> → <code>md</code>, <code>h6</code> → <code>sm</code>. <strong>Không còn</strong> biến riêng kiểu <code>--bs-h1-font-size</code> (<code>grep</code> ra <code>0</code>).</li>
-<li><code>.display-1…5</code> và <code>.lead</code>: <strong>0 lớp</strong> trong <code>bootstrap.css</code> và <code>bootstrap.min.css</code>.</li>
-<li><code>.text-primary</code> <strong>không còn là màu chữ</strong> (<code>grep</code> ra <code>0</code>); màu chuyển sang <code>.fg-*</code> / <code>.bg-*</code>. Họ <code>.text-xs … .text-6xl</code> mới = cỡ chữ <strong>kèm line-height</strong>.</li>
-<li><code>.blockquote</code> là flex container (<code>display: flex; flex-direction: column; gap</code>), cỡ chữ giảm từ <code>1.25rem</code> (v5) xuống <code>var(--bs-font-size-md)</code> = <code>1rem</code>.</li>
+<li>Heading map vào thang chung: <code>h1</code> → <code class="st-nowrap">--bs-font-size-3xl</code>, <code>h2</code> → <code>2xl</code>, <code>h3</code> → <code>xl</code>, <code>h4</code> → <code>lg</code>, <code>h5</code> → <code>md</code>, <code>h6</code> → <code>sm</code>. <strong>Không còn</strong> biến riêng kiểu <code class="st-nowrap">--bs-h1-font-size</code> (<code>grep</code> ra <code>0</code>).</li>
+<li><code class="st-nowrap">.display-1…5</code> và <code>.lead</code>: <strong>0 lớp</strong> trong <code>bootstrap.css</code> và <code>bootstrap.min.css</code>.</li>
+<li><code class="st-nowrap">.text-primary</code> <strong>không còn là màu chữ</strong> (<code>grep</code> ra <code>0</code>); màu chuyển sang <code class="st-nowrap">.fg-*</code> / <code class="st-nowrap">.bg-*</code>. Họ <code>.text-xs … .text-6xl</code> mới = cỡ chữ <strong>kèm line-height</strong>.</li>
+<li><code>.blockquote</code> là flex container (<code>display: flex; flex-direction: column; gap</code>), cỡ chữ giảm từ <code>1.25rem</code> (v5) xuống <code class="st-nowrap">var(--bs-font-size-md)</code> = <code>1rem</code>.</li>
 </ul>
 </div>
 <h2 id="heading-phần-tử-lớp-.h1-và-token-cỡ-chữ">Heading: phần tử, lớp <code>.h1…</code>, và token cỡ chữ</h2>
@@ -311,37 +323,37 @@
 <tbody>
 <tr>
 <td><code>&lt;h1&gt;</code> <code>.h1</code></td>
-<td><code>--bs-font-size-3xl</code></td>
+<td><code class="st-nowrap">--bs-font-size-3xl</code></td>
 <td><code>clamp(2rem, 1.5rem + 1.875vw, 2.5rem)</code></td>
 </tr>
 <tr>
 <td><code>&lt;h2&gt;</code> <code>.h2</code></td>
-<td><code>--bs-font-size-2xl</code></td>
+<td><code class="st-nowrap">--bs-font-size-2xl</code></td>
 <td><code>clamp(1.75rem, 1.3rem + 1vw, 2rem)</code></td>
 </tr>
 <tr>
 <td><code>&lt;h3&gt;</code> <code>.h3</code></td>
-<td><code>--bs-font-size-xl</code></td>
+<td><code class="st-nowrap">--bs-font-size-xl</code></td>
 <td><code>clamp(1.5rem, 1.1rem + 0.75vw, 1.75rem)</code></td>
 </tr>
 <tr>
 <td><code>&lt;h4&gt;</code> <code>.h4</code></td>
-<td><code>--bs-font-size-lg</code></td>
+<td><code class="st-nowrap">--bs-font-size-lg</code></td>
 <td><code>clamp(1.125rem, 1rem + 0.625vw, 1.25rem)</code></td>
 </tr>
 <tr>
 <td><code>&lt;h5&gt;</code> <code>.h5</code></td>
-<td><code>--bs-font-size-md</code></td>
+<td><code class="st-nowrap">--bs-font-size-md</code></td>
 <td><code>1rem</code></td>
 </tr>
 <tr>
 <td><code>&lt;h6&gt;</code> <code>.h6</code></td>
-<td><code>--bs-font-size-sm</code></td>
+<td><code class="st-nowrap">--bs-font-size-sm</code></td>
 <td><code>0.875rem</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Nhóm này dùng chung bốn biến ở <code>:root</code>: <code>--bs-heading-margin-bottom: var(--bs-spacer-2)</code> (<code>0.375rem</code>), <code>--bs-heading-line-height: 1.2</code>, <code>--bs-heading-color: inherit</code>, và <code>font-weight</code> rơi về <code>var(--bs-font-weight-medium)</code> = <code>500</code>. Muốn đổi mọi heading cùng lúc, sửa bốn biến đó — đừng sửa <code>.h1</code>. Cần cỡ nằm ngoài sáu bậc heading thì dùng <code>.fs-*</code> (10 bậc <code>xs → 6xl</code>) hoặc <code>.text-*</code> (kèm line-height), hai họ thuộc trang tiện ích.</p>
+<p>Nhóm này dùng chung bốn biến ở <code>:root</code>: <code>--bs-heading-margin-bottom: var(--bs-spacer-2)</code> (<code>0.375rem</code>), <code>--bs-heading-line-height: 1.2</code>, <code>--bs-heading-color: inherit</code>, và <code class="st-nowrap">font-weight</code> rơi về <code>var(--bs-font-weight-medium)</code> = <code>500</code>. Muốn đổi mọi heading cùng lúc, sửa bốn biến đó — đừng sửa <code>.h1</code>. Cần cỡ nằm ngoài sáu bậc heading thì dùng <code class="st-nowrap">.fs-*</code> (10 bậc <code>xs → 6xl</code>) hoặc <code class="st-nowrap">.text-*</code> (kèm line-height), hai họ thuộc trang tiện ích.</p>
 <h3 id="h1-trên-p-khác-h1-thật-ở-đâu"><code>.h1</code> trên <code>&lt;p&gt;</code> khác <code>&lt;h1&gt;</code> thật ở đâu</h3>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng cỡ, khác semantics</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-4"&gt;
   &lt;div class="md:col-6"&gt;
@@ -356,16 +368,16 @@
 <div class="callout callout-kinh-nghiem">
 <p>Lớp <code>.h1…</code> <strong>chỉ mượn cỡ chữ</strong>, không đổi ngữ nghĩa. Trong trang thật, hãy giữ <code>&lt;h1&gt;…&lt;h6&gt;</code> theo đúng cấp outline và dùng <code>.h3</code> cho những chỗ cần cỡ to mà không phải tiêu đề — ví dụ chữ số trên thẻ số liệu. Nếu bạn định viết <code>&lt;p class="h2"&gt;</code> cho một mục thật, thì đó là dấu hiệu heading đang bị chọn vì đẹp chứ không vì cấu trúc.</p>
 </div>
-<h2 id="display--và-.lead-không-còn-thay-bằng-gì"><code>.display-*</code> và <code>.lead</code> không còn — thay bằng gì</h2>
-<p>Trang docs 6.0 đã bỏ cả mục Display lẫn mục Lead, và dist alpha.2 xác nhận: không có lớp nào. v5 cho <code>.display-1…5</code> (4, 3.5, 3, 3.5rem…) và <code>.lead</code> (<code>1.25rem</code>, weight 300) — đừng chép hai đoạn đó sang v6, chúng im lặng không tác dụng.</p>
+<h2 id="display--và-.lead-không-còn-thay-bằng-gì"><code class="st-nowrap">.display-*</code> và <code>.lead</code> không còn — thay bằng gì</h2>
+<p>Trang docs 6.0 đã bỏ cả mục Display lẫn mục Lead, và dist alpha.2 xác nhận: không có lớp nào. v5 cho <code class="st-nowrap">.display-1…5</code> (4, 3.5, 3, 3.5rem…) và <code>.lead</code> (<code>1.25rem</code>, weight 300) — đừng chép hai đoạn đó sang v6, chúng im lặng không tác dụng.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hero tanpa .display-*</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="py-5"&gt;
   &lt;p class="text-6xl fw-medium mb-2"&gt;Sổ tay Bootstrap 6&lt;/p&gt;
   &lt;p class="text-xl fg-2 mb-3"&gt;Tra cứu nhanh cho người đã dùng v5.&lt;/p&gt;
   &lt;p class="fs-sm fg-3"&gt;.text-6xl + .text-xl + .fg-2 — ba lớp thật, không cần lớp bịa.&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cỡ đổi theo cửa sổ vì clamp() dùng vw.</p></div>
-<p>Công thức ghép: cỡ từ họ <code>.text-&lt;bậc&gt;</code> (đã có line-height đi kèm, chữ khỏi chồng dấu), màu nhạt từ <code>.fg-2</code> / <code>.fg-3</code>, độ đậm từ <code>.fw-medium</code>. Muốn một cỡ lẻ giữa hai bậc, dùng trực tiếp biến: <code>style="font-size: var(--bs-font-size-5xl)"</code>.</p>
+<p>Công thức ghép: cỡ từ họ <code class="st-nowrap">.text-&lt;bậc&gt;</code> (đã có line-height đi kèm, chữ khỏi chồng dấu), màu nhạt từ <code class="st-nowrap">.fg-2</code> / <code class="st-nowrap">.fg-3</code>, độ đậm từ <code class="st-nowrap">.fw-medium</code>. Muốn một cỡ lẻ giữa hai bậc, dùng trực tiếp biến: <code>style="font-size: var(--bs-font-size-5xl)"</code>.</p>
 <div class="callout callout-loi">
-<p><strong>Docs và dist cùng im lặng, web cũ thì không.</strong> Nhiều bài hướng dẫn v5 vẫn chép <code>.display-4</code>, <code>.lead</code>. Nghiêm thu bằng chính dist bạn đang phục vụ:</p>
+<p><strong>Docs và dist cùng im lặng, web cũ thì không.</strong> Nhiều bài hướng dẫn v5 vẫn chép <code class="st-nowrap">.display-4</code>, <code>.lead</code>. Nghiêm thu bằng chính dist bạn đang phục vụ:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="at">-E</span> <span class="st">&#39;\.display-[0-9]|\.[lL]ead[ ,{]&#39;</span> assets/bootstrap/css/bootstrap.css</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 0</span></span></code></pre></div>
 </div>
@@ -381,10 +393,10 @@
 <p>Ba token đáng nhớ (đều ghi đè được tại chỗ):</p>
 <ul>
 <li><code>mark</code> / <code>.mark</code>: <code>--bs-mark-bg: light-dark(var(--bs-yellow-100), var(--bs-yellow-900))</code> — v5 dùng nền cứng <code>#fcf8e3</code>, v6 tự đổi theo chế độ sáng/tối. <code>--bs-mark-color: var(--bs-fg-body)</code>, <code>--bs-mark-padding: 0.1875em</code>.</li>
-<li><code>kbd</code>: không có lớp <code>.kbd</code> trong dist (<code>grep</code> ra <code>0</code>) — chỉ phần tử được chải: nền <code>var(--bs-fg-2)</code>, chữ <code>var(--bs-bg-body)</code>, <code>--bs-kbd-font-size: 0.75em</code>, <code>kbd kbd</code> bỏ đệm và trả <code>1em</code>.</li>
-<li><code>.initialism</code>: v5 là <code>90%</code>, v6 là <code>var(--bs-font-size-xs)</code> = <code>0.75rem</code> kèm <code>text-transform: uppercase</code>.</li>
+<li><code>kbd</code>: không có lớp <code>.kbd</code> trong dist (<code>grep</code> ra <code>0</code>) — chỉ phần tử được chải: nền <code class="st-nowrap">var(--bs-fg-2)</code>, chữ <code class="st-nowrap">var(--bs-bg-body)</code>, <code>--bs-kbd-font-size: 0.75em</code>, <code>kbd kbd</code> bỏ đệm và trả <code>1em</code>.</li>
+<li><code>.initialism</code>: v5 là <code>90%</code>, v6 là <code class="st-nowrap">var(--bs-font-size-xs)</code> = <code>0.75rem</code> kèm <code>text-transform: uppercase</code>.</li>
 </ul>
-<p>Cần cỡ chữ theo ngữ cảnh chứ không theo thẻ, xem <a href="../tien-ich/type.html">../tien-ich/type.html</a>; cần đổi màu chữ, xem <code>.fg-*</code> ở <a href="../tien-ich/colors.html">../tien-ich/colors.html</a>.</p>
+<p>Cần cỡ chữ theo ngữ cảnh chứ không theo thẻ, xem <a href="../tien-ich/type.html">../tien-ich/type.html</a>; cần đổi màu chữ, xem <code class="st-nowrap">.fg-*</code> ở <a href="../tien-ich/colors.html">../tien-ich/colors.html</a>.</p>
 <h2 id="blockquote-và-figure">Blockquote và figure</h2>
 <p>Markup chuẩn v6 cho <strong>trích dẫn kèm nguồn</strong>: <code>.blockquote</code> đặt trên <code>&lt;figure&gt;</code>, <code>&lt;figcaption class="blockquote-footer"&gt;</code> nằm <strong>ngoài</strong> <code>&lt;blockquote&gt;</code> theo đúng spec HTML. Lớp footer vẫn còn sống (đừng tin lời đồn đã bị bỏ) và tự thêm dấu gạch đầu dòng bằng <code>::before { content: "—" }</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Trích dẫn có nguồn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;figure class="blockquote"&gt;
@@ -395,9 +407,9 @@
     ai đó trong &lt;cite title="Source Title"&gt;Source Title&lt;/cite&gt;
   &lt;/figcaption&gt;
 &lt;/figure&gt;</textarea></div></div></div><p class="st-demo__hint">Khoảng cách giữa các con do gap lo — đừng thêm mt-.*</p></div>
-<p><code>.blockquote</code> ăn tám biến: <code>--bs-blockquote-gap</code> (<code>calc(var(--bs-spacer) / 2)</code>), <code>--bs-blockquote-padding-x</code>, <code>--bs-blockquote-margin-y</code>, <code>--bs-blockquote-font-size</code>, <code>--bs-blockquote-border-width</code> (<code>0.25rem</code>), <code>--bs-blockquote-border-color</code>, <code>--bs-blockquote-footer-font-size</code> (<code>--bs-font-size-sm</code>), <code>--bs-blockquote-footer-color</code> (<code>--bs-fg-3</code>). Vì là flex column nên căn chỉnh bằng chính lớp flex: <code>&lt;figure class="blockquote align-items-end"&gt;</code> cho footer lệch phải, <code>text-center</code> cho cả khối giữa trang.</p>
+<p><code>.blockquote</code> ăn tám biến: <code class="st-nowrap">--bs-blockquote-gap</code> (<code>calc(var(--bs-spacer) / 2)</code>), <code>--bs-blockquote-padding-x</code>, <code class="st-nowrap">--bs-blockquote-margin-y</code>, <code>--bs-blockquote-font-size</code>, <code>--bs-blockquote-border-width</code> (<code>0.25rem</code>), <code>--bs-blockquote-border-color</code>, <code>--bs-blockquote-footer-font-size</code> (<code class="st-nowrap">--bs-font-size-sm</code>), <code>--bs-blockquote-footer-color</code> (<code class="st-nowrap">--bs-fg-3</code>). Vì là flex column nên căn chỉnh bằng chính lớp flex: <code>&lt;figure class="blockquote align-items-end"&gt;</code> cho footer lệch phải, <code class="st-nowrap">text-center</code> cho cả khối giữa trang.</p>
 <h2 id="danh-sách-unstyled-inline-dl-theo-lưới">Danh sách: unstyled, inline, dl theo lưới</h2>
-<p><code>.list-unstyled</code> trong dist chỉ có hai khai báo: <code>padding-inline-start: 0</code> và <code>list-style-type: ""</code>. Danh sách lồng vẫn còn bullet — giá trị kế thừa thua quy tắc <code>ul { list-style-type: disc }</code> trong stylesheet mặc định của trình duyệt. Muốn cả nhánh trơn, thêm lớp vào <code>&lt;ul&gt;</code> lồng.</p>
+<p><code class="st-nowrap">.list-unstyled</code> trong dist chỉ có hai khai báo: <code>padding-inline-start: 0</code> và <code>list-style-type: ""</code>. Danh sách lồng vẫn còn bullet — giá trị kế thừa thua quy tắc <code>ul { list-style-type: disc }</code> trong stylesheet mặc định của trình duyệt. Muốn cả nhánh trơn, thêm lớp vào <code>&lt;ul&gt;</code> lồng.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.list-unstyled</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;ul class="list-unstyled"&gt;
   &lt;li&gt;Danh sách bỏ bullet.&lt;/li&gt;
   &lt;li&gt;Vẫn là `&lt;ul&gt;` với trình đọc màn hình.&lt;/li&gt;
@@ -415,7 +427,7 @@
   &lt;li class="list-inline-item"&gt;·&lt;/li&gt;
   &lt;li class="list-inline-item"&gt;6 phút đọc&lt;/li&gt;
 &lt;/ul&gt;</textarea></div></div></div><p class="st-demo__hint">.list-inline-item tự đệm margin-inline-end, đừng tự thêm mr-2.</p></div>
-<p>Định nghĩa dạng “nhãn — giải thích” dùng lưới: <code>dl.row</code> + cột <code>sm:col-*</code>. <code>dt</code> mặc định <code>font-weight: 700</code>, <code>dd</code> có <code>margin-inline-start: 0</code>.</p>
+<p>Định nghĩa dạng “nhãn — giải thích” dùng lưới: <code>dl.row</code> + cột <code class="st-nowrap">sm:col-*</code>. <code>dt</code> mặc định <code>font-weight: 700</code>, <code>dd</code> có <code>margin-inline-start: 0</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Description list canh theo lưới</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;dl class="row"&gt;
   &lt;dt class="sm:col-3"&gt;clamp()&lt;/dt&gt;
   &lt;dd class="sm:col-9"&gt;Ba tham số: cỡ tối thiểu, cỡ ưu tiên có đơn vị vw, cỡ tối đa.&lt;/dd&gt;
@@ -429,7 +441,7 @@
     &lt;/dl&gt;
   &lt;/dd&gt;
 &lt;/dl&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ qua mốc 576px để dt/dd sang hai cột.</p></div>
-<p>Đừng nhầm với <code>.list-group</code> — đó là thành phần điều hướng có viền và hover, ở <a href="../thanh-phan/list-group.html">../thanh-phan/list-group.html</a>.</p>
+<p>Đừng nhầm với <code class="st-nowrap">.list-group</code> — đó là thành phần điều hướng có viền và hover, ở <a href="../thanh-phan/list-group.html">../thanh-phan/list-group.html</a>.</p>
 <h2 id="ghép-lại-một-trang-article-trọn-vẹn">Ghép lại: một trang article trọn vẹn</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Article mẫu: heading + lead + figure + blockquote</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;article class="mx-auto" style="max-width: 46rem"&gt;
   &lt;h1&gt;Chữ trong nội dung&lt;/h1&gt;
@@ -452,15 +464,15 @@
 <p>Nội dung dài nhiều loại khối (heading xen đoạn, bảng, ảnh chú thích) nên bọc trong <code>.prose</code> để Bootstrap tự canh khoảng cách — xem <a href="../noi-dung/prose.html">../noi-dung/prose.html</a>.</p>
 <h2 id="chữ-tiếng-việt-font-đủ-dấu-và-line-height">Chữ tiếng Việt: font đủ dấu và line-height</h2>
 <div class="callout callout-can-bao">
-<p><code>--bs-body-font-family</code> là native font stack (<code>-apple-system, Segoe UI, Roboto, Noto Sans, Liberation Sans, Arial, …</code>). Các họ hệ thống đều phủ dấu tiếng Việt, nhưng <strong>font bạn tự nhúng thì chưa chắc</strong>: Google Fonts cắt theo subset, quên <code>&amp;display=swap</code> hoặc thiếu subset <code>vietnamese</code> sẽ khiến <code>ế ệ ơ ư đ ị</code> rơi về font dự phòng, lệch cả dòng. Kiểm trong Console:</p>
+<p><code class="st-nowrap">--bs-body-font-family</code> là native font stack (<code>-apple-system, Segoe UI, Roboto, Noto Sans, Liberation Sans, Arial, …</code>). Các họ hệ thống đều phủ dấu tiếng Việt, nhưng <strong>font bạn tự nhúng thì chưa chắc</strong>: Google Fonts cắt theo subset, quên <code>&amp;display=swap</code> hoặc thiếu subset <code>vietnamese</code> sẽ khiến <code>ế ệ ơ ư đ ị</code> rơi về font dự phòng, lệch cả dòng. Kiểm trong Console:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="at">fonts</span><span class="op">.</span><span class="fu">check</span>(<span class="st">&#39;16px &quot;Be Vietnam Pro&quot;&#39;</span><span class="op">,</span> <span class="st">&#39;ếệơưđị&#39;</span>)  <span class="co">// false = thiếu dấu</span></span></code></pre></div>
 <p>Ở DevTools, chọn một đoạn chữ rồi nhìn mục <em>Rendered Fonts</em> (Firefox) hoặc <em>Fonts</em> (Chrome) — tên font thật khác tên bạn khai báo nghĩa là đang rơi fallback.</p>
 </div>
-<p>Về dòng: thân bài mặc định <code>--bs-body-line-height: 1.5</code>, đủ cho dấu hỏi/ngã/nặng. Bốn lớp khoảng dòng trong dist là <code>.lh-1</code> (<code>1</code>), <code>.lh-sm</code>, <code>.lh-md</code>, <code>.lh-lg</code> — <strong>cả ba lớp sau cùng bằng <code>1.5</code></strong> (<code>--bs-line-height-sm/md/lg</code>), không còn <code>.lh-base</code> và không còn <code>.lh-lg = 2</code> như v5. Kết luận thực dụng:</p>
+<p>Về dòng: thân bài mặc định <code>--bs-body-line-height: 1.5</code>, đủ cho dấu hỏi/ngã/nặng. Bốn lớp khoảng dòng trong dist là <code class="st-nowrap">.lh-1</code> (<code>1</code>), <code class="st-nowrap">.lh-sm</code>, <code class="st-nowrap">.lh-md</code>, <code class="st-nowrap">.lh-lg</code> — <strong>cả ba lớp sau cùng bằng <code>1.5</code></strong> (<code>--bs-line-height-sm/md/lg</code>), không còn <code class="st-nowrap">.lh-base</code> và không còn <code>.lh-lg = 2</code> như v5. Kết luận thực dụng:</p>
 <ul>
-<li>Văn bản tiếng Việt nhiều dấu: giữ <code>1.5</code>, tức mặc định hoặc <code>.lh-md</code>. Đừng bao giờ chạy <code>.lh-1</code> cho đoạn có dấu — nét chữ và dấu chồng lên nhau.</li>
-<li>Heading mang <code>--bs-heading-line-height: 1.2</code>. Tiêu đề tiếng Việt xuống 2–3 dòng ở cột hẹp thì nới bằng <code>.lh-md</code>.</li>
-<li>Cần <code>2.0</code> như <code>.lh-lg</code> của v5: tự viết CSS, v6 alpha không sinh lớp nào.</li>
+<li>Văn bản tiếng Việt nhiều dấu: giữ <code>1.5</code>, tức mặc định hoặc <code class="st-nowrap">.lh-md</code>. Đừng bao giờ chạy <code class="st-nowrap">.lh-1</code> cho đoạn có dấu — nét chữ và dấu chồng lên nhau.</li>
+<li>Heading mang <code>--bs-heading-line-height: 1.2</code>. Tiêu đề tiếng Việt xuống 2–3 dòng ở cột hẹp thì nới bằng <code class="st-nowrap">.lh-md</code>.</li>
+<li>Cần <code>2.0</code> như <code class="st-nowrap">.lh-lg</code> của v5: tự viết CSS, v6 alpha không sinh lớp nào.</li>
 </ul>
 <h2 id="token-sass-và-đối-chiếu-v5-v6">Token, Sass và đối chiếu v5 → v6</h2>
 <pre class="text"><code>--bs-font-size-xs 0.75rem   --bs-line-height-xs 1.25
@@ -468,7 +480,7 @@
 --bs-font-size-md 1rem      --bs-line-height-md 1.5
 --bs-font-size-lg clamp(1.125rem, 1rem + 0.625vw, 1.25rem)
 --bs-font-size-xl … 6xl     tiếp tục clamp(); --bs-line-height-6xl = 1</code></pre>
-<p>Docs 6.0 mô tả <code>$font-sizes</code> trong <code>scss/_config.scss</code> là map lồng (mỗi key giữ <code>font-size</code> và <code>line-height</code>) và cho phép sửa theo key — map token merge sâu nên không phải khai lại cả map:</p>
+<p>Docs 6.0 mô tả <code class="st-nowrap">$font-sizes</code> trong <code class="st-nowrap">scss/_config.scss</code> là map lồng (mỗi key giữ <code class="st-nowrap">font-size</code> và <code class="st-nowrap">line-height</code>) và cho phép sửa theo key — map token merge sâu nên không phải khai lại cả map:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">@use</span> <span class="st">&quot;bootstrap/scss/config&quot;</span> <span class="kw">with</span> <span class="fu">(</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">$font-sizes</span><span class="ch">:</span> (<span class="st">&quot;xl&quot;</span><span class="ch">:</span> (<span class="st">&quot;font-size&quot;</span><span class="ch">:</span> <span class="dv">1.625</span><span class="dt">rem</span><span class="op">,</span> <span class="st">&quot;line-height&quot;</span><span class="ch">:</span> <span class="dv">1.4</span><span class="fu">)</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>)<span class="op">;</span></span>
@@ -490,13 +502,13 @@
 <tbody>
 <tr>
 <td><code>h1</code> = <code>2.5rem</code> cố định</td>
-<td><code>var(--bs-font-size-3xl)</code> = <code>clamp(…)</code></td>
+<td><code class="st-nowrap">var(--bs-font-size-3xl)</code> = <code>clamp(…)</code></td>
 <td>Bỏ <code>@media</code> nắn heading thủ công</td>
 </tr>
 <tr>
-<td><code>.display-1…5</code></td>
+<td><code class="st-nowrap">.display-1…5</code></td>
 <td>không sinh lớp nào</td>
-<td>Dùng <code>.text-4xl…6xl</code></td>
+<td>Dùng <code class="st-nowrap">.text-4xl…6xl</code></td>
 </tr>
 <tr>
 <td><code>.lead</code></td>
@@ -504,19 +516,19 @@
 <td><code>&lt;p class="text-xl fg-2"&gt;</code></td>
 </tr>
 <tr>
-<td><code>.text-primary</code> (màu chữ)</td>
-<td><code>.fg-primary</code>; <code>.text-*</code> = cỡ chữ</td>
+<td><code class="st-nowrap">.text-primary</code> (màu chữ)</td>
+<td><code class="st-nowrap">.fg-primary</code>; <code class="st-nowrap">.text-*</code> = cỡ chữ</td>
 <td>Search-then-replace cả họ <code>.text-&lt;màu&gt;</code></td>
 </tr>
 <tr>
 <td><code>blockquote</code> <code>1.25rem</code></td>
 <td><code>--bs-blockquote-font-size</code> = <code>1rem</code></td>
-<td>Muốn chữ trích to: đổi biến, đừng thêm <code>.fs-lg</code></td>
+<td>Muốn chữ trích to: đổi biến, đừng thêm <code class="st-nowrap">.fs-lg</code></td>
 </tr>
 <tr>
 <td>footer <code>margin-top: -1rem</code></td>
 <td>cách nhau bằng <code>gap</code></td>
-<td>Xoá lớp đệm cũ quanh <code>.blockquote-footer</code></td>
+<td>Xoá lớp đệm cũ quanh <code class="st-nowrap">.blockquote-footer</code></td>
 </tr>
 <tr>
 <td><code>mark</code> nền <code>#fcf8e3</code></td>
@@ -524,7 +536,7 @@
 <td>Nền tự đảo theo chế độ tối</td>
 </tr>
 <tr>
-<td><code>.lh-base</code>, <code>.lh-lg = 2</code></td>
+<td><code class="st-nowrap">.lh-base</code>, <code>.lh-lg = 2</code></td>
 <td><code>.lh-1 .lh-sm .lh-md .lh-lg</code> (sm=md=lg=<code>1.5</code>)</td>
 <td>Cần <code>2</code> thì tự viết</td>
 </tr>
@@ -539,8 +551,8 @@
 <ul>
 <li><a href="../noi-dung/reboot.html">../noi-dung/reboot.html</a> — chỗ khai sinh các quy tắc heading, <code>mark</code>, <code>abbr</code>.</li>
 <li><a href="../noi-dung/prose.html">../noi-dung/prose.html</a> — bọc khối chữ dài để tự canh khoảng cách.</li>
-<li><a href="../tien-ich/type.html">../tien-ich/type.html</a> — họ tiện ích <code>.fs-*</code>, font-weight, căn chỉnh, ngắt dòng.</li>
-<li><a href="../tien-ich/colors.html">../tien-ich/colors.html</a> — <code>.fg-*</code> / <code>.bg-*</code> thay cho <code>.text-*</code> kiểu v5.</li>
+<li><a href="../tien-ich/type.html">../tien-ich/type.html</a> — họ tiện ích <code class="st-nowrap">.fs-*</code>, font-weight, căn chỉnh, ngắt dòng.</li>
+<li><a href="../tien-ich/colors.html">../tien-ich/colors.html</a> — <code class="st-nowrap">.fg-*</code> / <code class="st-nowrap">.bg-*</code> thay cho <code class="st-nowrap">.text-*</code> kiểu v5.</li>
 <li><a href="../noi-dung/images.html">../noi-dung/images.html</a> — <code>figure</code> và chú thích ảnh cùng họ typography.</li>
 </ul>
 

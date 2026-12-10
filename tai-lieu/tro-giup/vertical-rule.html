@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba điểm khác v5.</strong> (1) Bề dày lấy từ biến mới <code>--bs-vr-border-width</code>, fallback <code>--bs-border-width</code>; bản dist <strong>không gán</strong> biến này nên mặc định ra <code>1px</code>. (2) Màu là <code>background-color: var(--bs-border-color)</code> — token ngữ nghĩa, tự theo chế độ sáng/tối. (3) <code>&lt;hr&gt;</code> đổi tên biến Sass: <code>$hr-bg-color</code> → <code>$hr-border-color</code>, <code>$hr-height</code> → <code>$hr-border-width</code>. Và dist <strong>không có lớp <code>.hr</code></strong> nào: kẻ ngang vẫn phải dùng thẻ <code>&lt;hr&gt;</code>.</p>
+<p><strong>Ba điểm khác v5.</strong> (1) Bề dày lấy từ biến mới <code class="st-nowrap">--bs-vr-border-width</code>, fallback <code class="st-nowrap">--bs-border-width</code>; bản dist <strong>không gán</strong> biến này nên mặc định ra <code>1px</code>. (2) Màu là <code>background-color: var(--bs-border-color)</code> — token ngữ nghĩa, tự theo chế độ sáng/tối. (3) <code>&lt;hr&gt;</code> đổi tên biến Sass: <code class="st-nowrap">$hr-bg-color</code> → <code class="st-nowrap">$hr-border-color</code>, <code class="st-nowrap">$hr-height</code> → <code class="st-nowrap">$hr-border-width</code>. Và dist <strong>không có lớp <code>.hr</code></strong> nào: kẻ ngang vẫn phải dùng thẻ <code>&lt;hr&gt;</code>.</p>
 </div>
 <h2 id="vr-thực-sự-làm-gì">.vr thực sự làm gì</h2>
 <p>Năm khai báo trong khối <code>.vr</code> của dist, gói ở <code>@layer helpers</code>:</p>
@@ -299,13 +311,13 @@
 <tbody>
 <tr>
 <td><code>display</code></td>
-<td><code>inline-block</code></td>
+<td><code class="st-nowrap">inline-block</code></td>
 <td>đứng cạnh chữ được, và làm flex item hợp lệ</td>
 </tr>
 <tr>
-<td><code>align-self</code></td>
+<td><code class="st-nowrap">align-self</code></td>
 <td><code>stretch</code></td>
-<td>ghi đè <code>align-items</code> của cha để giãn hết chiều cao dòng</td>
+<td>ghi đè <code class="st-nowrap">align-items</code> của cha để giãn hết chiều cao dòng</td>
 </tr>
 <tr>
 <td><code>width</code></td>
@@ -313,13 +325,13 @@
 <td><code>1px</code> nếu bạn không gán gì thêm</td>
 </tr>
 <tr>
-<td><code>min-height</code></td>
+<td><code class="st-nowrap">min-height</code></td>
 <td><code>1em</code></td>
 <td>sàn chiều cao, tính theo font-size của chính phần tử</td>
 </tr>
 <tr>
-<td><code>background-color</code></td>
-<td><code>var(--bs-border-color)</code></td>
+<td><code class="st-nowrap">background-color</code></td>
+<td><code class="st-nowrap">var(--bs-border-color)</code></td>
 <td>màu viền mặc định của trang, không phải màu chữ</td>
 </tr>
 </tbody>
@@ -333,16 +345,16 @@
   &lt;div class="fg-secondary"&gt;22 tín chỉ&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">align-items:center của cha không ảnh hưởng .vr — nó có align-self:stretch riêng.</p></div>
 <h2 id="đổi-bề-dày-và-màu">Đổi bề dày và màu</h2>
-<p><code>--bs-vr-border-width</code> là biến CSS thường nên gán trên khối <strong>cha</strong> sẽ đổi luôn mọi kẻ dọc bên trong; gán trực tiếp trên phần tử thì chỉ nó đổi.</p>
+<p><code class="st-nowrap">--bs-vr-border-width</code> là biến CSS thường nên gán trên khối <strong>cha</strong> sẽ đổi luôn mọi kẻ dọc bên trong; gán trực tiếp trên phần tử thì chỉ nó đổi.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.vr-thick</span>        { <span class="kw">width</span><span class="ch">:</span> <span class="dv">3</span><span class="dt">px</span><span class="op">;</span> }                                  <span class="co">/* trực tiếp */</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.toolbar-grouped</span> { <span class="va">--bs-vr-border-width</span><span class="ch">:</span> <span class="dv">4</span><span class="dt">px</span><span class="op">;</span> }                    <span class="co">/* kế xuống .vr con */</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">.rule-accent</span>     { <span class="va">--bs-border-color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-primary-base</span><span class="fu">)</span><span class="op">;</span> }    <span class="co">/* đổi màu một nét */</span></span></code></pre></div>
-<p>Đường Sass <code>$border-width: 2px</code> cũng làm dày <code>.vr</code> vì nó là nguồn của <code>--bs-border-width</code>, nhưng sửa luôn <strong>mọi</strong> đường viền của trang — cân nhắc trước.</p>
+<p>Đường Sass <code>$border-width: 2px</code> cũng làm dày <code>.vr</code> vì nó là nguồn của <code class="st-nowrap">--bs-border-width</code>, nhưng sửa luôn <strong>mọi</strong> đường viền của trang — cân nhắc trước.</p>
 <div class="callout callout-meo">
 <p>Cần kẻ dọc <strong>mờ hơn</strong> nền? Đừng thêm <code>opacity</code> vào <code>.vr</code> — nó làm mờ cả khối chứ không riêng nét. Hãy đổi màu: <code>style="--bs-border-color: var(--bs-border-color-translucent)"</code>, token pha 15% màu chữ với trong suốt có sẵn trong dist.</p>
 </div>
 <h2 id="màu-lấy-từ-token-nên-giao-diện-tối-tự-chạy">Màu lấy từ token, nên giao diện tối tự chạy</h2>
-<p><code>:root</code> khai báo <code>--bs-border-color: light-dark(var(--bs-gray-200), var(--bs-gray-700))</code> đúng một lần. Phần tử nào đặt <code>color-scheme: dark</code> — kể cả qua <code>data-bs-theme="dark"</code> — làm <code>light-dark()</code> trả nhánh tối, và mọi <code>.vr</code> bên trong đổi màu theo mà không cần lớp mới.</p>
+<p><code>:root</code> khai báo <code>--bs-border-color: light-dark(var(--bs-gray-200), var(--bs-gray-700))</code> đúng một lần. Phần tử nào đặt <code>color-scheme: dark</code> — kể cả qua <code class="st-nowrap">data-bs-theme="dark"</code> — làm <code class="st-nowrap">light-dark()</code> trả nhánh tối, và mọi <code>.vr</code> bên trong đổi màu theo mà không cần lớp mới.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một markup, hai chế độ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col"&gt;
     &lt;div class="border rounded p-3 hstack gap-3" data-bs-theme="light"&gt;
@@ -360,10 +372,10 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">data-bs-theme đặt trên khối cha, không cần JavaScript.</p></div>
 <div class="callout callout-loi">
-<p><strong>Docs 6.0 nói khác dist.</strong> Trang nguồn mô tả màu của vertical rule đặt qua <code>currentColor</code> và <code>opacity</code>. Bản alpha.2 dựng sẵn lại dùng <code>background-color: var(--bs-border-color)</code>; không có <code>opacity</code> nào trong quy tắc <code>.vr</code>. Hệ quả thật: đổi màu chữ của khối cha <strong>không</strong> làm đổi màu kẻ dọc — bạn phải đổi <code>--bs-border-color</code>. Tin dist.</p>
+<p><strong>Docs 6.0 nói khác dist.</strong> Trang nguồn mô tả màu của vertical rule đặt qua <code>currentColor</code> và <code>opacity</code>. Bản alpha.2 dựng sẵn lại dùng <code>background-color: var(--bs-border-color)</code>; không có <code>opacity</code> nào trong quy tắc <code>.vr</code>. Hệ quả thật: đổi màu chữ của khối cha <strong>không</strong> làm đổi màu kẻ dọc — bạn phải đổi <code class="st-nowrap">--bs-border-color</code>. Tin dist.</p>
 </div>
 <h2 id="chiều-cao-chỉ-giãn-khi-cha-là-flex">Chiều cao chỉ giãn khi cha là flex</h2>
-<p><code>align-self: stretch</code> là thuộc tính của <strong>con trong flex/grid</strong>. Cha không phải flex thì nó bị bỏ qua, <code>.vr</code> chỉ còn <code>min-height: 1em</code> — cao đúng một dòng chữ, gần như không nhìn thấy. Cha flex <strong>cột</strong> như <code>.list-group</code> cũng không giúp gì: trục vuông góc ở đó là trục ngang, mà <code>.vr</code> đã chốt <code>width</code> tường minh.</p>
+<p><code>align-self: stretch</code> là thuộc tính của <strong>con trong flex/grid</strong>. Cha không phải flex thì nó bị bỏ qua, <code>.vr</code> chỉ còn <code>min-height: 1em</code> — cao đúng một dòng chữ, gần như không nhìn thấy. Cha flex <strong>cột</strong> như <code class="st-nowrap">.list-group</code> cũng không giúp gì: trục vuông góc ở đó là trục ngang, mà <code>.vr</code> đã chốt <code>width</code> tường minh.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba loại cha, ba số phận</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-3"&gt;
   &lt;div class="border rounded p-2 d-flex gap-2" style="height:5rem"&gt;
     &lt;div class="vr"&gt;&lt;/div&gt;
@@ -412,7 +424,7 @@
   &lt;div class="col p-3"&gt;&lt;div class="fw-bold"&gt;Cột phải&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">g-0 bỏ khoảng đệm để nét kẻ sát cột; cột giữa dùng token bề dày và màu.</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Vì sao đừng thay <code>.vr</code> bằng <code>border-left</code> khi nội dung động.</strong> Bề trái của một phần tử chỉ cao đúng bằng hộp của <strong>chính nó</strong>. <code>.hstack</code> đặt <code>align-items: flex-start</code>, mỗi con co theo lượng chữ, nên hai kẻ dọc cạnh nhau cao thấp khác nhau khi text xuống dòng hay đổi ngôn ngữ. <code>.vr</code> là phần tử riêng mang <code>align-self: stretch</code>, luôn bằng chiều cao dòng flex. Thêm nữa <code>border-left</code> cộng 1 px vào ô chứa nó và làm lệch tính toán spacing, còn <code>.vr</code> tham gia <code>gap</code> như mọi flex item khác.</p>
+<p><strong>Vì sao đừng thay <code>.vr</code> bằng <code class="st-nowrap">border-left</code> khi nội dung động.</strong> Bề trái của một phần tử chỉ cao đúng bằng hộp của <strong>chính nó</strong>. <code>.hstack</code> đặt <code>align-items: flex-start</code>, mỗi con co theo lượng chữ, nên hai kẻ dọc cạnh nhau cao thấp khác nhau khi text xuống dòng hay đổi ngôn ngữ. <code>.vr</code> là phần tử riêng mang <code>align-self: stretch</code>, luôn bằng chiều cao dòng flex. Thêm nữa <code class="st-nowrap">border-left</code> cộng 1 px vào ô chứa nó và làm lệch tính toán spacing, còn <code>.vr</code> tham gia <code>gap</code> như mọi flex item khác.</p>
 </div>
 <h2 id="hr-ngang-đổi-gì-ở-v6"><code>&lt;hr&gt;</code> ngang đổi gì ở v6</h2>
 <div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>hr {  <span class="co">/* reboot, bootstrap.css 6.0.0-alpha.2 */</span></span>
@@ -435,27 +447,27 @@
 </thead>
 <tbody>
 <tr>
-<td><code>$hr-bg-color</code></td>
-<td><code>$hr-border-color</code></td>
-<td>ra <code>--bs-hr-border-color</code>, mặc định <code>var(--bs-border-color)</code></td>
+<td><code class="st-nowrap">$hr-bg-color</code></td>
+<td><code class="st-nowrap">$hr-border-color</code></td>
+<td>ra <code class="st-nowrap">--bs-hr-border-color</code>, mặc định <code class="st-nowrap">var(--bs-border-color)</code></td>
 </tr>
 <tr>
-<td><code>$hr-height</code></td>
-<td><code>$hr-border-width</code></td>
-<td>đổi tên trong Sass, nhưng dist <strong>không</strong> sinh <code>--bs-hr-border-width</code> — bề dày đọc thẳng <code>--bs-border-width</code></td>
+<td><code class="st-nowrap">$hr-height</code></td>
+<td><code class="st-nowrap">$hr-border-width</code></td>
+<td>đổi tên trong Sass, nhưng dist <strong>không</strong> sinh <code class="st-nowrap">--bs-hr-border-width</code> — bề dày đọc thẳng <code class="st-nowrap">--bs-border-width</code></td>
 </tr>
 <tr>
 <td>—</td>
-<td><code>--bs-hr-margin-y</code></td>
+<td><code class="st-nowrap">--bs-hr-margin-y</code></td>
 <td>mới; đổi khoảng cách thì gán biến này thay vì <code>margin</code> tay</td>
 </tr>
 </tbody>
 </table></div>
-<p>Vì thế muốn kẻ ngang đậm hơn, bạn sửa <code>--bs-border-width</code> (ảnh hưởng mọi đường viền) hoặc ghi đè <code>border-block-start-width</code> của riêng <code>hr</code>. Một điểm hay: <code>.alert</code> gán lại <code>--bs-hr-border-color: var(--bs-theme-border, var(--bs-alert-border-color))</code>, nên <code>&lt;hr&gt;</code> nằm trong alert tự đổi sang màu viền của alert đó. Xem thêm ở trang <a href="../noi-dung/reboot.html">Reboot</a>.</p>
+<p>Vì thế muốn kẻ ngang đậm hơn, bạn sửa <code class="st-nowrap">--bs-border-width</code> (ảnh hưởng mọi đường viền) hoặc ghi đè <code class="st-nowrap">border-block-start-width</code> của riêng <code>hr</code>. Một điểm hay: <code>.alert</code> gán lại <code>--bs-hr-border-color: var(--bs-theme-border, var(--bs-alert-border-color))</code>, nên <code>&lt;hr&gt;</code> nằm trong alert tự đổi sang màu viền của alert đó. Xem thêm ở trang <a href="../noi-dung/reboot.html">Reboot</a>.</p>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../tro-giup/stacks.html">Stacks</a> — <code>.hstack</code>/<code>.vstack</code>, ngữ cảnh dùng <code>.vr</code> nhiều nhất.</li>
-<li><a href="../tuy-bien/color-modes.html">Chế độ sáng / tối</a> — cơ chế <code>light-dark()</code> đứng sau màu kẻ dọc.</li>
+<li><a href="../tuy-bien/color-modes.html">Chế độ sáng / tối</a> — cơ chế <code class="st-nowrap">light-dark()</code> đứng sau màu kẻ dọc.</li>
 <li><a href="../tien-ich/borders.html">Tiện ích viền</a> — khi bạn cần kẻ bằng <code>border</code> thay vì <code>.vr</code>.</li>
 <li><a href="../noi-dung/reboot.html">Reboot</a> — <code>&lt;hr&gt;</code> và các chuẩn hoá HTML nền tảng.</li>
 </ul>

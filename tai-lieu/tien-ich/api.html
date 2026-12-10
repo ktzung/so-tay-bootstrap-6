@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,21 +291,21 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba thứ đổi so với v5.</strong> Một: map cấu hình (<code>$theme-colors</code>, <code>$spacers</code>, <code>$radii</code>, <code>$font-weights</code>) giờ đi qua <code>defaults()</code> — bạn chỉ ghi phần khác mặc định, đặt key bằng <code>null</code> để xoá; v5 buộc thay cả map. Hai: responsive và state chuyển từ infix/hậu tố sang <strong>prefix</strong> — <code>md:d-none</code> thay cho <code>d-md-none</code>, <code>hover:opacity-50</code> thay cho <code>opacity-50-hover</code>. Ba: ba khoá <code>css-var</code>, <code>css-variable-name</code>, <code>local-vars</code> bị gỡ; muốn sinh biến CSS thì dùng <code>property</code> dạng map hoặc khoá <code>variables</code>.</p>
+<p><strong>Ba thứ đổi so với v5.</strong> Một: map cấu hình (<code class="st-nowrap">$theme-colors</code>, <code>$spacers</code>, <code>$radii</code>, <code class="st-nowrap">$font-weights</code>) giờ đi qua <code>defaults()</code> — bạn chỉ ghi phần khác mặc định, đặt key bằng <code>null</code> để xoá; v5 buộc thay cả map. Hai: responsive và state chuyển từ infix/hậu tố sang <strong>prefix</strong> — <code class="st-nowrap">md:d-none</code> thay cho <code class="st-nowrap">d-md-none</code>, <code class="st-nowrap">hover:opacity-50</code> thay cho <code class="st-nowrap">opacity-50-hover</code>. Ba: ba khoá <code class="st-nowrap">css-var</code>, <code class="st-nowrap">css-variable-name</code>, <code class="st-nowrap">local-vars</code> bị gỡ; muốn sinh biến CSS thì dùng <code>property</code> dạng map hoặc khoá <code>variables</code>.</p>
 </div>
 <h2 id="cơ-chế-sinh-lớp-và-phép-merge-nông">Cơ chế sinh lớp và phép merge nông</h2>
-<p>Nhóm tiện ích là một mẩu map lồng nhau khai báo trong <code>scss/_utilities.scss</code>. Ba khoá bắt buộc về mặt thực dụng: <code>property</code> (thuộc tính CSS), <code>values</code> (giá trị), và <code>class</code> (tiền tố tên lớp — thiếu thì lấy tên <code>property</code>).</p>
+<p>Nhóm tiện ích là một mẩu map lồng nhau khai báo trong <code class="st-nowrap">scss/_utilities.scss</code>. Ba khoá bắt buộc về mặt thực dụng: <code>property</code> (thuộc tính CSS), <code>values</code> (giá trị), và <code>class</code> (tiền tố tên lớp — thiếu thì lấy tên <code>property</code>).</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>&quot;opacity&quot;<span class="in">:</span> <span class="in">(</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  property<span class="in">:</span> opacity<span class="op">,</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  values<span class="in">:</span> <span class="in">(</span>0<span class="in">:</span> 0<span class="op">,</span> 25<span class="in">:</span> <span class="fu">.25</span><span class="op">,</span> 50<span class="in">:</span> <span class="fu">.5</span><span class="op">,</span> 75<span class="in">:</span> <span class="fu">.75</span><span class="op">,</span> 100<span class="in">:</span> 1<span class="in">)</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span></code></pre></div>
-<p>Ba dòng map đó biên dịch thành năm lớp <code>.opacity-0</code> … <code>.opacity-100</code>, đúng như trong <code>bootstrap.css</code>.</p>
+<p>Ba dòng map đó biên dịch thành năm lớp <code class="st-nowrap">.opacity-0</code> … <code class="st-nowrap">.opacity-100</code>, đúng như trong <code>bootstrap.css</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Họ opacity</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex gap-3"&gt;
   &lt;div class="st-cell p-3 opacity-25"&gt;opacity-25&lt;/div&gt;
   &lt;div class="st-cell p-3 opacity-50"&gt;opacity-50&lt;/div&gt;
   &lt;div class="st-cell p-3 opacity-100"&gt;opacity-100&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cùng một lớp cha, ba mức mờ — output trực tiếp của map ở trên</p></div>
-<p>Điểm hay bị hiểu sai: <code>defaults()</code> <strong>không</strong> áp dụng cho tầng <code>$utilities</code>. Docs nói rõ Bootstrap gộp map của bạn bằng <code>map.merge()</code> và phép gộp này là <strong>nông</strong> — nhóm bạn khai báo thay nguyên vẹn nhóm mặc định cùng tên. <code>defaults()</code> đứng ở tầng dưới: các map giá trị mà nhóm tiện ích tham chiếu (<code>$spacers</code>, <code>$radii</code>, <code>$font-weights</code>, <code>$theme-colors</code>) mới là thứ nhận override từng phần, theo khuôn <code>$spacers: () !default;</code> rồi <code>$spacers: defaults((…mặc định…), $spacers);</code>.</p>
+<p>Điểm hay bị hiểu sai: <code>defaults()</code> <strong>không</strong> áp dụng cho tầng <code>$utilities</code>. Docs nói rõ Bootstrap gộp map của bạn bằng <code>map.merge()</code> và phép gộp này là <strong>nông</strong> — nhóm bạn khai báo thay nguyên vẹn nhóm mặc định cùng tên. <code>defaults()</code> đứng ở tầng dưới: các map giá trị mà nhóm tiện ích tham chiếu (<code>$spacers</code>, <code>$radii</code>, <code class="st-nowrap">$font-weights</code>, <code class="st-nowrap">$theme-colors</code>) mới là thứ nhận override từng phần, theo khuôn <code>$spacers: () !default;</code> rồi <code>$spacers: defaults((…mặc định…), $spacers);</code>.</p>
 <p>Vì vậy <code>"spacing": (property: margin)</code> là <strong>sai</strong> ở v6: bạn vừa xoá sạch họ padding mà docs vẫn mô tả là “chỉ thêm phần khác”. Nhóm bạn chạm tới thì bạn phải viết lại đủ nhóm đó.</p>
 <h3 id="bảng-tra-khoá-của-một-nhóm-tiện-ích">Bảng tra khoá của một nhóm tiện ích</h3>
 <div class="st-table-wrap"><table>
@@ -328,16 +340,16 @@
 <td><code>class</code></td>
 <td>string</td>
 <td><code>null</code></td>
-<td>Tiền tố lớp (<code>class: o</code> cho ra <code>.o-50</code>). <code>class: null</code> → tên lớp lấy thẳng từ key của <code>values</code></td>
+<td>Tiền tố lớp (<code>class: o</code> cho ra <code class="st-nowrap">.o-50</code>). <code>class: null</code> → tên lớp lấy thẳng từ key của <code>values</code></td>
 </tr>
 <tr>
 <td><code>selector</code></td>
-<td><code>class</code> · <code>attr-starts</code> · <code>attr-includes</code></td>
+<td><code>class</code> · <code class="st-nowrap">attr-starts</code> · <code class="st-nowrap">attr-includes</code></td>
 <td><code>class</code></td>
 <td>Dùng selector thuộc tính; bắt buộc kèm <code>class</code></td>
 </tr>
 <tr>
-<td><code>child-selector</code></td>
+<td><code class="st-nowrap">child-selector</code></td>
 <td>string</td>
 <td><code>null</code></td>
 <td>Áp thuộc tính cho con, bọc trong <code>:where()</code> nên đặc tính bằng 0, dễ override</td>
@@ -370,7 +382,7 @@
 <td><code>print</code> / <code>dark</code></td>
 <td>boolean</td>
 <td><code>false</code></td>
-<td>Sinh prefix <code>print:</code> trong <code>@media print</code> và <code>dark:</code> trong <code>prefers-color-scheme</code></td>
+<td>Sinh prefix <code>print:</code> trong <code>@media print</code> và <code>dark:</code> trong <code class="st-nowrap">prefers-color-scheme</code></td>
 </tr>
 <tr>
 <td><code>enabled</code></td>
@@ -388,7 +400,7 @@
 @media (min-width: 1024px)  .lg\:opacity-50
 @media (min-width: 1280px)  .xl\:opacity-50
 @media (min-width: 1536px)  .\32 xl\:opacity-50</code></pre>
-<p>Trong HTML ghi trần <code>class="md:opacity-50"</code>; trong CSS/JS phải escape dấu <code>:</code> và dấu <code>2</code> đầu tên lớp: <code>document.querySelector(".\\32 xl\\:opacity-50")</code>. Dist 6.0.0-alpha.2 sinh đủ sáu prefix, tính tới <code>2xl:</code> — riêng họ này có hơn 500 lớp.</p>
+<p>Trong HTML ghi trần <code class="st-nowrap">class="md:opacity-50"</code>; trong CSS/JS phải escape dấu <code>:</code> và dấu <code>2</code> đầu tên lớp: <code>document.querySelector(".\\32 xl\\:opacity-50")</code>. Dist 6.0.0-alpha.2 sinh đủ sáu prefix, tính tới <code>2xl:</code> — riêng họ này có hơn 500 lớp.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">md:d-flex và sm:p-4</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-none md:d-flex gap-3 bg-body p-3 sm:p-4 lg:p-6 rounded-4"&gt;
   &lt;div class="st-cell p-3"&gt;flex item&lt;/div&gt;
   &lt;div class="st-cell p-3"&gt;flex item&lt;/div&gt;
@@ -397,7 +409,7 @@
 &lt;div class="d-block md:d-none p-3 fg-2"&gt;Dưới 768 px: khối này hiện, khung flex ở trên ẩn.&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ trình duyệt để thấy prefix đổi ở 576 px và 768 px — ô chọn bề rộng trên thanh công cụ không đổi được lớp breakpoint</p></div>
 <h2 id="prefix-trạng-thái-docs-một-đường-alpha-làm-một-nẻo">Prefix trạng thái: docs một đường, alpha làm một nẻo</h2>
 <p>Khoá <code>state</code> khai báo rất sạch: <code>"opacity": (property: opacity, class: opacity, state: hover, values: (0: 0, 50: .5, 100: 1))</code>.</p>
-<p>Lẽ ra bạn nhận được <code>.hover\:opacity-50:hover</code>. Thực tế trong dist 6.0.0-alpha.2: <strong>đúng 28 lớp mang prefix <code>hover:</code></strong>, và chúng thuộc đúng bốn họ — <code>hover:link-10</code> … <code>hover:link-100</code>, <code>hover:underline-opacity-10</code> … <code>-100</code>, <code>hover:underline-thickness-1</code> … <code>-5</code>, <code>hover:underline-offset-1</code> … <code>-3</code>. Số lớp <code>focus:</code>, <code>focus-visible:</code>, <code>active:</code> là <strong>0</strong>; <code>print:</code> cũng <strong>0</strong> vì bản dựng chưa có khối <code>@media print</code> nào.</p>
+<p>Lẽ ra bạn nhận được <code class="st-nowrap">.hover\:opacity-50:hover</code>. Thực tế trong dist 6.0.0-alpha.2: <strong>đúng 28 lớp mang prefix <code>hover:</code></strong>, và chúng thuộc đúng bốn họ — <code class="st-nowrap">hover:link-10</code> … <code class="st-nowrap">hover:link-100</code>, <code>hover:underline-opacity-10</code> … <code class="st-nowrap">-100</code>, <code>hover:underline-thickness-1</code> … <code class="st-nowrap">-5</code>, <code class="st-nowrap">hover:underline-offset-1</code> … <code class="st-nowrap">-3</code>. Số lớp <code>focus:</code>, <code class="st-nowrap">focus-visible:</code>, <code>active:</code> là <strong>0</strong>; <code>print:</code> cũng <strong>0</strong> vì bản dựng chưa có khối <code>@media print</code> nào.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">hover:link-50 — họ state duy nhất có thật</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="fs-lg"&gt;
   &lt;a href="#co-che-sinh-lop-va-phep-nong" class="link-100 hover:link-50"&gt;Sáng rồi mờ dần khi rê chuột&lt;/a&gt;
 &lt;/p&gt;
@@ -405,10 +417,10 @@
   &lt;a href="#bang-tra-khoa-cua-mot-nhom-tien-ich" class="link-50 hover:link-100"&gt;Mờ sẵn, đậm lên khi rê chuột&lt;/a&gt;
 &lt;/p&gt;</textarea></div></div></div><p class="st-demo__hint">Di chuột vào hai liên kết. .link-&lt;n&gt; đổi alpha của màu chữ bằng color-mix(), không phải thuộc tính opacity</p></div>
 <div class="callout callout-can-bao">
-<p>Đừng biến cú pháp <code>&lt;state&gt;:&lt;utility&gt;</code> trong bảng migration thành demo. <code>.print:d-none</code> và <code>.hover:opacity-50</code> <strong>không tồn tại</strong> trong bản alpha — dán vào là lớp chết. Muốn đổi độ mờ khi hover thì viết CSS của bạn (<code>.card:hover img { opacity: .5 }</code>), và nói rõ trong tài liệu nội bộ rằng v6 chưa sinh sẵn.</p>
+<p>Đừng biến cú pháp <code>&lt;state&gt;:&lt;utility&gt;</code> trong bảng migration thành demo. <code class="st-nowrap">.print:d-none</code> và <code class="st-nowrap">.hover:opacity-50</code> <strong>không tồn tại</strong> trong bản alpha — dán vào là lớp chết. Muốn đổi độ mờ khi hover thì viết CSS của bạn (<code>.card:hover img { opacity: .5 }</code>), và nói rõ trong tài liệu nội bộ rằng v6 chưa sinh sẵn.</p>
 </div>
 <h2 id="ba-khoá-sinh-lớp-kiểu-mới">Ba khoá sinh lớp kiểu mới</h2>
-<p><code>child-selector</code> áp thuộc tính cho con chứ không cho chính phần tử, và bọc selector trong <code>:where()</code> nên đặc tính bằng 0 — bạn override bằng một lớp thường là thắng. Đây là cách <code>.space-x-*</code> và <code>.divide-*</code> ra đời:</p>
+<p><code class="st-nowrap">child-selector</code> áp thuộc tính cho con chứ không cho chính phần tử, và bọc selector trong <code>:where()</code> nên đặc tính bằng 0 — bạn override bằng một lớp thường là thắng. Đây là cách <code class="st-nowrap">.space-x-*</code> và <code class="st-nowrap">.divide-*</code> ra đời:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&quot;space-x&quot;<span class="in">:</span> <span class="in">(</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  property<span class="in">:</span> margin-inline-end<span class="op">,</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  class<span class="in">:</span> space-x<span class="op">,</span></span>
@@ -416,11 +428,11 @@
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  values<span class="in">:</span> <span class="er">$</span>spacers</span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">// → :where(.space-x-4 &gt; :not(:last-child)) { margin-inline-end: .5rem }</span></span></code></pre></div>
-<p><code>selector: "attr-includes"</code> đổi selector từ lớp sang thuộc tính. Cặp đôi <code>ratio-*</code> là ví dụ trong dist: một rule <code>[class*=ratio-] { aspect-ratio: var(--bs-ratio) }</code> ăn mọi lớp trong họ, còn từng lớp chỉ việc nhồi giá trị biến.</p>
+<p><code>selector: "attr-includes"</code> đổi selector từ lớp sang thuộc tính. Cặp đôi <code class="st-nowrap">ratio-*</code> là ví dụ trong dist: một rule <code>[class*=ratio-] { aspect-ratio: var(--bs-ratio) }</code> ăn mọi lớp trong họ, còn từng lớp chỉ việc nhồi giá trị biến.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">ratio-16x9: selector thuộc tính + biến --bs-ratio</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="ratio-16x9 bg-body border rounded-4 p-3"&gt;
   &lt;code&gt;.ratio-16x9 { --bs-ratio: 16 / 9 }&lt;/code&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Lớp chỉ gán --bs-ratio; aspect-ratio do rule [class*=ratio-] đảm nhận. Đổi sang .ratio-4x3 để thấy biến đổi giá trị</p></div>
-<p>Còn <code>variables</code> sinh biến CSS ngay trong lớp ruleset — <code>.shadow-opacity-20 { --bs-so: 0.4 }</code> là sản phẩm của nó. Ba khoá này thay trọn <code>css-var</code>, <code>css-variable-name</code>, <code>local-vars</code> của v5; gặp đoạn Sass cũ dùng chúng là phải viết lại.</p>
+<p>Còn <code>variables</code> sinh biến CSS ngay trong lớp ruleset — <code>.shadow-opacity-20 { --bs-so: 0.4 }</code> là sản phẩm của nó. Ba khoá này thay trọn <code class="st-nowrap">css-var</code>, <code class="st-nowrap">css-variable-name</code>, <code class="st-nowrap">local-vars</code> của v5; gặp đoạn Sass cũ dùng chúng là phải viết lại.</p>
 <h2 id="thêm-sửa-xoá-tắt-một-nhóm">Thêm, sửa, xoá, tắt một nhóm</h2>
 <p>Docs chia hai mẫu hình, và chọn sai mẫu là biên dịch không chạy.</p>
 <div class="st-table-wrap"><table>
@@ -470,9 +482,9 @@
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">(</span><span class="st">&quot;border&quot;</span>: map.<span class="fu">merge(</span>map.<span class="fu">get(</span><span class="va">$utilities</span><span class="op">,</span> <span class="st">&quot;border&quot;</span><span class="fu">)</span><span class="op">,</span> <span class="fu">(</span>responsive: <span class="bu">true</span><span class="fu">)))</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">)</span><span class="op">;</span></span></code></pre></div>
 <div class="callout callout-meo">
-<p>Thứ tự <code>@use</code> là tất cả: partial phải được nạp <strong>trước</strong> <code>bootstrap/scss/bootstrap</code>, vì dòng <code>as *</code> khiến phép gán <code>$utilities:</code> viết ngược vào module config. Và đừng nạp lẻ <code>bootstrap/scss/utilities</code> hay <code>bootstrap/scss/utilities/api</code>: tiện ích đọc token toàn cục như <code>--primary-base</code>, chỉ <code>bootstrap/scss/root</code> mới định nghĩa. Muốn build riêng tiện ích thì nạp <code>bootstrap/scss/bootstrap-utilities</code> — nó nhận <code>$utilities</code> và kèm theo root tokens.</p>
+<p>Thứ tự <code>@use</code> là tất cả: partial phải được nạp <strong>trước</strong> <code class="st-nowrap">bootstrap/scss/bootstrap</code>, vì dòng <code>as *</code> khiến phép gán <code>$utilities:</code> viết ngược vào module config. Và đừng nạp lẻ <code class="st-nowrap">bootstrap/scss/utilities</code> hay <code>bootstrap/scss/utilities/api</code>: tiện ích đọc token toàn cục như <code class="st-nowrap">--primary-base</code>, chỉ <code class="st-nowrap">bootstrap/scss/root</code> mới định nghĩa. Muốn build riêng tiện ích thì nạp <code>bootstrap/scss/bootstrap-utilities</code> — nó nhận <code>$utilities</code> và kèm theo root tokens.</p>
 </div>
-<h2 id="ví-dụ-hoàn-chỉnh-một-tiện-ích---bs--của-riêng-bạn">Ví dụ hoàn chỉnh: một tiện ích <code>--bs-*</code> của riêng bạn</h2>
+<h2 id="ví-dụ-hoàn-chỉnh-một-tiện-ích---bs--của-riêng-bạn">Ví dụ hoàn chỉnh: một tiện ích <code class="st-nowrap">--bs-*</code> của riêng bạn</h2>
 <p>Bài toán thật: làm mờ mép dưới của khối scroll dài. Một lớp, hai thuộc tính gắn với nhau — vừa khít khuôn <code>property</code> dạng map.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// my-bootstrap.scss</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">@use</span> <span class="st">&quot;bootstrap/scss/bootstrap&quot;</span> <span class="kw">with</span> <span class="fu">(</span></span>
@@ -491,23 +503,23 @@
 <pre class="text"><code>.edge-fade-4  { --bs-edge-fade: 1rem;  mask-image: linear-gradient(…) }
 .edge-fade-8  { --bs-edge-fade: 2rem;  mask-image: linear-gradient(…) }
 .md\:edge-fade-4 { … }   /* do responsive: true */</code></pre>
-<p>Chú ý <code>--edge-fade</code> không có <code>--bs-</code>: PostCSS của Bootstrap thêm tiền tố đó khi dựng. Chạy build:</p>
+<p>Chú ý <code class="st-nowrap">--edge-fade</code> không có <code class="st-nowrap">--bs-</code>: PostCSS của Bootstrap thêm tiền tố đó khi dựng. Chạy build:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">npx</span> sass my-bootstrap.scss dist/my.css <span class="at">--load-path</span><span class="op">=</span>node_modules <span class="at">--style</span><span class="op">=</span>expanded</span></code></pre></div>
-<p>Xong, <code>.edge-fade-8</code> dùng được như bất kỳ lớp có sẵn nào — kể cả <code>md:edge-fade-8</code>. Khung dưới đây không render được lớp vừa thêm vì trang này nạp CSS dựng sẵn; nó cho thấy đúng hình dạng output của <code>defaults()</code> khi bạn sửa map giá trị mà nhóm tiện ích tham chiếu:</p>
+<p>Xong, <code class="st-nowrap">.edge-fade-8</code> dùng được như bất kỳ lớp có sẵn nào — kể cả <code class="st-nowrap">md:edge-fade-8</code>. Khung dưới đây không render được lớp vừa thêm vì trang này nạp CSS dựng sẵn; nó cho thấy đúng hình dạng output của <code>defaults()</code> khi bạn sửa map giá trị mà nhóm tiện ích tham chiếu:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">spaces đổi theo $spacers, không đổi theo nhóm tiện ích</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex gap-3 align-items-end"&gt;
   &lt;div class="st-cell p-3 fs-sm"&gt;.p-3&lt;/div&gt;
   &lt;div class="st-cell p-7 fs-sm"&gt;.p-7&lt;/div&gt;
   &lt;div class="st-cell p-12 fs-sm"&gt;.p-12&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">p-3 = 0.5rem, p-7 = 1.5rem, p-12 = 3rem. Sửa $spacers qua defaults() thì cả họ p-*/m-*/gap-*/space-* di chuyển cùng lúc</p></div>
-<p>Docs cũng dùng đúng khuôn này cho <code>svh</code>/<code>lvh</code>: Bootstrap không ship sẵn, họ khuyên bạn tự đăng ký nhóm <code>"small-viewport-height"</code> với <code>class: svh, values: (100: 100svh)</code> — ra <code>.svh-100</code>.</p>
+<p>Docs cũng dùng đúng khuôn này cho <code>svh</code>/<code>lvh</code>: Bootstrap không ship sẵn, họ khuyên bạn tự đăng ký nhóm <code class="st-nowrap">"small-viewport-height"</code> với <code>class: svh, values: (100: 100svh)</code> — ra <code class="st-nowrap">.svh-100</code>.</p>
 <h2 id="khi-nào-nên-viết-css-thường">Khi nào nên viết CSS thường</h2>
 <p>Utility API thắng khi bạn cần <strong>một thuộc tính, nhiều mức giá trị</strong>, và muốn nó có prefix responsive. Nó thua ở những chỗ sau:</p>
 <ul>
 <li>Logic hơn hai thuộc tính có quan hệ với nhau, cần <code>:is()</code>, <code>:has()</code>, <code>::before</code>, hoặc <code>@keyframes</code>.</li>
 <li>Cần điều kiện không thuộc hệ breakpoint: <code>@media (prefers-reduced-motion)</code>, container query tự viết, truy vấn chiều cao.</li>
-<li>Tên lớp cần mang nghĩa nghiệp vụ (<code>.checkout-summary</code>) thay vì nghĩa kỹ thuật — người sau đọc HTML phải đoán được nó là gì.</li>
+<li>Tên lớp cần mang nghĩa nghiệp vụ (<code class="st-nowrap">.checkout-summary</code>) thay vì nghĩa kỹ thuật — người sau đọc HTML phải đoán được nó là gì.</li>
 <li>Bạn định đặt <code>important: true</code> cho một nhóm. v6 đã bỏ <code>!important</code> mặc định để CSS layers làm việc đó; một nhóm <code>!important</code> của bạn chính là mầm xung đột kế tiếp.</li>
-<li>Component thật sự có trạng thái, có JavaScript, có marker riêng — lúc đó hãy viết <code>scss/_ten-cua-ban.scss</code> và dùng biến token, đừng nhét vào <code>$utilities</code>.</li>
+<li>Component thật sự có trạng thái, có JavaScript, có marker riêng — lúc đó hãy viết <code class="st-nowrap">scss/_ten-cua-ban.scss</code> và dùng biến token, đừng nhét vào <code>$utilities</code>.</li>
 </ul>
 <p>Quyết gọn: một lớp một việc → utility API; một lớp mô tả một vật thể → component.</p>
 <h2 id="bảng-tra-nhanh-các-map-hay-bị-tuỳ-biến-nhất">Bảng tra nhanh: các map hay bị tuỳ biến nhất</h2>
@@ -529,59 +541,59 @@
 <tbody>
 <tr>
 <td>Spacing</td>
-<td><code>.p-*</code>, <code>.ms-*</code>, <code>.gap-*</code></td>
-<td><code>$spacers</code> (13 bậc 0–12), <code>$negative-spacers</code></td>
-<td>Key không còn tương ứng giá trị v5: <code>.p-3</code> = <code>0.5rem</code></td>
+<td><code class="st-nowrap">.p-*</code>, <code class="st-nowrap">.ms-*</code>, <code class="st-nowrap">.gap-*</code></td>
+<td><code>$spacers</code> (13 bậc 0–12), <code class="st-nowrap">$negative-spacers</code></td>
+<td>Key không còn tương ứng giá trị v5: <code class="st-nowrap">.p-3</code> = <code>0.5rem</code></td>
 </tr>
 <tr>
 <td>Margin âm</td>
-<td><code>.ms--1</code>, <code>.me--2</code></td>
-<td><code>$negative-spacers</code></td>
+<td><code class="st-nowrap">.ms--1</code>, <code class="st-nowrap">.me--2</code></td>
+<td><code class="st-nowrap">$negative-spacers</code></td>
 <td>v6 chỉ chừa hai bậc, chỉ trên trục inline</td>
 </tr>
 <tr>
 <td>Border radius</td>
-<td><code>.rounded-*</code></td>
+<td><code class="st-nowrap">.rounded-*</code></td>
 <td><code>$radii</code> (0–9), gốc <code>$radius: .5rem</code></td>
-<td>Thay <code>$radius</code> thì cả thang dịch theo <code>--bs-radius-*</code></td>
+<td>Thay <code>$radius</code> thì cả thang dịch theo <code class="st-nowrap">--bs-radius-*</code></td>
 </tr>
 <tr>
 <td>Font size</td>
-<td><code>.fs-xs</code> … <code>.fs-6xl</code></td>
-<td><code>$font-sizes</code></td>
+<td><code class="st-nowrap">.fs-xs</code> … <code class="st-nowrap">.fs-6xl</code></td>
+<td><code class="st-nowrap">$font-sizes</code></td>
 <td>Mức lớn dùng <code>clamp()</code>, không phải số cố định</td>
 </tr>
 <tr>
 <td>Font weight</td>
-<td><code>.fw-*</code></td>
-<td><code>$font-weights</code></td>
-<td>Thay bảy biến <code>-lighter</code>…<code>-bolder</code> của v5</td>
+<td><code class="st-nowrap">.fw-*</code></td>
+<td><code class="st-nowrap">$font-weights</code></td>
+<td>Thay bảy biến <code class="st-nowrap">-lighter</code>…<code class="st-nowrap">-bolder</code> của v5</td>
 </tr>
 <tr>
 <td>Border width</td>
-<td><code>.border-*</code></td>
-<td><code>$border-width-values</code></td>
+<td><code class="st-nowrap">.border-*</code></td>
+<td><code class="st-nowrap">$border-width-values</code></td>
 <td>Thêm key <code>keyline</code> = <code>.5px</code></td>
 </tr>
 <tr>
 <td>Tỷ lệ khung</td>
-<td><code>.ratio-*</code></td>
-<td><code>$aspect-ratios</code></td>
+<td><code class="st-nowrap">.ratio-*</code></td>
+<td><code class="st-nowrap">$aspect-ratios</code></td>
 <td>Đi kèm <code>selector: attr-includes</code></td>
 </tr>
 <tr>
 <td>Màu ngữ nghĩa</td>
-<td><code>.fg-*</code>, <code>.bg-*</code>, <code>.theme-*</code></td>
-<td><code>$theme-colors</code>, <code>$theme-bgs</code>, <code>$theme-fgs</code></td>
+<td><code class="st-nowrap">.fg-*</code>, <code class="st-nowrap">.bg-*</code>, <code class="st-nowrap">.theme-*</code></td>
+<td><code class="st-nowrap">$theme-colors</code>, <code class="st-nowrap">$theme-bgs</code>, <code class="st-nowrap">$theme-fgs</code></td>
 <td>Override từng phần bằng <code>defaults()</code>; xoá màu = gán <code>null</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../tien-ich/spacing.html">Spacing</a> — bảng đối chiếu 13 bậc spacer và <code>$negative-spacers</code>.</li>
-<li><a href="../tien-ich/sizing.html">Sizing</a> — nhóm <code>w-*</code>, <code>h-*</code>, <code>dvh-*</code> và chỗ trống <code>svh</code>/<code>lvh</code>.</li>
-<li><a href="../tien-ich/colors.html">Colors</a> — tiện ích màu sinh từ <code>$theme-colors</code> qua <code>theme-color-values()</code>.</li>
+<li><a href="../tien-ich/spacing.html">Spacing</a> — bảng đối chiếu 13 bậc spacer và <code class="st-nowrap">$negative-spacers</code>.</li>
+<li><a href="../tien-ich/sizing.html">Sizing</a> — nhóm <code class="st-nowrap">w-*</code>, <code class="st-nowrap">h-*</code>, <code class="st-nowrap">dvh-*</code> và chỗ trống <code>svh</code>/<code>lvh</code>.</li>
+<li><a href="../tien-ich/colors.html">Colors</a> — tiện ích màu sinh từ <code class="st-nowrap">$theme-colors</code> qua <code class="st-nowrap">theme-color-values()</code>.</li>
 <li><a href="../tuy-bien/sass.html">Sass</a> — chữ ký <code>defaults($defaults, $overrides)</code> và luật <code>null</code>.</li>
 <li><a href="../huong-dan/migration.html">Migration từ 5 lên 6</a> — infix thành prefix, danh sách lớp bị đổi tên.</li>
 </ul>

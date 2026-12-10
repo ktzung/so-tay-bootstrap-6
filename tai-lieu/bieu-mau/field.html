@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,10 +291,10 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Field (<code>Field</code>) là thành phần mới — v5 không có lớp nào tương đương.</strong> Hai điều phải nhớ: (1) <code>.form-check</code> đã bị gỡ, nên <code>check</code> / <code>radio</code> / <code>switch</code> gắn trên <strong>chính</strong> điều khiển; (2) Field <strong>thuần CSS</strong> — <code>grep -c form-field assets/bootstrap/js/bootstrap.bundle.js</code> trả về <strong>0</strong>: không plugin, không khởi động, không gọi JS nào.</p>
+<p><strong>Field (<code>Field</code>) là thành phần mới — v5 không có lớp nào tương đương.</strong> Hai điều phải nhớ: (1) <code class="st-nowrap">.form-check</code> đã bị gỡ, nên <code>check</code> / <code>radio</code> / <code>switch</code> gắn trên <strong>chính</strong> điều khiển; (2) Field <strong>thuần CSS</strong> — <code>grep -c form-field assets/bootstrap/js/bootstrap.bundle.js</code> trả về <strong>0</strong>: không plugin, không khởi động, không gọi JS nào.</p>
 </div>
 <h2 id="một-khối-bốn-mảnh">Một khối, bốn mảnh</h2>
-<p>Rule nền của họ <code>.form-field*</code>, đo trên <code>bootstrap.css</code> của 6.0.0-alpha.2 (đối chiếu: <code>grep -n '\.form-field' assets/bootstrap/css/bootstrap.css | head -20</code>):</p>
+<p>Rule nền của họ <code class="st-nowrap">.form-field*</code>, đo trên <code>bootstrap.css</code> của 6.0.0-alpha.2 (đối chiếu: <code>grep -n '\.form-field' assets/bootstrap/css/bootstrap.css | head -20</code>):</p>
 <pre class="text"><code>.form-field                     position: relative; display: grid; gap: 0.5rem;
 .form-field &gt; label, .form-field &gt; .form-label   justify-self: start; margin-bottom: 0;
 .form-field:has(&gt; .check, &gt; .radio, &gt; .switch)   grid-template-columns: auto 1fr; column-gap: .5rem;
@@ -290,7 +302,7 @@
 .form-field-content             display: flex; flex-direction: column; align-items: flex-start;
 .form-field-card                padding: calc(var(--bs-spacer) * 0.75); cursor: pointer; border: var(--bs-border-width) solid transparent; border-radius: var(--bs-radius-7);
 .form-group                     display: grid; gap: 0.5rem;   (có thật, nhưng chỉ 2 rule)</code></pre>
-<p><code>--bs-spacer</code> = <code>1rem</code>, <code>--bs-radius-7</code> = <code>0.75rem</code>. Chú ý <code>gap: 0.5rem</code> ghi <strong>bằng số thô</strong>, không lấy từ token: đổi <code>--bs-spacer</code> ở <code>:root</code> không làm field thưa ra.</p>
+<p><code class="st-nowrap">--bs-spacer</code> = <code>1rem</code>, <code class="st-nowrap">--bs-radius-7</code> = <code>0.75rem</code>. Chú ý <code>gap: 0.5rem</code> ghi <strong>bằng số thô</strong>, không lấy từ token: đổi <code class="st-nowrap">--bs-spacer</code> ở <code>:root</code> không làm field thưa ra.</p>
 <h2 id="khối-cơ-bản-nhãn-ô-nhập-gợi-ý">Khối cơ bản: nhãn, ô nhập, gợi ý</h2>
 <p>Nhãn trước, điều khiển giữa, mô tả cuối; <code>label</code> luôn có <code>for</code> để trình duyệt nối khả năng tiếp cận.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Field cho input và select</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
@@ -308,7 +320,7 @@
     &lt;/select&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cỡ chữ nhãn kế thừa từ khối cha, không bị ép về 1rem như v5</p></div>
-<p>Đứng một mình, <code>.form-label</code> mang <code>margin-bottom: calc(var(--bs-spacer) / 2)</code>; vào field thì <code>.form-field &gt; .form-label</code> ghi đè về <code>0</code> vì <code>gap</code> đã lo khoảng cách. Cỡ chữ thì ngược v5: dist viết <code>font-size: var(--bs-label-font-size, inherit)</code> mà token ấy <strong>không được gán ở đâu</strong> — nhãn kế thừa cỡ chữ khối cha, còn <code>font-weight</code> lấy fallback <code>500</code>.</p>
+<p>Đứng một mình, <code class="st-nowrap">.form-label</code> mang <code>margin-bottom: calc(var(--bs-spacer) / 2)</code>; vào field thì <code>.form-field &gt; .form-label</code> ghi đè về <code>0</code> vì <code>gap</code> đã lo khoảng cách. Cỡ chữ thì ngược v5: dist viết <code>font-size: var(--bs-label-font-size, inherit)</code> mà token ấy <strong>không được gán ở đâu</strong> — nhãn kế thừa cỡ chữ khối cha, còn <code class="st-nowrap">font-weight</code> lấy fallback <code>500</code>.</p>
 <h2 id="hai-cột-tự-bật-thứ-tự-markup-quyết-định-tất-cả">Hai cột tự bật — thứ tự markup quyết định tất cả</h2>
 <p>Chỉ cần một <code>check</code>, <code>radio</code> hoặc <code>switch</code> là <strong>con trực tiếp</strong>, <code>:has()</code> đổi field sang <code>grid-template-columns: auto 1fr</code>: điều khiển chiếm cột 1, mọi phần tử còn lại chiếm cột 2.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">check, radio, switch trong field</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
@@ -325,7 +337,7 @@
     &lt;label for="fdSwitch"&gt;Bật thông báo đẩy&lt;/label&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm thử cả ba — switch phải bọc input, khác check và radio</p></div>
-<p>Mỗi cặp điều khiển + nhãn nằm trong <strong>một field riêng</strong>; chúng nối nhau bằng <code>name</code>, không bằng khối chứa. Muốn mô tả dài cạnh điều khiển thì bọc nhãn + mô tả vào <code>.form-field-content</code>. Hai demo dưới cùng bộ lớp, khác trật tự.</p>
+<p>Mỗi cặp điều khiển + nhãn nằm trong <strong>một field riêng</strong>; chúng nối nhau bằng <code>name</code>, không bằng khối chứa. Muốn mô tả dài cạnh điều khiển thì bọc nhãn + mô tả vào <code class="st-nowrap">.form-field-content</code>. Hai demo dưới cùng bộ lớp, khác trật tự.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Thứ tự ĐÚNG — form-label đứng trước</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
   &lt;label class="form-label"&gt;Điều khoản tham gia&lt;/label&gt;
   &lt;input type="checkbox" id="fdDung" class="check"&gt;
@@ -343,10 +355,10 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">So với demo trên: tiêu đề tụt xuống dưới điều khiển</p></div>
 <div class="callout callout-loi">
-<p><strong>docs ≠ dist — đừng tin câu “tự động nằm ở hàng phía trên”.</strong> Docs 6.0 ghi <code>.form-label</code> “sits on its own row above the control”, nhưng <code>grep -c grid-row</code> trên <code>bootstrap.css</code> ra <strong>0</strong>: dist chỉ đặt <code>grid-column: 1 / -1</code>, còn nằm ở <strong>hàng</strong> nào do trật tự DOM quyết định. Muốn tiêu đề ở trên thì viết nó ở trên; không có lớp nào sửa lại hàng.</p>
+<p><strong>docs ≠ dist — đừng tin câu “tự động nằm ở hàng phía trên”.</strong> Docs 6.0 ghi <code class="st-nowrap">.form-label</code> “sits on its own row above the control”, nhưng <code>grep -c grid-row</code> trên <code>bootstrap.css</code> ra <strong>0</strong>: dist chỉ đặt <code>grid-column: 1 / -1</code>, còn nằm ở <strong>hàng</strong> nào do trật tự DOM quyết định. Muốn tiêu đề ở trên thì viết nó ở trên; không có lớp nào sửa lại hàng.</p>
 </div>
 <h2 id="thẻ-chọn-được-.form-field-card">Thẻ chọn được: .form-field-card</h2>
-<p>Ở v5, muốn có radio dạng thẻ bạn tự viết <code>:has(:checked)</code> lên <code>.card</code>. v6 dựng sẵn: thêm <code>.form-field-card</code> vào chính field — <code>cursor: pointer</code>, viền trong suốt chờ màu, nền và viền đổi theo trạng thái qua <code>.form-field-card:has(:checked)</code>.</p>
+<p>Ở v5, muốn có radio dạng thẻ bạn tự viết <code>:has(:checked)</code> lên <code>.card</code>. v6 dựng sẵn: thêm <code class="st-nowrap">.form-field-card</code> vào chính field — <code>cursor: pointer</code>, viền trong suốt chờ màu, nền và viền đổi theo trạng thái qua <code>.form-field-card:has(:checked)</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nhóm gói học bằng form-field-card</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-group"&gt;
   &lt;label class="form-label"&gt;Chọn gói học&lt;/label&gt;
   &lt;div class="vstack gap-2"&gt;
@@ -367,10 +379,10 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào vùng trống của thẻ cũng chọn được — card đầu checked nên có nền</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Mỗi thẻ chỉ nên có đúng một <code>&lt;label for&gt;</code>.</strong> Rule làm thẻ bấm được là <code>.form-field-card label::before { position: absolute; inset: 0; content: "" }</code> — bộ chọn là <strong>con cháu</strong>, nên hai <code>label</code> trong một thẻ thành hai lớp phủ đè nhau và lớp vẽ sau cướp cú click. Đừng nhét <code>.form-label</code> vào thẻ.</p>
+<p><strong>Mỗi thẻ chỉ nên có đúng một <code>&lt;label for&gt;</code>.</strong> Rule làm thẻ bấm được là <code>.form-field-card label::before { position: absolute; inset: 0; content: "" }</code> — bộ chọn là <strong>con cháu</strong>, nên hai <code>label</code> trong một thẻ thành hai lớp phủ đè nhau và lớp vẽ sau cướp cú click. Đừng nhét <code class="st-nowrap">.form-label</code> vào thẻ.</p>
 </div>
 <h2 id="validation-hai-đường-vào-field">Validation: hai đường vào field</h2>
-<p>Dist có <strong>hai đường song song, cả hai thuần CSS</strong>: bạn bật <code>is-invalid</code> / <code>is-valid</code> bằng JS của mình, hoặc gắn <code>data-bs-validate</code> lên <code>&lt;form&gt;</code> để dùng <code>:user-invalid</code> / <code>:user-valid</code> của trình duyệt. Nhãn đỏ lên qua <code>.form-field:has(.check.is-invalid) label</code> — và <strong>chỉ</strong> với <code>check</code> / <code>radio</code> / <code>switch</code>: dist không có rule nào dạng <code>.form-field:has(.form-control.is-invalid) label</code>, nên ô text chỉ đổi viền.</p>
+<p>Dist có <strong>hai đường song song, cả hai thuần CSS</strong>: bạn bật <code class="st-nowrap">is-invalid</code> / <code class="st-nowrap">is-valid</code> bằng JS của mình, hoặc gắn <code class="st-nowrap">data-bs-validate</code> lên <code>&lt;form&gt;</code> để dùng <code class="st-nowrap">:user-invalid</code> / <code class="st-nowrap">:user-valid</code> của trình duyệt. Nhãn đỏ lên qua <code>.form-field:has(.check.is-invalid) label</code> — và <strong>chỉ</strong> với <code>check</code> / <code>radio</code> / <code>switch</code>: dist không có rule nào dạng <code>.form-field:has(.form-control.is-invalid) label</code>, nên ô text chỉ đổi viền.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đường của bạn: is-invalid / is-valid</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
   &lt;div class="form-field"&gt;
     &lt;label for="fdSvMail" class="form-label"&gt;Email&lt;/label&gt;
@@ -401,12 +413,12 @@
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Click vào ô Mã số sinh viên rồi Tab ra ngoài — không cần một dòng JS nào</p></div>
 <p>Ba điểm hay vấp, đọc thẳng từ selector:</p>
 <ul>
-<li>Viết trần <code>data-bs-validate</code> chỉ có pha lỗi; pha xanh cần <code>data-bs-validate="valid"</code> (<code>[data-bs-validate~="valid"]</code>).</li>
-<li>Với ô text, feedback phải là <strong>anh em kề sau</strong> (<code>.is-invalid ~ .invalid-feedback</code>). Với <code>check</code> / <code>radio</code> / <code>switch</code>, rule dùng <strong>con cháu</strong> nên đặt feedback trong <code>.form-field-content</code> vẫn sáng.</li>
-<li>Với <code>switch</code>, lớp trạng thái gắn lên <code>&lt;input&gt;</code> bên trong — selector thật là <code>.form-field:has(.switch input.is-invalid)</code>; gắn <code>is-invalid</code> lên <code>&lt;div class="switch"&gt;</code> thì vô nghĩa.</li>
+<li>Viết trần <code class="st-nowrap">data-bs-validate</code> chỉ có pha lỗi; pha xanh cần <code class="st-nowrap">data-bs-validate="valid"</code> (<code>[data-bs-validate~="valid"]</code>).</li>
+<li>Với ô text, feedback phải là <strong>anh em kề sau</strong> (<code>.is-invalid ~ .invalid-feedback</code>). Với <code>check</code> / <code>radio</code> / <code>switch</code>, rule dùng <strong>con cháu</strong> nên đặt feedback trong <code class="st-nowrap">.form-field-content</code> vẫn sáng.</li>
+<li>Với <code>switch</code>, lớp trạng thái gắn lên <code>&lt;input&gt;</code> bên trong — selector thật là <code>.form-field:has(.switch input.is-invalid)</code>; gắn <code class="st-nowrap">is-invalid</code> lên <code>&lt;div class="switch"&gt;</code> thì vô nghĩa.</li>
 </ul>
 <div class="callout callout-can-bao">
-<p><strong><code>.form-group</code> không phải hệ thống bố cục.</strong> Nó có thật trong dist nhưng chỉ <strong>2 rule</strong>: <code>display: grid; gap: 0.5rem</code>, cùng <code>justify-self: start; margin-bottom: 0</code> cho <code>label</code> / <code>.form-label</code> / <code>legend</code> là con trực tiếp. Docs gợi ý bọc card trong <code>.form-group</code> “với khoảng cách chặt hơn” — dist không chặt hơn gì: bạn phải tự thêm <code>.vstack gap-2</code> như demo ở trên, còn chia cột vẫn là việc của <code>.row</code>.</p>
+<p><strong><code class="st-nowrap">.form-group</code> không phải hệ thống bố cục.</strong> Nó có thật trong dist nhưng chỉ <strong>2 rule</strong>: <code>display: grid; gap: 0.5rem</code>, cùng <code>justify-self: start; margin-bottom: 0</code> cho <code>label</code> / <code class="st-nowrap">.form-label</code> / <code>legend</code> là con trực tiếp. Docs gợi ý bọc card trong <code class="st-nowrap">.form-group</code> “với khoảng cách chặt hơn” — dist không chặt hơn gì: bạn phải tự thêm <code>.vstack gap-2</code> như demo ở trên, còn chia cột vẫn là việc của <code>.row</code>.</p>
 </div>
 <h2 id="từ-v5-chuyển-sang">Từ v5 chuyển sang</h2>
 <div class="st-table-wrap"><table>
@@ -423,14 +435,14 @@
 <tbody>
 <tr>
 <td><code>&lt;div class="form-group"&gt;</code> bọc label + input</td>
-<td><code>&lt;div class="form-field"&gt;</code>; <code>.form-group</code> còn nhưng không lo nhãn</td>
+<td><code>&lt;div class="form-field"&gt;</code>; <code class="st-nowrap">.form-group</code> còn nhưng không lo nhãn</td>
 </tr>
 <tr>
 <td><code>&lt;div class="form-check"&gt;&lt;input class="form-check-input"&gt;</code></td>
-<td><code>&lt;input class="check"&gt;</code> + <code>&lt;label&gt;</code> cùng cấp; <code>.form-check*</code> = <strong>0 rule</strong></td>
+<td><code>&lt;input class="check"&gt;</code> + <code>&lt;label&gt;</code> cùng cấp; <code class="st-nowrap">.form-check*</code> = <strong>0 rule</strong></td>
 </tr>
 <tr>
-<td><code>.form-label</code> ép về <code>1rem</code></td>
+<td><code class="st-nowrap">.form-label</code> ép về <code>1rem</code></td>
 <td><code>var(--bs-label-font-size, inherit)</code> — token chưa gán nên <strong>kế thừa</strong></td>
 </tr>
 <tr>
@@ -438,12 +450,12 @@
 <td><code>.form-field.form-field-card</code> dựng sẵn viền, nền, <code>cursor</code></td>
 </tr>
 <tr>
-<td><code>was-validated</code> / <code>needs-validation</code></td>
-<td>Đều <strong>0</strong> lần trong CSS lẫn bundle → <code>is-invalid</code> hoặc <code>data-bs-validate</code></td>
+<td><code class="st-nowrap">was-validated</code> / <code class="st-nowrap">needs-validation</code></td>
+<td>Đều <strong>0</strong> lần trong CSS lẫn bundle → <code class="st-nowrap">is-invalid</code> hoặc <code class="st-nowrap">data-bs-validate</code></td>
 </tr>
 <tr>
-<td><code>.form-select</code></td>
-<td>Không còn → <code>select.form-control</code></td>
+<td><code class="st-nowrap">.form-select</code></td>
+<td>Không còn → <code class="st-nowrap">select.form-control</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -452,15 +464,15 @@
 <li><strong>Bọc điều khiển trong một <code>&lt;div&gt;</code> nữa.</strong> <code>:has(&gt; .check, …)</code> chỉ nhìn <strong>con trực tiếp</strong>; thêm tầng bọc là field quay về một cột và nhãn nhảy xuống dưới ô tick.</li>
 <li><strong>Nhầm chỗ đặt <code>id</code> của switch.</strong> <code>id</code> nằm trên <code>&lt;input&gt;</code> bên trong, không phải trên <code>&lt;div class="switch"&gt;</code>.</li>
 <li><strong>Nhãn không xám khi <code>disabled</code>.</strong> Rule là <code>.check:disabled ~ label</code> — nhãn phải đứng <strong>sau</strong>, cùng cấp.</li>
-<li><strong>Đè token ở <code>:root</code>.</strong> <code>--bs-form-text-font-size</code> khai báo <strong>trên chính lớp</strong>, phải đè trên phần tử: <code>&lt;small class="form-text" style="--bs-form-text-font-size: var(--bs-font-size-xs)"&gt;</code>.</li>
-<li><strong>Chờ <code>.form-text</code> tự nghiêng.</strong> Rule có <code>font-style: var(--bs-form-text-font-style)</code> nhưng token ấy chưa gán ở đâu trong dist → tính chất rơi về kế thừa. Muốn nghiêng, thêm <code>.fst-italic</code>.</li>
-<li><strong>Tưởng <code>novalidate</code> là móc nối Bootstrap.</strong> Nó xuất hiện <strong>0</strong> lần trong CSS lẫn bundle: đó là thuộc tính HTML gốc, tắt bong kiểm tra native để bạn còn thấy <code>.invalid-feedback</code>.</li>
+<li><strong>Đè token ở <code>:root</code>.</strong> <code class="st-nowrap">--bs-form-text-font-size</code> khai báo <strong>trên chính lớp</strong>, phải đè trên phần tử: <code>&lt;small class="form-text" style="--bs-form-text-font-size: var(--bs-font-size-xs)"&gt;</code>.</li>
+<li><strong>Chờ <code class="st-nowrap">.form-text</code> tự nghiêng.</strong> Rule có <code>font-style: var(--bs-form-text-font-style)</code> nhưng token ấy chưa gán ở đâu trong dist → tính chất rơi về kế thừa. Muốn nghiêng, thêm <code class="st-nowrap">.fst-italic</code>.</li>
+<li><strong>Tưởng <code>novalidate</code> là móc nối Bootstrap.</strong> Nó xuất hiện <strong>0</strong> lần trong CSS lẫn bundle: đó là thuộc tính HTML gốc, tắt bong kiểm tra native để bạn còn thấy <code class="st-nowrap">.invalid-feedback</code>.</li>
 </ul>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bieu-mau/form-control.html">Ô nhập <code>.form-control</code> — input, textarea, select</a></li>
+<li><a href="../bieu-mau/form-control.html">Ô nhập <code class="st-nowrap">.form-control</code> — input, textarea, select</a></li>
 <li><a href="../bieu-mau/checkbox.html">Checkbox và switch trong v6</a></li>
-<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu: <code>data-bs-validate</code> và <code>:user-invalid</code></a></li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu: <code class="st-nowrap">data-bs-validate</code> và <code class="st-nowrap">:user-invalid</code></a></li>
 <li><a href="../bieu-mau/layout.html">Bố cục biểu mẫu nhiều cột</a></li>
 </ul>
 

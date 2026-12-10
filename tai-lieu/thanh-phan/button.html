@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong><code>btn-primary</code> không còn tồn tại.</strong> Ở v5, một lớp gánh cả hai việc. Ở v6:</p>
+<p><strong><code class="st-nowrap">btn-primary</code> không còn tồn tại.</strong> Ở v5, một lớp gánh cả hai việc. Ở v6:</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -310,13 +322,13 @@
 <td>Giữ nguyên</td>
 </tr>
 <tr>
-<td><code>.btn-sm</code> / <code>.btn-lg</code></td>
-<td><code>.btn-sm</code> / <code>.btn-lg</code></td>
-<td>Giữ nguyên, thêm <code>.btn-xs</code></td>
+<td><code class="st-nowrap">.btn-sm</code> / <code class="st-nowrap">.btn-lg</code></td>
+<td><code class="st-nowrap">.btn-sm</code> / <code class="st-nowrap">.btn-lg</code></td>
+<td>Giữ nguyên, thêm <code class="st-nowrap">.btn-xs</code></td>
 </tr>
 </tbody>
 </table></div>
-<p><code>.btn-solid</code>… là lớp <strong>độc lập</strong>, không cần kèm <code>.btn</code>. Chỉ <code>.btn-link</code> và <code>.btn-icon</code> dùng cùng <code>.btn</code>.</p>
+<p><code class="st-nowrap">.btn-solid</code>… là lớp <strong>độc lập</strong>, không cần kèm <code>.btn</code>. Chỉ <code class="st-nowrap">.btn-link</code> và <code class="st-nowrap">.btn-icon</code> dùng cùng <code>.btn</code>.</p>
 </div>
 <h2 id="bốn-biến-thể">Bốn biến thể</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn kiểu nút trên cùng một màu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
@@ -340,22 +352,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.btn-solid</code></td>
+<td><code class="st-nowrap">.btn-solid</code></td>
 <td>Khối đặc, tương phản cao</td>
 <td>Hành động chính của trang</td>
 </tr>
 <tr>
-<td><code>.btn-outline</code></td>
+<td><code class="st-nowrap">.btn-outline</code></td>
 <td>Viền, nền trong</td>
 <td>Hành động phụ, đặt cạnh nút solid</td>
 </tr>
 <tr>
-<td><code>.btn-subtle</code></td>
+<td><code class="st-nowrap">.btn-subtle</code></td>
 <td>Nền rất nhạt, không viền</td>
 <td>Công cụ trên thanh toolbar, bảng biểu</td>
 </tr>
 <tr>
-<td><code>.btn-text</code></td>
+<td><code class="st-nowrap">.btn-text</code></td>
 <td>Chữ có underline khi hover</td>
 <td>Link cấp thấp, “Hủy bỏ”</td>
 </tr>
@@ -366,7 +378,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Đổi sang màu khác chỉ cần thay <code>.theme-*</code>. Thử trong khung dưới:</p>
+<p>Đổi sang màu khác chỉ cần thay <code class="st-nowrap">.theme-*</code>. Thử trong khung dưới:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một kiểu, nhiều màu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
   &lt;button type="button" class="btn-solid theme-primary"&gt;Primary&lt;/button&gt;
   &lt;button type="button" class="btn-solid theme-secondary"&gt;Secondary&lt;/button&gt;
@@ -377,9 +389,9 @@
   &lt;button type="button" class="btn-solid theme-inverse"&gt;Inverse&lt;/button&gt;
   &lt;button type="button" class="btn-solid theme-accent"&gt;Accent&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
-<p>Ba cái tên cuối không có ở v5. <code>theme-inverse</code> đảo màu nền/chữ theo chế độ sáng-tối, <code>theme-muted</code> cho xám nhạt hạ cấp, <code>theme-accent</code> lấy màu nhấn của trang — đây là lý do nên thiên về token ngữ nghĩa thay vì màu cụ thể.</p>
+<p>Ba cái tên cuối không có ở v5. <code class="st-nowrap">theme-inverse</code> đảo màu nền/chữ theo chế độ sáng-tối, <code class="st-nowrap">theme-muted</code> cho xám nhạt hạ cấp, <code class="st-nowrap">theme-accent</code> lấy màu nhấn của trang — đây là lý do nên thiên về token ngữ nghĩa thay vì màu cụ thể.</p>
 <div class="callout callout-can-bao">
-<p>Đừng dùng nút màu <strong>warning</strong> cho hành động phá dữ liệu. Chữ trên nền vàng có tỉ lệ tương phản thấp, người khiếm thị và máy đọc màn hình dễ nhầm với nút thường. Warning dành cho “còn thiếu/sắp hết hạn”; xoá/xuất dùng <code>theme-danger</code>.</p>
+<p>Đừng dùng nút màu <strong>warning</strong> cho hành động phá dữ liệu. Chữ trên nền vàng có tỉ lệ tương phản thấp, người khiếm thị và máy đọc màn hình dễ nhầm với nút thường. Warning dành cho “còn thiếu/sắp hết hạn”; xoá/xuất dùng <code class="st-nowrap">theme-danger</code>.</p>
 </div>
 <h2 id="nút-trông-như-liên-kết">Nút trông như liên kết</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">btn-link</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2 align-items-center"&gt;
@@ -388,7 +400,7 @@
   &lt;button type="button" class="btn btn-link theme-danger"&gt;Danger&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
 <h2 id="nút-có-chiều-sâu">Nút có chiều sâu</h2>
-<p><code>.btn-styled</code> thêm gradient và bóng cho nút đặc — hợp với màn hình đăng nhập, CTA, nhưng nên tiết chế trong bảng biểu.</p>
+<p><code class="st-nowrap">.btn-styled</code> thêm gradient và bóng cho nút đặc — hợp với màn hình đăng nhập, CTA, nhưng nên tiết chế trong bảng biểu.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">btn-styled</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
   &lt;button type="button" class="btn-solid btn-styled theme-primary"&gt;Primary&lt;/button&gt;
   &lt;button type="button" class="btn-solid btn-styled theme-success"&gt;Success&lt;/button&gt;
@@ -410,12 +422,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>--bs-btn-gradient-start</code></td>
+<td><code class="st-nowrap">--bs-btn-gradient-start</code></td>
 <td><code>rgb(255 255 255 / 12.5%)</code></td>
 <td>Đỉnh gradient</td>
 </tr>
 <tr>
-<td><code>--bs-btn-gradient-end</code></td>
+<td><code class="st-nowrap">--bs-btn-gradient-end</code></td>
 <td><code>rgb(0 0 0 / 7.5%)</code></td>
 <td>Đáy gradient</td>
 </tr>
@@ -440,7 +452,7 @@
 <td>Lượng trộn khi nhấn</td>
 </tr>
 <tr>
-<td><code>--bs-btn-shadow</code> / <code>--bs-btn-active-shadow</code></td>
+<td><code class="st-nowrap">--bs-btn-shadow</code> / <code class="st-nowrap">--bs-btn-active-shadow</code></td>
 <td>—</td>
 <td>Bóng lúc thường / lúc nhấn</td>
 </tr>
@@ -459,7 +471,7 @@
   Custom button
 &lt;/button&gt;</textarea></div></div></div></div>
 <h2 id="nút-chỉ-có-icon">Nút chỉ có icon</h2>
-<p><code>.btn-icon</code> đặt <code>aspect-ratio: 1</code> và bỏ padding, nên nút vuông hoàn hảo theo <code>min-height</code>.</p>
+<p><code class="st-nowrap">.btn-icon</code> đặt <code>aspect-ratio: 1</code> và bỏ padding, nên nút vuông hoàn hảo theo <code class="st-nowrap">min-height</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Icon button — nhớ aria-label</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2 align-items-center"&gt;
   &lt;button type="button" class="btn-icon" aria-label="Xác nhận"&gt;
     &lt;svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"&gt;
@@ -478,7 +490,7 @@
   &lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
 <div class="callout callout-ghi-chu">
-<p>Nút không có chữ <strong>bắt buộc</strong> có <code>aria-label</code>, kèm <code>aria-hidden="true"</code> trên SVG. Không có hai thuộc tính này, máy đọc màn hình sẽ im lặng hoặc đọc cả chuỗi path.</p>
+<p>Nút không có chữ <strong>bắt buộc</strong> có <code class="st-nowrap">aria-label</code>, kèm <code class="st-nowrap">aria-hidden="true"</code> trên SVG. Không có hai thuộc tính này, máy đọc màn hình sẽ im lặng hoặc đọc cả chuỗi path.</p>
 </div>
 <h2 id="nút-vô-hiệu-hoá">Nút vô hiệu hoá</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">disabled trên button, .disabled trên a</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
@@ -491,9 +503,9 @@
   &lt;button class="btn-solid theme-primary" type="button"&gt;Lưu&lt;/button&gt;
   &lt;button class="btn-solid theme-secondary" type="button"&gt;Hủy&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
-<p><code>md:d-block</code> ở đây chính là <code>.d-block</code> áp dụng từ tầng md trở lên — cú pháp prefix dùng được cho <strong>mọi</strong> tiện ích, không riêng cột lưới.</p>
+<p><code class="st-nowrap">md:d-block</code> ở đây chính là <code class="st-nowrap">.d-block</code> áp dụng từ tầng md trở lên — cú pháp prefix dùng được cho <strong>mọi</strong> tiện ích, không riêng cột lưới.</p>
 <div class="callout callout-meo">
-<p>Nửa rộng và canh giữa: bọc bằng <code>&lt;div class="d-grid gap-2 col-6 mx-auto"&gt;</code>. Muốn hai nút lệch phải khi nằm ngang: <code>d-grid gap-2 md:d-flex md:justify-content-end</code> và thêm <code>md:me-2</code> cho nút trước.</p>
+<p>Nửa rộng và canh giữa: bọc bằng <code>&lt;div class="d-grid gap-2 col-6 mx-auto"&gt;</code>. Muốn hai nút lệch phải khi nằm ngang: <code>d-grid gap-2 md:d-flex md:justify-content-end</code> và thêm <code class="st-nowrap">md:me-2</code> cho nút trước.</p>
 </div>
 <h2 id="nút-bậttắt-bằng-checkbox-và-radio">Nút bật/tắt bằng checkbox và radio</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Checkbox toggle</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
@@ -518,15 +530,15 @@
     &lt;input type="radio" name="loai" autocomplete="off"&gt; Năm
   &lt;/label&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
-<p><code>btn-check</code> đặt trên <code>&lt;label&gt;</code>: input bên trong bị ẩn về mặt thị giác, label nhận diện mạo nút và trạng thái <code>:checked</code> thông qua CSS.</p>
+<p><code class="st-nowrap">btn-check</code> đặt trên <code>&lt;label&gt;</code>: input bên trong bị ẩn về mặt thị giác, label nhận diện mạo nút và trạng thái <code>:checked</code> thông qua CSS.</p>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Chọn kiểu nào cho dữ liệu của bạn?</strong> Kiểu checkbox/radio ở trên là <strong>form thật</strong> — giá trị tự submit, máy đọc màn hình nói “checked”. Kiểu JS (<code>data-bs-toggle="button"</code>) chỉ đổi diện mạo, <strong>không</strong> gửi gì cả, và được đọc là “button pressed”. Bộ lọc giao diện dùng JS; chọn phương thức thanh toán dùng checkbox/radio.</p>
+<p><strong>Chọn kiểu nào cho dữ liệu của bạn?</strong> Kiểu checkbox/radio ở trên là <strong>form thật</strong> — giá trị tự submit, máy đọc màn hình nói “checked”. Kiểu JS (<code class="st-nowrap">data-bs-toggle="button"</code>) chỉ đổi diện mạo, <strong>không</strong> gửi gì cả, và được đọc là “button pressed”. Bộ lọc giao diện dùng JS; chọn phương thức thanh toán dùng checkbox/radio.</p>
 </div>
 <h2 id="nút-tự-bậttắt-bằng-javascript">Nút tự bật/tắt bằng JavaScript</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">data-bs-toggle=button</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary" data-bs-toggle="button" aria-pressed="false" autocomplete="off"&gt;
   Bật/tắt
 &lt;/button&gt;</textarea></div></div></div></div>
-<p><code>aria-pressed</code> do Bootstrap cập nhật hộ. Muốn làm ngược lại bằng tay: <code>mybutton.toggle()</code> — trả về <code>false</code> nếu nút chuyển sang trạng thái not-pressed. Plugin này cần <code>button.js</code>; bản bundle đã kèm.</p>
+<p><code class="st-nowrap">aria-pressed</code> do Bootstrap cập nhật hộ. Muốn làm ngược lại bằng tay: <code>mybutton.toggle()</code> — trả về <code>false</code> nếu nút chuyển sang trạng thái not-pressed. Plugin này cần <code>button.js</code>; bản bundle đã kèm.</p>
 <h2 id="thẻ-nào-cho-hành-động-nào">Thẻ nào cho hành động nào</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một lớp, năm thẻ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
   &lt;a class="btn-solid theme-primary" href="#" role="button"&gt;Link&lt;/a&gt;
@@ -540,8 +552,8 @@
 <ul>
 <li><a href="../thanh-phan/button-group.html">Nhóm nút</a> — ghép nút thành khối dính nhau, dropdown dính nút.</li>
 <li><a href="../thanh-phan/close-button.html">Nút tắt</a> — dấu × trong modal, alert.</li>
-<li><a href="../tuy-bien/color.html">Màu theme</a> — tạo <code>theme-nha-truong</code> của riêng bạn.</li>
-<li><a href="../tien-ich/flex-grid.html">Tiện ích display/flex</a> — nguồn của <code>d-grid</code>, <code>md:d-block</code>.</li>
+<li><a href="../tuy-bien/color.html">Màu theme</a> — tạo <code class="st-nowrap">theme-nha-truong</code> của riêng bạn.</li>
+<li><a href="../tien-ich/flex-grid.html">Tiện ích display/flex</a> — nguồn của <code class="st-nowrap">d-grid</code>, <code class="st-nowrap">md:d-block</code>.</li>
 </ul>
 
       </article>

@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn thứ phải bỏ ngay khi mang code v5 sang.</strong> (1) <code>.collapsing</code> <strong>không tồn tại</strong>: <code>grep -c 'collapsing'</code> trên cả <code>bootstrap.css</code> lẫn <code>bootstrap.bundle.js</code> đều ra <strong>0</strong>. (2) <code>new bootstrap.Collapse(el, { toggle: false })</code> vô nghĩa — constructor giờ <strong>giữ nguyên trạng thái markup</strong>, muốn đổi thì gọi <code>.show()/.hide()</code>. (3) Plugin <strong>không đo nội dung</strong> bằng JS (<code>scrollHeight</code> xuất hiện 0 lần trong khối Collapse). (4) Nút trigger không còn nhận lớp <code>.collapsed</code>; trạng thái chỉ đọc qua <code>aria-expanded</code>.</p>
+<p><strong>Bốn thứ phải bỏ ngay khi mang code v5 sang.</strong> (1) <code>.collapsing</code> <strong>không tồn tại</strong>: <code>grep -c 'collapsing'</code> trên cả <code>bootstrap.css</code> lẫn <code>bootstrap.bundle.js</code> đều ra <strong>0</strong>. (2) <code>new bootstrap.Collapse(el, { toggle: false })</code> vô nghĩa — constructor giờ <strong>giữ nguyên trạng thái markup</strong>, muốn đổi thì gọi <code class="st-nowrap">.show()/.hide()</code>. (3) Plugin <strong>không đo nội dung</strong> bằng JS (<code>scrollHeight</code> xuất hiện 0 lần trong khối Collapse). (4) Nút trigger không còn nhận lớp <code>.collapsed</code>; trạng thái chỉ đọc qua <code class="st-nowrap">aria-expanded</code>.</p>
 </div>
 <h2 id="ba-lớp-thật-và-cơ-chế-mởđóng">Ba lớp thật và cơ chế mở/đóng</h2>
 <p>Họ lớp <code>collapse</code> trong dist đúng ba cái. Trích nguyên văn khối rule (dòng 11004–11049 của <code>assets/bootstrap/css/bootstrap.css</code>):</p>
@@ -320,30 +332,30 @@
 <tbody>
 <tr>
 <td><code>.collapse</code></td>
-<td><code>overflow-y: clip</code> + ba token transition; <strong>ẩn bằng <code>display:none</code> + <code>block-size:0</code></strong>, không phải <code>visibility</code></td>
+<td><code>overflow-y: clip</code> + ba token transition; <strong>ẩn bằng <code>display:none</code> + <code class="st-nowrap">block-size:0</code></strong>, không phải <code>visibility</code></td>
 <td>nội dung không trào ra ngoài lúc bay, và khối đóng biến khỏi tab order</td>
 </tr>
 <tr>
-<td><code>.collapse-horizontal</code></td>
-<td>Đổi trục: <code>inline-size</code> thay <code>block-size</code>, <code>overflow-x: clip</code>, <strong><code>overflow-y: visible</code></strong></td>
+<td><code class="st-nowrap">.collapse-horizontal</code></td>
+<td>Đổi trục: <code class="st-nowrap">inline-size</code> thay <code class="st-nowrap">block-size</code>, <code>overflow-x: clip</code>, <strong><code>overflow-y: visible</code></strong></td>
 <td>hết bị cắt bóng/viền theo chiều dọc, nhưng phải tự đặt <code>width</code> cho con</td>
 </tr>
 <tr>
-<td><code>.collapse-instant</code></td>
+<td><code class="st-nowrap">.collapse-instant</code></td>
 <td>Không có rule riêng — xuất hiện <strong>ba lần, đều trong <code>:not()</code></strong></td>
-<td>phần tử không còn <code>@starting-style</code> lẫn <code>transition-*</code> → mở/đóng tức thì</td>
+<td>phần tử không còn <code class="st-nowrap">@starting-style</code> lẫn <code class="st-nowrap">transition-*</code> → mở/đóng tức thì</td>
 </tr>
 </tbody>
 </table></div>
-<p>Ba rule nền của <code>.collapse</code> nằm <strong>ngoài mọi <code>@layer</code></strong>, còn <code>.d-block</code> nằm trong <code>@layer utilities</code>. Nên <code>class="collapse d-block"</code> vẫn ẩn: rule không layer thắng mọi layer. Muốn cưỡng chế phải tự viết CSS ngoài layer.</p>
+<p>Ba rule nền của <code>.collapse</code> nằm <strong>ngoài mọi <code>@layer</code></strong>, còn <code class="st-nowrap">.d-block</code> nằm trong <code>@layer utilities</code>. Nên <code>class="collapse d-block"</code> vẫn ẩn: rule không layer thắng mọi layer. Muốn cưỡng chế phải tự viết CSS ngoài layer.</p>
 <h3 id="vì-sao-không-còn-.collapsing">Vì sao không còn <code>.collapsing</code></h3>
 <p>v5 cần lớp trung gian vì <code>height: auto</code> là giá trị không nội suy được: JS phải đo <code>scrollHeight</code>, gán chiều cao điểm, rồi chờ transition. v6 bỏ cả ba bước đó bằng ba mảnh CSS hiện đại:</p>
 <ol type="1">
 <li><strong><code>interpolate-size: allow-keywords</code></strong> cho phép trình duyệt nội suy giữa <code>0</code> và <code>auto</code>. Đây là mảnh quan trọng nhất — cũng là mảnh accordion dùng chung (<code>.accordion-item::details-content</code>).</li>
-<li><strong><code>@starting-style</code></strong> cung cấp giá trị khởi động <code>block-size: 0</code> cho đúng khoảnh khắc lớp <code>show</code> được thêm. Không có nó thì phần tử nhảy thẳng từ <code>display:none</code> sang hiện mà không có trạng thái trước để interpolate.</li>
+<li><strong><code class="st-nowrap">@starting-style</code></strong> cung cấp giá trị khởi động <code>block-size: 0</code> cho đúng khoảnh khắc lớp <code>show</code> được thêm. Không có nó thì phần tử nhảy thẳng từ <code>display:none</code> sang hiện mà không có trạng thái trước để interpolate.</li>
 <li><strong><code>transition-behavior: allow-discrete</code></strong> cùng <code>transition-property: block-size, display</code> cho phép <code>display</code> đổi giá trị <em>trong</em> transition (property rời rạc), nên khối đóng không bị chiếm chỗ ở khung hình cuối.</li>
 </ol>
-<p><strong>Dist không dùng <code>calc-size</code>:</strong> đếm <code>calc-size</code> trong <code>bootstrap.css</code> = <strong>0</strong>, <code>interpolate-size</code> = 2 (collapse và accordion). Docs migration viết “animates the size with interpolate-size” là khớp với mã dựng sẵn.</p>
+<p><strong>Dist không dùng <code class="st-nowrap">calc-size</code>:</strong> đếm <code class="st-nowrap">calc-size</code> trong <code>bootstrap.css</code> = <strong>0</strong>, <code class="st-nowrap">interpolate-size</code> = 2 (collapse và accordion). Docs migration viết “animates the size with interpolate-size” là khớp với mã dựng sẵn.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cơ bản — nút và link</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="d-inline-flex gap-1"&gt;
   &lt;a class="btn-solid theme-primary" data-bs-toggle="collapse" href="#cl-co-ban" role="button" aria-expanded="false" aria-controls="cl-co-ban"&gt;Link với href&lt;/a&gt;
   &lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#cl-co-ban" aria-expanded="false" aria-controls="cl-co-ban"&gt;Nút với data-bs-target&lt;/button&gt;
@@ -358,10 +370,10 @@
 &lt;div class="collapse" id="cl-ngay-thuong"&gt;&lt;div class="card card-body"&gt;Giãn dần theo &lt;code&gt;--bs-transition-collapse-duration&lt;/code&gt; (0.35s).&lt;/div&gt;&lt;/div&gt;
 &lt;div class="collapse collapse-instant" id="cl-ngay-instant"&gt;&lt;div class="card card-body"&gt;Không transition, không @starting-style. Mở là thấy ngay.&lt;/div&gt;&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm cả hai nút: khối trên có transition, khối dưới nhảy tức thì</p></div>
 <div class="callout callout-meo">
-<p>Còn hai cách tắt hiệu ứng mà không cần <code>.collapse-instant</code>: <code>.transition-none</code> (nằm ở layer utilities nên <strong>thắng</strong> rule transition trong layer components) và <code>prefers-reduced-motion: reduce</code> (cả <code>interpolate-size</code> lẫn transition đều bọc trong <code>@media (prefers-reduced-motion: no-preference)</code>). Plugin cũng đọc đúng hai nguồn đó: <code>_isAnimated()</code> lấy <code>getTransitionDurationFromElement()</code>, duration = 0 thì event <code>shown/hidden</code> bắn ra <strong>ngay lập tức</strong> và promise resolve luôn.</p>
+<p>Còn hai cách tắt hiệu ứng mà không cần <code class="st-nowrap">.collapse-instant</code>: <code class="st-nowrap">.transition-none</code> (nằm ở layer utilities nên <strong>thắng</strong> rule transition trong layer components) và <code>prefers-reduced-motion: reduce</code> (cả <code class="st-nowrap">interpolate-size</code> lẫn transition đều bọc trong <code>@media (prefers-reduced-motion: no-preference)</code>). Plugin cũng đọc đúng hai nguồn đó: <code>_isAnimated()</code> lấy <code>getTransitionDurationFromElement()</code>, duration = 0 thì event <code class="st-nowrap">shown/hidden</code> bắn ra <strong>ngay lập tức</strong> và promise resolve luôn.</p>
 </div>
-<h3 id="ngang-.collapse-horizontal">Ngang: <code>.collapse-horizontal</code></h3>
-<p>Lớp này đổi trục sang <code>inline-size</code>, đồng thời đặt <code>inline-size: fit-content</code> trên khối cha và <strong><code>overflow-y: visible</code></strong> — nên nội dung cao hơn hộp vẫn nhìn thấy được. Bắt buộc đặt <code>width</code> cho <strong>con trực tiếp</strong>, không đặt trên chính phần tử <code>.collapse</code>.</p>
+<h3 id="ngang-.collapse-horizontal">Ngang: <code class="st-nowrap">.collapse-horizontal</code></h3>
+<p>Lớp này đổi trục sang <code class="st-nowrap">inline-size</code>, đồng thời đặt <code>inline-size: fit-content</code> trên khối cha và <strong><code>overflow-y: visible</code></strong> — nên nội dung cao hơn hộp vẫn nhìn thấy được. Bắt buộc đặt <code>width</code> cho <strong>con trực tiếp</strong>, không đặt trên chính phần tử <code>.collapse</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Co giãn theo chiều ngang</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#cl-ngang" aria-expanded="false" aria-controls="cl-ngang"&gt;Hiện bảng điểm&lt;/button&gt;
 &lt;div class="d-inline-flex align-items-center gap-2"&gt;
   &lt;span class="fg-secondary"&gt;Cột bên trái&lt;/span&gt;
@@ -392,17 +404,17 @@
 <td><code>SELECTOR_DATA_TOGGLE$9 = '[data-bs-toggle="collapse"]'</code></td>
 </tr>
 <tr>
-<td><code>data-bs-target</code> hoặc <code>href</code></td>
+<td><code class="st-nowrap">data-bs-target</code> hoặc <code>href</code></td>
 <td>nút / <code>&lt;a&gt;</code></td>
-<td><code>getSelector()</code> đọc <code>data-bs-target</code> trước, rỗng hoặc <code>"#"</code> mới fallback sang <code>href</code>; chấp nhận mọi CSS selector</td>
+<td><code>getSelector()</code> đọc <code class="st-nowrap">data-bs-target</code> trước, rỗng hoặc <code>"#"</code> mới fallback sang <code>href</code>; chấp nhận mọi CSS selector</td>
 </tr>
 <tr>
-<td><code>data-bs-parent</code></td>
+<td><code class="st-nowrap">data-bs-parent</code></td>
 <td><strong>khối <code>.collapse</code></strong></td>
-<td>Không có chuỗi literal <code>data-bs-parent</code> trong bundle (= 0), nhưng <code>Manipulator.getDataAttributes()</code> map mọi <code>data-bs-*</code> của phần tử sang config, và <code>Default$16 = { parent: null }</code> → vẫn chạy</td>
+<td>Không có chuỗi literal <code class="st-nowrap">data-bs-parent</code> trong bundle (= 0), nhưng <code>Manipulator.getDataAttributes()</code> map mọi <code class="st-nowrap">data-bs-*</code> của phần tử sang config, và <code>Default$16 = { parent: null }</code> → vẫn chạy</td>
 </tr>
 <tr>
-<td><code>data-bs-hash</code></td>
+<td><code class="st-nowrap">data-bs-hash</code></td>
 <td>khối <code>.collapse</code></td>
 <td><code>enableHashTarget()</code> khớp <code>location.hash</code> với <code>id</code>, gọi <code>.show()</code> rồi <code>scrollIntoView()</code></td>
 </tr>
@@ -423,7 +435,7 @@
 &lt;/p&gt;
 &lt;div class="collapse" id="cl-dongbo"&gt;&lt;div class="card card-body"&gt;Khi mở, khối này chỉ được thêm lớp &lt;code&gt;show&lt;/code&gt;; plugin gọi &lt;code&gt;_setAriaExpanded(this._triggerArray, true)&lt;/code&gt; cho &lt;strong&gt;mọi&lt;/strong&gt; trigger trỏ tới nó, nên hai nút luôn đồng bộ. Inspect để thấy &lt;code&gt;aria-expanded="true"&lt;/code&gt;.&lt;/div&gt;&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm nút nào cũng được — nút còn lại tự cập nhật aria-expanded</p></div>
 <div class="callout callout-can-bao">
-<p><code>data-bs-parent</code> đặt trên <strong>khối <code>.collapse</code></strong>, không đặt trên nút. Đã nghiệm trong bundle: <code>SELECTOR_ACTIVES = ".collapse.show"</code> lấy các anh-em <strong>đang mở</strong> dưới parent và gọi <code>.hide()</code> — nhưng bộ lọc <code>_sharesTrigger()</code> loại những khối chia sẻ cùng trigger, nên một nút nhắm hai khối dưới cùng <code>data-bs-parent</code> vẫn mở cả hai. Ngoài ra <code>CLASS_NAME_DEEPER_CHILDREN = ":scope .collapse .collapse"</code> khiến chỉ khối ở tầng một bị đóng: collapse lồng trong collapse sẽ bị bỏ quên.</p>
+<p><code class="st-nowrap">data-bs-parent</code> đặt trên <strong>khối <code>.collapse</code></strong>, không đặt trên nút. Đã nghiệm trong bundle: <code>SELECTOR_ACTIVES = ".collapse.show"</code> lấy các anh-em <strong>đang mở</strong> dưới parent và gọi <code>.hide()</code> — nhưng bộ lọc <code>_sharesTrigger()</code> loại những khối chia sẻ cùng trigger, nên một nút nhắm hai khối dưới cùng <code class="st-nowrap">data-bs-parent</code> vẫn mở cả hai. Ngoài ra <code>CLASS_NAME_DEEPER_CHILDREN = ":scope .collapse .collapse"</code> khiến chỉ khối ở tầng một bị đóng: collapse lồng trong collapse sẽ bị bỏ quên.</p>
 </div>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Accordion tự chế bằng data-bs-parent</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div id="cl-parent"&gt;
   &lt;p class="d-inline-flex gap-1"&gt;
@@ -434,15 +446,15 @@
   &lt;div class="collapse" id="cl-p2" data-bs-parent="#cl-parent"&gt;&lt;div class="card card-body"&gt;Cổng đăng ký mở 10 ngày, tối thiểu 14 tín chỉ.&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để mở: mục sau mở sẽ đóng mục trước</p></div>
 <h2 id="những-chỗ-hay-vỡ">Những chỗ hay vỡ</h2>
-<p><strong>Padding.</strong> Reboot đặt <code>box-sizing: border-box</code> cho mọi phần tử, nên <code>block-size: 0</code> trên phần tử có padding không đưa hộp về 0 — kích thước dùng vẫn đúng bằng <code>padding-top + padding-bottom</code>. Ở v6 khối đóng biến mất hẳn nhờ <code>display:none</code>, nhưng hai đầu chuyển động bị vỡ: khung hình đầu của <code>show()</code> đã cao bằng dải đệm, và khung hình cuối của <code>hide()</code> dừng ở đó rồi mới bật sang ẩn. Đó là lý do docs cấm dùng padding trên <code>.collapse</code>: coi nó là <strong>vỏ bọc thuần tuý</strong>, nhét nội dung vào <code>.card-body</code> hoặc một lớp <code>.p-*</code> ở con.</p>
+<p><strong>Padding.</strong> Reboot đặt <code>box-sizing: border-box</code> cho mọi phần tử, nên <code>block-size: 0</code> trên phần tử có padding không đưa hộp về 0 — kích thước dùng vẫn đúng bằng <code>padding-top + padding-bottom</code>. Ở v6 khối đóng biến mất hẳn nhờ <code>display:none</code>, nhưng hai đầu chuyển động bị vỡ: khung hình đầu của <code>show()</code> đã cao bằng dải đệm, và khung hình cuối của <code>hide()</code> dừng ở đó rồi mới bật sang ẩn. Đó là lý do docs cấm dùng padding trên <code>.collapse</code>: coi nó là <strong>vỏ bọc thuần tuý</strong>, nhét nội dung vào <code class="st-nowrap">.card-body</code> hoặc một lớp <code class="st-nowrap">.p-*</code> ở con.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Padding đặt sai chỗ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="d-inline-flex gap-1"&gt;
   &lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#cl-pad-sai" aria-expanded="false" aria-controls="cl-pad-sai"&gt;Padding trên .collapse&lt;/button&gt;
   &lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#cl-pad-dung" aria-expanded="false" aria-controls="cl-pad-dung"&gt;Padding trên phần tử con&lt;/button&gt;
 &lt;/p&gt;
 &lt;div class="collapse p-5 border" id="cl-pad-sai"&gt;Phần tử &lt;code&gt;.collapse&lt;/code&gt; mang &lt;code&gt;.p-5&lt;/code&gt;: chuyển động mở/đóng bắt đầu và kết thúc ở 2 rem chứ không phải 0.&lt;/div&gt;
 &lt;div class="collapse border" id="cl-pad-dung"&gt;&lt;div class="p-5"&gt;Vỏ bọc không padding, con gánh padding. Đóng mở về đúng 0.&lt;/div&gt;&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để mở rồi đóng: khối bên trái nhích từ một dải đệm, khối bên phải chạy từ 0</p></div>
-<p><strong>Trong <code>.card</code> và <code>.row</code>.</strong> <code>.card</code> là <code>display:flex; flex-direction:column</code>, còn <code>.row &gt; *</code> ép <code>width: 100%</code> lên <strong>mọi con trực tiếp</strong>. Đặt <code>.collapse</code> trần trong <code>.row</code> biến nó thành một cột chiếm cả hàng và đẩy các <code>.col</code> bên dưới xuống dòng — nhìn như “nhảy chiều cao”. Luôn bọc <code>.collapse</code> trong <code>.col</code>, hoặc đặt nó làm con của <code>.card-body</code>.</p>
-<p><strong><code>.table</code> trong vùng collapse.</strong> Đừng gán <code>.collapse</code> cho chính thẻ <code>&lt;table&gt;</code>: hộp table có chiều cao tối thiểu theo nội dung, <code>block-size: 0</code> không kéo nó xuống được nên chuyển động hoá thành nhảy cóc. Hãy bọc table trong một <code>&lt;div class="collapse"&gt;</code>. Ngoài ra <code>.table</code> mang <code>margin-bottom: var(--bs-spacer)</code>, mà <code>overflow: clip</code> chặn margin-collapse nên khoảng đệm đó nằm <strong>trong</strong> hộp và cộng thêm chiều cao; thêm <code>.mb-0</code> khi cần khít.</p>
+<p><strong>Trong <code>.card</code> và <code>.row</code>.</strong> <code>.card</code> là <code>display:flex; flex-direction:column</code>, còn <code>.row &gt; *</code> ép <code>width: 100%</code> lên <strong>mọi con trực tiếp</strong>. Đặt <code>.collapse</code> trần trong <code>.row</code> biến nó thành một cột chiếm cả hàng và đẩy các <code>.col</code> bên dưới xuống dòng — nhìn như “nhảy chiều cao”. Luôn bọc <code>.collapse</code> trong <code>.col</code>, hoặc đặt nó làm con của <code class="st-nowrap">.card-body</code>.</p>
+<p><strong><code>.table</code> trong vùng collapse.</strong> Đừng gán <code>.collapse</code> cho chính thẻ <code>&lt;table&gt;</code>: hộp table có chiều cao tối thiểu theo nội dung, <code>block-size: 0</code> không kéo nó xuống được nên chuyển động hoá thành nhảy cóc. Hãy bọc table trong một <code>&lt;div class="collapse"&gt;</code>. Ngoài ra <code>.table</code> mang <code>margin-bottom: var(--bs-spacer)</code>, mà <code>overflow: clip</code> chặn margin-collapse nên khoảng đệm đó nằm <strong>trong</strong> hộp và cộng thêm chiều cao; thêm <code class="st-nowrap">.mb-0</code> khi cần khít.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bảng trong vùng collapse</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#cl-bang" aria-expanded="false" aria-controls="cl-bang"&gt;Điểm thành phần&lt;/button&gt;
 &lt;div class="collapse" id="cl-bang"&gt;
   &lt;table class="table mb-0"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Học phần&lt;/th&gt;&lt;th&gt;Giữa kỳ&lt;/th&gt;&lt;th&gt;Cuối kỳ&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
@@ -454,11 +466,11 @@
 <p><strong>In ấn.</strong> Dist có <strong>0 khối <code>@media print</code></strong> — collapse không hề biết đến in, khối đang đóng sẽ in ra… không có gì. Muốn mở toàn bộ khi in thì tự viết CSS ngoài layer (nguồn đến sau nên thắng rule không layer của <code>.collapse</code>):</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">@media</span> <span class="an">print</span> { <span class="fu">.collapse</span><span class="in">:not(</span><span class="fu">.show</span><span class="in">)</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">block</span><span class="op">;</span> <span class="kw">block-size</span><span class="ch">:</span> <span class="bu">auto</span><span class="op">;</span> } }</span></code></pre></div>
 <h2 id="accessibility">Accessibility</h2>
-<p><code>aria-expanded</code> và <code>aria-controls</code> thuộc về <strong>nút trigger</strong>, <code>aria-expanded</code> do plugin ghi hộ bạn. Trong bundle, <code>_setAriaExpanded(triggerArray, isOpen)</code> là nơi duy nhất chạm tới thuộc tính này, và nó chạy ở ba chỗ: constructor (chỉ khi <strong>không</strong> có <code>parent</code>), <code>show()</code>, <code>hide()</code>. Vì thế hãy khai <code>aria-expanded="false"</code> đúng với trạng thái ban đầu của markup — plugin đồng bộ từ đó chứ không suy ra từ lớp <code>.show</code>.</p>
+<p><code class="st-nowrap">aria-expanded</code> và <code class="st-nowrap">aria-controls</code> thuộc về <strong>nút trigger</strong>, <code class="st-nowrap">aria-expanded</code> do plugin ghi hộ bạn. Trong bundle, <code>_setAriaExpanded(triggerArray, isOpen)</code> là nơi duy nhất chạm tới thuộc tính này, và nó chạy ở ba chỗ: constructor (chỉ khi <strong>không</strong> có <code>parent</code>), <code>show()</code>, <code>hide()</code>. Vì thế hãy khai <code class="st-nowrap">aria-expanded="false"</code> đúng với trạng thái ban đầu của markup — plugin đồng bộ từ đó chứ không suy ra từ lớp <code>.show</code>.</p>
 <ul>
 <li>Trigger không phải <code>&lt;button&gt;</code> (<code>&lt;a&gt;</code>, <code>&lt;div&gt;</code>) thì thêm <code>role="button"</code>. Data-API gọi <code>preventDefault()</code> cho <code>&lt;a&gt;</code>, nên link không nhảy trang.</li>
-<li>Khối đóng vẫn <strong>nằm trong DOM</strong> — <code>querySelector</code>, <code>textContent</code>, giá trị form vẫn đọc được; khác với <code>hidden</code> ở chỗ reboot ép <code>[hidden] { display: none !important }</code> nên không lối thoát, còn <code>.collapse</code> chỉ dùng <code>display:none</code> không <code>!important</code>. Nhưng <code>display:none</code> cũng kéo nội dung ra khỏi cây tiếp cận: link bên trong khối đóng <strong>không</strong> nhận Tab, không cần <code>tabindex="-1"</code> thủ công như thời <code>visibility: hidden</code>.</li>
-<li>v6 <strong>không</strong> thêm/bớt <code>.collapsed</code> trên nút (<code>grep '"collapsed"'</code> trong bundle = 0). CSS tự viết phải chuyển sang <code>[aria-expanded="false"]</code> / <code>[aria-expanded="true"]</code>.</li>
+<li>Khối đóng vẫn <strong>nằm trong DOM</strong> — <code>querySelector</code>, <code>textContent</code>, giá trị form vẫn đọc được; khác với <code>hidden</code> ở chỗ reboot ép <code>[hidden] { display: none !important }</code> nên không lối thoát, còn <code>.collapse</code> chỉ dùng <code>display:none</code> không <code>!important</code>. Nhưng <code>display:none</code> cũng kéo nội dung ra khỏi cây tiếp cận: link bên trong khối đóng <strong>không</strong> nhận Tab, không cần <code class="st-nowrap">tabindex="-1"</code> thủ công như thời <code>visibility: hidden</code>.</li>
+<li>v6 <strong>không</strong> thêm/bớt <code>.collapsed</code> trên nút (<code>grep '"collapsed"'</code> trong bundle = 0). CSS tự viết phải chuyển sang <code class="st-nowrap">[aria-expanded="false"]</code> / <code class="st-nowrap">[aria-expanded="true"]</code>.</li>
 <li>Docs thừa nhận Bootstrap chưa cài các tương tác phím tự chọn của mẫu accordion trong ARIA APG; muốn Lên/Xuống giữa các mục thì tự viết.</li>
 </ul>
 <h2 id="collapse-accordion-hay-details">Collapse, Accordion hay <code>&lt;details&gt;</code>?</h2>
@@ -486,14 +498,14 @@
 </tr>
 <tr>
 <td>Nhóm độc quyền</td>
-<td><code>data-bs-parent</code> (hoặc JS của bạn)</td>
+<td><code class="st-nowrap">data-bs-parent</code> (hoặc JS của bạn)</td>
 <td><code>name</code> trên <code>&lt;details&gt;</code></td>
 <td>tự viết JS</td>
 </tr>
 <tr>
 <td>Hiệu ứng, kiểu dáng</td>
-<td>có, qua <code>interpolate-size</code>; hình thức tự chọn (<code>card</code>, <code>list-group</code>, bảng)</td>
-<td>có, qua <code>::details-content</code>; bộ lớp <code>--bs-accordion-*</code></td>
+<td>có, qua <code class="st-nowrap">interpolate-size</code>; hình thức tự chọn (<code>card</code>, <code class="st-nowrap">list-group</code>, bảng)</td>
+<td>có, qua <code class="st-nowrap">::details-content</code>; bộ lớp <code class="st-nowrap">--bs-accordion-*</code></td>
 <td>mặc định không hiệu ứng, phải tự CSS</td>
 </tr>
 <tr>
@@ -541,7 +553,7 @@
 </tr>
 <tr>
 <td><code>shown.bs.collapse</code> / <code>hidden.bs.collapse</code></td>
-<td>bắn sau <code>transitionend</code>; với <code>.collapse-instant</code> thì bắn tức thì</td>
+<td>bắn sau <code>transitionend</code>; với <code class="st-nowrap">.collapse-instant</code> thì bắn tức thì</td>
 </tr>
 <tr>
 <td><code>hide.bs.collapse</code></td>
@@ -554,7 +566,7 @@
 </tbody>
 </table></div>
 <div class="callout callout-loi">
-<p>Vô số hướng dẫn v5 (và code cũ của bạn) định kiểu nút đóng bằng <code>.collapsed</code>. Ở v6 chuỗi <code>"collapsed"</code> xuất hiện <strong>0 lần</strong> trong <code>bootstrap.bundle.js</code> — plugin không bao giờ thêm hay gỡ lớp đó, nên <code>.accordion-button.collapsed</code>, <code>.collapsed .icon</code>, <code>querySelector('.collapsed')</code> đều là mã chết. Đổi sang <code>[aria-expanded="false"]</code> và <code>[aria-expanded="true"]</code>.</p>
+<p>Vô số hướng dẫn v5 (và code cũ của bạn) định kiểu nút đóng bằng <code>.collapsed</code>. Ở v6 chuỗi <code>"collapsed"</code> xuất hiện <strong>0 lần</strong> trong <code>bootstrap.bundle.js</code> — plugin không bao giờ thêm hay gỡ lớp đó, nên <code>.accordion-button.collapsed</code>, <code>.collapsed .icon</code>, <code>querySelector('.collapsed')</code> đều là mã chết. Đổi sang <code class="st-nowrap">[aria-expanded="false"]</code> và <code class="st-nowrap">[aria-expanded="true"]</code>.</p>
 </div>
 <h2 id="v5-v6">v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -572,13 +584,13 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.collapse</code>, <code>.collapsing</code>, <code>.collapse-horizontal</code></td>
-<td><code>.collapse</code>, <code>.collapse-horizontal</code>, <code>.collapse-instant</code></td>
+<td><code>.collapse</code>, <code>.collapsing</code>, <code class="st-nowrap">.collapse-horizontal</code></td>
+<td><code>.collapse</code>, <code class="st-nowrap">.collapse-horizontal</code>, <code class="st-nowrap">.collapse-instant</code></td>
 <td>Xoá mọi selector <code>.collapsing</code></td>
 </tr>
 <tr>
 <td>JS đo <code>scrollHeight</code> rồi gán <code>height</code> / <code>width</code></td>
-<td>CSS <code>interpolate-size: allow-keywords</code> + <code>@starting-style</code>, trục là <code>block-size</code> / <code>inline-size</code></td>
+<td>CSS <code>interpolate-size: allow-keywords</code> + <code class="st-nowrap">@starting-style</code>, trục là <code class="st-nowrap">block-size</code> / <code class="st-nowrap">inline-size</code></td>
 <td>Bỏ JS đo đạc; CSS tự viết đổi sang logical property</td>
 </tr>
 <tr>
@@ -592,26 +604,26 @@
 <td>Bỏ <code>toggle</code>, gọi <code>.show()</code>/<code>.hide()</code> rõ ràng</td>
 </tr>
 <tr>
-<td><code>show()/hide()/toggle()</code> trả <code>undefined</code></td>
+<td><code class="st-nowrap">show()/hide()/toggle()</code> trả <code>undefined</code></td>
 <td>trả <code>Promise</code></td>
 <td>Có thể <code>await</code> thay vì nghe event</td>
 </tr>
 <tr>
-<td><code>$transition-collapse</code> (Sass)</td>
+<td><code class="st-nowrap">$transition-collapse</code> (Sass)</td>
 <td><code>--bs-transition-collapse-property/-duration/-timing</code></td>
 <td>Đổi tên biến khi ghi đè</td>
 </tr>
 <tr>
-<td><code>.navbar-toggler</code> + <code>.collapse.navbar-collapse</code></td>
-<td>Drawer (<code>data-bs-toggle="drawer"</code>)</td>
+<td><code class="st-nowrap">.navbar-toggler</code> + <code>.collapse.navbar-collapse</code></td>
+<td>Drawer (<code class="st-nowrap">data-bs-toggle="drawer"</code>)</td>
 <td>Menu mobile viết lại, xem trang Navbar</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../thanh-phan/accordion.html">Accordion</a> — họ hàng dựng trên <code>&lt;details&gt;</code> + <code>::details-content</code>, không cần plugin.</li>
-<li><a href="../thanh-phan/card.html">Card</a> — lớp vỏ phổ biến nhất của khối collapse và lý do padding phải nằm trong <code>.card-body</code>.</li>
+<li><a href="../thanh-phan/accordion.html">Accordion</a> — họ hàng dựng trên <code>&lt;details&gt;</code> + <code class="st-nowrap">::details-content</code>, không cần plugin.</li>
+<li><a href="../thanh-phan/card.html">Card</a> — lớp vỏ phổ biến nhất của khối collapse và lý do padding phải nằm trong <code class="st-nowrap">.card-body</code>.</li>
 <li><a href="../thanh-phan/navbar.html">Navbar</a> — chỗ v5 dùng Collapse cho menu mobile, v6 thay bằng Drawer.</li>
 <li><a href="../tuy-bien/transitions.html">Transitions</a> — chỉnh bộ ba token duration/timing/property của collapse.</li>
 <li><a href="../huong-dan/migration.html">Hướng dẫn di trú</a> — mục Collapse motion và các khai tử liên quan.</li>

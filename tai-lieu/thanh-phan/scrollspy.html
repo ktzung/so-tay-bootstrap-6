@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,14 +293,14 @@
 <div class="callout callout-quan-trong">
 <p><strong>Bốn thứ phải bỏ nếu soạn theo trí nhớ v5.</strong></p>
 <ul>
-<li><code>data-bs-spy="scroll"</code> đặt trên <strong>phần tử cuộn thật</strong>, không mặc định trên <code>&lt;body&gt;</code>. Root của observer chọn bằng <code>getComputedStyle(el).overflowY === "visible" ? null : el</code> — body thường ra <code>null</code> (lấy viewport), khối cuộn riêng thì chính nó là root.</li>
+<li><code class="st-nowrap">data-bs-spy="scroll"</code> đặt trên <strong>phần tử cuộn thật</strong>, không mặc định trên <code>&lt;body&gt;</code>. Root của observer chọn bằng <code>getComputedStyle(el).overflowY === "visible" ? null : el</code> — body thường ra <code>null</code> (lấy viewport), khối cuộn riêng thì chính nó là root.</li>
 <li><code>offset</code> và <code>method</code> <strong>đã bị gỡ</strong>, không còn được parse; <code>Default</code> chỉ còn 5 khoá: <code>rootMargin</code>, <code>smoothScroll</code>, <code>target</code>, <code>threshold</code>, <code>topMargin</code>.</li>
-<li><code>data-bs-smooth-scroll</code> <strong>có thật</strong>: <code>Manipulator.getDataAttributes</code> hạ chữ đầu của mỗi key <code>data-bs-*</code>, nên <code>data-bs-top-margin</code> → <code>topMargin</code>, <code>data-bs-root-margin</code> → <code>rootMargin</code>, <code>data-bs-threshold</code> → <code>threshold</code>. Không literal nào xuất hiện trong bundle — đừng kết luận mất chỉ vì grep chuỗi không ra.</li>
-<li>ScrollSpy <strong>không có lớp CSS nào</strong> trong dist (<code>grep -c 'scrollspy\|\.spy' assets/bootstrap/css/bootstrap.css</code> ra 0): nó chỉ ghi <code>.active</code>; mọi màu đến từ <code>.nav-link.active</code>, <code>.list-group-item.active</code>, <code>.menu-item.active</code> của thành phần khác.</li>
+<li><code class="st-nowrap">data-bs-smooth-scroll</code> <strong>có thật</strong>: <code>Manipulator.getDataAttributes</code> hạ chữ đầu của mỗi key <code class="st-nowrap">data-bs-*</code>, nên <code class="st-nowrap">data-bs-top-margin</code> → <code>topMargin</code>, <code class="st-nowrap">data-bs-root-margin</code> → <code>rootMargin</code>, <code class="st-nowrap">data-bs-threshold</code> → <code>threshold</code>. Không literal nào xuất hiện trong bundle — đừng kết luận mất chỉ vì grep chuỗi không ra.</li>
+<li>ScrollSpy <strong>không có lớp CSS nào</strong> trong dist (<code>grep -c 'scrollspy\|\.spy' assets/bootstrap/css/bootstrap.css</code> ra 0): nó chỉ ghi <code>.active</code>; mọi màu đến từ <code class="st-nowrap">.nav-link.active</code>, <code class="st-nowrap">.list-group-item.active</code>, <code class="st-nowrap">.menu-item.active</code> của thành phần khác.</li>
 </ul>
 </div>
 <h2 id="không-có-lớp-css-ai-tô-sáng-link">Không có lớp CSS: ai tô sáng link</h2>
-<p><code>_process()</code> chỉ làm một việc: <code>target.classList.add("active")</code> trên <strong>link</strong>, rồi bắn sự kiện. Danh sách link lấy bằng <code>SelectorEngine.find("[href]", config.target)</code> — tức <strong>mọi</strong> neo có <code>href</code> trong <code>data-bs-target</code>, không giới hạn <code>.nav-link</code>. Ba rule dist thật sự nhìn thấy <code>.active</code> (link trần thì vô hình, phải tự viết rule kiểu <code>[href].active { background: var(–bs-theme-bg-subtle) }</code>):</p>
+<p><code>_process()</code> chỉ làm một việc: <code>target.classList.add("active")</code> trên <strong>link</strong>, rồi bắn sự kiện. Danh sách link lấy bằng <code>SelectorEngine.find("[href]", config.target)</code> — tức <strong>mọi</strong> neo có <code>href</code> trong <code class="st-nowrap">data-bs-target</code>, không giới hạn <code class="st-nowrap">.nav-link</code>. Ba rule dist thật sự nhìn thấy <code>.active</code> (link trần thì vô hình, phải tự viết rule kiểu <code>[href].active { background: var(–bs-theme-bg-subtle) }</code>):</p>
 <ul>
 <li><code>.nav-link.active, .nav-link:active { background-color: var(--bs-theme-bg-subtle, …) }</code>, đậm hơn nữa với pills (<code>.nav-pills .nav-link.active { background-color: var(--bs-theme-bg, …) }</code>); <code>.list-group-item.active { z-index: 2; … }</code> đổi cả màu chữ, nền lẫn viền.</li>
 </ul>
@@ -325,15 +337,15 @@
 </thead>
 <tbody>
 <tr>
-<td><code>data-bs-spy="scroll"</code></td>
-<td>Selector duy nhất <code>[data-bs-spy="scroll"]</code>; giá trị khác chữ <code>scroll</code> không được nhận. Khởi tạo <strong>một lần</strong> ở <code>load.bs.scrollspy.data-api</code>, quét cả document.</td>
+<td><code class="st-nowrap">data-bs-spy="scroll"</code></td>
+<td>Selector duy nhất <code class="st-nowrap">[data-bs-spy="scroll"]</code>; giá trị khác chữ <code>scroll</code> không được nhận. Khởi tạo <strong>một lần</strong> ở <code>load.bs.scrollspy.data-api</code>, quét cả document.</td>
 </tr>
 <tr>
-<td><code>data-bs-target</code></td>
-<td>Qua <code>getElement(...)</code>: chuỗi selector hoặc phần tử. <strong>Không bắt buộc là <code>.nav</code> hay <code>.list-group</code></strong> — chỉ cần khối đó chứa các neo; docs gợi ý phần tử cha của <code>.nav</code>.</td>
+<td><code class="st-nowrap">data-bs-target</code></td>
+<td>Qua <code>getElement(...)</code>: chuỗi selector hoặc phần tử. <strong>Không bắt buộc là <code>.nav</code> hay <code class="st-nowrap">.list-group</code></strong> — chỉ cần khối đó chứa các neo; docs gợi ý phần tử cha của <code>.nav</code>.</td>
 </tr>
 <tr>
-<td><code>data-bs-smooth-scroll</code> · <code>data-bs-top-margin</code> · <code>data-bs-root-margin</code> · <code>data-bs-threshold</code></td>
+<td><code class="st-nowrap">data-bs-smooth-scroll</code> · <code class="st-nowrap">data-bs-top-margin</code> · <code class="st-nowrap">data-bs-root-margin</code> · <code class="st-nowrap">data-bs-threshold</code></td>
 <td>Nạp thẳng vào <code>Default</code> (<code>threshold</code> dạng chuỗi được tách dấu phẩy). <code>rootMargin</code> đặt chuỗi sẽ <strong>thắng</strong> <code>topMargin</code>.</td>
 </tr>
 </tbody>
@@ -361,7 +373,7 @@
   &lt;p&gt;Chữ ở đây chỉ để tạo chiều dài. Với khối cao 13rem, giá trị mặc định &lt;code&gt;12%&lt;/code&gt; tương đương khoảng 25 px — mục này sẽ sáng sớm hơn hẳn.&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo khối cuộn giữa demo; so với khung ở mục trên (mặc định 12%)</p></div>
 <h2 id="nav-lồng-vì-sao-mục-cha-cũng-sáng">Nav lồng: vì sao mục cha cũng sáng</h2>
-<p><code>_activateParents()</code> đi ngược từ link được chọn: với mỗi <code>.nav</code>/<code>.list-group</code> là <strong>cha</strong> của link, nó lấy <code>SelectorEngine.prev(listGroup, ".nav-link, .nav-item &gt; .nav-link, .list-group-item")</code>. Mục cha sáng nhờ là <strong>anh chị em đứng ngay trước</strong> khối <code>.nav</code> lồng — đảo thứ tự là quan hệ cha–con biến mất. Cùng hàm đó, nếu link mang <code>.menu-item</code>, plugin không leo <code>.nav</code> mà bật <code>.active</code> cho phần tử đứng ngay trước <code>.menu</code> nếu nó có <code>data-bs-toggle="menu"</code>; link trong menu đóng vẫn được soi vì <code>[href]</code> quét lúc <code>refresh()</code> bất kể menu mở hay đóng.</p>
+<p><code>_activateParents()</code> đi ngược từ link được chọn: với mỗi <code>.nav</code>/<code class="st-nowrap">.list-group</code> là <strong>cha</strong> của link, nó lấy <code>SelectorEngine.prev(listGroup, ".nav-link, .nav-item &gt; .nav-link, .list-group-item")</code>. Mục cha sáng nhờ là <strong>anh chị em đứng ngay trước</strong> khối <code>.nav</code> lồng — đảo thứ tự là quan hệ cha–con biến mất. Cùng hàm đó, nếu link mang <code class="st-nowrap">.menu-item</code>, plugin không leo <code>.nav</code> mà bật <code>.active</code> cho phần tử đứng ngay trước <code>.menu</code> nếu nó có <code class="st-nowrap">data-bs-toggle="menu"</code>; link trong menu đóng vẫn được soi vì <code>[href]</code> quét lúc <code>refresh()</code> bất kể menu mở hay đóng.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nav lồng hai cấp</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-4"&gt;
     &lt;nav id="ss3-nav" class="nav nav-pills flex-column align-items-stretch pe-3 border-end"&gt;
@@ -388,7 +400,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo khối cuộn giữa demo: cả mục cha lẫn mục con đều sáng</p></div>
 <h2 id="smoothscroll-cuộn-mượt-rồi-mới-trả-hash">smoothScroll: cuộn mượt rồi mới trả hash</h2>
-<p>Bật <code>data-bs-smooth-scroll="true"</code> khiến plugin bắt <code>click.bs.scrollspy</code> delegated trên <code>data-bs-target</code>. Thứ tự trong mã: <code>preventDefault()</code> → <code>scrollTo({behavior:"smooth"})</code> (hoặc <code>"auto"</code> nếu <code>prefers-reduced-motion</code>, hoặc khoảng cách ≤ 2 px) → chờ <code>scrollend</code> kèm fallback idle 100 ms → <strong>lúc đó mới</strong> <code>history.replaceState(null,"",hash)</code>, đặt <code>tabindex="-1"</code> và <code>focus({preventScroll:true})</code> lên mục tiêu.</p>
+<p>Bật <code>data-bs-smooth-scroll="true"</code> khiến plugin bắt <code>click.bs.scrollspy</code> delegated trên <code class="st-nowrap">data-bs-target</code>. Thứ tự trong mã: <code>preventDefault()</code> → <code>scrollTo({behavior:"smooth"})</code> (hoặc <code>"auto"</code> nếu <code class="st-nowrap">prefers-reduced-motion</code>, hoặc khoảng cách ≤ 2 px) → chờ <code>scrollend</code> kèm fallback idle 100 ms → <strong>lúc đó mới</strong> <code>history.replaceState(null,"",hash)</code>, đặt <code class="st-nowrap">tabindex="-1"</code> và <code>focus({preventScroll:true})</code> lên mục tiêu.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bấm link để cuộn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-4"&gt;
     &lt;div id="ss5-nav" class="list-group"&gt;
@@ -410,7 +422,7 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm một link — hash chỉ đổi sau khi khối cuộn dừng</p></div>
 <p>Điểm dừng tính bằng <code>section.offsetTop - element.offsetTop</code>: phép trừ chỉ đúng khi heading và khối cuộn <strong>chung một gốc toạ độ</strong>. Đặt <code>position: relative</code> lên chính khối cuộn (cách phổ biến để làm mốc cho phần tử absolute bên trong) biến mỗi heading thành con trực tiếp và làm vị trí dừng lệch. Kiểm chứng: bật <code>smoothScroll</code>, bấm mục cuối, đo <code>el.scrollTop</code> trong console.</p>
 <h2 id="sidebar-dính-mép-trên">Sidebar dính mép trên</h2>
-<p>Trong khối cuộn riêng, <code>.position-sticky</code> + <code>.top-0</code> ghim cột mục lục vào mép trên <strong>của khối đó</strong> — không cần <code>.sticky-top</code>, vốn bám viewport và nằm trong media query. Sidebar hẹp thì thêm <code>.nav-overflow</code> để mục tràn tự gom vào nút “…”.</p>
+<p>Trong khối cuộn riêng, <code class="st-nowrap">.position-sticky</code> + <code class="st-nowrap">.top-0</code> ghim cột mục lục vào mép trên <strong>của khối đó</strong> — không cần <code class="st-nowrap">.sticky-top</code>, vốn bám viewport và nằm trong media query. Sidebar hẹp thì thêm <code class="st-nowrap">.nav-overflow</code> để mục tràn tự gom vào nút “…”.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Mục lục dính trong khối cuộn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div id="ss6-box" class="overflow-auto border rounded-2 p-3" style="height: 15rem" tabindex="0" data-bs-spy="scroll" data-bs-target="#ss6-nav"&gt;
   &lt;div class="d-flex align-items-start gap-4"&gt;
     &lt;nav id="ss6-nav" class="nav nav-pills flex-column align-items-stretch position-sticky top-0 pe-3 border-end" style="min-width: 9rem"&gt;
@@ -452,22 +464,22 @@
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>bootstrap<span class="op">.</span><span class="at">ScrollSpy</span><span class="op">.</span><span class="fu">getOrCreateInstance</span>(box)<span class="op">.</span><span class="fu">refresh</span>()</span></code></pre></div>
 <h2 id="trợ-năng-phần-plugin-không-làm">Trợ năng: phần plugin KHÔNG làm</h2>
 <div class="callout callout-can-bao">
-<p><strong>ScrollSpy không ghi <code>aria-current</code>.</strong> <code>grep -n aria-current assets/bootstrap/js/bootstrap.bundle.js</code> chỉ ra ba dòng, thuộc đúng hai plugin: indicator của Carousel (<code>"true"</code>) và ô ngày của Datepicker (<code>"date"</code>). Với mục lục theo cuộn, <code>.active</code> một mình nó vô hình với máy đọc màn hình — bạn phải tự ghi trong handler ở trên. <code>aria-current="true"</code> là lựa chọn trung tính và khớp cách chính Bootstrap dùng; <code>"location"</code> dành cho vị trí trong tập có tính không gian, <code>"step"</code> hợp với wizard hơn.</p>
+<p><strong>ScrollSpy không ghi <code class="st-nowrap">aria-current</code>.</strong> <code>grep -n aria-current assets/bootstrap/js/bootstrap.bundle.js</code> chỉ ra ba dòng, thuộc đúng hai plugin: indicator của Carousel (<code>"true"</code>) và ô ngày của Datepicker (<code>"date"</code>). Với mục lục theo cuộn, <code>.active</code> một mình nó vô hình với máy đọc màn hình — bạn phải tự ghi trong handler ở trên. <code class="st-nowrap">aria-current="true"</code> là lựa chọn trung tính và khớp cách chính Bootstrap dùng; <code>"location"</code> dành cho vị trí trong tập có tính không gian, <code>"step"</code> hợp với wizard hơn.</p>
 </div>
 <ul>
 <li>Plugin <strong>không bao giờ tự cuộn</strong> khi bạn cuộn trang; nó chỉ đọc. Chỉ <code>smoothScroll</code> cuộn, và chỉ khi người dùng <strong>bấm</strong> link. Đừng bind <code>activate.bs.scrollspy</code> rồi gọi <code>scrollIntoView()</code> — đó là công thức chắc chắn làm mất chỗ đặt focus.</li>
-<li>Khối cuộn phải có <code>tabindex="0"</code>, nếu không người dùng bàn phím không cuộn được nó. Sentinel cũng là <code>div</code> thật nối vào cuối khối cuộn (<code>width:0;height:0;visibility:hidden</code>) — <code>:last-child</code> của bạn sẽ thấy nó.</li>
+<li>Khối cuộn phải có <code>tabindex="0"</code>, nếu không người dùng bàn phím không cuộn được nó. Sentinel cũng là <code>div</code> thật nối vào cuối khối cuộn (<code>width:0;height:0;visibility:hidden</code>) — <code class="st-nowrap">:last-child</code> của bạn sẽ thấy nó.</li>
 </ul>
 <h2 id="sổ-tay-tự-làm-gì">Sổ tay tự làm gì</h2>
-<p>Mục lục cạnh trang của bộ sổ tay này <strong>không</strong> dùng plugin. Đo trong <code>assets/js/so-tay.js</code>: một listener <code>scroll</code> thụ động so <code>el.offsetTop &lt;= window.scrollY + 110</code> rồi bật/tắt lớp <code>is-active</code> trên <code>.st-toc__link</code>. Nó gộp chung handler với thanh tiến độ đọc và dùng lớp riêng của giao diện sổ tay — nên nếu bạn đọc trang này bằng đúng bộ UI đó, hai cơ chế chạy song song và không đứa nào ghi đè đứa kia: plugin ghi <code>.active</code>, trang này ghi <code>is-active</code>.</p>
+<p>Mục lục cạnh trang của bộ sổ tay này <strong>không</strong> dùng plugin. Đo trong <code class="st-nowrap">assets/js/so-tay.js</code>: một listener <code>scroll</code> thụ động so <code>el.offsetTop &lt;= window.scrollY + 110</code> rồi bật/tắt lớp <code class="st-nowrap">is-active</code> trên <code class="st-nowrap">.st-toc__link</code>. Nó gộp chung handler với thanh tiến độ đọc và dùng lớp riêng của giao diện sổ tay — nên nếu bạn đọc trang này bằng đúng bộ UI đó, hai cơ chế chạy song song và không đứa nào ghi đè đứa kia: plugin ghi <code>.active</code>, trang này ghi <code class="st-nowrap">is-active</code>.</p>
 <h2 id="bẫy">Bẫy</h2>
 <div class="callout callout-loi">
-<p><strong>Docs có <code>.scrollspy-example</code> — dist không sinh ra nó.</strong> Đó là CSS riêng của getbootstrap.com để đặt chiều cao khối cuộn; <code>grep -c 'scrollspy' assets/bootstrap/css/bootstrap.css</code> ra 0. Chép nguyên văn vào dự án, bạn có một lớp không rule và một khối <strong>không cuộn được</strong>, vì thứ làm nó cuộn là <code>height</code> + <code>overflow-y</code> mà bạn bỏ lại trên site docs. Hãy tự cho chiều cao và <code>.overflow-auto</code> như các demo ở trên.</p>
+<p><strong>Docs có <code class="st-nowrap">.scrollspy-example</code> — dist không sinh ra nó.</strong> Đó là CSS riêng của getbootstrap.com để đặt chiều cao khối cuộn; <code>grep -c 'scrollspy' assets/bootstrap/css/bootstrap.css</code> ra 0. Chép nguyên văn vào dự án, bạn có một lớp không rule và một khối <strong>không cuộn được</strong>, vì thứ làm nó cuộn là <code>height</code> + <code class="st-nowrap">overflow-y</code> mà bạn bỏ lại trên site docs. Hãy tự cho chiều cao và <code class="st-nowrap">.overflow-auto</code> như các demo ở trên.</p>
 </div>
 <ul>
-<li><strong>Id phải có tiền tố theo khung demo.</strong> <code>getElementById</code> quét <strong>cả document</strong>, còn plugin lại đòi <code>element.contains(section)</code>. Hai khung cùng đặt <code>#home</code> thì khung dưới trông như hỏng: link trỏ tới phần tử nằm ngoài khối cuộn của nó nên bị loại im lặng. Toàn bộ id trang này mang tiền tố <code>ss&lt;n&gt;-</code>, giống quy ước <code>tb1-</code>…<code>tb7-</code> của trang Tab.</li>
-<li><strong>Sửa mã trong ô demo thì scrollspy chết.</strong> Data API chỉ quét <code>[data-bs-spy="scroll"]</code> một lần ở <code>window.load</code>; markup mới do khung demo bơm lại không được khởi tạo. Gõ <code>bootstrap.ScrollSpy.getOrCreateInstance(document.querySelector("#ss1-box"))</code> vào console để hồi sinh.</li>
-<li><strong><code>.h-100</code> trên khối cuộn không tạo ra cuộn</strong>: cần <code>height</code>/<code>max-height</code> tường minh cộng <code>.overflow-auto</code>; thiếu một trong hai thì <code>overflowY</code> tính ra <code>visible</code> và plugin chuyển sang soi viewport. Nhiều link cùng trỏ một id thì <code>_linkBySection.set()</code> ghi đè — link <strong>cuối</strong> theo thứ tự DOM mới nhận <code>.active</code>.</li>
+<li><strong>Id phải có tiền tố theo khung demo.</strong> <code>getElementById</code> quét <strong>cả document</strong>, còn plugin lại đòi <code>element.contains(section)</code>. Hai khung cùng đặt <code>#home</code> thì khung dưới trông như hỏng: link trỏ tới phần tử nằm ngoài khối cuộn của nó nên bị loại im lặng. Toàn bộ id trang này mang tiền tố <code class="st-nowrap">ss&lt;n&gt;-</code>, giống quy ước <code class="st-nowrap">tb1-</code>…<code class="st-nowrap">tb7-</code> của trang Tab.</li>
+<li><strong>Sửa mã trong ô demo thì scrollspy chết.</strong> Data API chỉ quét <code class="st-nowrap">[data-bs-spy="scroll"]</code> một lần ở <code>window.load</code>; markup mới do khung demo bơm lại không được khởi tạo. Gõ <code>bootstrap.ScrollSpy.getOrCreateInstance(document.querySelector("#ss1-box"))</code> vào console để hồi sinh.</li>
+<li><strong><code class="st-nowrap">.h-100</code> trên khối cuộn không tạo ra cuộn</strong>: cần <code>height</code>/<code class="st-nowrap">max-height</code> tường minh cộng <code class="st-nowrap">.overflow-auto</code>; thiếu một trong hai thì <code>overflowY</code> tính ra <code>visible</code> và plugin chuyển sang soi viewport. Nhiều link cùng trỏ một id thì <code>_linkBySection.set()</code> ghi đè — link <strong>cuối</strong> theo thứ tự DOM mới nhận <code>.active</code>.</li>
 </ul>
 <h2 id="v5-v6">v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -511,7 +523,7 @@
 </tr>
 <tr>
 <td>Muốn cuộn mượt phải tự viết</td>
-<td><code>data-bs-smooth-scroll</code> + trả hash sau khi dừng + <code>focus({preventScroll:true})</code></td>
+<td><code class="st-nowrap">data-bs-smooth-scroll</code> + trả hash sau khi dừng + <code>focus({preventScroll:true})</code></td>
 <td>Keyboard và công nghệ hỗ trợ được lo sẵn</td>
 </tr>
 <tr>
@@ -520,7 +532,7 @@
 <td><code>#item.1</code>, <code>#path%2Fx</code> chạy thẳng</td>
 </tr>
 <tr>
-<td>Ghi <code>.active</code>, không ghi <code>aria-current</code></td>
+<td>Ghi <code>.active</code>, không ghi <code class="st-nowrap">aria-current</code></td>
 <td>Như cũ</td>
 <td>Trợ năng bạn vẫn phải tự làm</td>
 </tr>
@@ -528,9 +540,9 @@
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../thanh-phan/nav.html">Nav</a>: <code>.nav-link.active</code> và <code>.nav-pills .nav-link.active</code> — phần nhìn của link được soi.</li>
-<li><a href="../thanh-phan/list-group.html">List group</a>: <code>.list-group-item.active</code> đi kèm <code>.list-group-item-action</code>.</li>
-<li><a href="../tro-giup/position.html">Position</a>: vì sao <code>.sticky-top</code> bám viewport còn <code>.position-sticky</code> ghim vào khối cuộn gần nhất.</li>
+<li><a href="../thanh-phan/nav.html">Nav</a>: <code class="st-nowrap">.nav-link.active</code> và <code>.nav-pills .nav-link.active</code> — phần nhìn của link được soi.</li>
+<li><a href="../thanh-phan/list-group.html">List group</a>: <code class="st-nowrap">.list-group-item.active</code> đi kèm <code class="st-nowrap">.list-group-item-action</code>.</li>
+<li><a href="../tro-giup/position.html">Position</a>: vì sao <code class="st-nowrap">.sticky-top</code> bám viewport còn <code class="st-nowrap">.position-sticky</code> ghim vào khối cuộn gần nhất.</li>
 <li><a href="../thanh-phan/nav-overflow.html">Nav overflow</a>: gom mục tràn khi sidebar hẹp.</li>
 <li><a href="../thanh-phan/tab.html">Tab</a>: đoạn <code>shown.bs.tab</code> + <code>refresh()</code> ở trên giải quyết đúng trường hợp tab ẩn.</li>
 </ul>

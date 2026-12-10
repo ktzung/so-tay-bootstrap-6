@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,10 +291,10 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p>Bốn thứ đổi so với v5: (1) <code>.form-range</code> giờ đặt trên <strong><code>&lt;div&gt;</code> bọc</strong>, không còn trên <code>&lt;input&gt;</code> — input mang <code>.form-range-input</code>; (2) phần tô (fill) của rãnh chạy bằng custom property <code>--bs-range-fill</code> (0–1) mà <strong>plugin <code>Range</code> ghi</strong> lúc chạy; (3) thêm <strong>bubble</strong> (<code>data-bs-bubble</code>) và <strong>tick marks</strong> (nối <code>&lt;datalist&gt;</code> qua <code>list</code>); (4) <code>.is-invalid</code> / <code>.is-valid</code> giờ gắn trên <code>.form-range-input</code>, không gắn trên wrapper.</p>
+<p>Bốn thứ đổi so với v5: (1) <code class="st-nowrap">.form-range</code> giờ đặt trên <strong><code>&lt;div&gt;</code> bọc</strong>, không còn trên <code>&lt;input&gt;</code> — input mang <code class="st-nowrap">.form-range-input</code>; (2) phần tô (fill) của rãnh chạy bằng custom property <code class="st-nowrap">--bs-range-fill</code> (0–1) mà <strong>plugin <code>Range</code> ghi</strong> lúc chạy; (3) thêm <strong>bubble</strong> (<code class="st-nowrap">data-bs-bubble</code>) và <strong>tick marks</strong> (nối <code>&lt;datalist&gt;</code> qua <code>list</code>); (4) <code class="st-nowrap">.is-invalid</code> / <code class="st-nowrap">.is-valid</code> giờ gắn trên <code class="st-nowrap">.form-range-input</code>, không gắn trên wrapper.</p>
 </div>
 <h2 id="wrapper-và-input-hai-lớp">Wrapper và input: hai lớp</h2>
-<p>Dist khai báo <strong>58 rule</strong> cho họ <code>.form-range*</code>. Hai lớp bạn tự viết chỉ là <code>.form-range</code> (khối bọc, <code>position:relative; display:block; width:100%</code>) và <code>.form-range-input</code> (chính <code>&lt;input type="range"&gt;</code>, <code>appearance:none; background-color:transparent</code>). Bốn lớp còn lại do plugin sinh — xem bảng dưới.</p>
+<p>Dist khai báo <strong>58 rule</strong> cho họ <code class="st-nowrap">.form-range*</code>. Hai lớp bạn tự viết chỉ là <code class="st-nowrap">.form-range</code> (khối bọc, <code>position:relative; display:block; width:100%</code>) và <code class="st-nowrap">.form-range-input</code> (chính <code>&lt;input type="range"&gt;</code>, <code>appearance:none; background-color:transparent</code>). Bốn lớp còn lại do plugin sinh — xem bảng dưới.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cấu trúc tối thiểu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;label class="form-label" for="rg1"&gt;Độ mờ nền&lt;/label&gt;
 &lt;div class="form-range"&gt;
   &lt;input type="range" class="form-range-input" id="rg1" min="0" max="100" value="45"
@@ -291,7 +303,7 @@
 &lt;small class="form-text"&gt;`.form-range` ôm token, `.form-range-input` vẽ rãnh và núm.&lt;/small&gt;</textarea></div></div></div><p class="st-demo__hint">Rãnh chưa tô màu vì khung demo chưa khởi tạo plugin — đây chính là điểm khác v5</p></div>
 <p>Chiều cao input không phải hằng số: <code>height: calc(var(--bs-range-thumb-height) + var(--bs-focus-ring-width) * 2)</code>. Đo trong Chromium với giá trị mặc định: núm <code>16px</code>, vòng focus <code>3px</code> → input cao <strong>22px</strong>, rãnh cao <code>8px</code> (<code>--bs-range-track-height: 0.5rem</code>).</p>
 <h2 id="hợp-đồng-bs-range-fill">Hợp đồng –bs-range-fill</h2>
-<p>Docs giải thích lý do: CSS không đọc được giá trị của input, và chỉ Firefox có <code>::-moz-range-progress</code>, nên Bootstrap chuyển phần tô màu cho JavaScript. Plugin <code>Range</code> (một trong 19 plugin của bundle, <code>NAME = "range"</code>) tính tỉ lệ rồi ghi thẳng lên wrapper:</p>
+<p>Docs giải thích lý do: CSS không đọc được giá trị của input, và chỉ Firefox có <code class="st-nowrap">::-moz-range-progress</code>, nên Bootstrap chuyển phần tô màu cho JavaScript. Plugin <code>Range</code> (một trong 19 plugin của bundle, <code>NAME = "range"</code>) tính tỉ lệ rồi ghi thẳng lên wrapper:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> wrapper <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;.form-range&#39;</span>)<span class="op">;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> range <span class="op">=</span> bootstrap<span class="op">.</span><span class="at">Range</span><span class="op">.</span><span class="fu">getOrCreateInstance</span>(wrapper)<span class="op">;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -299,7 +311,7 @@
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;.form-range-input&#39;</span>)<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&#39;changed.bs.range&#39;</span><span class="op">,</span> e <span class="kw">=&gt;</span> {</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(e<span class="op">.</span><span class="at">value</span>)<span class="op">;</span> <span class="co">// số hiện tại, payload tên là &quot;value&quot;</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
-<p>Rãnh webkit nhận màu tô từ gradient do <code>.form-range-input::-webkit-slider-runnable-track</code> khai báo: hai điểm dừng của <code>linear-gradient</code> cùng dùng biểu thức <code>calc(var(--bs-range-thumb-width) * 0.5 + var(--bs-range-fill, 0) * (100% - var(--bs-range-thumb-width)))</code>, nên vị trí cắt chạy theo <code>--bs-range-fill</code>. Muốn tự chạy mà không cần plugin, đặt token ngay trong markup — đã đo: nhân tô dừng đúng 60% khi ghi <code>style="--bs-range-fill:.6"</code> trên input.</p>
+<p>Rãnh webkit nhận màu tô từ gradient do <code>.form-range-input::-webkit-slider-runnable-track</code> khai báo: hai điểm dừng của <code class="st-nowrap">linear-gradient</code> cùng dùng biểu thức <code>calc(var(--bs-range-thumb-width) * 0.5 + var(--bs-range-fill, 0) * (100% - var(--bs-range-thumb-width)))</code>, nên vị trí cắt chạy theo <code class="st-nowrap">--bs-range-fill</code>. Muốn tự chạy mà không cần plugin, đặt token ngay trong markup — đã đo: nhân tô dừng đúng 60% khi ghi <code>style="--bs-range-fill:.6"</code> trên input.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tô màu chạy theo giá trị, không cần plugin</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;label class="form-label" for="rg2"&gt;Âm lượng&lt;/label&gt;
 &lt;div class="form-range"&gt;
   &lt;input type="range" class="form-range-input" id="rg2" min="0" max="100" value="30"
@@ -324,48 +336,48 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.form-range</code></td>
+<td><code class="st-nowrap">.form-range</code></td>
 <td>bạn</td>
-<td>Khối bọc <code>position:relative</code>, sở hữu 23 token <code>--bs-range-*</code></td>
+<td>Khối bọc <code>position:relative</code>, sở hữu 23 token <code class="st-nowrap">--bs-range-*</code></td>
 </tr>
 <tr>
-<td><code>.form-range-input</code></td>
+<td><code class="st-nowrap">.form-range-input</code></td>
 <td>bạn</td>
 <td><code>&lt;input type="range"&gt;</code> đã gỡ giao diện gốc</td>
 </tr>
 <tr>
-<td><code>.form-range-bubble</code></td>
+<td><code class="st-nowrap">.form-range-bubble</code></td>
 <td>plugin <code>Range</code></td>
 <td>Bong bóng giá trị, mượn lớp tooltip: <code>form-range-bubble tooltip bs-tooltip-top show</code></td>
 </tr>
 <tr>
-<td><code>.form-range-ticks</code></td>
+<td><code class="st-nowrap">.form-range-ticks</code></td>
 <td>plugin <code>Range</code></td>
-<td>Lưới <code>display:grid</code> chứa vạch, <code>grid-template-columns</code> tính theo tỉ lệ</td>
+<td>Lưới <code>display:grid</code> chứa vạch, <code class="st-nowrap">grid-template-columns</code> tính theo tỉ lệ</td>
 </tr>
 <tr>
-<td><code>.form-range-tick</code></td>
+<td><code class="st-nowrap">.form-range-tick</code></td>
 <td>plugin <code>Range</code></td>
 <td>Một vạch, vẽ bằng <code>::before</code></td>
 </tr>
 <tr>
-<td><code>.form-range-tick-label</code></td>
+<td><code class="st-nowrap">.form-range-tick-label</code></td>
 <td>plugin <code>Range</code></td>
 <td>Nhãn dưới vạch</td>
 </tr>
 </tbody>
 </table></div>
-<p>Bốn lớp sau nằm trong hằng <code>CLASS_NAME_BUBBLE</code>, <code>CLASS_NAME_TICKS</code>, <code>CLASS_NAME_TICK</code>, <code>CLASS_NAME_TICK_LABEL</code> của <code>js/src/range.ts</code> — bạn <strong>không</strong> viết chúng trong HTML; plugin thêm vào và xoá đi khi <code>dispose()</code>.</p>
+<p>Bốn lớp sau nằm trong hằng <code>CLASS_NAME_BUBBLE</code>, <code>CLASS_NAME_TICKS</code>, <code>CLASS_NAME_TICK</code>, <code>CLASS_NAME_TICK_LABEL</code> của <code class="st-nowrap">js/src/range.ts</code> — bạn <strong>không</strong> viết chúng trong HTML; plugin thêm vào và xoá đi khi <code>dispose()</code>.</p>
 <h2 id="bubble-báo-giá-trị">Bubble báo giá trị</h2>
-<p>Bubble mặc định <strong>tắt</strong>: <code>Range.Default = { bubble: false, formatter: null }</code>. Bật bằng <code>data-bs-bubble</code> trên wrapper — viết trần (giá trị rỗng) hay <code>="true"</code> đều được, vì <code>Manipulator.getDataAttributes</code> trả <code>null</code> cho chuỗi rỗng và <code>_configAfterMerge</code> đổi <code>null</code> thành <code>true</code>.</p>
+<p>Bubble mặc định <strong>tắt</strong>: <code>Range.Default = { bubble: false, formatter: null }</code>. Bật bằng <code class="st-nowrap">data-bs-bubble</code> trên wrapper — viết trần (giá trị rỗng) hay <code>="true"</code> đều được, vì <code>Manipulator.getDataAttributes</code> trả <code>null</code> cho chuỗi rỗng và <code>_configAfterMerge</code> đổi <code>null</code> thành <code>true</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bubble theo núm</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;label class="form-label" for="rg3"&gt;Độ sáng&lt;/label&gt;
 &lt;div class="form-range mt-6" data-bs-bubble="true"&gt;
   &lt;input type="range" class="form-range-input" id="rg3" min="0" max="100" value="70"
          onpointerdown="window.bootstrap.Range.getOrCreateInstance(this.closest('.form-range'))"&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm hoặc kéo núm một lần để khởi tạo plugin — bong bóng hiện ra rồi bám theo</p></div>
-<p>Chừa chỗ phía trên: bubble cao <code>33px</code> cộng <code>margin-bottom: var(--bs-tooltip-arrow-height)</code> (<code>6.4px</code>) → cần khoảng <strong>~40px</strong> tính từ mép trên wrapper. Không chừa thì nó bị khung demo cắt mất hơn 14px. Dùng <code>.mt-6</code> trên wrapper; <code>padding-top</code> <strong>không</strong> cứu được vì <code>bottom: 100%</code> của phần tử absolute tính theo padding box.</p>
+<p>Chừa chỗ phía trên: bubble cao <code>33px</code> cộng <code>margin-bottom: var(--bs-tooltip-arrow-height)</code> (<code>6.4px</code>) → cần khoảng <strong>~40px</strong> tính từ mép trên wrapper. Không chừa thì nó bị khung demo cắt mất hơn 14px. Dùng <code class="st-nowrap">.mt-6</code> trên wrapper; <code class="st-nowrap">padding-top</code> <strong>không</strong> cứu được vì <code>bottom: 100%</code> của phần tử absolute tính theo padding box.</p>
 <h2 id="tick-marks-từ-datalist">Tick marks từ datalist</h2>
-<p><code>_createTicks()</code> đọc thuộc tính <code>list</code> của input, tìm <code>&lt;datalist&gt;</code> bằng <code>getElementById</code>, rồi dựng một vạch cho mỗi <code>&lt;option&gt;</code>. Nhãn lấy từ <code>option.label</code> — thuộc tính <code>label</code>, nếu thiếu thì rơi về nội dung text của option. Vạch đầu/cuối được <code>align-items</code> ép sát mép, và <code>padding-inline: calc(var(--bs-range-thumb-width) * 0.5)</code> làm vạch trùng đúng vùng núm đi được.</p>
+<p><code>_createTicks()</code> đọc thuộc tính <code>list</code> của input, tìm <code>&lt;datalist&gt;</code> bằng <code>getElementById</code>, rồi dựng một vạch cho mỗi <code>&lt;option&gt;</code>. Nhãn lấy từ <code>option.label</code> — thuộc tính <code>label</code>, nếu thiếu thì rơi về nội dung text của option. Vạch đầu/cuối được <code class="st-nowrap">align-items</code> ép sát mép, và <code>padding-inline: calc(var(--bs-range-thumb-width) * 0.5)</code> làm vạch trùng đúng vùng núm đi được.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Vạch chia từ datalist</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;label class="form-label" for="rg4"&gt;Nhiệt độ&lt;/label&gt;
 &lt;div class="form-range mt-6" data-bs-bubble="true"&gt;
   &lt;input type="range" class="form-range-input" id="rg4" min="0" max="100" step="25" value="50" list="rg4-list"
@@ -378,23 +390,23 @@
   &lt;option value="75"&gt;&lt;/option&gt;
   &lt;option value="100" label="Nóng"&gt;&lt;/option&gt;
 &lt;/datalist&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào rãnh để khởi tạo — 3 nhãn hiện ra, 2 option không label chỉ có vạch</p></div>
-<p>Vạch không cần cách đều nhau: plugin xếp stops <code>[0, ...tỉ lệ, 1]</code> rồi đặt <code>grid-template-columns</code> bằng hiệu kề nhau — với datalist ba điểm ở trên đo được <code>0fr 0.5fr 0.5fr 0fr</code>. Đổi <code>min</code>/<code>max</code>/<code>list</code>/nội dung option xong thì gọi <code>range.update()</code> để dựng lại.</p>
+<p>Vạch không cần cách đều nhau: plugin xếp stops <code>[0, ...tỉ lệ, 1]</code> rồi đặt <code class="st-nowrap">grid-template-columns</code> bằng hiệu kề nhau — với datalist ba điểm ở trên đo được <code>0fr 0.5fr 0.5fr 0fr</code>. Đổi <code>min</code>/<code>max</code>/<code>list</code>/nội dung option xong thì gọi <code>range.update()</code> để dựng lại.</p>
 <h2 id="họ-token-bẫy-tên-bs-range-">Họ token: bẫy tên –bs-range-</h2>
-<p>Lớp mang <code>form-</code>, token thì <strong>không</strong>: chúng thuộc họ <code>--bs-range-*</code>. Tìm <code>--bs-form-range-*</code> sẽ ra 0 kết quả.</p>
+<p>Lớp mang <code class="st-nowrap">form-</code>, token thì <strong>không</strong>: chúng thuộc họ <code class="st-nowrap">--bs-range-*</code>. Tìm <code class="st-nowrap">--bs-form-range-*</code> sẽ ra 0 kết quả.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="at">--</span> <span class="st">&#39;--bs-range-[a-z-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 24</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="at">--</span> <span class="st">&#39;--bs-form-range&#39;</span> assets/bootstrap/css/bootstrap.css                          <span class="co"># 0</span></span></code></pre></div>
-<p>24 tên gồm <strong>23 token khai báo trên <code>.form-range</code></strong> (họ <code>-track-</code>, <code>-thumb-</code>, <code>-tick-</code>) cộng <code>--bs-range-fill</code> — cái sau không khai ở đâu cả, plugin ghi inline lúc chạy. Token khai ngay trên lớp, nên đè ở <code>:root</code> không ăn; phải đè trên chính wrapper hoặc trên phần tử cha.</p>
+<p>24 tên gồm <strong>23 token khai báo trên <code class="st-nowrap">.form-range</code></strong> (họ <code class="st-nowrap">-track-</code>, <code class="st-nowrap">-thumb-</code>, <code class="st-nowrap">-tick-</code>) cộng <code class="st-nowrap">--bs-range-fill</code> — cái sau không khai ở đâu cả, plugin ghi inline lúc chạy. Token khai ngay trên lớp, nên đè ở <code>:root</code> không ăn; phải đè trên chính wrapper hoặc trên phần tử cha.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đổi màu bằng .theme-*, đổi cỡ bằng token</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-4"&gt;
   &lt;div class="form-range"&gt;&lt;input type="range" class="form-range-input" min="0" max="100" value="70" style="--bs-range-fill:.7" aria-label="Primary"&gt;&lt;/div&gt;
   &lt;div class="form-range theme-danger"&gt;&lt;input type="range" class="form-range-input" min="0" max="100" value="45" style="--bs-range-fill:.45" aria-label="Danger"&gt;&lt;/div&gt;
   &lt;div class="form-range theme-success" style="--bs-range-thumb-width:1.5rem; --bs-range-track-height:.75rem"&gt;&lt;input type="range" class="form-range-input" min="0" max="100" value="55" style="--bs-range-fill:.55" aria-label="Success"&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Không dòng JS nào — .theme-danger tô theo màu theme, token đổi núm và rãnh</p></div>
-<p>Núm và phần tô cùng lấy <code>var(--bs-theme-bg, var(--bs-primary-base))</code>, nên một lớp <code>.theme-&lt;màu&gt;</code> trên wrapper đổi cả hai — đã đo: <code>.theme-danger</code> cho nhân màu <code>rgb(230, 40, 69)</code>. Muốn đổi riêng, đè <code>--bs-range-thumb-bg</code> hoặc <code>--bs-range-track-fill-bg</code> trên wrapper.</p>
+<p>Núm và phần tô cùng lấy <code>var(--bs-theme-bg, var(--bs-primary-base))</code>, nên một lớp <code>.theme-&lt;màu&gt;</code> trên wrapper đổi cả hai — đã đo: <code class="st-nowrap">.theme-danger</code> cho nhân màu <code>rgb(230, 40, 69)</code>. Muốn đổi riêng, đè <code class="st-nowrap">--bs-range-thumb-bg</code> hoặc <code class="st-nowrap">--bs-range-track-fill-bg</code> trên wrapper.</p>
 <div class="callout callout-loi">
-<p><strong>Token viền núm hỏng sẵn.</strong> Dist khai <code>--bs-range-thumb-border: var(--bs-range-thumb-bg) solid var(--bs-border-color)</code> — shorthand <code>border</code> chỉ nhận <strong>một</strong> <code>&lt;color&gt;</code>, nên khi biến được thay vào, khai báo thành vô hiệu và núm <strong>không có viền</strong> (đo pixel: mép núm không xuất hiện <code>--bs-border-color</code>). Đây là chỗ docs và dist lệch nhau; đừng mô tả núm v6 “có viền”. Muốn có viền thật, tự đặt token bằng giá trị hợp lệ: <code>--bs-range-thumb-border: 3px solid var(--bs-bg-body)</code>.</p>
+<p><strong>Token viền núm hỏng sẵn.</strong> Dist khai <code>--bs-range-thumb-border: var(--bs-range-thumb-bg) solid var(--bs-border-color)</code> — shorthand <code>border</code> chỉ nhận <strong>một</strong> <code>&lt;color&gt;</code>, nên khi biến được thay vào, khai báo thành vô hiệu và núm <strong>không có viền</strong> (đo pixel: mép núm không xuất hiện <code class="st-nowrap">--bs-border-color</code>). Đây là chỗ docs và dist lệch nhau; đừng mô tả núm v6 “có viền”. Muốn có viền thật, tự đặt token bằng giá trị hợp lệ: <code>--bs-range-thumb-border: 3px solid var(--bs-bg-body)</code>.</p>
 </div>
 <h2 id="trạng-thái-và-kiểm-dữ-liệu">Trạng thái và kiểm dữ liệu</h2>
-<p><code>.form-range-input:disabled</code> gỡ <code>pointer-events</code> và chuyển núm sang <code>--bs-range-thumb-disabled-bg</code> (<code>var(--bs-fg-3)</code>). Còn màu lỗi/xanh đến từ <code>.is-invalid</code> / <code>.is-valid</code> <strong>trên input</strong>, và phần feedback phải là <strong>anh em kề sau</strong> <code>.form-range</code> (selector <code>~</code>): <code>.form-range:has(.form-range-input.is-invalid) ~ .invalid-feedback</code>.</p>
+<p><code>.form-range-input:disabled</code> gỡ <code class="st-nowrap">pointer-events</code> và chuyển núm sang <code>--bs-range-thumb-disabled-bg</code> (<code class="st-nowrap">var(--bs-fg-3)</code>). Còn màu lỗi/xanh đến từ <code class="st-nowrap">.is-invalid</code> / <code class="st-nowrap">.is-valid</code> <strong>trên input</strong>, và phần feedback phải là <strong>anh em kề sau</strong> <code class="st-nowrap">.form-range</code> (selector <code>~</code>): <code>.form-range:has(.form-range-input.is-invalid) ~ .invalid-feedback</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Báo lỗi và báo hợp lệ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
   &lt;label class="form-label" for="rg5"&gt;Mức khuếch đại&lt;/label&gt;
   &lt;div class="form-range"&gt;
@@ -408,7 +420,7 @@
   &lt;button type="button" class="btn btn-outline theme-danger" onclick="document.getElementById('rg5').classList.toggle('is-invalid')"&gt;Báo lỗi&lt;/button&gt;
   &lt;button type="button" class="btn btn-outline theme-success" onclick="document.getElementById('rg5').classList.toggle('is-valid')"&gt;Báo hợp lệ&lt;/button&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm nút để bật/tắt is-invalid, is-valid — nhân và núm đổi màu theo</p></div>
-<p>Đường thứ hai — <code>[data-bs-validate]</code> — vẫn chạy cho range: <code>[data-bs-validate] .form-range-input:user-invalid { --bs-range-track-fill-bg: var(--bs-danger-bg) }</code>, và muốn có màu xanh thì phải viết <code>[data-bs-validate~="valid"]</code>, tức <code>data-bs-validate="valid"</code>.</p>
+<p>Đường thứ hai — <code class="st-nowrap">[data-bs-validate]</code> — vẫn chạy cho range: <code>[data-bs-validate] .form-range-input:user-invalid { --bs-range-track-fill-bg: var(--bs-danger-bg) }</code>, và muốn có màu xanh thì phải viết <code>[data-bs-validate~="valid"]</code>, tức <code class="st-nowrap">data-bs-validate="valid"</code>.</p>
 <h2 id="từ-v5-lên-v6">Từ v5 lên v6</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -431,50 +443,50 @@
 </tr>
 <tr>
 <td>Không có phần tô</td>
-<td><code>--bs-range-fill</code> (0–1), plugin ghi inline</td>
-<td>Thêm <code>.form-range</code> hợp lệ là đủ, plugin tự quét</td>
+<td><code class="st-nowrap">--bs-range-fill</code> (0–1), plugin ghi inline</td>
+<td>Thêm <code class="st-nowrap">.form-range</code> hợp lệ là đủ, plugin tự quét</td>
 </tr>
 <tr>
-<td>Sass <code>$form-range-track-bg</code>, <code>$form-range-thumb-width</code></td>
-<td><code>--bs-range-track-bg</code>, <code>--bs-range-thumb-width</code></td>
+<td>Sass <code class="st-nowrap">$form-range-track-bg</code>, <code class="st-nowrap">$form-range-thumb-width</code></td>
+<td><code class="st-nowrap">--bs-range-track-bg</code>, <code class="st-nowrap">--bs-range-thumb-width</code></td>
 <td>Đổi chỗ đè biến sang theo lớp</td>
 </tr>
 <tr>
-<td><code>.form-range:disabled</code></td>
+<td><code class="st-nowrap">.form-range:disabled</code></td>
 <td><code>.form-range-input:disabled</code></td>
 <td>Đẩy <code>disabled</code> xuống input, giữ wrapper</td>
 </tr>
 <tr>
-<td><code>.form-range</code> focus bằng <code>box-shadow</code></td>
+<td><code class="st-nowrap">.form-range</code> focus bằng <code class="st-nowrap">box-shadow</code></td>
 <td>Núm focus bằng <code>outline: var(--bs-focus-ring)</code></td>
 <td>Không tự thêm box-shadow nữa</td>
 </tr>
 <tr>
 <td>(không có)</td>
-<td><code>data-bs-bubble</code>, <code>&lt;datalist&gt;</code> + <code>list</code></td>
+<td><code class="st-nowrap">data-bs-bubble</code>, <code>&lt;datalist&gt;</code> + <code>list</code></td>
 <td>Tính năng mới, bật khi cần</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Tìm token theo tên lớp.</strong> <code>--bs-form-range-*</code> = 0 kết quả; họ thật là <code>--bs-range-*</code> = 24 tên.</li>
-<li><strong>Đè token ở <code>:root</code>.</strong> 23 token khai ngay trong rule <code>.form-range</code>, nên phải ghi đè trên wrapper (hoặc lớp của bạn) mới thắng.</li>
-<li><strong>Quên khởi tạo trong trang động.</strong> <code>onDocumentReady</code> quét <code>.form-range</code> <strong>một lần</strong> lúc tải trang; markup nạp sau (fetch, <code>innerHTML</code>, SPA) phải tự gọi <code>bootstrap.Range.getOrCreateInstance(el)</code>. Đây cũng là lý do khung demo của sổ tay không tự có bubble — mã demo được bơm sau khi Bootstrap đã quét xong.</li>
-<li><strong><code>data-bs-formatter</code> không tồn tại trên thực tế.</strong> <code>formatter</code> có kiểu <code>(function|null)</code>; chuỗi từ attribute không pass <code>_typeCheckConfig</code> và ném <code>TypeError: RANGE: Option "formatter" provided type "string"</code>. Chỉ truyền được bằng JavaScript.</li>
+<li><strong>Tìm token theo tên lớp.</strong> <code class="st-nowrap">--bs-form-range-*</code> = 0 kết quả; họ thật là <code class="st-nowrap">--bs-range-*</code> = 24 tên.</li>
+<li><strong>Đè token ở <code>:root</code>.</strong> 23 token khai ngay trong rule <code class="st-nowrap">.form-range</code>, nên phải ghi đè trên wrapper (hoặc lớp của bạn) mới thắng.</li>
+<li><strong>Quên khởi tạo trong trang động.</strong> <code>onDocumentReady</code> quét <code class="st-nowrap">.form-range</code> <strong>một lần</strong> lúc tải trang; markup nạp sau (fetch, <code>innerHTML</code>, SPA) phải tự gọi <code>bootstrap.Range.getOrCreateInstance(el)</code>. Đây cũng là lý do khung demo của sổ tay không tự có bubble — mã demo được bơm sau khi Bootstrap đã quét xong.</li>
+<li><strong><code class="st-nowrap">data-bs-formatter</code> không tồn tại trên thực tế.</strong> <code>formatter</code> có kiểu <code>(function|null)</code>; chuỗi từ attribute không pass <code>_typeCheckConfig</code> và ném <code>TypeError: RANGE: Option "formatter" provided type "string"</code>. Chỉ truyền được bằng JavaScript.</li>
 <li><strong>Kỳ vọng viền núm.</strong> Xem callout đỏ ở trên — token mặc định vô hiệu.</li>
-<li><strong>Đặt feedback trong wrapper.</strong> Selector dùng <code>~</code>, nên <code>.invalid-feedback</code> phải là anh em của <code>.form-range</code>, không phải con của nó.</li>
+<li><strong>Đặt feedback trong wrapper.</strong> Selector dùng <code>~</code>, nên <code class="st-nowrap">.invalid-feedback</code> phải là anh em của <code class="st-nowrap">.form-range</code>, không phải con của nó.</li>
 </ul>
 <div class="callout callout-meo">
 <p>Cấu hình thật của plugin gọn đúng hai khoá: <code>bubble</code> (boolean, mặc định <code>false</code>) và <code>formatter</code> (function, mặc định <code>null</code>). <code>update()</code> dựng lại bubble và vạch chia; <code>dispose()</code> xoá phần tử plugin đã thêm. Sự kiện <code>changed.bs.range</code> bắn trên <strong>input</strong>, payload là <code>event.value</code>. Muốn định dạng số thập phân, dùng <code>formatter</code> chứ đừng tự vá DOM.</p>
 </div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bieu-mau/form-control.html"><code>.form-control</code> và họ biểu mẫu</a> — họ <code>.form-*</code> đầy đủ và cách token gắn trên lớp.</li>
-<li><a href="../bieu-mau/field.html"><code>.form-field</code></a> — khối lưới chuẩn để đặt nhãn, mô tả và feedback cạnh thanh trượt.</li>
-<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu biểu mẫu</a> — hai đường <code>is-*</code> và <code>data-bs-validate</code>.</li>
+<li><a href="../bieu-mau/form-control.html"><code class="st-nowrap">.form-control</code> và họ biểu mẫu</a> — họ <code class="st-nowrap">.form-*</code> đầy đủ và cách token gắn trên lớp.</li>
+<li><a href="../bieu-mau/field.html"><code class="st-nowrap">.form-field</code></a> — khối lưới chuẩn để đặt nhãn, mô tả và feedback cạnh thanh trượt.</li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu biểu mẫu</a> — hai đường <code class="st-nowrap">is-*</code> và <code class="st-nowrap">data-bs-validate</code>.</li>
 <li><a href="../thanh-phan/progress.html">Progress</a> — dải màu ngang thuần CSS, không cần plugin như fill của range.</li>
-<li><a href="../thanh-phan/tooltip.html">Tooltip</a> — bộ lớp mà <code>.form-range-bubble</code> mượn lại.</li>
+<li><a href="../thanh-phan/tooltip.html">Tooltip</a> — bộ lớp mà <code class="st-nowrap">.form-range-bubble</code> mượn lại.</li>
 </ul>
 
       </article>

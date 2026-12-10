@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn điều đổi so với v5 mà bạn phải biết trước khi dùng lại code cũ.</strong> (1) Tên responsive đổi trật tự prefix: <code>.vstack-md</code> → <code>.md:vstack</code> — bảng migration chính thức xác nhận, và dist sinh đủ sáu tầng tới <code>.2xl:vstack</code>. (2) <code>.hstack</code> không còn là <code>inline-flex</code>: cả hai lớp giờ cùng <code>display:flex</code>, kích hoạt qua biến <code>--bs-stack-*</code>. (3) Rule gốc <strong>không chứa <code>gap</code></strong> — khoảng cách do <code>.gap-*</code> đặt, cùng một cơ chế với <code>.row</code> và <code>.grid</code>. (4) Hàng <code>md:hstack</code> trở lên nằm trong <strong><code>@container</code></strong>, không phải <code>@media</code>: chúng bám bề rộng khối cha có <code>container-type</code>, không bám cửa sổ.</p>
+<p><strong>Bốn điều đổi so với v5 mà bạn phải biết trước khi dùng lại code cũ.</strong> (1) Tên responsive đổi trật tự prefix: <code class="st-nowrap">.vstack-md</code> → <code>.md:vstack</code> — bảng migration chính thức xác nhận, và dist sinh đủ sáu tầng tới <code>.2xl:vstack</code>. (2) <code>.hstack</code> không còn là <code class="st-nowrap">inline-flex</code>: cả hai lớp giờ cùng <code>display:flex</code>, kích hoạt qua biến <code class="st-nowrap">--bs-stack-*</code>. (3) Rule gốc <strong>không chứa <code>gap</code></strong> — khoảng cách do <code class="st-nowrap">.gap-*</code> đặt, cùng một cơ chế với <code>.row</code> và <code>.grid</code>. (4) Hàng <code>md:hstack</code> trở lên nằm trong <strong><code>@container</code></strong>, không phải <code>@media</code>: chúng bám bề rộng khối cha có <code class="st-nowrap">container-type</code>, không bám cửa sổ.</p>
 </div>
 <h2 id="hstack-và-.vstack-thực-chất-làm-gì">.hstack và .vstack thực chất làm gì</h2>
 <p>Nghiệm trực tiếp từ <code>assets/bootstrap/css/bootstrap.css</code> (alpha.2):</p>
@@ -296,7 +308,7 @@
 <p>Đọc kỹ bạn thấy kiến trúc đã khác v5: một rule chung cho mọi phần tử có tên lớp chứa <code>hstack</code>/<code>vstack</code>, còn <code>.vstack</code>/<code>.hstack</code> chỉ <strong>đặt biến</strong>, không lặp lại thuộc tính. Ba hệ quả thực dụng:</p>
 <ul>
 <li><code>display:flex</code> đồng nghĩa stack <strong>chiếm hết một hàng</strong> theo nghĩa block; con của nó mới là thứ co giãn.</li>
-<li><code>align-self:stretch</code> khiến bản thân stack kéo đầy trục chéo <strong>khi nó nằm trong một flex container khác</strong> — đặt stack cạnh nhau trong hàng flex, chúng cao bằng nhau.</li>
+<li><code class="st-nowrap">align-self:stretch</code> khiến bản thân stack kéo đầy trục chéo <strong>khi nó nằm trong một flex container khác</strong> — đặt stack cạnh nhau trong hàng flex, chúng cao bằng nhau.</li>
 <li><code>flex:1 1 auto</code> áp cho chính stack, nên trong hàng flex nó lớn dần chiếm chỗ trống; ghi <code>--bs-stack-flex:0 0 auto</code> lên phần tử để tắt.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.vstack — xếp dọc, con chiếm hết bề rộng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
@@ -310,15 +322,15 @@
   &lt;div class="st-cell p-2"&gt;Third item&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Không có flex-wrap: hết chỗ thì nén lại, không tràn xuống dòng.</p></div>
 <div class="callout callout-loi">
-<p>Docs 6.0 còn chép <code>.hstack</code> “vertically centered by default” — <strong>dist alpha.2 đặt <code>align-items:flex-start</code></strong>, không phải <code>center</code>. Muốn căn giữa dọc như v5, thêm lớp <code>align-items-center</code> vào phần tử stack hoặc tự ghi <code>style="--bs-stack-align-items:center"</code>.</p>
+<p>Docs 6.0 còn chép <code>.hstack</code> “vertically centered by default” — <strong>dist alpha.2 đặt <code class="st-nowrap">align-items:flex-start</code></strong>, không phải <code>center</code>. Muốn căn giữa dọc như v5, thêm lớp <code class="st-nowrap">align-items-center</code> vào phần tử stack hoặc tự ghi <code>style="--bs-stack-align-items:center"</code>.</p>
 </div>
 <h2 id="gap-khoảng-cách-lấy-từ-đâu">gap: khoảng cách lấy từ đâu</h2>
-<p>Rule stack không khai báo khoảng cách; bạn thêm <code>.gap-*</code> và nó áp lên đúng trục mà stack đang chạy (<code>gap</code> tự hiểu cho <code>column</code> hay <code>row</code>). Đây là điểm v6 nhất quán cả hệ: <code>.row</code> dist mang <code>gap:var(--bs-gutter-y) var(--bs-gutter-x)</code>, <code>.grid</code> mang <code>--bs-gap</code> — nghĩa là <a href="../bo-cuc/gutters.html">gutters</a>, <a href="../bo-cuc/css-grid.html">CSS grid</a> và stack <strong>đọc cùng một nguồn số đo</strong> từ map <code>$spacers</code>.</p>
+<p>Rule stack không khai báo khoảng cách; bạn thêm <code class="st-nowrap">.gap-*</code> và nó áp lên đúng trục mà stack đang chạy (<code>gap</code> tự hiểu cho <code>column</code> hay <code>row</code>). Đây là điểm v6 nhất quán cả hệ: <code>.row</code> dist mang <code>gap:var(--bs-gutter-y) var(--bs-gutter-x)</code>, <code>.grid</code> mang <code class="st-nowrap">--bs-gap</code> — nghĩa là <a href="../bo-cuc/gutters.html">gutters</a>, <a href="../bo-cuc/css-grid.html">CSS grid</a> và stack <strong>đọc cùng một nguồn số đo</strong> từ map <code>$spacers</code>.</p>
 <div class="callout callout-ghi-chu">
-<p>Thang spacer v6 có <strong>13 bậc (0–12)</strong> và giá trị đã đổi so với v5: nghiệm dist cho <code>.gap-1</code> = <code>0.25rem</code>, <code>.gap-3</code> = <code>0.5rem</code>, <code>.gap-5</code> = <code>1rem</code>, <code>.gap-7</code> = <code>1.5rem</code>. Cùng một tên <code>gap-3</code>, stack v6 hở ít hơn v5 một nửa — nhìn mã cũ đừng đoán số đo. Bảng đầy đủ ở trang <a href="../tien-ich/spacing.html">Spacing utilities</a>.</p>
+<p>Thang spacer v6 có <strong>13 bậc (0–12)</strong> và giá trị đã đổi so với v5: nghiệm dist cho <code class="st-nowrap">.gap-1</code> = <code>0.25rem</code>, <code class="st-nowrap">.gap-3</code> = <code>0.5rem</code>, <code class="st-nowrap">.gap-5</code> = <code>1rem</code>, <code class="st-nowrap">.gap-7</code> = <code>1.5rem</code>. Cùng một tên <code class="st-nowrap">gap-3</code>, stack v6 hở ít hơn v5 một nửa — nhìn mã cũ đừng đoán số đo. Bảng đầy đủ ở trang <a href="../tien-ich/spacing.html">Spacing utilities</a>.</p>
 </div>
 <h2 id="ms-auto-đẩy-đuôi-.vr-kẻ-vách">.ms-auto đẩy đuôi, .vr kẻ vách</h2>
-<p>Trong stack ngang, <code>margin-inline-start:auto</code> ăn hết chỗ trống phía trước nó — đây là cách v6 (và cả v5) tách một nhóm sang mép phải mà không cần <code>justify-content</code>. Kèm <code>.vr</code> làm vạch dọc, dist đặt nó là <code>inline-block; align-self:stretch</code> nên nó tự cao bằng nội dung hàng:</p>
+<p>Trong stack ngang, <code class="st-nowrap">margin-inline-start:auto</code> ăn hết chỗ trống phía trước nó — đây là cách v6 (và cả v5) tách một nhóm sang mép phải mà không cần <code class="st-nowrap">justify-content</code>. Kèm <code>.vr</code> làm vạch dọc, dist đặt nó là <code>inline-block; align-self:stretch</code> nên nó tự cao bằng nội dung hàng:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.hstack + .ms-auto + .vr</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="hstack gap-3"&gt;
   &lt;div class="st-cell p-2"&gt;First item&lt;/div&gt;
   &lt;div class="st-cell p-2 ms-auto"&gt;Second item&lt;/div&gt;
@@ -326,7 +338,7 @@
   &lt;div class="st-cell p-2"&gt;Third item&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Xem trang Vertical rule ở mục Xem tiếp để đổi màu và bề dày vạch.</p></div>
 <h2 id="responsive-đừng-nhầm-hai-cơ-chế">Responsive: đừng nhầm hai cơ chế</h2>
-<p>v5 đặt prefix <strong>sau</strong> tên lớp (<code>.hstack-md</code>); v6 đặt <strong>trước</strong> sau dấu hai chấm. Bảng đối chiếu, đã nghiệm từng tên trong dist:</p>
+<p>v5 đặt prefix <strong>sau</strong> tên lớp (<code class="st-nowrap">.hstack-md</code>); v6 đặt <strong>trước</strong> sau dấu hai chấm. Bảng đối chiếu, đã nghiệm từng tên trong dist:</p>
 <div class="st-table-wrap"><table>
 <thead>
 <tr>
@@ -337,23 +349,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.hstack-sm</code></td>
+<td><code class="st-nowrap">.hstack-sm</code></td>
 <td><code>.sm:hstack</code></td>
 <td><code>@container (width &gt;= 576px)</code></td>
 </tr>
 <tr>
-<td><code>.vstack-md</code></td>
+<td><code class="st-nowrap">.vstack-md</code></td>
 <td><code>.md:vstack</code></td>
 <td><code>@container (width &gt;= 768px)</code></td>
 </tr>
 <tr>
-<td><code>.hstack-xxl</code></td>
+<td><code class="st-nowrap">.hstack-xxl</code></td>
 <td><code>.2xl:hstack</code></td>
 <td><code>@container (width &gt;= 1536px)</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Ba tầng còn lại (<code>lg:</code>, <code>xl:</code> và bản <code>vstack</code> của từng tầng) cũng có mặt đầy đủ. Nhưng vì nằm trong <code>@container</code>, chúng <strong>chỉ nhả khi stack có khối cha là query container</strong> — dist sinh sẵn <code>.stack-container { container-type:inline-size }</code>; bao stack bằng nó (hoặc <code>.contains-inline</code>, xem <a href="../tien-ich/flex-grid.html">Bố cục</a>) thì prefix bám bề rộng cha. Muốn bám <strong>cửa sổ</strong> như thói quen cũ, đường đi là họ <code>d-*</code> vốn nằm trong <code>@media</code>:</p>
+<p>Ba tầng còn lại (<code>lg:</code>, <code>xl:</code> và bản <code>vstack</code> của từng tầng) cũng có mặt đầy đủ. Nhưng vì nằm trong <code>@container</code>, chúng <strong>chỉ nhả khi stack có khối cha là query container</strong> — dist sinh sẵn <code>.stack-container { container-type:inline-size }</code>; bao stack bằng nó (hoặc <code class="st-nowrap">.contains-inline</code>, xem <a href="../tien-ich/flex-grid.html">Bố cục</a>) thì prefix bám bề rộng cha. Muốn bám <strong>cửa sổ</strong> như thói quen cũ, đường đi là họ <code class="st-nowrap">d-*</code> vốn nằm trong <code>@media</code>:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bám cửa sổ: d-grid + md:d-flex</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-grid gap-2 md:d-flex"&gt;
   &lt;button type="button" class="btn-solid theme-primary"&gt;Save changes&lt;/button&gt;
   &lt;button type="button" class="btn-outline theme-secondary"&gt;Cancel&lt;/button&gt;
@@ -365,7 +377,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn bề rộng ở ô trên thanh công cụ để xem layout đổi — demo này là container query thật sự.</p></div>
 <div class="callout callout-can-bao">
-<p>Đặt <code>.md:hstack</code> mà <strong>không</strong> có cha <code>.stack-container</code>/<code>.contains-inline</code>: điều kiện <code>@container</code> vô nghiệm, lớp im lặng không bao giờ áp — stack nằm ngang vĩnh viễn. Đây là lỗi gõ theo thói quen <code>.md:col-6</code> (vốn bám cửa sổ). Kiểm nhanh: phần tử có lớp <code>stack-container</code> hoặc <code>container-type</code> ở tổ tiên hay không.</p>
+<p>Đặt <code>.md:hstack</code> mà <strong>không</strong> có cha <code class="st-nowrap">.stack-container</code>/<code class="st-nowrap">.contains-inline</code>: điều kiện <code>@container</code> vô nghiệm, lớp im lặng không bao giờ áp — stack nằm ngang vĩnh viễn. Đây là lỗi gõ theo thói quen <code class="st-nowrap">.md:col-6</code> (vốn bám cửa sổ). Kiểm nhanh: phần tử có lớp <code class="st-nowrap">stack-container</code> hoặc <code class="st-nowrap">container-type</code> ở tổ tiên hay không.</p>
 </div>
 <h2 id="form-đăng-nhập-gọn-với-.vstack-gap-3">Form đăng nhập gọn với .vstack gap-3</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Form đăng nhập: một vstack duy nhất</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form class="vstack gap-3 w-50 mx-auto"&gt;
@@ -379,7 +391,7 @@
   &lt;/div&gt;
   &lt;button type="submit" class="btn-solid theme-primary"&gt;Đăng nhập&lt;/button&gt;
 &lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Không div đệm, không mb-* rải rác — gap lo hết khoảng giữa.</p></div>
-<p>Nhãn dính chặt ô nhập nhờ cặp label–input nằm trong <strong>cùng một div đệm</strong>; các div đệm đó mới là con trực tiếp của vstack và được <code>gap-3</code> tách ra. Nếu mọi thứ là con trực tiếp của vstack, nhãn sẽ trôi khỏi ô nhập — lỗi phổ biến khi bỏ <code>div</code> đệm.</p>
+<p>Nhãn dính chặt ô nhập nhờ cặp label–input nằm trong <strong>cùng một div đệm</strong>; các div đệm đó mới là con trực tiếp của vstack và được <code class="st-nowrap">gap-3</code> tách ra. Nếu mọi thứ là con trực tiếp của vstack, nhãn sẽ trôi khỏi ô nhập — lỗi phổ biến khi bỏ <code>div</code> đệm.</p>
 <div class="callout callout-meo">
 <p>Vì mọi thứ chạy qua biến, bạn “bẻ” stack tại chỗ mà không cần lớp mới: <code>style="--bs-stack-align-items:center"</code> cho hàng <code>.hstack</code> cao thấp lẫn lộn, hay <code>style="--bs-stack-flex:0 0 auto"</code> khi stack nằm trong một flex row khác và không muốn bị phình.</p>
 </div>
@@ -387,17 +399,17 @@
 <p>Trả lời dứt khoát: <strong>một chiều, không cần cột, không cần xuống dòng → stack; cần mặt lưới → row/col.</strong> Cụ thể:</p>
 <ul>
 <li>Dùng stack khi bạn xếp một chuỗi phần tử <strong>theo đúng một trục</strong>: nút cạnh nhau, field chồng nhau, avatar + chữ trong card. Stack ngắn hơn vì một lớp thay cho <code>d-flex flex-direction-* align-items-*</code>, và <code>gap</code> tự đúng trục — trong khi <code>.row</code> phải nghĩ đơn vị 12.</li>
-<li>Dùng <code>.row</code>/<code>.col</code> khi cần: <strong>wrap</strong> xuống dòng ở màn hẹp (stack không mang <code>flex-wrap</code>, hết chỗ là nén — chữ bên trong tự vỡ dòng nhưng phần tử không sang hàng mới); <strong>bề rộng theo cột</strong> (<code>.md:col-6</code>, <code>.lg:col-4</code>); <strong>offset</strong>; hay các con nằm <strong>trên nhiều hàng</strong> với tỉ lệ khác nhau.</li>
+<li>Dùng <code>.row</code>/<code>.col</code> khi cần: <strong>wrap</strong> xuống dòng ở màn hẹp (stack không mang <code class="st-nowrap">flex-wrap</code>, hết chỗ là nén — chữ bên trong tự vỡ dòng nhưng phần tử không sang hàng mới); <strong>bề rộng theo cột</strong> (<code class="st-nowrap">.md:col-6</code>, <code class="st-nowrap">.lg:col-4</code>); <strong>offset</strong>; hay các con nằm <strong>trên nhiều hàng</strong> với tỉ lệ khác nhau.</li>
 <li>Đừng dùng stack thay <code>.grid</code> cho layout cả trang: <code>.grid</code> mới là thứ có <code>subgrid</code>, hàng/cột 2 chiều theo container query.</li>
 </ul>
 <p>Nói gọn: stack quyết định <em>trật tự và khoảng cách</em>, row/col/grid quyết định <em>kích thước</em>. Chọn theo câu hỏi bạn đang trả lời.</p>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../tro-giup/vertical-rule.html">Vertical rule</a> — vạch dọc <code>.vr</code> dùng độc lập ngoài stack.</li>
-<li><a href="../tien-ich/spacing.html">Spacing utilities</a> — map <code>$spacers</code> 13 bậc đằng sau <code>.gap-*</code>.</li>
-<li><a href="../bo-cuc/gutters.html">Gutters</a> — vì sao <code>g-*</code> và <code>gap-*</code> cùng một nguồn số đo.</li>
+<li><a href="../tien-ich/spacing.html">Spacing utilities</a> — map <code>$spacers</code> 13 bậc đằng sau <code class="st-nowrap">.gap-*</code>.</li>
+<li><a href="../bo-cuc/gutters.html">Gutters</a> — vì sao <code class="st-nowrap">g-*</code> và <code class="st-nowrap">gap-*</code> cùng một nguồn số đo.</li>
 <li><a href="../bo-cuc/css-grid.html">CSS grid</a> — bậc tiếp theo khi một trục không đủ.</li>
-<li><a href="../tien-ich/flex-grid.html">Flex và grid utilities</a> — bộ <code>d-*</code>/<code>align-*</code> để tự dựng stack khi cần kiểm soát từng thuộc tính.</li>
+<li><a href="../tien-ich/flex-grid.html">Flex và grid utilities</a> — bộ <code class="st-nowrap">d-*</code>/<code class="st-nowrap">align-*</code> để tự dựng stack khi cần kiểm soát từng thuộc tính.</li>
 </ul>
 
       </article>

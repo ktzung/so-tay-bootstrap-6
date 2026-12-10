@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Ba đổi khác so với v5 mà bạn phải biết trước khi viết dòng code đầu tiên.</strong> Một: sàn phiên bản nhảy lên Chrome/Edge 138, Firefox 147, Safari 26 — <em>theo tài liệu chính thức</em>. Hai: v6 <strong>không kèm fallback, không prefix, không polyfill</strong> cho trình duyệt dưới sàn; docs nói thẳng “pages will not render correctly”, và thứ chết đầu tiên là màu. Ba: JavaScript ship dưới dạng <strong>ES module thuần</strong>, không có <code>window.bootstrap</code>. Sổ tay này chạy <code>file://</code>, nên mọi trang ở đây nạp bản IIFE tự sinh thay vì bản chính thức — xem mục dưới.</p>
+<p><strong>Ba đổi khác so với v5 mà bạn phải biết trước khi viết dòng code đầu tiên.</strong> Một: sàn phiên bản nhảy lên Chrome/Edge 138, Firefox 147, Safari 26 — <em>theo tài liệu chính thức</em>. Hai: v6 <strong>không kèm fallback, không prefix, không polyfill</strong> cho trình duyệt dưới sàn; docs nói thẳng “pages will not render correctly”, và thứ chết đầu tiên là màu. Ba: JavaScript ship dưới dạng <strong>ES module thuần</strong>, không có <code>window.bootstrap</code>. Sổ tay này chạy <code class="st-nowrap">file://</code>, nên mọi trang ở đây nạp bản IIFE tự sinh thay vì bản chính thức — xem mục dưới.</p>
 </div>
 <h2 id="chính-sách-hỗ-trợ-chép-từ-tài-liệu-chính-thức">Chính sách hỗ trợ, chép từ tài liệu chính thức</h2>
 <p>Docs 6.0 mô tả chính sách là “bản ổn định mới nhất của mọi trình duyệt lớn, cộng một dải phiên bản cũ hơn của mỗi engine”, và trỏ toàn bộ quy tắc về tệp <code>.browserslistrc</code> nằm trong <strong>repo Bootstrap</strong>:</p>
@@ -337,7 +349,7 @@
 <td>Không cộng đặc tính — xương sống của reboot và theme</td>
 </tr>
 <tr>
-<td><code>color-mix()</code></td>
+<td><code class="st-nowrap">color-mix()</code></td>
 <td>311</td>
 <td><em>Color system</em>; docs: hỗ trợ đầy đủ trên sàn</td>
 </tr>
@@ -349,17 +361,17 @@
 <tr>
 <td><code>:has()</code></td>
 <td>170</td>
-<td>docs: biểu mẫu, nút có menu; dist: <code>.form-field</code> hai cột, <code>.switch:has(input:checked)</code></td>
+<td>docs: biểu mẫu, nút có menu; dist: <code class="st-nowrap">.form-field</code> hai cột, <code>.switch:has(input:checked)</code></td>
 </tr>
 <tr>
-<td><code>light-dark()</code></td>
+<td><code class="st-nowrap">light-dark()</code></td>
 <td>85</td>
 <td>docs ghi rõ đây là <strong>ngưỡng cứng</strong> của sàn, không có fallback</td>
 </tr>
 <tr>
 <td><code>@media</code></td>
 <td>150</td>
-<td>Breakpoint, <code>prefers-reduced-motion</code>, <code>prefers-color-scheme</code>, <code>pointer</code></td>
+<td>Breakpoint, <code class="st-nowrap">prefers-reduced-motion</code>, <code class="st-nowrap">prefers-color-scheme</code>, <code>pointer</code></td>
 </tr>
 <tr>
 <td><code>@container</code></td>
@@ -367,42 +379,42 @@
 <td>docs: card group, list group ngang — <strong>và</strong> cần tổ tiên là khối query</td>
 </tr>
 <tr>
-<td><code>prefers-reduced-motion</code></td>
+<td><code class="st-nowrap">prefers-reduced-motion</code></td>
 <td>65</td>
-<td>Trợ năng; <strong>60</strong> lần ở dạng <code>no-preference</code>, chỉ <strong>5</strong> lần ở dạng <code>reduce</code></td>
+<td>Trợ năng; <strong>60</strong> lần ở dạng <code class="st-nowrap">no-preference</code>, chỉ <strong>5</strong> lần ở dạng <code>reduce</code></td>
 </tr>
 <tr>
-<td><code>forced-colors</code></td>
+<td><code class="st-nowrap">forced-colors</code></td>
 <td>34</td>
 <td>Chế độ High Contrast của Windows — rất ít tài liệu nói tới</td>
 </tr>
 <tr>
-<td><code>container-type</code></td>
+<td><code class="st-nowrap">container-type</code></td>
 <td>13</td>
-<td>Đặt trên 6 nhóm: <code>.table-responsive</code> (+5 tầng), <code>.nav-overflow</code>, <code>.stepper-overflow</code>, <code>.stack-container</code>, <code>.contains-inline</code>, <code>.contains-size</code></td>
+<td>Đặt trên 6 nhóm: <code class="st-nowrap">.table-responsive</code> (+5 tầng), <code class="st-nowrap">.nav-overflow</code>, <code class="st-nowrap">.stepper-overflow</code>, <code class="st-nowrap">.stack-container</code>, <code class="st-nowrap">.contains-inline</code>, <code class="st-nowrap">.contains-size</code></td>
 </tr>
 <tr>
-<td><code>@starting-style</code></td>
+<td><code class="st-nowrap">@starting-style</code></td>
 <td>16</td>
-<td>Cùng <code>transition-behavior</code> (4) và <code>interpolate-size</code> (2) làm hiệu ứng mở/đóng chạy</td>
+<td>Cùng <code class="st-nowrap">transition-behavior</code> (4) và <code class="st-nowrap">interpolate-size</code> (2) làm hiệu ứng mở/đóng chạy</td>
 </tr>
 <tr>
 <td><code>dvh</code></td>
 <td>8</td>
-<td><code>.dvh-100</code>, <code>.min-dvh-100</code>, chiều cao dialog/menu; <strong><code>svh</code> = 0</strong>, <strong><code>lvh</code> = 0</strong></td>
+<td><code class="st-nowrap">.dvh-100</code>, <code class="st-nowrap">.min-dvh-100</code>, chiều cao dialog/menu; <strong><code>svh</code> = 0</strong>, <strong><code>lvh</code> = 0</strong></td>
 </tr>
 <tr>
-<td><code>text-wrap</code></td>
+<td><code class="st-nowrap">text-wrap</code></td>
 <td>6</td>
-<td><code>.text-wrap</code> <code>.text-nowrap</code> <code>.text-balance</code> <code>.text-pretty</code></td>
+<td><code class="st-nowrap">.text-wrap</code> <code class="st-nowrap">.text-nowrap</code> <code class="st-nowrap">.text-balance</code> <code class="st-nowrap">.text-pretty</code></td>
 </tr>
 <tr>
-<td><code>::details-content</code></td>
+<td><code class="st-nowrap">::details-content</code></td>
 <td>5</td>
 <td>docs: alpha.1 dùng như <em>progressive enhancement</em>; sàn mới biến nó thành mặc định</td>
 </tr>
 <tr>
-<td><code>scroll-snap</code></td>
+<td><code class="st-nowrap">scroll-snap</code></td>
 <td>5</td>
 <td>Carousel — docs: chạm, cuộn, bàn phím đều native</td>
 </tr>
@@ -413,23 +425,23 @@
 </tr>
 </tbody>
 </table></div>
-<p>Hai phép đếm đáng chú ý vì chúng <strong>bằng 0</strong>: <code>container-name</code> (mọi container query trong dist đều unnamed — một <code>.contains-inline</code> bao ngoài bắt gặp khối query gần nhất chứ không theo tên) và <code>view-transition</code>. docs liệt kê <em>same-document view transitions</em> vào nhóm newly supported, nhưng bản dựng chưa dùng: bạn dùng được cho mã của mình, đừng đoán rằng Bootstrap đã tự chuyển cảnh.</p>
+<p>Hai phép đếm đáng chú ý vì chúng <strong>bằng 0</strong>: <code class="st-nowrap">container-name</code> (mọi container query trong dist đều unnamed — một <code class="st-nowrap">.contains-inline</code> bao ngoài bắt gặp khối query gần nhất chứ không theo tên) và <code class="st-nowrap">view-transition</code>. docs liệt kê <em>same-document view transitions</em> vào nhóm newly supported, nhưng bản dựng chưa dùng: bạn dùng được cho mã của mình, đừng đoán rằng Bootstrap đã tự chuyển cảnh.</p>
 <div class="callout callout-meo">
-<p>docs dành riêng một mục “Not available yet”, và dist <strong>nhất quán</strong> với mục đó: <code>anchor</code> xuất hiện 0 lần trong CSS (29 lần trong bundle chỉ là thuật ngữ định vị của Floating UI), <code>commandfor</code> = 0, <code>appearance: base-select</code> = 0, <code>text-box-trim</code> = 0. Đúng như docs nói — anchor positioning chưa đủ mặt trên Firefox/Safari, Invoker Commands cần Safari 26.2, select tuỳ biến thiếu Firefox, <code>text-box</code> cần Firefox 154. Khi bạn đọc được một blog “Bootstrap 6 đã dùng <code>&lt;button commandfor&gt;</code>”, đó là blog viết trước khi dist tồn tại.</p>
+<p>docs dành riêng một mục “Not available yet”, và dist <strong>nhất quán</strong> với mục đó: <code>anchor</code> xuất hiện 0 lần trong CSS (29 lần trong bundle chỉ là thuật ngữ định vị của Floating UI), <code>commandfor</code> = 0, <code>appearance: base-select</code> = 0, <code class="st-nowrap">text-box-trim</code> = 0. Đúng như docs nói — anchor positioning chưa đủ mặt trên Firefox/Safari, Invoker Commands cần Safari 26.2, select tuỳ biến thiếu Firefox, <code class="st-nowrap">text-box</code> cần Firefox 154. Khi bạn đọc được một blog “Bootstrap 6 đã dùng <code>&lt;button commandfor&gt;</code>”, đó là blog viết trước khi dist tồn tại.</p>
 </div>
 <h2 id="vì-sao-chỉ-một-khối-supports-mà-dist-vẫn-chạy">Vì sao chỉ một khối <code>@supports</code> mà dist vẫn “chạy”</h2>
-<p>Phép đếm <code>grep -c '@supports' assets/bootstrap/css/bootstrap.css</code> cho <strong>1</strong>, và khối đó (dòng 4909) không hề cứu màu: nó là <code>@supports (-webkit-touch-callout: none)</code> bọc <code>letter-spacing: -0.5em</code> cho ô OTP trên iOS Safari. Nghĩa là với <code>oklch()</code>, <code>color-mix()</code>, <code>light-dark()</code>, <code>:has()</code>, <code>@container</code>, <code>@starting-style</code>, dist <strong>không có nhánh dự phòng nào</strong>. Bootstrap 6 không định chạy trên trình duyệt cũ — nó định chạy trên sàn đã công bố, và mọi đường lùi bị cắt để đổi lấy 262 lời gọi <code>oklch()</code> viết gọn thay cho hàng trăm giá trị hex tiền tính.</p>
+<p>Phép đếm <code>grep -c '@supports' assets/bootstrap/css/bootstrap.css</code> cho <strong>1</strong>, và khối đó (dòng 4909) không hề cứu màu: nó là <code>@supports (-webkit-touch-callout: none)</code> bọc <code>letter-spacing: -0.5em</code> cho ô OTP trên iOS Safari. Nghĩa là với <code>oklch()</code>, <code class="st-nowrap">color-mix()</code>, <code class="st-nowrap">light-dark()</code>, <code>:has()</code>, <code>@container</code>, <code class="st-nowrap">@starting-style</code>, dist <strong>không có nhánh dự phòng nào</strong>. Bootstrap 6 không định chạy trên trình duyệt cũ — nó định chạy trên sàn đã công bố, và mọi đường lùi bị cắt để đổi lấy 262 lời gọi <code>oklch()</code> viết gọn thay cho hàng trăm giá trị hex tiền tính.</p>
 <p>Điều bạn sẽ <strong>nhìn thấy</strong> khi sàn bị vỡ, theo thứ tự xảy ra:</p>
 <ol type="1">
-<li><code>light-dark()</code> không giải được → token nền/chữ vô hiệu, khối mất màu hoàn toàn (docs cảnh báo đúng triệu chứng này).</li>
-<li><code>oklch()</code>/<code>color-mix()</code> chết → trạng thái hover của nút biến mất chứ không chỉ đổi sắc, vì hover dựng bằng relative color syntax.</li>
-<li><code>@container</code> chết → <code>.card-group</code>, <code>.md:list-group-horizontal</code>, stack tầng vẫn <strong>render</strong>, nhưng dính một layout duy nhất: kéo giãn cửa sổ không đổi gì.</li>
-<li><code>@starting-style</code>/<code>interpolate-size</code> chết → collapse, drawer, dialog mở tức thì, không hiệu ứng. Không lỗi, không cảnh báo.</li>
+<li><code class="st-nowrap">light-dark()</code> không giải được → token nền/chữ vô hiệu, khối mất màu hoàn toàn (docs cảnh báo đúng triệu chứng này).</li>
+<li><code>oklch()</code>/<code class="st-nowrap">color-mix()</code> chết → trạng thái hover của nút biến mất chứ không chỉ đổi sắc, vì hover dựng bằng relative color syntax.</li>
+<li><code>@container</code> chết → <code class="st-nowrap">.card-group</code>, <code>.md:list-group-horizontal</code>, stack tầng vẫn <strong>render</strong>, nhưng dính một layout duy nhất: kéo giãn cửa sổ không đổi gì.</li>
+<li><code class="st-nowrap">@starting-style</code>/<code class="st-nowrap">interpolate-size</code> chết → collapse, drawer, dialog mở tức thì, không hiệu ứng. Không lỗi, không cảnh báo.</li>
 </ol>
 <div class="callout callout-can-bao">
 <p>Nếu buộc phải hỗ trợ trình duyệt dưới sàn, <strong>autoprefixer không giúp gì</strong>: vấn đề là hàm và at-rule không được hỗ trợ, không phải thiếu tiền tố. Ba hướng thật, mỗi hướng kèm điều kiện. (a) Tự build từ repo nguồn với PostCSS để hạ màu xuống <code>srgb()</code> — chỉ khả thi khi bạn chấp nhận bảo trì pipeline. (b) Viết fallback của riêng bạn bằng <code>@supports not (color: light-dark(red, blue)) { … }</code>; dist đã chừa chỗ vì có tới 24 rule block nằm ngoài mọi <code>@layer</code>, còn CSS của bạn đặt ở <code>@layer custom</code> là chen đúng trật tự. (c) Nói với người dùng rằng họ cần trình duyệt mới — lựa chọn mà chính Bootstrap đã chọn cho v6.</p>
 </div>
-<h2 id="file-es-module-và-ba-thông-báo-lỗi-bạn-sẽ-gặp-thật"><code>file://</code>, ES module, và ba thông báo lỗi bạn sẽ gặp thật</h2>
+<h2 id="file-es-module-và-ba-thông-báo-lỗi-bạn-sẽ-gặp-thật"><code class="st-nowrap">file://</code>, ES module, và ba thông báo lỗi bạn sẽ gặp thật</h2>
 <p>docs viết JavaScript của v6 “ship dưới dạng native ES module thuần”: nạp bằng <code>&lt;script type="module"&gt;</code>, thẻ <code>&lt;script src&gt;</code> thường <strong>không chạy được</strong> mã đó, và “there is no global <code>window.bootstrap</code> object”. Không transpile, không polyfill, vì mọi trình duyệt đạt sàn CSS đều đạt sàn DOM API. Nghiệm trên bốn tệp JS vendored — số lần grep <code>export[{ ]</code> và <code>window.bootstrap</code>:</p>
 <div class="st-table-wrap"><table>
 <thead>
@@ -470,8 +482,8 @@
 <p>Ba triệu chứng, đọc nguyên văn để bạn khỏi mất thời gian dò:</p>
 <ul>
 <li>Nạp <code>bootstrap.bundle.min.js</code> bằng <code>&lt;script src&gt;</code> không <code>type="module"</code> → console báo <code>Uncaught SyntaxError: Unexpected token 'export'</code>. Module chết từ dòng cuối nên <code>typeof bootstrap</code> trả <code>"undefined"</code>, mọi <code>new bootstrap.Tooltip(...)</code> tan tành — còn <code>data-bs-toggle="collapse"</code> thì <strong>có thể vẫn chạy</strong>, và đó là chỗ gây nhầm nhiều nhất.</li>
-<li>Nạp <code>bootstrap.min.js</code> qua <code>type="module"</code> mà thiếu import map → <code>Failed to resolve module specifier "@floating-ui/dom"</code>. Tệp này chứa đúng hai lệnh nhập trần: <code>@floating-ui/dom</code> và <code>vanilla-calendar-pro</code>. Toàn bộ plugin chết <strong>im lặng</strong>, không lỗi nào gọi tên Bootstrap.</li>
-<li>Mở trang bằng <code>file://</code> với <code>type="module"</code> → module <strong>không nạp được</strong>, vì ES module đi qua CORS và giao thức <code>file://</code> bị từ chối. Lỗi hiện dạng CORS trên chính tệp JS. Đây là lý do sổ tay — thiết kế để mở bằng đôi đúp chuột từ đĩa — nạp <code>bootstrap.bundle.iife.js</code> do <code>build/lam_iife.py</code> sinh: cùng 19 lớp plugin, thêm đúng hai chỗ gán <code>window.bootstrap</code>.</li>
+<li>Nạp <code>bootstrap.min.js</code> qua <code>type="module"</code> mà thiếu import map → <code>Failed to resolve module specifier "@floating-ui/dom"</code>. Tệp này chứa đúng hai lệnh nhập trần: <code class="st-nowrap">@floating-ui/dom</code> và <code class="st-nowrap">vanilla-calendar-pro</code>. Toàn bộ plugin chết <strong>im lặng</strong>, không lỗi nào gọi tên Bootstrap.</li>
+<li>Mở trang bằng <code class="st-nowrap">file://</code> với <code>type="module"</code> → module <strong>không nạp được</strong>, vì ES module đi qua CORS và giao thức <code class="st-nowrap">file://</code> bị từ chối. Lỗi hiện dạng CORS trên chính tệp JS. Đây là lý do sổ tay — thiết kế để mở bằng đôi đúp chuột từ đĩa — nạp <code>bootstrap.bundle.iife.js</code> do <code class="st-nowrap">build/lam_iife.py</code> sinh: cùng 19 lớp plugin, thêm đúng hai chỗ gán <code>window.bootstrap</code>.</li>
 </ul>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Sàn trình duyệt ngay trong khung demo</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="contains-inline"&gt;
   &lt;div class="card-group"&gt;
@@ -486,7 +498,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ trình duyệt: hai card dính/tách theo @container của .contains-inline, không phải theo @media.</p></div>
 <h2 id="đơn-vị-viewport-dvh-chứ-không-phải-vh">Đơn vị viewport: <code>dvh</code> chứ không phải <code>vh</code></h2>
-<p>Trên di động, thanh địa chỉ co giãn khi cuộn nên chiều cao nhìn thấy đổi liên tục. dist chọn <code>dvh</code> và <strong>không</strong> chọn <code>svh</code>/<code>lvh</code> — 8 lần với 0 lần. Ba chỗ đáng chú ý: <code>.dvh-100</code>/<code>.min-dvh-100</code> trong họ tiện ích, <code>max-block-size: calc(100dvh - 1rem)</code> cho dialog, và <code>--bs-menu-max-height: 80dvh</code>.</p>
+<p>Trên di động, thanh địa chỉ co giãn khi cuộn nên chiều cao nhìn thấy đổi liên tục. dist chọn <code>dvh</code> và <strong>không</strong> chọn <code>svh</code>/<code>lvh</code> — 8 lần với 0 lần. Ba chỗ đáng chú ý: <code class="st-nowrap">.dvh-100</code>/<code class="st-nowrap">.min-dvh-100</code> trong họ tiện ích, <code>max-block-size: calc(100dvh - 1rem)</code> cho dialog, và <code>--bs-menu-max-height: 80dvh</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">vh và dvh đứng cạnh nhau</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-12 md:col-6"&gt;&lt;div class="card"&gt;&lt;div class="card-body" style="min-height: 20vh"&gt;
     &lt;p class="fw-bold mb-0"&gt;min-height: 20vh&lt;/p&gt;
@@ -498,8 +510,8 @@
   &lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Trên desktop hai ô bằng nhau. Muốn thấy khác biệt: DevTools → chế độ thiết bị có thanh công cụ, hoặc mở bằng điện thoại thật rồi cuộn.</p></div>
 <h2 id="màn-cảm-ứng-hover-không-tồn-tại-nhưng-dist-vẫn-dùng-83-lần">Màn cảm ứng: <code>:hover</code> không tồn tại nhưng dist vẫn dùng 83 lần</h2>
-<p>Đo trên dist: <code>:hover</code> xuất hiện <strong>83</strong> lần, còn <code>@media (hover: hover)</code> là <strong>0</strong> — không có khối nào bọc affordance hover theo năng lực trỏ. Trên máy cảm ứng, “:hover” được gán khi chạm và <strong>giữ nguyên</strong> tới khi chạm chỗ khác, nên tín hiệu “đang trỏ vào” biến thành trạng thái dính; <code>.hover-lift</code> còn kích cả <code>:focus-visible</code>, nghĩa là một cú bấm để lại thẻ bị nhấc lên mà không ai giải thích được.</p>
-<p><code>@media (pointer: coarse)</code> có đúng <strong>1</strong> lần trong dist, tại dòng 5584, và chỉ làm một việc: nấc ô ngày của lịch lên <code>min-height: 2.5rem</code> cho đủ bề mặt chạm. Việc chuẩn hoá vùng chạm <strong>là việc của bạn</strong> — framework chỉ giải quyết đúng một chỗ, còn lại trông chờ bạn dùng <code>.p-4</code>, <code>.btn-icon</code> hoặc token riêng. docs cũng nhắc điều hiển nhiên mà hay quên: giữ <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>, nếu không trình duyệt di động render ở bề rộng desktop rồi thu nhỏ và mọi breakpoint thành vô nghĩa.</p>
+<p>Đo trên dist: <code>:hover</code> xuất hiện <strong>83</strong> lần, còn <code>@media (hover: hover)</code> là <strong>0</strong> — không có khối nào bọc affordance hover theo năng lực trỏ. Trên máy cảm ứng, “:hover” được gán khi chạm và <strong>giữ nguyên</strong> tới khi chạm chỗ khác, nên tín hiệu “đang trỏ vào” biến thành trạng thái dính; <code class="st-nowrap">.hover-lift</code> còn kích cả <code class="st-nowrap">:focus-visible</code>, nghĩa là một cú bấm để lại thẻ bị nhấc lên mà không ai giải thích được.</p>
+<p><code>@media (pointer: coarse)</code> có đúng <strong>1</strong> lần trong dist, tại dòng 5584, và chỉ làm một việc: nấc ô ngày của lịch lên <code>min-height: 2.5rem</code> cho đủ bề mặt chạm. Việc chuẩn hoá vùng chạm <strong>là việc của bạn</strong> — framework chỉ giải quyết đúng một chỗ, còn lại trông chờ bạn dùng <code class="st-nowrap">.p-4</code>, <code class="st-nowrap">.btn-icon</code> hoặc token riêng. docs cũng nhắc điều hiển nhiên mà hay quên: giữ <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>, nếu không trình duyệt di động render ở bề rộng desktop rồi thu nhỏ và mọi breakpoint thành vô nghĩa.</p>
 <h2 id="chữ-và-khoảng-trống-hai-tính-năng-nên-dùng-sớm">Chữ và khoảng trống: hai tính năng nên dùng sớm</h2>
 <p>docs xếp <code>text-wrap: balance</code> vào nhóm “also safe to use”, và dist đã biến nó thành lớp — chỗ bạn được lợi ngay mà không trả gì:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">text-wrap: balance so với wrap mặc định</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
@@ -512,7 +524,7 @@
     &lt;p class="mb-0" style="max-width: 20rem"&gt;Cách Bootstrap 6 giả định về môi trường hiển thị của bạn và vì sao giả định đó lại rẻ hơn bạn tưởng&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Quan sát dòng cuối của hai tiêu đề. Không cần JavaScript, không cần thư viện.</p></div>
-<p>Cùng nhóm “an toàn, không cần fallback, không cần prefix, không cần polyfill” của docs: <code>content-visibility</code>, <code>transition-behavior: allow-discrete</code>, <code>backdrop-filter</code> không tiền tố, <code>subgrid</code>, container query units, và cú pháp range trong media query (<code>@media (width &gt;= 1024px)</code>) — đúng kiểu mà dist dùng cho drawer, nơi điều kiện viết theo <strong>chiều dưới</strong>: <code>width &lt; 576px</code> … <code>width &lt; 1536px</code>.</p>
+<p>Cùng nhóm “an toàn, không cần fallback, không cần prefix, không cần polyfill” của docs: <code class="st-nowrap">content-visibility</code>, <code>transition-behavior: allow-discrete</code>, <code class="st-nowrap">backdrop-filter</code> không tiền tố, <code>subgrid</code>, container query units, và cú pháp range trong media query (<code>@media (width &gt;= 1024px)</code>) — đúng kiểu mà dist dùng cho drawer, nơi điều kiện viết theo <strong>chiều dưới</strong>: <code>width &lt; 576px</code> … <code>width &lt; 1536px</code>.</p>
 <div class="callout callout-kinh-nghiem">
 <p>Cách nhanh nhất để một trang tự trả lời “trình duyệt này có đạt sàn của v6 không” là dán bốn dòng vào console: <code>CSS.supports("color", "light-dark(red, blue)")</code> (ngưỡng cứng), <code>CSS.supports("selector(:has(*))")</code>, <code>CSS.supports("container-type", "inline-size")</code>, <code>"showModal" in document.createElement("dialog")</code>. Bốn giá trị <code>true</code> nghĩa là bạn nằm trên sàn; một giá trị <code>false</code> là đủ để màu, layout hoặc dialog vỡ — và vỡ <strong>không báo lỗi</strong>.</p>
 </div>
@@ -549,18 +561,18 @@
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;createPopper&#39;</span> assets/bootstrap/js/bootstrap.bundle.js <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span> <span class="co"># 0 — Popper là chuyện của v5</span></span></code></pre></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ol type="1">
-<li><strong>Chép bảng phiên bản từ một bản docs khác.</strong> Chrome 138 / Firefox 147 / Safari 26 là sàn của <strong>6.0.0-alpha.2 đang nằm trong <code>assets/</code></strong>; hãy ghi kèm phiên bản mỗi khi trích bảng này.</li>
+<li><strong>Chép bảng phiên bản từ một bản docs khác.</strong> Chrome 138 / Firefox 147 / Safari 26 là sàn của <strong>6.0.0-alpha.2 đang nằm trong <code class="st-nowrap">assets/</code></strong>; hãy ghi kèm phiên bản mỗi khi trích bảng này.</li>
 <li><strong>Đợi một fallback.</strong> dist chỉ có <strong>1</strong> khối <code>@supports</code> và nó dành cho ô OTP trên iOS. Trang vỡ màu trên trình duyệt cũ là <strong>hành vi được thiết kế</strong>, không phải bug để báo cáo.</li>
-<li><strong>Dùng <code>vh</code> cho khối cao bằng màn hình di động.</strong> <code>.vh-100</code> vẫn tồn tại nhưng là đơn vị tĩnh; v6 đã chọn <code>dvh</code> ở cả dialog lẫn menu.</li>
+<li><strong>Dùng <code>vh</code> cho khối cao bằng màn hình di động.</strong> <code class="st-nowrap">.vh-100</code> vẫn tồn tại nhưng là đơn vị tĩnh; v6 đã chọn <code>dvh</code> ở cả dialog lẫn menu.</li>
 <li><strong>Tự tin với <code>:hover</code> trên màn cảm ứng.</strong> 83 lần hover, 0 lần <code>@media (hover: hover)</code>, 1 lần <code>pointer: coarse</code> — affordance của bạn không ai bọc hộ.</li>
-<li><strong>Nạp <code>bootstrap.bundle.min.js</code> bằng <code>&lt;script src&gt;</code> trần rồi kêu “Bootstrap không expose global”.</strong> Đó là ESM; chỉ bản IIFE gán <code>window.bootstrap</code>, và <code>file://</code> thì chặn luôn ES module.</li>
-<li><strong>Mở bằng <code>file://</code> mà quên thẻ viewport.</strong> Không có viewport meta thì 576/768/1024/1280/1536 chẳng có nghĩa gì trên điện thoại.</li>
+<li><strong>Nạp <code>bootstrap.bundle.min.js</code> bằng <code>&lt;script src&gt;</code> trần rồi kêu “Bootstrap không expose global”.</strong> Đó là ESM; chỉ bản IIFE gán <code>window.bootstrap</code>, và <code class="st-nowrap">file://</code> thì chặn luôn ES module.</li>
+<li><strong>Mở bằng <code class="st-nowrap">file://</code> mà quên thẻ viewport.</strong> Không có viewport meta thì 576/768/1024/1280/1536 chẳng có nghĩa gì trên điện thoại.</li>
 </ol>
 <h2 id="bài-tập">Bài tập</h2>
 <ol type="1">
-<li>Chạy lại vòng lặp ở mục <strong>Nghiệm lại bằng lệnh</strong> trên máy bạn và trả lời bằng số: nếu bỏ <code>oklch()</code>/<code>color-mix()</code>/<code>light-dark()</code>, bao nhiêu khai báo màu mất nghĩa, so với tổng số lần gán token <code>--bs-*</code>?</li>
-<li>Viết một khối <code>@supports not (color: light-dark(red, blue)) { … }</code> cấp màu hex cho <code>.card</code>, đặt trong <code>@layer custom</code> của bạn. Nghiệm bằng cách tạm đổi <code>light-dark</code> thành <code>light-darkx</code> trong một bản copy CSS để ép nhánh fallback chạy.</li>
-<li>Mở cùng một trang demo bằng <code>file://</code> với <code>bootstrap.bundle.js</code>, rồi với <code>bootstrap.bundle.iife.js</code>. Ghi lại nguyên văn thông báo console từng lần và giá trị của <code>Object.keys(window.bootstrap || {}).length</code>.</li>
+<li>Chạy lại vòng lặp ở mục <strong>Nghiệm lại bằng lệnh</strong> trên máy bạn và trả lời bằng số: nếu bỏ <code>oklch()</code>/<code class="st-nowrap">color-mix()</code>/<code class="st-nowrap">light-dark()</code>, bao nhiêu khai báo màu mất nghĩa, so với tổng số lần gán token <code class="st-nowrap">--bs-*</code>?</li>
+<li>Viết một khối <code>@supports not (color: light-dark(red, blue)) { … }</code> cấp màu hex cho <code>.card</code>, đặt trong <code>@layer custom</code> của bạn. Nghiệm bằng cách tạm đổi <code class="st-nowrap">light-dark</code> thành <code class="st-nowrap">light-darkx</code> trong một bản copy CSS để ép nhánh fallback chạy.</li>
+<li>Mở cùng một trang demo bằng <code class="st-nowrap">file://</code> với <code>bootstrap.bundle.js</code>, rồi với <code>bootstrap.bundle.iife.js</code>. Ghi lại nguyên văn thông báo console từng lần và giá trị của <code>Object.keys(window.bootstrap || {}).length</code>.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>

@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,9 +293,9 @@
 <div class="callout callout-quan-trong">
 <p><strong>Bốn thứ phải bỏ nếu bạn viết theo thói quen v5.</strong></p>
 <ul>
-<li><code>data-bs-toggle="pill"</code> và <code>data-bs-toggle="list"</code> <strong>đã bị xoá</strong>. Bundle v6 chỉ còn một giá trị duy nhất: <code>data-bs-toggle="tab"</code> — <code>grep -c pill assets/bootstrap/js/bootstrap.bundle.js</code> ra 0. Pills giờ chỉ là kiểu nhìn, không còn là kiểu hành vi.</li>
-<li><code>.fade</code> trên <code>.tab-pane</code> không còn tác dụng; pane tự fade nhờ <code>@starting-style</code> trong CSS.</li>
-<li>Constructor <strong>ném <code>TypeError</code></strong> khi trigger không nằm trong <code>.list-group</code>, <code>.nav</code> hoặc <code>[role="tablist"]</code>. v5 im lặng trả về instance vô dụng.</li>
+<li><code class="st-nowrap">data-bs-toggle="pill"</code> và <code class="st-nowrap">data-bs-toggle="list"</code> <strong>đã bị xoá</strong>. Bundle v6 chỉ còn một giá trị duy nhất: <code class="st-nowrap">data-bs-toggle="tab"</code> — <code>grep -c pill assets/bootstrap/js/bootstrap.bundle.js</code> ra 0. Pills giờ chỉ là kiểu nhìn, không còn là kiểu hành vi.</li>
+<li><code>.fade</code> trên <code class="st-nowrap">.tab-pane</code> không còn tác dụng; pane tự fade nhờ <code class="st-nowrap">@starting-style</code> trong CSS.</li>
+<li>Constructor <strong>ném <code>TypeError</code></strong> khi trigger không nằm trong <code class="st-nowrap">.list-group</code>, <code>.nav</code> hoặc <code>[role="tablist"]</code>. v5 im lặng trả về instance vô dụng.</li>
 <li><code>show()</code> <strong>trả về Promise</strong>: <code>await bootstrap.Tab.getOrCreateInstance(el).show()</code> chạy được, không cần nghe <code>shown.bs.tab</code> nữa.</li>
 </ul>
 </div>
@@ -291,7 +303,7 @@
 <p>Đọc từ chính rule, không đọc từ trí nhớ. Pane ẩn bằng <code>display: none</code> — không phải <code>visibility</code>, không phải <code>opacity</code> — nên nội dung ẩn không chiếm chỗ và không nhận click.</p>
 <pre class="text"><code>.tab-content &gt; .tab-pane { display: none; }     /* pane ẩn  */
 .tab-content &gt; .active   { display: block; }    /* pane hiện */</code></pre>
-<p>Cả hai rule dùng <strong>con trực tiếp</strong> (<code>&gt;</code>): <code>.tab-pane</code> lồng thêm một lớp <code>&lt;div&gt;</code> nữa sẽ không nhận <code>display: none</code> lẫn <code>display: block</code>, tab trông như “bấm không chết”.</p>
+<p>Cả hai rule dùng <strong>con trực tiếp</strong> (<code>&gt;</code>): <code class="st-nowrap">.tab-pane</code> lồng thêm một lớp <code>&lt;div&gt;</code> nữa sẽ không nhận <code>display: none</code> lẫn <code>display: block</code>, tab trông như “bấm không chết”.</p>
 <div class="st-table-wrap"><table>
 <colgroup>
 <col style="width: 33%" />
@@ -307,37 +319,37 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.nav</code> (hoặc <code>.list-group</code>, <code>[role="tablist"]</code>)</td>
+<td><code>.nav</code> (hoặc <code class="st-nowrap">.list-group</code>, <code>[role="tablist"]</code>)</td>
 <td>Có</td>
 <td><code>SELECTOR_TAB_PANEL</code> mà constructor dò bằng <code>closest()</code></td>
 </tr>
 <tr>
-<td><code>.nav-tabs</code></td>
+<td><code class="st-nowrap">.nav-tabs</code></td>
 <td>Không — chỉ hình dáng</td>
 <td><code>.nav-tabs .nav-link { border: … solid transparent }</code></td>
 </tr>
 <tr>
-<td><code>.nav-item</code></td>
+<td><code class="st-nowrap">.nav-item</code></td>
 <td>Không</td>
 <td>JS tự thêm <code>role="presentation"</code> khi thiếu</td>
 </tr>
 <tr>
-<td><code>.nav-link</code></td>
+<td><code class="st-nowrap">.nav-link</code></td>
 <td>Có</td>
 <td><code>SELECTOR_INNER = ".nav-link…, .list-group-item…, [role=tab]…"</code></td>
 </tr>
 <tr>
-<td><code>data-bs-toggle="tab"</code></td>
+<td><code class="st-nowrap">data-bs-toggle="tab"</code></td>
 <td>Có</td>
 <td><code>EventHandler.on(document, "click.bs.tab", "[data-bs-toggle=\"tab\"]", …)</code></td>
 </tr>
 <tr>
-<td><code>data-bs-target="#id"</code></td>
+<td><code class="st-nowrap">data-bs-target="#id"</code></td>
 <td>Có — thiếu thì mới đọc <code>href="#id"</code></td>
 <td>hàm <code>getSelector(element)</code></td>
 </tr>
 <tr>
-<td><code>.tab-content</code> + <code>.tab-pane</code></td>
+<td><code class="st-nowrap">.tab-content</code> + <code class="st-nowrap">.tab-pane</code></td>
 <td>Có</td>
 <td>mọi rule của pane đều mở đầu bằng <code>.tab-content &gt;</code></td>
 </tr>
@@ -349,15 +361,15 @@
 <tr>
 <td><code>.show</code></td>
 <td><strong>JS quản lý</strong>, CSS v6 không đọc</td>
-<td>không có rule <code>.tab-pane.show</code> nào trong dist</td>
+<td>không có rule <code class="st-nowrap">.tab-pane.show</code> nào trong dist</td>
 </tr>
 <tr>
 <td><code>.fade</code></td>
 <td>Bỏ được</td>
-<td>fade đến từ <code>@starting-style</code>; <code>.tab-pane-instant</code> là cách tắt nó</td>
+<td>fade đến từ <code class="st-nowrap">@starting-style</code>; <code class="st-nowrap">.tab-pane-instant</code> là cách tắt nó</td>
 </tr>
 <tr>
-<td><code>data-bs-hash</code></td>
+<td><code class="st-nowrap">data-bs-hash</code></td>
 <td>v6 mới, đặt trên <strong>pane</strong></td>
 <td><code>enableHashTarget(".bs.tab.data-api", …)</code></td>
 </tr>
@@ -378,7 +390,7 @@
 <ol type="1">
 <li>Gán/gỡ <code>.active</code> trên <strong>cả trigger lẫn pane</strong> — <code>.active</code> trên pane là thứ duy nhất làm nó hiện.</li>
 <li>Gán/gỡ <code>.show</code> <strong>chỉ trên phần tử không có <code>role="tab"</code></strong>, tức pane. CSS v6 không còn đọc lớp này ở pane; nó sót lại cho <code>.nav-tabs .nav-item.show .nav-link</code> và <code>.nav-pills .show &gt; .nav-link</code> (trường hợp dropdown).</li>
-<li>Đổi <code>aria-selected</code> và <strong>roving <code>tabindex</code></strong>: tab đang chọn được gỡ <code>tabindex</code>, tab khác bị gán <code>tabindex="-1"</code>.</li>
+<li>Đổi <code class="st-nowrap">aria-selected</code> và <strong>roving <code>tabindex</code></strong>: tab đang chọn được gỡ <code>tabindex</code>, tab khác bị gán <code class="st-nowrap">tabindex="-1"</code>.</li>
 <li>Bắn <code>hidden.bs.tab</code> rồi <code>shown.bs.tab</code> — event sau bắn <strong>sau khi pane mới fade xong</strong>, không phải ngay khi đổi lớp.</li>
 </ol>
 <p>Tự thêm <code>.active</code> vào hai pane cùng lúc là tạo ra hai khối <code>display: block</code> chồng nhau; tự thêm <code>.show</code> thì vô hại nhưng vô nghĩa. Quy tắc thực dụng: <strong>ghi <code>.active</code> đúng một lần cho pane mặc định, để JS lo phần còn lại</strong>.</p>
@@ -412,7 +424,7 @@
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> id <span class="op">=</span> <span class="bu">CSS</span><span class="op">.</span><span class="fu">escape</span>(location<span class="op">.</span><span class="at">hash</span><span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>) <span class="op">||</span> sessionStorage<span class="op">.</span><span class="fu">getItem</span>(<span class="st">&#39;tab-cua-ban&#39;</span>) <span class="op">||</span> <span class="st">&#39;&#39;</span>)</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> trigger <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="vs">`[data-bs-toggle=&quot;tab&quot;][data-bs-target=&quot;#</span><span class="sc">${</span>id<span class="sc">}</span><span class="vs">&quot;]`</span>)</span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (trigger) bootstrap<span class="op">.</span><span class="at">Tab</span><span class="op">.</span><span class="fu">getOrCreateInstance</span>(trigger)<span class="op">.</span><span class="fu">show</span>()</span></code></pre></div>
-<p>Nhưng v6 có đường ngắn hơn: đánh dấu pane bằng <code>data-bs-hash</code>. Bundle đọc <code>location.hash</code>, tìm pane trùng <code>id</code> bằng <code>document.getElementById</code>, suy ngược ra trigger qua <code>aria-labelledby</code> rồi <code>data-bs-target</code>/<code>href</code>. Chạy ở cả <code>load</code> lẫn <code>hashchange</code>, và tự <code>scrollIntoView()</code> cho pane.</p>
+<p>Nhưng v6 có đường ngắn hơn: đánh dấu pane bằng <code class="st-nowrap">data-bs-hash</code>. Bundle đọc <code>location.hash</code>, tìm pane trùng <code>id</code> bằng <code>document.getElementById</code>, suy ngược ra trigger qua <code class="st-nowrap">aria-labelledby</code> rồi <code class="st-nowrap">data-bs-target</code>/<code>href</code>. Chạy ở cả <code>load</code> lẫn <code>hashchange</code>, và tự <code>scrollIntoView()</code> cho pane.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">data-bs-hash — fragment mở thẳng vào pane</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;p class="d-inline-flex gap-3 mb-3"&gt;&lt;a href="#tb3-home"&gt;#tb3-home&lt;/a&gt;&lt;a href="#tb3-profile"&gt;#tb3-profile&lt;/a&gt;&lt;a href="#tb3-danger"&gt;#tb3-danger&lt;/a&gt;&lt;/p&gt;
 &lt;div class="nav nav-tabs" id="tb3-nav" role="tablist"&gt;
   &lt;button class="nav-link active" id="tb3-home-tab" data-bs-toggle="tab" data-bs-target="#tb3-home" type="button" role="tab" aria-controls="tb3-home" aria-selected="true"&gt;Home&lt;/button&gt;
@@ -435,7 +447,7 @@
   &lt;div class="tab-pane" id="tb4-moi" role="tabpanel" aria-labelledby="tb4-moi-tab" tabindex="0"&gt;&lt;p class="mb-0"&gt;7 học phần mới trong tuần.&lt;/p&gt;&lt;/div&gt;
   &lt;div class="tab-pane" id="tb4-luu" role="tabpanel" aria-labelledby="tb4-luu-tab" tabindex="0"&gt;&lt;p class="mb-0"&gt;3 học phần đã lưu.&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để đổi — pills chỉ là hình dáng, hành vi vẫn do data-bs-toggle tab</p></div>
-<p>Tab dọc: dist khai báo <code>.nav-pills-vertical { flex-direction: column; align-items: stretch }</code> cộng <code>width: 100%</code> cho <code>.nav-item, .nav-link</code>, gọn hơn cách v5 là <code>.nav.flex-column</code> tự xếp. Thêm <code>aria-orientation="vertical"</code> vào container.</p>
+<p>Tab dọc: dist khai báo <code>.nav-pills-vertical { flex-direction: column; align-items: stretch }</code> cộng <code>width: 100%</code> cho <code>.nav-item, .nav-link</code>, gọn hơn cách v5 là <code class="st-nowrap">.nav.flex-column</code> tự xếp. Thêm <code>aria-orientation="vertical"</code> vào container.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tab dọc</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex align-items-start gap-4"&gt;
   &lt;div class="nav nav-pills nav-pills-vertical" id="tb5-nav" role="tablist" aria-orientation="vertical"&gt;
     &lt;button class="nav-link active" id="tb5-hoso-tab" data-bs-toggle="tab" data-bs-target="#tb5-hoso" type="button" role="tab" aria-controls="tb5-hoso" aria-selected="true"&gt;Hồ sơ&lt;/button&gt;
@@ -462,7 +474,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm tab — .card-header-tabs âm margin để liền mạch với thân thẻ</p></div>
 <div class="callout callout-loi">
-<p><strong>Hai tên lớp gõ theo v5 mà dist không sinh.</strong> <code>data-bs-toggle="pill"</code> đã chết (callout đầu trang). <code>.card-header-pills</code> <strong>không tồn tại</strong> ở alpha.2: <code>grep -oE '\.card-[a-z-]*' assets/bootstrap/css/bootstrap.css</code> trả về <code>.card-header-tabs</code> mà không có bản pills. Trong header thẻ, pills cứ dùng <code>nav nav-pills</code> rồi tự chỉnh khoảng cách.</p>
+<p><strong>Hai tên lớp gõ theo v5 mà dist không sinh.</strong> <code class="st-nowrap">data-bs-toggle="pill"</code> đã chết (callout đầu trang). <code class="st-nowrap">.card-header-pills</code> <strong>không tồn tại</strong> ở alpha.2: <code>grep -oE '\.card-[a-z-]*' assets/bootstrap/css/bootstrap.css</code> trả về <code class="st-nowrap">.card-header-tabs</code> mà không có bản pills. Trong header thẻ, pills cứ dùng <code>nav nav-pills</code> rồi tự chỉnh khoảng cách.</p>
 </div>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">List group làm tab</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-4"&gt;
@@ -483,19 +495,19 @@
 <h2 id="trợ-năng-js-làm-gì-bạn-phải-làm-gì">Trợ năng: JS làm gì, bạn phải làm gì</h2>
 <p>Mỗi lần có instance Tab (<code>_setInitialAttributes()</code> chạy ở constructor) plugin làm hộ <strong>bốn việc</strong>, bằng <code>_setAttributeIfNotExists</code> — nghĩa là không ghi đè giá trị bạn đã tự viết:</p>
 <ul>
-<li><code>role="tablist"</code> trên container <code>.nav</code> / <code>.list-group</code> nếu thiếu.</li>
-<li><code>role="tab"</code>, <code>aria-selected</code> đúng trạng thái, <code>tabindex="-1"</code> cho mọi tab không active.</li>
-<li><code>role="presentation"</code> trên <code>.nav-item</code> / <code>.list-group-item</code> bao ngoài.</li>
-<li><code>role="tabpanel"</code> và <code>aria-labelledby</code> (lấy từ <code>id</code> của trigger) trên pane.</li>
+<li><code>role="tablist"</code> trên container <code>.nav</code> / <code class="st-nowrap">.list-group</code> nếu thiếu.</li>
+<li><code>role="tab"</code>, <code class="st-nowrap">aria-selected</code> đúng trạng thái, <code class="st-nowrap">tabindex="-1"</code> cho mọi tab không active.</li>
+<li><code>role="presentation"</code> trên <code class="st-nowrap">.nav-item</code> / <code class="st-nowrap">.list-group-item</code> bao ngoài.</li>
+<li><code>role="tabpanel"</code> và <code class="st-nowrap">aria-labelledby</code> (lấy từ <code>id</code> của trigger) trên pane.</li>
 </ul>
-<p>Ba việc <strong>không</strong> ai làm hộ: <code>aria-controls</code> bạn tự ghi trên trigger; <code>tabindex="0"</code> trên pane bạn tự ghi (docs nói rõ plugin không xử lý); <code>aria-orientation</code> cho tab dọc bạn tự ghi.</p>
-<p>Phím mũi tên: <strong>có</strong>, Bootstrap xử lý. <code>_keydown()</code> nhận <code>ArrowLeft</code>, <code>ArrowRight</code>, <code>ArrowUp</code>, <code>ArrowDown</code>, <code>Home</code>, <code>End</code>; bỏ qua khi có <code>alt/ctrl/meta</code>; rồi focus tab kế và gọi <code>Tab.getOrCreateInstance(...).show()</code>. Điều đáng biết: bảng phím <strong>không phân biệt tab ngang hay tab dọc</strong> — lên <em>và</em> trái đều lùi, xuống <em>và</em> phải đều tiến, bất kể <code>aria-orientation</code>.</p>
+<p>Ba việc <strong>không</strong> ai làm hộ: <code class="st-nowrap">aria-controls</code> bạn tự ghi trên trigger; <code>tabindex="0"</code> trên pane bạn tự ghi (docs nói rõ plugin không xử lý); <code class="st-nowrap">aria-orientation</code> cho tab dọc bạn tự ghi.</p>
+<p>Phím mũi tên: <strong>có</strong>, Bootstrap xử lý. <code>_keydown()</code> nhận <code>ArrowLeft</code>, <code>ArrowRight</code>, <code>ArrowUp</code>, <code>ArrowDown</code>, <code>Home</code>, <code>End</code>; bỏ qua khi có <code class="st-nowrap">alt/ctrl/meta</code>; rồi focus tab kế và gọi <code>Tab.getOrCreateInstance(...).show()</code>. Điều đáng biết: bảng phím <strong>không phân biệt tab ngang hay tab dọc</strong> — lên <em>và</em> trái đều lùi, xuống <em>và</em> phải đều tiến, bất kể <code class="st-nowrap">aria-orientation</code>.</p>
 <div class="callout callout-ghi-chu">
-<p><strong>Tab chứa menu: docs nói không hỗ trợ, mã v6 lại có tay cầm.</strong> <code>SELECTOR_INNER</code> loại trừ phần tử mang <code>data-bs-toggle="menu"</code>, còn <code>_toggleMenu()</code> bật <code>.active</code>/<code>.show</code> cho <code>.menu</code> cùng <code>.nav-item</code> khi tab được chọn. Có tay cầm ≠ được khuyến cáo: trigger của tab nằm sau một menu đóng thì người dùng không thấy gì, và cũng chưa có cách ánh xạ cấu trúc đó sang mẫu ARIA nào. Thiết kế lại luồng thay vì dựa vào <code>_toggleMenu</code>.</p>
+<p><strong>Tab chứa menu: docs nói không hỗ trợ, mã v6 lại có tay cầm.</strong> <code>SELECTOR_INNER</code> loại trừ phần tử mang <code class="st-nowrap">data-bs-toggle="menu"</code>, còn <code>_toggleMenu()</code> bật <code>.active</code>/<code>.show</code> cho <code>.menu</code> cùng <code class="st-nowrap">.nav-item</code> khi tab được chọn. Có tay cầm ≠ được khuyến cáo: trigger của tab nằm sau một menu đóng thì người dùng không thấy gì, và cũng chưa có cách ánh xạ cấu trúc đó sang mẫu ARIA nào. Thiết kế lại luồng thay vì dựa vào <code>_toggleMenu</code>.</p>
 </div>
 <h2 id="bẫy">Bẫy</h2>
 <div class="callout callout-can-bao">
-<p><strong>Thiếu <code>data-bs-target</code>/<code>href</code>: tab đổi màu, nội dung đứng nguyên.</strong> Pane được phân giải bằng <code>SelectorEngine.findOne(selector)</code> — quét <strong>cả document</strong>, không giới hạn trong <code>.tab-content</code> của bạn. Hệ quả xảy ra ngay trong sổ tay này: nếu hai khung demo cùng đặt tên pane là <code>#home</code>, mọi trigger trỏ <code>#home</code> đều bật cái pane nằm trên cùng, khung dưới trông như hỏng. Đó là lý do toàn bộ id trong trang này mang tiền tố <code>tb1-</code>… <code>tb7-</code>. Khi dựng nhiều bộ tab trên một trang (danh sách + chi tiết), lấy tiền tố theo tên khối, ví dụ <code>hd-danhgia-pane</code>.</p>
+<p><strong>Thiếu <code class="st-nowrap">data-bs-target</code>/<code>href</code>: tab đổi màu, nội dung đứng nguyên.</strong> Pane được phân giải bằng <code>SelectorEngine.findOne(selector)</code> — quét <strong>cả document</strong>, không giới hạn trong <code class="st-nowrap">.tab-content</code> của bạn. Hệ quả xảy ra ngay trong sổ tay này: nếu hai khung demo cùng đặt tên pane là <code>#home</code>, mọi trigger trỏ <code>#home</code> đều bật cái pane nằm trên cùng, khung dưới trông như hỏng. Đó là lý do toàn bộ id trong trang này mang tiền tố <code class="st-nowrap">tb1-</code>… <code class="st-nowrap">tb7-</code>. Khi dựng nhiều bộ tab trên một trang (danh sách + chi tiết), lấy tiền tố theo tên khối, ví dụ <code class="st-nowrap">hd-danhgia-pane</code>.</p>
 </div>
 <pre class="text"><code>&lt;!-- Sai: không có target -&gt; getElementFromSelector() trả null --&gt;
 &lt;button class=&quot;nav-link&quot; data-bs-toggle=&quot;tab&quot; type=&quot;button&quot;&gt;Home&lt;/button&gt;
@@ -504,7 +516,7 @@
 &lt;div class=&quot;tab-content&quot;&gt;&lt;div&gt;&lt;div class=&quot;tab-pane active&quot; id=&quot;x&quot;&gt;…&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;!-- Sai: trigger nằm trần -&gt; constructor ném TypeError --&gt;
 &lt;div&gt;&lt;button class=&quot;nav-link&quot; data-bs-toggle=&quot;tab&quot; data-bs-target=&quot;#x&quot;&gt;Home&lt;/button&gt;&lt;/div&gt;</code></pre>
-<p>Tab bị khoá thì <strong>bấm không ăn và phím cũng bỏ qua</strong>: <code>.nav-link.disabled, .nav-link:disabled { pointer-events: none }</code>, còn <code>_keydown()</code> lọc danh sách tab bằng <code>!isDisabled(element)</code>. Muốn “trông như khoá nhưng giải thích được lý do”, dùng <code>aria-disabled="true"</code> rồi chặn trong <code>show.bs.tab</code>.</p>
+<p>Tab bị khoá thì <strong>bấm không ăn và phím cũng bỏ qua</strong>: <code>.nav-link.disabled, .nav-link:disabled { pointer-events: none }</code>, còn <code>_keydown()</code> lọc danh sách tab bằng <code>!isDisabled(element)</code>. Muốn “trông như khoá nhưng giải thích được lý do”, dùng <code class="st-nowrap">aria-disabled="true"</code> rồi chặn trong <code>show.bs.tab</code>.</p>
 <h2 id="v5-v6">v5 → v6</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -522,13 +534,13 @@
 <tbody>
 <tr>
 <td><code>data-bs-toggle="tab" \| "pill" \| "list"</code></td>
-<td>chỉ <code>data-bs-toggle="tab"</code></td>
-<td>Pills/list giờ là kiểu nhìn; dán <code>data-bs-toggle="pill"</code> vào bài là tab chết hẳn</td>
+<td>chỉ <code class="st-nowrap">data-bs-toggle="tab"</code></td>
+<td>Pills/list giờ là kiểu nhìn; dán <code class="st-nowrap">data-bs-toggle="pill"</code> vào bài là tab chết hẳn</td>
 </tr>
 <tr>
 <td><code>&lt;div class="tab-pane fade show active"&gt;</code></td>
 <td><code>&lt;div class="tab-pane active"&gt;</code></td>
-<td>Pane tự fade nhờ <code>@starting-style</code>; <code>.show</code> không còn rule nào đọc nó</td>
+<td>Pane tự fade nhờ <code class="st-nowrap">@starting-style</code>; <code>.show</code> không còn rule nào đọc nó</td>
 </tr>
 <tr>
 <td>JS lần lượt gán <code>.active</code> rồi <code>.show</code> để chạy transition</td>
@@ -552,27 +564,27 @@
 </tr>
 <tr>
 <td>Không có URL sâu</td>
-<td><code>data-bs-hash</code> trên pane</td>
+<td><code class="st-nowrap">data-bs-hash</code> trên pane</td>
 <td>Tự xử lý cả <code>load</code> lẫn <code>hashchange</code>, tự cuộn tới</td>
 </tr>
 <tr>
 <td>Muốn tắt fade phải xoá <code>.fade</code></td>
-<td>thêm <code>.tab-pane-instant</code>, hoặc chỉnh <code>--bs-tab-pane-transition-duration/-property/-timing</code></td>
-<td>Plugin đọc duration thật nên <code>.transition-none</code> và reduced motion cũng có tác dụng</td>
+<td>thêm <code class="st-nowrap">.tab-pane-instant</code>, hoặc chỉnh <code>--bs-tab-pane-transition-duration/-property/-timing</code></td>
+<td>Plugin đọc duration thật nên <code class="st-nowrap">.transition-none</code> và reduced motion cũng có tác dụng</td>
 </tr>
 <tr>
-<td><code>.card-header-pills</code></td>
+<td><code class="st-nowrap">.card-header-pills</code></td>
 <td>không tồn tại</td>
-<td>Chỉ còn <code>.card-header-tabs</code>, selector là <code>.nav.card-header-tabs</code></td>
+<td>Chỉ còn <code class="st-nowrap">.card-header-tabs</code>, selector là <code class="st-nowrap">.nav.card-header-tabs</code></td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../thanh-phan/nav.html">Nav — ba kiểu điều hướng link, tabs, pills</a>: phần hình dáng của <code>.nav</code>, <code>.nav-underline</code>, <code>.nav-fill</code>, <code>.nav-justified</code>.</li>
+<li><a href="../thanh-phan/nav.html">Nav — ba kiểu điều hướng link, tabs, pills</a>: phần hình dáng của <code>.nav</code>, <code class="st-nowrap">.nav-underline</code>, <code class="st-nowrap">.nav-fill</code>, <code class="st-nowrap">.nav-justified</code>.</li>
 <li><a href="../thanh-phan/nav-overflow.html">Nav overflow</a>: khi số tab tràn bề rộng, plugin gom phần thừa vào menu.</li>
 <li><a href="../thanh-phan/list-group.html">List group</a>: biến danh sách thành dãy trigger của tab, kèm chiều dọc theo container query.</li>
-<li><a href="../thanh-phan/card.html">Card</a>: chỗ đặt <code>.card-header-tabs</code> và những lớp header/body đã đổi ở v6.</li>
+<li><a href="../thanh-phan/card.html">Card</a>: chỗ đặt <code class="st-nowrap">.card-header-tabs</code> và những lớp header/body đã đổi ở v6.</li>
 <li><a href="../huong-dan/migration.html">Bảng di trú v5 → v6</a>: mục transition tự đọc duration và danh sách plugin.</li>
 </ul>
 

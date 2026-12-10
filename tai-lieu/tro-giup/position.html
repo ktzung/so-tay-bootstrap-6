@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,7 +291,7 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn điều đổi so với v5 mà bạn phải biết trước khi gõ.</strong> (1) Họ <code>.left-*</code> / <code>.right-*</code> đã bị gỡ khỏi dist — chỉ còn cặp logic <code>.start-*</code> / <code>.end-*</code>. (2) Token z-index đổi tên và đổi nấc: <code>--bs-zindex-fixed</code> = 1030 thành <code>--bs-z-fixed</code> = <strong>1020</strong>, <code>--bs-zindex-sticky</code> = 1020 thành <code>--bs-z-sticky</code> = <strong>1010</strong>. (3) Sticky theo tầng đổi cú pháp: <code>.sticky-top-sm</code> của v5 viết thành <code>.sm:sticky-top</code>. (4) Không còn <code>.top-auto</code>, <code>.bottom-auto</code>, <code>.start-auto</code> — dist không sinh bất kỳ biến thể <code>auto</code> nào.</p>
+<p><strong>Bốn điều đổi so với v5 mà bạn phải biết trước khi gõ.</strong> (1) Họ <code class="st-nowrap">.left-*</code> / <code class="st-nowrap">.right-*</code> đã bị gỡ khỏi dist — chỉ còn cặp logic <code class="st-nowrap">.start-*</code> / <code class="st-nowrap">.end-*</code>. (2) Token z-index đổi tên và đổi nấc: <code class="st-nowrap">--bs-zindex-fixed</code> = 1030 thành <code class="st-nowrap">--bs-z-fixed</code> = <strong>1020</strong>, <code class="st-nowrap">--bs-zindex-sticky</code> = 1020 thành <code class="st-nowrap">--bs-z-sticky</code> = <strong>1010</strong>. (3) Sticky theo tầng đổi cú pháp: <code class="st-nowrap">.sticky-top-sm</code> của v5 viết thành <code class="st-nowrap">.sm:sticky-top</code>. (4) Không còn <code class="st-nowrap">.top-auto</code>, <code class="st-nowrap">.bottom-auto</code>, <code class="st-nowrap">.start-auto</code> — dist không sinh bất kỳ biến thể <code>auto</code> nào.</p>
 </div>
 <h2 id="năm-lớp-position-bốn-lớp-dựng-sẵn">Năm lớp position, bốn lớp dựng sẵn</h2>
 <p>Nghiệm trực tiếp trên <code>assets/bootstrap/css/bootstrap.css</code>:</p>
@@ -296,44 +308,44 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.position-static</code></td>
+<td><code class="st-nowrap">.position-static</code></td>
 <td><code>position: static</code></td>
 </tr>
 <tr>
-<td><code>.position-relative</code></td>
+<td><code class="st-nowrap">.position-relative</code></td>
 <td><code>position: relative</code></td>
 </tr>
 <tr>
-<td><code>.position-absolute</code></td>
+<td><code class="st-nowrap">.position-absolute</code></td>
 <td><code>position: absolute</code></td>
 </tr>
 <tr>
-<td><code>.position-fixed</code></td>
+<td><code class="st-nowrap">.position-fixed</code></td>
 <td><code>position: fixed</code></td>
 </tr>
 <tr>
-<td><code>.position-sticky</code></td>
+<td><code class="st-nowrap">.position-sticky</code></td>
 <td><code>position: sticky</code></td>
 </tr>
 <tr>
-<td><code>.fixed-top</code></td>
+<td><code class="st-nowrap">.fixed-top</code></td>
 <td><code>position: fixed</code>, <code>inset: 0 0 auto</code>, <code>z-index: var(--bs-z-fixed)</code></td>
 </tr>
 <tr>
-<td><code>.fixed-bottom</code></td>
+<td><code class="st-nowrap">.fixed-bottom</code></td>
 <td><code>position: fixed</code>, <code>inset: auto 0 0</code>, <code>z-index: var(--bs-z-fixed)</code></td>
 </tr>
 <tr>
-<td><code>.sticky-top</code></td>
+<td><code class="st-nowrap">.sticky-top</code></td>
 <td><code>position: sticky</code>, <code>top: 0</code>, <code>z-index: var(--bs-z-sticky)</code></td>
 </tr>
 <tr>
-<td><code>.sticky-bottom</code></td>
+<td><code class="st-nowrap">.sticky-bottom</code></td>
 <td><code>position: sticky</code>, <code>bottom: 0</code>, <code>z-index: var(--bs-z-sticky)</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Bốn lớp cuối không trùng với <code>.position-fixed</code> / <code>.position-sticky</code> cộng tay offsets — chúng là <strong>gói dựng sẵn</strong>. <code>.sticky-top</code> phải kèm <code>top: 0</code> vì <code>position: sticky</code> mà mọi offset còn <code>auto</code> thì trình duyệt không có ngưỡng nào để dính vào: phần tử nằm im đúng chỗ luồng văn bản, trông như lớp không chạy. Nó cũng phải kèm <code>z-index</code>, vì thanh sticky vẽ lên trên nội dung mà nó chèn qua — không có <code>--bs-z-sticky</code> thì thứ tự vẽ phụ thuộc DOM, mong manh.</p>
+<p>Bốn lớp cuối không trùng với <code class="st-nowrap">.position-fixed</code> / <code class="st-nowrap">.position-sticky</code> cộng tay offsets — chúng là <strong>gói dựng sẵn</strong>. <code class="st-nowrap">.sticky-top</code> phải kèm <code>top: 0</code> vì <code>position: sticky</code> mà mọi offset còn <code>auto</code> thì trình duyệt không có ngưỡng nào để dính vào: phần tử nằm im đúng chỗ luồng văn bản, trông như lớp không chạy. Nó cũng phải kèm <code class="st-nowrap">z-index</code>, vì thanh sticky vẽ lên trên nội dung mà nó chèn qua — không có <code class="st-nowrap">--bs-z-sticky</code> thì thứ tự vẽ phụ thuộc DOM, mong manh.</p>
 <p><code>inset: 0 0 auto</code> là chữ viết tắt của <code>top: 0; right: 0; bottom: auto; left: 0</code>. Giá trị thứ ba <strong>cố ý để <code>auto</code></strong>: nếu viết <code>inset: 0</code>, phần tử bị kéo giãn hết chiều cao viewport. Đây là câu trả lời cho thắc mắc “<code>top: auto</code> khác <code>0</code> ở đâu” — <code>0</code> là một mốc neo có thật, còn <code>auto</code> nghĩa là “trình duyệt tự tính theo luồng”, tức thôi neo cạnh đó.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ô cha relative và bốn mốc absolute</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="position-relative border border-2 rounded-2 bg-body p-2" style="height: 11rem"&gt;
   &lt;span class="position-absolute top-0 start-0 badge badge-subtle theme-primary"&gt;top-0 start-0&lt;/span&gt;
@@ -345,12 +357,12 @@
 <h2 id="hệ-toạ-độ-logic-startend-thay-cho-leftright">Hệ toạ độ logic: start/end thay cho left/right</h2>
 <p>Ba cặp offset của v6 không cùng bản chất:</p>
 <ul>
-<li><code>.top-0</code> / <code>.top-50</code> / <code>.top-100</code> → <code>top: 0</code> / <code>50%</code> / <code>100%</code> — trục <strong>vật lý</strong>, không đổi theo hướng viết.</li>
-<li><code>.bottom-0</code> / <code>-50</code> / <code>-100</code> → <code>bottom</code> — cũng vật lý.</li>
-<li><code>.start-0</code> / <code>.start-50</code> / <code>.start-100</code> → <code>inset-inline-start</code> — trục <strong>logic</strong>.</li>
-<li><code>.end-0</code> / <code>.end-50</code> / <code>.end-100</code> → <code>inset-inline-end</code> — logic.</li>
+<li><code class="st-nowrap">.top-0</code> / <code class="st-nowrap">.top-50</code> / <code class="st-nowrap">.top-100</code> → <code>top: 0</code> / <code>50%</code> / <code>100%</code> — trục <strong>vật lý</strong>, không đổi theo hướng viết.</li>
+<li><code class="st-nowrap">.bottom-0</code> / <code class="st-nowrap">-50</code> / <code class="st-nowrap">-100</code> → <code>bottom</code> — cũng vật lý.</li>
+<li><code class="st-nowrap">.start-0</code> / <code class="st-nowrap">.start-50</code> / <code class="st-nowrap">.start-100</code> → <code class="st-nowrap">inset-inline-start</code> — trục <strong>logic</strong>.</li>
+<li><code class="st-nowrap">.end-0</code> / <code class="st-nowrap">.end-50</code> / <code class="st-nowrap">.end-100</code> → <code class="st-nowrap">inset-inline-end</code> — logic.</li>
 </ul>
-<p>Vì <code>inset-inline-start</code> ánh xạ theo <code>direction</code>, cùng một mã <code>start-0 end-0</code> cho ra mép trái–phải ở tiếng Việt và mép phải–trái ở tiếng Ả Rập, mà <strong>không cần lớp nào tên <code>rtl</code></strong>. Tiếng Việt luôn viết từ trái sang, nên hôm nay bạn không thấy khác biệt; cái được nằm ở chỗ bạn không bao giờ phải viết hai bản. Dự án đa ngôn ngữ (site song ngữ Việt–Khmer, admin có bảng Ả Rập) chỉ cần đổi thuộc tính <code>dir</code> trên <code>&lt;html&gt;</code>: mọi helper <code>start/end</code> lật theo, còn <code>top/bottom</code> đứng nguyên — đúng như những gì ta muốn. Trong dist chỉ có <strong>3</strong> chỗ phải viết tay <code>[dir=rtl]</code> (icon carousel, mũi tên submenu), phần còn lại dựa vào thuộc tính logic — xem thêm <a href="../tuy-bien/rtl.html">RTL</a>.</p>
+<p>Vì <code class="st-nowrap">inset-inline-start</code> ánh xạ theo <code>direction</code>, cùng một mã <code>start-0 end-0</code> cho ra mép trái–phải ở tiếng Việt và mép phải–trái ở tiếng Ả Rập, mà <strong>không cần lớp nào tên <code>rtl</code></strong>. Tiếng Việt luôn viết từ trái sang, nên hôm nay bạn không thấy khác biệt; cái được nằm ở chỗ bạn không bao giờ phải viết hai bản. Dự án đa ngôn ngữ (site song ngữ Việt–Khmer, admin có bảng Ả Rập) chỉ cần đổi thuộc tính <code>dir</code> trên <code>&lt;html&gt;</code>: mọi helper <code class="st-nowrap">start/end</code> lật theo, còn <code class="st-nowrap">top/bottom</code> đứng nguyên — đúng như những gì ta muốn. Trong dist chỉ có <strong>3</strong> chỗ phải viết tay <code>[dir=rtl]</code> (icon carousel, mũi tên submenu), phần còn lại dựa vào thuộc tính logic — xem thêm <a href="../tuy-bien/rtl.html">RTL</a>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cùng một mã, hai hướng viết</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-6"&gt;
     &lt;p class="small fg-secondary mb-1"&gt;direction: ltr&lt;/p&gt;
@@ -377,20 +389,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.translate-middle</code></td>
+<td><code class="st-nowrap">.translate-middle</code></td>
 <td><code>transform: translate(-50%, -50%)</code></td>
 </tr>
 <tr>
-<td><code>.translate-middle-x</code></td>
+<td><code class="st-nowrap">.translate-middle-x</code></td>
 <td><code>transform: translateX(-50%)</code></td>
 </tr>
 <tr>
-<td><code>.translate-middle-y</code></td>
+<td><code class="st-nowrap">.translate-middle-y</code></td>
 <td><code>transform: translateY(-50%)</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Phần trăm trong <code>translate()</code> tính trên <strong>kích thước của chính phần tử</strong>, nên cặp <code>top-50 start-50</code> + <code>translate-middle</code> đưa tâm phần tử đúng vào tâm ô cha với mọi chiều rộng/chiều cao. Mẹo cũ <code>margin-top: -50%</code> thì khác: <strong>percentage của margin luôn giải theo bề rộng</strong> khối chứa, không theo chiều cao — ô chữ nhật sẽ lệch. Margin còn làm layout tính lại, còn transform thì không.</p>
+<p>Phần trăm trong <code>translate()</code> tính trên <strong>kích thước của chính phần tử</strong>, nên cặp <code>top-50 start-50</code> + <code class="st-nowrap">translate-middle</code> đưa tâm phần tử đúng vào tâm ô cha với mọi chiều rộng/chiều cao. Mẹo cũ <code>margin-top: -50%</code> thì khác: <strong>percentage của margin luôn giải theo bề rộng</strong> khối chứa, không theo chiều cao — ô chữ nhật sẽ lệch. Margin còn làm layout tính lại, còn transform thì không.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">translate-middle vs margin-top: -50%</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-6"&gt;
     &lt;div class="position-relative border border-2 rounded-2 bg-body overflow-hidden" style="height: 12rem"&gt;
@@ -404,7 +416,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cả hai ô cha cao 12rem; ô dưới dùng margin nên lệch tâm dọc</p></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong><code>transform</code> dựng cả stacking context lẫn containing block.</strong> Phần tử mang <code>translate-middle*</code> có <code>transform</code> khác <code>none</code>, nên (a) mọi <code>z-index</code> của con bị nhốt trong context đó — badge bên trong không chèn nổi phần tử ở ngoài, dù bạn đặt <code>z-3</code> cho nó; (b) một <code>.position-fixed</code> đặt bên trong thôi bám viewport và bám luôn cái box đã translate. Sửa: đẩy phần tử fixed ra ngoài, hoặc đổi sang <code>top-50 start-50</code> cộng <code>margin-inline-start</code> tự viết. Xem cơ chế ở <a href="../bo-cuc/z-index.html">Z-index</a>.</p>
+<p><strong><code>transform</code> dựng cả stacking context lẫn containing block.</strong> Phần tử mang <code class="st-nowrap">translate-middle*</code> có <code>transform</code> khác <code>none</code>, nên (a) mọi <code class="st-nowrap">z-index</code> của con bị nhốt trong context đó — badge bên trong không chèn nổi phần tử ở ngoài, dù bạn đặt <code class="st-nowrap">z-3</code> cho nó; (b) một <code class="st-nowrap">.position-fixed</code> đặt bên trong thôi bám viewport và bám luôn cái box đã translate. Sửa: đẩy phần tử fixed ra ngoài, hoặc đổi sang <code>top-50 start-50</code> cộng <code class="st-nowrap">margin-inline-start</code> tự viết. Xem cơ chế ở <a href="../bo-cuc/z-index.html">Z-index</a>.</p>
 </div>
 <h2 id="ba-mẫu-định-vị-hay-dùng">Ba mẫu định vị hay dùng</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Badge góc trên card</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
@@ -427,7 +439,7 @@
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">.card vốn đã position: relative trong dist — không cần thêm lớp cha</p></div>
-<p>Card một dùng <code>top-0 end-0</code>: badge nằm <strong>trong</strong> góc trên phải. Card hai dùng <code>top-0 start-100 translate-middle</code>: cùng một ô cha, badge bị đẩy ra <strong>ngoài</strong> góc, nửa đè mép — kiểu huy hiệu số đếm quen thuộc. <code>.card</code> đã mang <code>position: relative</code> sẵn trong dist, nên badge chỉ cần <code>.position-absolute</code>.</p>
+<p>Card một dùng <code>top-0 end-0</code>: badge nằm <strong>trong</strong> góc trên phải. Card hai dùng <code>top-0 start-100 translate-middle</code>: cùng một ô cha, badge bị đẩy ra <strong>ngoài</strong> góc, nửa đè mép — kiểu huy hiệu số đếm quen thuộc. <code>.card</code> đã mang <code>position: relative</code> sẵn trong dist, nên badge chỉ cần <code class="st-nowrap">.position-absolute</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nút nổi góc dưới trong vùng cuộn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="position-relative border rounded-2 bg-body" style="height: 13rem"&gt;
   &lt;div class="p-2" style="height: 100%; overflow: auto"&gt;
     &lt;div style="height: 26rem"&gt;
@@ -442,7 +454,7 @@
     &lt;span role="tooltip" class="position-absolute bottom-100 start-50 translate-middle-x mb-1 p-2 rounded-2 small bg-inverse fg-contrast-inverse shadow-sm" style="white-space: nowrap"&gt;Lưu và gửi đi&lt;/span&gt;
   &lt;/span&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Không cần JavaScript: tooltip là con của ô position-relative</p></div>
-<p><code>bottom-100</code> đẩy tooltip lên <strong>ngay trên mép trên</strong> của nút (neo theo cạnh đáy, cao 100% tính từ đó), <code>start-50</code> + <code>translate-middle-x</code> căn giữa theo trục ngang. Muốn tooltip của thật thì dùng plugin Tooltip; mẫu này dành cho popover tĩnh không có JS.</p>
+<p><code class="st-nowrap">bottom-100</code> đẩy tooltip lên <strong>ngay trên mép trên</strong> của nút (neo theo cạnh đáy, cao 100% tính từ đó), <code class="st-nowrap">start-50</code> + <code class="st-nowrap">translate-middle-x</code> căn giữa theo trục ngang. Muốn tooltip của thật thì dùng plugin Tooltip; mẫu này dành cho popover tĩnh không có JS.</p>
 <h2 id="sticky-chết-vì-phần-tử-cha-có-overflow">Sticky chết vì phần tử cha có overflow</h2>
 <p><code>position: sticky</code> dính vào <strong>khối cuộn gần nhất</strong> (scrollport) chứ không dính viewport. Nếu một khối cha nào đó dọc đường lên gốc có <code>overflow</code> khác <code>visible</code>, trình duyệt coi khối đó là scrollport; nó không cuộn được nên phần tử sticky không bao giờ vượt ngưỡng — kết quả là “lớp không chạy”.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cột dính và cột chết — kéo trang xuống để so</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
@@ -462,15 +474,15 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cột trái overflow: visible nên dính; cột phải bọc trong overflow-hidden nên trôi tuột</p></div>
 <div class="callout callout-meo">
-<p><strong>Chẩn đoán trong DevTools.</strong> Mở panel <strong>Layers</strong> (Chrome: <code>Esc</code> → <code>⋮</code> → More tools → Layers, hoặc <code>Cmd/Ctrl+Shift+P</code> → “Show Layers”). Chọn phần tử sticky và đọc ba dòng: <em>Stacking context</em> cho biết nó có bị nhốt không; <em>Paint order</em> cho biết nó bị cái gì đè; kéo thanh trượt trong Layers để xem layer tách khỏi trang thế nào khi cuộn. Mẹo nhanh hơn: chạy <code>getComputedStyle(el).position</code> trong Console — nếu ra <code>sticky</code> mà vẫn không dính, thủ phạm chắc chắn ở <strong>chuỗi phần tử cha</strong>, không phải ở lớp CSS. Quét cha bằng đoạn lệnh <code>let n = $0; while (n) { const o = getComputedStyle(n).overflow; if (o !== "visible") console.log(n, o); n = n.parentElement; }</code>.</p>
+<p><strong>Chẩn đoán trong DevTools.</strong> Mở panel <strong>Layers</strong> (Chrome: <code>Esc</code> → <code>⋮</code> → More tools → Layers, hoặc <code class="st-nowrap">Cmd/Ctrl+Shift+P</code> → “Show Layers”). Chọn phần tử sticky và đọc ba dòng: <em>Stacking context</em> cho biết nó có bị nhốt không; <em>Paint order</em> cho biết nó bị cái gì đè; kéo thanh trượt trong Layers để xem layer tách khỏi trang thế nào khi cuộn. Mẹo nhanh hơn: chạy <code>getComputedStyle(el).position</code> trong Console — nếu ra <code>sticky</code> mà vẫn không dính, thủ phạm chắc chắn ở <strong>chuỗi phần tử cha</strong>, không phải ở lớp CSS. Quét cha bằng đoạn lệnh <code>let n = $0; while (n) { const o = getComputedStyle(n).overflow; if (o !== "visible") console.log(n, o); n = n.parentElement; }</code>.</p>
 </div>
-<p>Cùng logic đó giải thích vì sao <code>.sticky-top</code> đặt trong <code>.card</code> có <code>.overflow-hidden</code> (để bo góc) thì không dính, và vì sao thanh sticky đặt sau <code>contain: paint</code> hay <code>filter</code> cũng té.</p>
+<p>Cùng logic đó giải thích vì sao <code class="st-nowrap">.sticky-top</code> đặt trong <code>.card</code> có <code class="st-nowrap">.overflow-hidden</code> (để bo góc) thì không dính, và vì sao thanh sticky đặt sau <code>contain: paint</code> hay <code>filter</code> cũng té.</p>
 <h2 id="responsive-sticky-và-những-lớp-dist-không-sinh">Responsive sticky và những lớp dist không sinh</h2>
-<p>Dist sinh đầy đủ sáu tầng cho sticky: <code>.sm:sticky-top</code>, <code>.md:sticky-top</code>, <code>.lg:sticky-top</code>, <code>.xl:sticky-top</code>, <code>.2xl:sticky-top</code> và bộ <code>.…:sticky-bottom</code> tương ứng, nằm trong <code>@media (width &gt;= 576px)</code> tới <code>(width &gt;= 1536px)</code>. Vì là <code>@media</code> chứ không phải <code>@container</code>, ô chọn bề rộng trong khung demo <strong>không</strong> đổi được chúng — phải kéo giãn cửa sổ trình duyệt.</p>
+<p>Dist sinh đầy đủ sáu tầng cho sticky: <code class="st-nowrap">.sm:sticky-top</code>, <code class="st-nowrap">.md:sticky-top</code>, <code class="st-nowrap">.lg:sticky-top</code>, <code class="st-nowrap">.xl:sticky-top</code>, <code class="st-nowrap">.2xl:sticky-top</code> và bộ <code class="st-nowrap">.…:sticky-bottom</code> tương ứng, nằm trong <code>@media (width &gt;= 576px)</code> tới <code>(width &gt;= 1536px)</code>. Vì là <code>@media</code> chứ không phải <code>@container</code>, ô chọn bề rộng trong khung demo <strong>không</strong> đổi được chúng — phải kéo giãn cửa sổ trình duyệt.</p>
 <pre class="text"><code>grep -o &#39;\.[a-z0-9]*\\:\(top\|bottom\|start\|end\|translate\|position\)-[a-z0-9]*&#39; \
   assets/bootstrap/css/bootstrap.css | sort -u     # -&gt; rỗng</code></pre>
 <div class="callout callout-loi">
-<p><strong>Bốn họ lớp docs/API gợi ý nhưng dist alpha.2 không sinh</strong>: <code>.inset-0</code> (không có lớp nào tên <code>.inset-*</code>, dù chính Bootstrap dùng <code>inset:</code> trong <code>.fixed-top</code> và <code>.stretched-link::after</code>); <code>.top-auto</code> / <code>.bottom-auto</code> / <code>.start-auto</code> / <code>.end-auto</code>; biến thể tầng cho offset (<code>.md:top-0</code>, <code>.lg:start-0</code> — <strong>không tồn tại</strong>, chỉ sticky mới có); và prefix trạng thái cho định vị (<code>.hover:translate-middle</code>, <code>.focus:position-relative</code> — <code>hover:</code> trong dist chỉ có đúng 28 lớp, tất cả thuộc họ <code>hover:link-*</code> và <code>hover:underline-*</code>). Viết theo dist: muốn <code>.top-auto</code> thì tự thêm một lớp của bạn, đừng dán lớp chết vào bài.</p>
+<p><strong>Bốn họ lớp docs/API gợi ý nhưng dist alpha.2 không sinh</strong>: <code class="st-nowrap">.inset-0</code> (không có lớp nào tên <code class="st-nowrap">.inset-*</code>, dù chính Bootstrap dùng <code>inset:</code> trong <code class="st-nowrap">.fixed-top</code> và <code class="st-nowrap">.stretched-link::after</code>); <code class="st-nowrap">.top-auto</code> / <code class="st-nowrap">.bottom-auto</code> / <code class="st-nowrap">.start-auto</code> / <code class="st-nowrap">.end-auto</code>; biến thể tầng cho offset (<code class="st-nowrap">.md:top-0</code>, <code class="st-nowrap">.lg:start-0</code> — <strong>không tồn tại</strong>, chỉ sticky mới có); và prefix trạng thái cho định vị (<code class="st-nowrap">.hover:translate-middle</code>, <code class="st-nowrap">.focus:position-relative</code> — <code>hover:</code> trong dist chỉ có đúng 28 lớp, tất cả thuộc họ <code class="st-nowrap">hover:link-*</code> và <code class="st-nowrap">hover:underline-*</code>). Viết theo dist: muốn <code class="st-nowrap">.top-auto</code> thì tự thêm một lớp của bạn, đừng dán lớp chết vào bài.</p>
 </div>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
@@ -488,59 +500,59 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.position-static</code> … <code>.position-sticky</code></td>
+<td><code class="st-nowrap">.position-static</code> … <code class="st-nowrap">.position-sticky</code></td>
 <td>giữ nguyên</td>
 <td>5 lớp, không đổi</td>
 </tr>
 <tr>
-<td><code>.left-0</code> <code>.left-50</code> <code>.left-100</code> <code>.right-*</code></td>
+<td><code class="st-nowrap">.left-0</code> <code class="st-nowrap">.left-50</code> <code class="st-nowrap">.left-100</code> <code class="st-nowrap">.right-*</code></td>
 <td><strong>gỡ</strong></td>
-<td>dùng <code>.start-*</code> / <code>.end-*</code></td>
+<td>dùng <code class="st-nowrap">.start-*</code> / <code class="st-nowrap">.end-*</code></td>
 </tr>
 <tr>
-<td><code>.top-auto</code> <code>.bottom-auto</code> <code>.left-auto</code> <code>.right-auto</code></td>
+<td><code class="st-nowrap">.top-auto</code> <code class="st-nowrap">.bottom-auto</code> <code class="st-nowrap">.left-auto</code> <code class="st-nowrap">.right-auto</code></td>
 <td><strong>không sinh</strong></td>
 <td>tự viết CSS</td>
 </tr>
 <tr>
-<td><code>.fixed-top</code>: <code>top: 0; right: 0; left: 0</code></td>
-<td><code>.fixed-top</code>: <code>inset: 0 0 auto</code></td>
+<td><code class="st-nowrap">.fixed-top</code>: <code>top: 0; right: 0; left: 0</code></td>
+<td><code class="st-nowrap">.fixed-top</code>: <code>inset: 0 0 auto</code></td>
 <td>cùng kết quả, gọn hơn</td>
 </tr>
 <tr>
-<td><code>--bs-zindex-fixed</code> = 1030</td>
-<td><code>--bs-z-fixed</code> = 1020</td>
+<td><code class="st-nowrap">--bs-zindex-fixed</code> = 1030</td>
+<td><code class="st-nowrap">--bs-z-fixed</code> = 1020</td>
 <td>hạ một nấc, đổi tên</td>
 </tr>
 <tr>
-<td><code>--bs-zindex-sticky</code> = 1020</td>
-<td><code>--bs-z-sticky</code> = 1010</td>
+<td><code class="st-nowrap">--bs-zindex-sticky</code> = 1020</td>
+<td><code class="st-nowrap">--bs-z-sticky</code> = 1010</td>
 <td>hạ một nấc, đổi tên</td>
 </tr>
 <tr>
-<td><code>.sticky-top-sm</code> … <code>.sticky-top-xxl</code></td>
-<td><code>.sm:sticky-top</code> … <code>.2xl:sticky-top</code></td>
+<td><code class="st-nowrap">.sticky-top-sm</code> … <code class="st-nowrap">.sticky-top-xxl</code></td>
+<td><code class="st-nowrap">.sm:sticky-top</code> … <code class="st-nowrap">.2xl:sticky-top</code></td>
 <td>tầng sáu tên <code>2xl</code></td>
 </tr>
 <tr>
-<td><code>.translate-middle</code>, <code>-x</code>, <code>-y</code></td>
+<td><code class="st-nowrap">.translate-middle</code>, <code class="st-nowrap">-x</code>, <code class="st-nowrap">-y</code></td>
 <td>giữ nguyên</td>
 <td>cùng công thức <code>translate()</code></td>
 </tr>
 <tr>
-<td><code>.d-md-block</code> đi kèm sticky</td>
-<td><code>.md:d-block</code></td>
+<td><code class="st-nowrap">.d-md-block</code> đi kèm sticky</td>
+<td><code class="st-nowrap">.md:d-block</code></td>
 <td>cú pháp prefix chung của v6</td>
 </tr>
 </tbody>
 </table></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bo-cuc/z-index.html">Z-index</a> — bảng token <code>--bs-z-*</code> và cách thoát stacking context mà <code>translate</code> tạo ra.</li>
+<li><a href="../bo-cuc/z-index.html">Z-index</a> — bảng token <code class="st-nowrap">--bs-z-*</code> và cách thoát stacking context mà <code>translate</code> tạo ra.</li>
 <li><a href="../tien-ich/layout.html">Bố cục</a> — <code>overflow</code>, <code>display</code>, <code>float</code>: những lớp cha hay giết sticky.</li>
 <li><a href="../tro-giup/stretched-link.html">Stretched link</a> — vụ <code>position: absolute</code> + <code>inset: 0</code> biến cả card thành nút bấm.</li>
-<li><a href="../tuy-bien/rtl.html">RTL</a> — cách <code>inset-inline-start</code> lật hướng và những chỗ v6 vẫn phải viết tay.</li>
-<li><a href="../tien-ich/sizing.html">Tiện ích kích thước</a> — <code>w-100</code>, <code>h-100</code>: cặp đôi với <code>top-0 start-0</code> khi phủ overlay.</li>
+<li><a href="../tuy-bien/rtl.html">RTL</a> — cách <code class="st-nowrap">inset-inline-start</code> lật hướng và những chỗ v6 vẫn phải viết tay.</li>
+<li><a href="../tien-ich/sizing.html">Tiện ích kích thước</a> — <code class="st-nowrap">w-100</code>, <code class="st-nowrap">h-100</code>: cặp đôi với <code>top-0 start-0</code> khi phủ overlay.</li>
 </ul>
 
       </article>

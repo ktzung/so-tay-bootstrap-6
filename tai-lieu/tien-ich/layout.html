@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,41 +291,41 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p><strong>Bốn đổi lớn so với v5.</strong> (1) Không còn lớp trần <code>.ratio</code> bọc quanh iframe: v6 dùng <code>.ratio-auto</code>, <code>.ratio-1x1</code>, <code>.ratio-4x3</code>, <code>.ratio-16x9</code>, <code>.ratio-21x9</code> đặt <strong>ngay trên</strong> phần tử media, biến tuỳ chỉnh là <code>--bs-ratio</code> (tên cũ <code>--bs-aspect-ratio</code> đã mất). (2) <code>.object-fit-scale-down</code> đổi thành <code>.object-fit-scale</code>. (3) Lớp overflow không có biến thể breakpoint. (4) Container query thành tiện ích thật: <code>.contains-inline</code>, <code>.contains-size</code>.</p>
+<p><strong>Bốn đổi lớn so với v5.</strong> (1) Không còn lớp trần <code>.ratio</code> bọc quanh iframe: v6 dùng <code class="st-nowrap">.ratio-auto</code>, <code class="st-nowrap">.ratio-1x1</code>, <code class="st-nowrap">.ratio-4x3</code>, <code class="st-nowrap">.ratio-16x9</code>, <code class="st-nowrap">.ratio-21x9</code> đặt <strong>ngay trên</strong> phần tử media, biến tuỳ chỉnh là <code class="st-nowrap">--bs-ratio</code> (tên cũ <code class="st-nowrap">--bs-aspect-ratio</code> đã mất). (2) <code class="st-nowrap">.object-fit-scale-down</code> đổi thành <code class="st-nowrap">.object-fit-scale</code>. (3) Lớp overflow không có biến thể breakpoint. (4) Container query thành tiện ích thật: <code class="st-nowrap">.contains-inline</code>, <code class="st-nowrap">.contains-size</code>.</p>
 </div>
 <h2 id="tỷ-lệ-khung-hình-aspect-ratio">Tỷ lệ khung hình (aspect ratio)</h2>
-<p>Quy tắc gốc trong dist là <code>[class*=ratio-] { aspect-ratio: var(--bs-ratio); }</code> — tức mọi phần tử mang một lớp <code>ratio-*</code> tự giữ tỷ lệ, con không cần định vị tuyệt đối như v5. Năm lớp dựng sẵn:</p>
+<p>Quy tắc gốc trong dist là <code>[class*=ratio-] { aspect-ratio: var(--bs-ratio); }</code> — tức mọi phần tử mang một lớp <code class="st-nowrap">ratio-*</code> tự giữ tỷ lệ, con không cần định vị tuyệt đối như v5. Năm lớp dựng sẵn:</p>
 <div class="st-table-wrap"><table>
 <thead>
 <tr>
 <th>Lớp</th>
-<th><code>--bs-ratio</code></th>
+<th><code class="st-nowrap">--bs-ratio</code></th>
 <th>Dùng cho</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>.ratio-auto</code></td>
+<td><code class="st-nowrap">.ratio-auto</code></td>
 <td><code>auto</code></td>
 <td>khôi phục tỷ lệ gốc của ảnh</td>
 </tr>
 <tr>
-<td><code>.ratio-1x1</code></td>
+<td><code class="st-nowrap">.ratio-1x1</code></td>
 <td><code>1 / 1</code></td>
 <td>avatar, ô lưới vuông</td>
 </tr>
 <tr>
-<td><code>.ratio-4x3</code></td>
+<td><code class="st-nowrap">.ratio-4x3</code></td>
 <td><code>4 / 3</code></td>
 <td>ảnh tư liệu, màn hình cũ</td>
 </tr>
 <tr>
-<td><code>.ratio-16x9</code></td>
+<td><code class="st-nowrap">.ratio-16x9</code></td>
 <td><code>16 / 9</code></td>
 <td>video YouTube, embed mặc định</td>
 </tr>
 <tr>
-<td><code>.ratio-21x9</code></td>
+<td><code class="st-nowrap">.ratio-21x9</code></td>
 <td><code>21 / 9</code></td>
 <td>banner điện ảnh</td>
 </tr>
@@ -324,7 +336,7 @@
 &lt;div class="w-50 ratio-4x3 bg-1 border rounded p-3 mb-2"&gt;.ratio-4x3&lt;/div&gt;
 &lt;div class="w-75 ratio-16x9 bg-1 border rounded p-3 mb-2"&gt;.ratio-16x9&lt;/div&gt;
 &lt;div class="w-100 ratio-21x9 bg-1 border rounded p-3"&gt;.ratio-21x9&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Mỗi khối giữ đúng tỷ lệ khi kéo giãn cửa sổ; chiều cao không khai báo một chỗ nào.</p></div>
-<p>Tỷ lệ lạ thì ghi đè <code>--bs-ratio</code> tại chỗ. Vì selector chỉ khớp chuỗi <code>ratio-</code> trong <code>class</code>, phần tử phải giữ một lớp <code>ratio-*</code> làm “móc”:</p>
+<p>Tỷ lệ lạ thì ghi đè <code class="st-nowrap">--bs-ratio</code> tại chỗ. Vì selector chỉ khớp chuỗi <code class="st-nowrap">ratio-</code> trong <code>class</code>, phần tử phải giữ một lớp <code class="st-nowrap">ratio-*</code> làm “móc”:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tỷ lệ tự đặt 2×1</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="w-50 ratio-auto bg-1 border rounded p-3" style="--bs-ratio: 2 / 1;"&gt;.ratio-auto + --bs-ratio: 2 / 1&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Biến --bs-ratio đặt trực tiếp tại chỗ, không cần Sass.</p></div>
 <p>Muốn đổi tỷ lệ theo breakpoint, dùng Sass — biến CSS thừa kế <code>@media</code> bình thường:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.custom-ratio</span> {</span>
@@ -335,7 +347,7 @@
 <p>Thu nhỏ video nhúng về v6 chỉ là <code>&lt;iframe class="w-100 ratio-16x9" src="…"&gt;</code>. Reboot đã xoá <code>frameborder</code> và <code>border</code> cho iframe, khỏi cần thuộc tính cũ.</p>
 </div>
 <h2 id="object-fit-cắt-hay-letterbox">Object-fit — cắt hay letterbox</h2>
-<p>Năm giá trị trong dist (đếm được, không phải sáu như v5): <code>.object-fit-contain</code>, <code>.object-fit-cover</code>, <code>.object-fit-fill</code>, <code>.object-fit-scale</code>, <code>.object-fit-none</code>. <code>scale</code> là tên mới của <code>scale-down</code>: thu ảnh về nhưng không phóng quá kích thước gốc. Cả năm đều có biến thể <code>sm:</code> tới <code>2xl:</code> và dùng được cho <code>&lt;video&gt;</code>.</p>
+<p>Năm giá trị trong dist (đếm được, không phải sáu như v5): <code class="st-nowrap">.object-fit-contain</code>, <code class="st-nowrap">.object-fit-cover</code>, <code class="st-nowrap">.object-fit-fill</code>, <code class="st-nowrap">.object-fit-scale</code>, <code class="st-nowrap">.object-fit-none</code>. <code>scale</code> là tên mới của <code class="st-nowrap">scale-down</code>: thu ảnh về nhưng không phóng quá kích thước gốc. Cả năm đều có biến thể <code>sm:</code> tới <code>2xl:</code> và dùng được cho <code>&lt;video&gt;</code>.</p>
 <p>Demo dưới: cùng một ảnh tỷ lệ 2:1 đặt trong khung 4:3 — khác biệt thấy ngay.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">cover vs contain trong cùng khung 4:3</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col-6"&gt;
@@ -355,7 +367,7 @@
   &lt;img width="140" height="100" class="object-fit-none border rounded" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Crect width='200' height='100' fill='%232f6fed'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%23f59e0b'/%3E%3Crect x='120' y='20' width='60' height='60' fill='%23e11d48'/%3E%3C/svg%3E" alt="none"&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cùng ảnh, cùng hộp 140×100; fill kéo méo, none cắt hẳn.</p></div>
 <h2 id="overflow-cuộn-cắt-hay-để-tràn">Overflow — cuộn, cắt, hay để tràn</h2>
-<p>Ba họ lớp, mỗi họ bốn giá trị <code>auto | hidden | visible | scroll</code>: <code>.overflow-*</code>, <code>.overflow-x-*</code>, <code>.overflow-y-*</code>. Không có biến thể breakpoint, và dist <strong>không</strong> sinh lớp <code>.overscroll-*</code> nào — <code>overscroll-behavior</code> chỉ xuất hiện nội bộ trong vài thành phần (dialog, drawer).</p>
+<p>Ba họ lớp, mỗi họ bốn giá trị <code>auto | hidden | visible | scroll</code>: <code class="st-nowrap">.overflow-*</code>, <code class="st-nowrap">.overflow-x-*</code>, <code class="st-nowrap">.overflow-y-*</code>. Không có biến thể breakpoint, và dist <strong>không</strong> sinh lớp <code class="st-nowrap">.overscroll-*</code> nào — <code class="st-nowrap">overscroll-behavior</code> chỉ xuất hiện nội bộ trong vài thành phần (dialog, drawer).</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn hành vi trên cùng nội dung</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
   &lt;div class="col md:col-6"&gt;
     &lt;div class="overflow-auto bg-1 border rounded p-3" style="max-height:100px"&gt;.overflow-auto — cuộn khi tràn. Nội dung dài đủ để bạn kéo thử ngay trong khung này, cả dọc lẫn ngang tuỳ kích thước.&lt;/div&gt;
@@ -368,16 +380,16 @@
 <p><code>overflow: hidden</code> trên khối cha biến nó thành <strong>scroll container mới</strong> — hai hệ quả hay gặp: <code>position: sticky</code> của con bám theo khối đó thay vì trang (sticky chết nếu khối cha không cuộn tới), và vòng focus (focus ring) vẽ ngoài border-box của con bị cắt mất nửa trên/dưới. Đừng chữa bằng <code>overflow: visible</code> rải rác — hãy đẩy việc cắt xuống khối sát nội dung nhất, hoặc bỏ hẳn lớp cắt ở chuỗi tổ tiên của phần tử sticky.</p>
 </div>
 <h2 id="container-query-ở-tầng-tiện-ích">Container query ở tầng tiện ích</h2>
-<p>Hai lớp thiết lập <code>container-type</code> để con cái phản ứng theo <strong>bề rộng khối chứa</strong> thay vì cửa sổ: <code>.contains-inline</code> (<code>container-type: inline-size</code>) và <code>.contains-size</code> (<code>container-type: size</code>).</p>
+<p>Hai lớp thiết lập <code class="st-nowrap">container-type</code> để con cái phản ứng theo <strong>bề rộng khối chứa</strong> thay vì cửa sổ: <code class="st-nowrap">.contains-inline</code> (<code>container-type: inline-size</code>) và <code class="st-nowrap">.contains-size</code> (<code>container-type: size</code>).</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">.contains-inline quanh card-group</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="contains-inline border rounded p-3"&gt;
   &lt;div class="card-group"&gt;
     &lt;div class="card"&gt;&lt;div class="card-body"&gt;&lt;h3 class="h6"&gt;Thẻ một&lt;/h3&gt;&lt;p class="mb-0"&gt;Nội dung gọn.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;div class="card"&gt;&lt;div class="card-body"&gt;&lt;h3 class="h6"&gt;Thẻ hai&lt;/h3&gt;&lt;p class="mb-0"&gt;Nội dung gọn.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn bề rộng ở thanh công cụ demo — card-group tự xếp dọc vì nó đọc bề rộng khối chứa, không đọc cửa sổ.</p></div>
-<p>Nếu quản Sass, mixin <code>set-container()</code> cho phép đặt tên container để truy vấn chính xác khi lồng nhau:</p>
+<p>Nếu quản Sass, mixin <code class="st-nowrap">set-container()</code> cho phép đặt tên container để truy vấn chính xác khi lồng nhau:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">.sidebar</span> { <span class="im">@include</span> <span class="fu">set-container(</span><span class="dv">inline-size</span><span class="op">,</span> sidebar<span class="fu">)</span><span class="op">;</span> }</span></code></pre></div>
-<p>Hành vi thật đã đo trên dist: <strong><code>.grid</code> tự đặt <code>container-type: inline-size</code></strong>, và các tầng <code>sm:g-col-*</code> … <code>2xl:g-col-*</code> biên dịch thành <code>@container (width &gt;= …)</code>. Nghĩa là ô lưới phản ứng theo bề rộng <strong>khối <code>.grid</code></strong>, không theo cửa sổ. Hai khối dưới mang lớp y hệt nhau:</p>
+<p>Hành vi thật đã đo trên dist: <strong><code>.grid</code> tự đặt <code>container-type: inline-size</code></strong>, và các tầng <code class="st-nowrap">sm:g-col-*</code> … <code class="st-nowrap">2xl:g-col-*</code> biên dịch thành <code>@container (width &gt;= …)</code>. Nghĩa là ô lưới phản ứng theo bề rộng <strong>khối <code>.grid</code></strong>, không theo cửa sổ. Hai khối dưới mang lớp y hệt nhau:</p>
 <div class="st-demo" data-st-demo data-mode="view"><div class="st-demo__bar"><span class="st-demo__label">Hai .grid, hai số phận</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="grid g-col-6 md:g-col-3 mb-3"&gt;
   &lt;div class="st-cell"&gt;1&lt;/div&gt;&lt;div class="st-cell"&gt;2&lt;/div&gt;&lt;div class="st-cell"&gt;3&lt;/div&gt;&lt;div class="st-cell"&gt;4&lt;/div&gt;
 &lt;/div&gt;
@@ -387,16 +399,16 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô chọn bề rộng chỉ hạ max-width khung xem nên demo này đổi theo; ngược lại lớp breakpoint viewport như md:col-6 thì không.</p></div>
 <div class="callout callout-can-bao">
-<p><code>.contains-size</code> truy vấn cả chiều cao, nên phần tử phải có <strong>chiều cao tường minh</strong> — với <code>container-type: size</code>, block-size không còn do nội dung đẩy ra. Không chắc thì dùng <code>.contains-inline</code>.</p>
+<p><code class="st-nowrap">.contains-size</code> truy vấn cả chiều cao, nên phần tử phải có <strong>chiều cao tường minh</strong> — với <code>container-type: size</code>, block-size không còn do nội dung đẩy ra. Không chắc thì dùng <code class="st-nowrap">.contains-inline</code>.</p>
 </div>
 <h2 id="float-vẫn-còn-đất-dụng-võ">Float — vẫn còn đất dụng võ</h2>
-<p>v6 giữ nguyên <code>.float-start</code>, <code>.float-end</code>, <code>.float-none</code> cùng biến thể breakpoint tới <code>2xl</code>. Một chi tiết hay: dist biên dịch <code>.float-start</code> thành <code>float: inline-start</code> — thuộc tính logic, tự đảo khi bật RTL, không cần bản float riêng. Flex và grid đã thay float trong bố cục trang, nhưng wrap ảnh trong đoạn văn vẫn là việc của float:</p>
+<p>v6 giữ nguyên <code class="st-nowrap">.float-start</code>, <code class="st-nowrap">.float-end</code>, <code class="st-nowrap">.float-none</code> cùng biến thể breakpoint tới <code>2xl</code>. Một chi tiết hay: dist biên dịch <code class="st-nowrap">.float-start</code> thành <code>float: inline-start</code> — thuộc tính logic, tự đảo khi bật RTL, không cần bản float riêng. Flex và grid đã thay float trong bố cục trang, nhưng wrap ảnh trong đoạn văn vẫn là việc của float:</p>
 <div class="st-demo" data-st-demo data-mode="view"><div class="st-demo__bar"><span class="st-demo__label">Ảnh bọc chữ trong bài viết</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="border rounded p-3"&gt;
   &lt;img class="float-start me-3 mb-3 rounded" width="140" height="90" style="object-fit: cover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Crect width='200' height='100' fill='%232f6fed'/%3E%3Ccircle cx='50' cy='50' r='40' fill='%23f59e0b'/%3E%3Crect x='120' y='20' width='60' height='60' fill='%23e11d48'/%3E%3C/svg%3E" alt="Ảnh minh hoạ bọc chữ"&gt;
   &lt;p class="mb-0"&gt;Đây là đoạn văn dài đủ để chữ chảy quanh ảnh nổi bên trái — mô hình cổ điển mà flexbox không làm được: text wrap quanh một phần tử có kích thước xác định, cả dòng đầu lẫn các dòng sau. Trên cột hẹp bạn có thể cân nhắc lớp md:float-none để ảnh về một dòng riêng, chữ chiếm toàn bề rộng.&lt;/p&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ảnh float chiếm 140px; chữ tự chảy quanh. Thu hẹp khung xem để thấy chữ dồn xuống khi hết chỗ.</p></div>
 <h2 id="visibility-ẩn-mà-vẫn-giữ-chỗ">Visibility — ẩn mà vẫn giữ chỗ</h2>
-<p><code>.invisible</code> đặt <code>visibility: hidden</code>, <code>.visible</code> trả về <code>visible</code>. Khác biệt cốt lõi với <code>d-none</code> (<code>display: none</code>): phần tử invisible <strong>vẫn chiếm nguyên diện tích layout</strong> — hàng cột không giật khi trạng thái đổi — nhưng vẫn biến mất khỏi cây tiếp cận như <code>display: none</code>, trình đọc màn hình bỏ qua cả hai. Muốn giữ cho trình đọc màn hình thấy mà mắt không thấy, dùng <code>.visually-hidden</code> chứ không phải <code>.invisible</code>. Đổi qua lại giữa hai trạng thái nên để JS điều khiển; xem họ lớp display ở trang utilities.</p>
+<p><code>.invisible</code> đặt <code>visibility: hidden</code>, <code>.visible</code> trả về <code>visible</code>. Khác biệt cốt lõi với <code class="st-nowrap">d-none</code> (<code>display: none</code>): phần tử invisible <strong>vẫn chiếm nguyên diện tích layout</strong> — hàng cột không giật khi trạng thái đổi — nhưng vẫn biến mất khỏi cây tiếp cận như <code>display: none</code>, trình đọc màn hình bỏ qua cả hai. Muốn giữ cho trình đọc màn hình thấy mà mắt không thấy, dùng <code class="st-nowrap">.visually-hidden</code> chứ không phải <code>.invisible</code>. Đổi qua lại giữa hai trạng thái nên để JS điều khiển; xem họ lớp display ở trang utilities.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Khoảng trống không đổi</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex gap-2"&gt;
   &lt;div class="st-cell p-3"&gt;Ô một&lt;/div&gt;
   &lt;div class="st-cell p-3 invisible"&gt;Ô hai ẩn&lt;/div&gt;
@@ -404,11 +416,11 @@
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô giữa đang .invisible — hàng vẫn ba ô, không co giãn khi trạng thái đổi.</p></div>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
-<li><a href="../bo-cuc/grid.html">Lưới CSS (grid)</a> — mọi thứ về <code>.grid</code> và <code>g-col-*</code>, dẫn ngược về hành vi container query ở trang này.</li>
-<li><a href="../bo-cuc/utilities.html">Tiện ích display</a> — <code>d-none</code>, <code>d-flex</code> và họ ẩn/hiện theo breakpoint.</li>
+<li><a href="../bo-cuc/grid.html">Lưới CSS (grid)</a> — mọi thứ về <code>.grid</code> và <code class="st-nowrap">g-col-*</code>, dẫn ngược về hành vi container query ở trang này.</li>
+<li><a href="../bo-cuc/utilities.html">Tiện ích display</a> — <code class="st-nowrap">d-none</code>, <code class="st-nowrap">d-flex</code> và họ ẩn/hiện theo breakpoint.</li>
 <li><a href="../tro-giup/position.html">Position</a> — sticky và fixed, hai nạn nhân phổ biến của <code>overflow: hidden</code>.</li>
-<li><a href="../tien-ich/sizing.html">Kích thước</a> — <code>w-*</code>, <code>h-*</code>, <code>min-vh-*</code> phối hợp với <code>.ratio-*</code>.</li>
-<li><a href="../noi-dung/images.html">Ảnh</a> — <code>img-fluid</code>, thumbnail và chỗ của object-fit trong card.</li>
+<li><a href="../tien-ich/sizing.html">Kích thước</a> — <code class="st-nowrap">w-*</code>, <code class="st-nowrap">h-*</code>, <code class="st-nowrap">min-vh-*</code> phối hợp với <code class="st-nowrap">.ratio-*</code>.</li>
+<li><a href="../noi-dung/images.html">Ảnh</a> — <code class="st-nowrap">img-fluid</code>, thumbnail và chỗ của object-fit trong card.</li>
 </ul>
 
       </article>

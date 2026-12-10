@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -279,16 +291,16 @@
 </div>
       <article class="st-article">
 <div class="callout callout-quan-trong">
-<p>Ba thói quen v5 phải bỏ ngay: <strong><code>.form-check</code> không còn</strong> (<code>grep -c form-check</code> ra 0 ở cả CSS lẫn bundle), <strong><code>.form-check-input</code> / <code>.form-check-label</code> cũng vậy</strong> — chuỗi <code>check-input</code> xuất hiện <strong>0</strong> lần. Họ thật là <code>.check</code> (21 rule, 23 selector), <code>.check-sm</code>, <code>.check-lg</code>, và dấu tick <strong>không phải</strong> <code>background-image</code> nữa mà là <code>mask-image</code> trên <code>::before</code>.</p>
+<p>Ba thói quen v5 phải bỏ ngay: <strong><code class="st-nowrap">.form-check</code> không còn</strong> (<code>grep -c form-check</code> ra 0 ở cả CSS lẫn bundle), <strong><code class="st-nowrap">.form-check-input</code> / <code class="st-nowrap">.form-check-label</code> cũng vậy</strong> — chuỗi <code class="st-nowrap">check-input</code> xuất hiện <strong>0</strong> lần. Họ thật là <code>.check</code> (21 rule, 23 selector), <code class="st-nowrap">.check-sm</code>, <code class="st-nowrap">.check-lg</code>, và dấu tick <strong>không phải</strong> <code class="st-nowrap">background-image</code> nữa mà là <code class="st-nowrap">mask-image</code> trên <code>::before</code>.</p>
 </div>
 <h2 id="markup-tối-thiểu">Markup tối thiểu</h2>
 <p>Một ô checkbox ở v6 chỉ là một <code>&lt;input&gt;</code> có lớp:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ô checkbox trần</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;input type="checkbox" id="cb1-a" class="check"&gt;
 &lt;label for="cb1-a"&gt;Tôi đồng ý với điều khoản sử dụng&lt;/label&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để chọn — không cần thẻ bọc, không cần JS</p></div>
-<p>Vì lớp nằm trên chính phần tử nên <code>.check</code> ăn trực tiếp <code>checked</code>, <code>:focus-visible</code>, <code>:disabled</code>, <code>:indeterminate</code> của trình duyệt. Đo computed trên ô trên: <code>20px × 20px</code>, <code>border: 1px</code>, <code>border-radius: 33%</code>, <code>margin-block: 2px</code>, <code>appearance: none</code>, <code>position: relative</code>, <code>flex-shrink: 0</code>. <code>::before</code> (nơi vẽ tick) là <code>position: absolute; inset: 0</code> nên chỉ còn <code>18px × 18px</code> sau hai viền.</p>
-<p>Ô trần vẫn cần tên cho công nghệ hỗ trợ: nếu bạn giấu nhãn, thêm <code>aria-label</code> mô tả <strong>hành động</strong> (<code>aria-label="Chọn tất cả đơn hàng"</code>), đừng đặt nhãn rỗng.</p>
-<h2 id="xếp-nhãn-bằng-.form-field">Xếp nhãn bằng <code>.form-field</code></h2>
-<p>Đừng tự dựng flexbox. <code>.form-field</code> là <code>display: grid; gap: 0.5rem</code>, và rule <code>.form-field:has(&gt; .check, &gt; .radio, &gt; .switch)</code> đổi sang <code>grid-template-columns: auto 1fr</code>: ô rơi vào cột 1, mọi thứ khác vào cột 2, <code>.form-label</code> chiếm cả hai cột.</p>
+<p>Vì lớp nằm trên chính phần tử nên <code>.check</code> ăn trực tiếp <code>checked</code>, <code class="st-nowrap">:focus-visible</code>, <code>:disabled</code>, <code>:indeterminate</code> của trình duyệt. Đo computed trên ô trên: <code>20px × 20px</code>, <code>border: 1px</code>, <code>border-radius: 33%</code>, <code>margin-block: 2px</code>, <code>appearance: none</code>, <code>position: relative</code>, <code>flex-shrink: 0</code>. <code>::before</code> (nơi vẽ tick) là <code>position: absolute; inset: 0</code> nên chỉ còn <code>18px × 18px</code> sau hai viền.</p>
+<p>Ô trần vẫn cần tên cho công nghệ hỗ trợ: nếu bạn giấu nhãn, thêm <code class="st-nowrap">aria-label</code> mô tả <strong>hành động</strong> (<code>aria-label="Chọn tất cả đơn hàng"</code>), đừng đặt nhãn rỗng.</p>
+<h2 id="xếp-nhãn-bằng-.form-field">Xếp nhãn bằng <code class="st-nowrap">.form-field</code></h2>
+<p>Đừng tự dựng flexbox. <code class="st-nowrap">.form-field</code> là <code>display: grid; gap: 0.5rem</code>, và rule <code>.form-field:has(&gt; .check, &gt; .radio, &gt; .switch)</code> đổi sang <code>grid-template-columns: auto 1fr</code>: ô rơi vào cột 1, mọi thứ khác vào cột 2, <code class="st-nowrap">.form-label</code> chiếm cả hai cột.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Checkbox kèm mô tả</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
   &lt;input type="checkbox" id="cb2-a" class="check" checked&gt;
   &lt;div class="form-field-content"&gt;
@@ -296,9 +308,9 @@
     &lt;small class="form-text"&gt;Gửi tối đa một email mỗi tuần, hủy bất cứ lúc nào.&lt;/small&gt;
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm dòng chữ cũng bật/tắt được ô — label gắn for</p></div>
-<p>Đo trên Chromium: cột đầu của <code>grid-template-columns</code> đúng bằng bề ngang ô (<code>20px</code> với <code>.check</code>), cột hai ăn nốt phần còn lại; <code>align-items: start</code>. Cột tự co theo cỡ ô: <code>.check-sm</code> cho cột <code>16px</code>, <code>.check-lg</code> cho <code>24px</code>.</p>
+<p>Đo trên Chromium: cột đầu của <code class="st-nowrap">grid-template-columns</code> đúng bằng bề ngang ô (<code>20px</code> với <code>.check</code>), cột hai ăn nốt phần còn lại; <code>align-items: start</code>. Cột tự co theo cỡ ô: <code class="st-nowrap">.check-sm</code> cho cột <code>16px</code>, <code class="st-nowrap">.check-lg</code> cho <code>24px</code>.</p>
 <div class="callout callout-loi">
-<p><code>&gt; .check</code> là <strong>con trực tiếp</strong>. Nếu bạn bọc ô trong một <code>&lt;div&gt;</code> (quên <code>.form-field-content</code>), <code>:has()</code> không còn khớp và <code>grid-template-columns</code> trả về <strong>một cột duy nhất</strong> — ô và nhãn rơi thành hai hàng chồng nhau.</p>
+<p><code>&gt; .check</code> là <strong>con trực tiếp</strong>. Nếu bạn bọc ô trong một <code>&lt;div&gt;</code> (quên <code class="st-nowrap">.form-field-content</code>), <code>:has()</code> không còn khớp và <code class="st-nowrap">grid-template-columns</code> trả về <strong>một cột duy nhất</strong> — ô và nhãn rơi thành hai hàng chồng nhau.</p>
 </div>
 <h2 id="ba-cỡ">Ba cỡ</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">check-sm / check / check-lg</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
@@ -317,14 +329,14 @@
 <thead>
 <tr>
 <th>Lớp</th>
-<th><code>--bs-check-size</code></th>
+<th><code class="st-nowrap">--bs-check-size</code></th>
 <th>Ô đo được</th>
 <th>Nhãn kề sau (<code>+ label</code>)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>.check-sm</code></td>
+<td><code class="st-nowrap">.check-sm</code></td>
 <td><code>1rem</code></td>
 <td><code>16px</code></td>
 <td><code>14px</code></td>
@@ -336,7 +348,7 @@
 <td><code>16px</code></td>
 </tr>
 <tr>
-<td><code>.check-lg</code></td>
+<td><code class="st-nowrap">.check-lg</code></td>
 <td><code>1.5rem</code></td>
 <td><code>24px</code></td>
 <td><code>20px</code></td>
@@ -344,7 +356,7 @@
 </tbody>
 </table></div>
 <h2 id="dấu-tick-vẽ-bằng-mask">Dấu tick vẽ bằng mask</h2>
-<p>Nền ô là <code>background-color</code>, còn nét tick là <code>mask-image: var(--bs-check-icon-checked)</code> trên <code>::before</code>, tô bằng <code>background-color: var(--bs-theme-contrast, var(--bs-primary-contrast))</code>. Khi <code>:checked</code>, dist bật <code>opacity: 1; transform: scale(1)</code> cho <code>::before</code>.</p>
+<p>Nền ô là <code class="st-nowrap">background-color</code>, còn nét tick là <code>mask-image: var(--bs-check-icon-checked)</code> trên <code>::before</code>, tô bằng <code>background-color: var(--bs-theme-contrast, var(--bs-primary-contrast))</code>. Khi <code>:checked</code>, dist bật <code>opacity: 1; transform: scale(1)</code> cho <code>::before</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đổi màu theo theme</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-3"&gt;
   &lt;div class="form-field"&gt;
     &lt;input type="checkbox" id="cb4-1" class="check theme-primary" checked&gt;
@@ -368,7 +380,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">theme-* đặt trên chính input, không phải trên label</p></div>
 <div class="callout callout-meo">
-<p>Đừng viết lại SVG. Dist có sẵn hai token icon dạng data-URI (<code>--bs-check-icon-checked</code>, <code>--bs-check-icon-indeterminate</code>): muốn đổi hình, thay <code>mask-image</code>. Muốn đổi <strong>màu</strong>, đo được hai đường: <code>.theme-*</code> (tô cả nền lẫn tick — với <code>theme-warning</code> tick tự chuyển sang chữ đậm <code>oklch(0.216 0.0072 245)</code> để nhìn thấy trên nền vàng) hoặc đè <code>--bs-check-checked-bg</code> cho nền. Lưu ý: gán <code>color</code> cho input <strong>không</strong> đổi màu tick — <code>::before</code> đọc <code>--bs-theme-contrast</code>, không đọc <code>currentColor</code>.</p>
+<p>Đừng viết lại SVG. Dist có sẵn hai token icon dạng data-URI (<code class="st-nowrap">--bs-check-icon-checked</code>, <code>--bs-check-icon-indeterminate</code>): muốn đổi hình, thay <code class="st-nowrap">mask-image</code>. Muốn đổi <strong>màu</strong>, đo được hai đường: <code class="st-nowrap">.theme-*</code> (tô cả nền lẫn tick — với <code class="st-nowrap">theme-warning</code> tick tự chuyển sang chữ đậm <code>oklch(0.216 0.0072 245)</code> để nhìn thấy trên nền vàng) hoặc đè <code class="st-nowrap">--bs-check-checked-bg</code> cho nền. Lưu ý: gán <code>color</code> cho input <strong>không</strong> đổi màu tick — <code>::before</code> đọc <code class="st-nowrap">--bs-theme-contrast</code>, không đọc <code>currentColor</code>.</p>
 </div>
 <h2 id="indeterminate-chỉ-javascript-đặt-được">Indeterminate: chỉ JavaScript đặt được</h2>
 <p><code>.check:indeterminate</code> là rule thật (nền theo <code>--bs-check-indeterminate-bg</code>, tick thành gạch ngang <code>M6 10h8</code>), nhưng <strong>không có attribute HTML</strong> nào bật nó. Chữ <code>indeterminate</code> trong HTML thuộc về <code>&lt;progress&gt;</code>; với checkbox bạn phải gán DOM property.</p>
@@ -406,13 +418,13 @@
   &lt;input type="checkbox" id="cb6-2" class="check" checked disabled&gt;
   &lt;label for="cb6-2"&gt;Tắt, đã chọn&lt;/label&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Nhãn mờ và cursor: default do CSS, bạn chỉ thêm disabled</p></div>
-<p><code>.check:disabled</code> đổi nền sang <code>--bs-check-disabled-bg</code>, còn <code>opacity: var(--bs-check-disabled-opacity)</code> (mặc định <code>0.65</code>) chỉ áp cho <code>.check:disabled:checked</code> và <code>.check:disabled:indeterminate</code> — ô tắt chưa chọn vẫn mờ bằng màu nền, không mờ bằng opacity. Nhãn tối đi nhờ <code>.check:disabled ~ label { color: var(--bs-fg-3); cursor: default }</code>, tức nhãn phải nằm <strong>sau</strong> ô.</p>
+<p><code>.check:disabled</code> đổi nền sang <code class="st-nowrap">--bs-check-disabled-bg</code>, còn <code>opacity: var(--bs-check-disabled-opacity)</code> (mặc định <code>0.65</code>) chỉ áp cho <code>.check:disabled:checked</code> và <code>.check:disabled:indeterminate</code> — ô tắt chưa chọn vẫn mờ bằng màu nền, không mờ bằng opacity. Nhãn tối đi nhờ <code>.check:disabled ~ label { color: var(--bs-fg-3); cursor: default }</code>, tức nhãn phải nằm <strong>sau</strong> ô.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Báo lỗi: is-invalid</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
   &lt;input type="checkbox" id="cb7-1" class="check is-invalid" required&gt;
   &lt;label for="cb7-1"&gt;Xác nhận đã đọc quy chế&lt;/label&gt;
   &lt;div class="invalid-feedback"&gt;Bạn phải tích ô này trước khi gửi.&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">label đổi đỏ và dòng lỗi hiện ra, tất cả chỉ nhờ :has()</p></div>
-<p>Hai đường validation của v6 đều chạy với checkbox: <code>.check.is-invalid</code> (do bạn bật) và <code>[data-bs-validate] .check:user-invalid</code> (do trình duyệt). Rule <code>.form-field:has(.check.is-invalid) label { color: var(--bs-danger-fg) }</code> tô đỏ nhãn — đo được <code>oklch(0.504 0.1848 20)</code> — và <code>.form-field:has(...) .invalid-feedback { display: block }</code> hiện dòng lỗi. <code>.check.is-valid</code> là nhánh đối xứng, dùng token <code>--bs-success-*</code>.</p>
+<p>Hai đường validation của v6 đều chạy với checkbox: <code class="st-nowrap">.check.is-invalid</code> (do bạn bật) và <code>[data-bs-validate] .check:user-invalid</code> (do trình duyệt). Rule <code>.form-field:has(.check.is-invalid) label { color: var(--bs-danger-fg) }</code> tô đỏ nhãn — đo được <code>oklch(0.504 0.1848 20)</code> — và <code>.form-field:has(...) .invalid-feedback { display: block }</code> hiện dòng lỗi. <code class="st-nowrap">.check.is-valid</code> là nhánh đối xứng, dùng token <code class="st-nowrap">--bs-success-*</code>.</p>
 <h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
 <div class="st-table-wrap"><table>
 <colgroup>
@@ -429,28 +441,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.form-check</code> (thẻ bọc)</td>
+<td><code class="st-nowrap">.form-check</code> (thẻ bọc)</td>
 <td><strong>đã bỏ</strong>, 0 kết quả</td>
 <td>Xóa thẻ bọc, đưa <code>&lt;input&gt;</code> lên thẳng</td>
 </tr>
 <tr>
-<td><code>.form-check-input</code></td>
+<td><code class="st-nowrap">.form-check-input</code></td>
 <td><code>input.check</code></td>
 <td>Đổi tên lớp, giữ nguyên <code>&lt;input&gt;</code></td>
 </tr>
 <tr>
-<td><code>.form-check-label</code></td>
+<td><code class="st-nowrap">.form-check-label</code></td>
 <td><code>&lt;label for="…"&gt;</code> kề sau</td>
-<td>Bọc tất cả trong <code>.form-field</code></td>
+<td>Bọc tất cả trong <code class="st-nowrap">.form-field</code></td>
 </tr>
 <tr>
-<td><code>.form-check-inline</code></td>
+<td><code class="st-nowrap">.form-check-inline</code></td>
 <td><strong>đã bỏ</strong></td>
-<td><code>div.d-flex.flex-wrap.gap-3</code> chứa nhiều <code>.form-field</code></td>
+<td><code>div.d-flex.flex-wrap.gap-3</code> chứa nhiều <code class="st-nowrap">.form-field</code></td>
 </tr>
 <tr>
-<td>tick bằng <code>background-image</code></td>
-<td><code>mask-image</code> trên <code>::before</code></td>
+<td>tick bằng <code class="st-nowrap">background-image</code></td>
+<td><code class="st-nowrap">mask-image</code> trên <code>::before</code></td>
 <td>Đổi màu bằng token, đừng vá SVG</td>
 </tr>
 <tr>
@@ -459,14 +471,14 @@
 <td>Không có attribute HTML tương ứng</td>
 </tr>
 <tr>
-<td><code>.was-validated</code></td>
-<td><code>data-bs-validate</code> / <code>is-invalid</code></td>
-<td><code>was-validated</code> = 0 kết quả ở v6</td>
+<td><code class="st-nowrap">.was-validated</code></td>
+<td><code class="st-nowrap">data-bs-validate</code> / <code class="st-nowrap">is-invalid</code></td>
+<td><code class="st-nowrap">was-validated</code> = 0 kết quả ở v6</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="checkbox-đội-lốt-nút-.btn-check">Checkbox đội lốt nút: <code>.btn-check</code></h2>
-<p>Đừng nhầm hai họ này: <code>.check</code> vẽ <strong>ô vuông</strong> trên input, còn <code>.btn-check</code> gắn trên <strong><code>&lt;label&gt;</code> đội lớp nút</strong> và ẩn input bên trong bằng <code>.btn-check &gt; input { position: absolute; clip-path: inset(50%); pointer-events: none }</code>. Dist có đúng 17 selector <code>.btn-check</code>, 8 trong số đó đọc trạng thái qua <code>:has(input:checked)</code>, và không cái nào động tới <code>.check</code>.</p>
+<h2 id="checkbox-đội-lốt-nút-.btn-check">Checkbox đội lốt nút: <code class="st-nowrap">.btn-check</code></h2>
+<p>Đừng nhầm hai họ này: <code>.check</code> vẽ <strong>ô vuông</strong> trên input, còn <code class="st-nowrap">.btn-check</code> gắn trên <strong><code>&lt;label&gt;</code> đội lớp nút</strong> và ẩn input bên trong bằng <code>.btn-check &gt; input { position: absolute; clip-path: inset(50%); pointer-events: none }</code>. Dist có đúng 17 selector <code class="st-nowrap">.btn-check</code>, 8 trong số đó đọc trạng thái qua <code>:has(input:checked)</code>, và không cái nào động tới <code>.check</code>.</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nút bật/tắt</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="btn-group" role="group" aria-label="Chọn định dạng file"&gt;
   &lt;label class="btn-check btn-outline theme-primary"&gt;
     &lt;input type="checkbox" autocomplete="off" checked&gt; PDF
@@ -479,14 +491,14 @@
   &lt;/label&gt;
 &lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">input bị ẩn thật, label mới là nút bấm</p></div>
 <h2 id="token-nào-đè-được-token-nào-không">Token nào đè được, token nào không</h2>
-<p>Đủ 15 token <code>--bs-check-*</code>: <code>size margin-block bg border-color border-radius checked-bg checked-border-color active-bg active-border-color indeterminate-bg indeterminate-border-color disabled-bg disabled-opacity icon-checked icon-indeterminate</code>.</p>
+<p>Đủ 15 token <code class="st-nowrap">--bs-check-*</code>: <code>size margin-block bg border-color border-radius checked-bg checked-border-color active-bg active-border-color indeterminate-bg indeterminate-border-color disabled-bg disabled-opacity icon-checked icon-indeterminate</code>.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* :root không ăn: dist khai báo token ngay trên .check, không khai ở :root */</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.check</span> {</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-check-size</span><span class="ch">:</span> <span class="dv">22</span><span class="dt">px</span><span class="op">;</span>        <span class="co">/* đo lại ô */</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-check-margin-block</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span>   <span class="co">/* bỏ khe trên-dưới */</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bs-check-border-radius</span><span class="ch">:</span> <span class="dv">999</span><span class="dt">px</span><span class="op">;</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>Toàn bộ token khai báo <strong>trên chính lớp</strong> (đo <code>getComputedStyle(:root)</code> ra chuỗi rỗng cho <code>--bs-check-size</code>), nên muốn khác đi bạn phải nhắm đúng phần tử — chọn lớp <code>.check</code> như trên, hoặc <code>style</code> nội tuyến, chứ đừng đè ở <code>:root</code> hay trên <code>.form-field</code>. Hai token <code>--bs-check-active-bg</code> và <code>--bs-check-active-border-color</code> có khai báo nhưng <strong>0 rule nào đọc</strong> — chỉnh chúng không thay đổi gì.</p>
+<p>Toàn bộ token khai báo <strong>trên chính lớp</strong> (đo <code>getComputedStyle(:root)</code> ra chuỗi rỗng cho <code class="st-nowrap">--bs-check-size</code>), nên muốn khác đi bạn phải nhắm đúng phần tử — chọn lớp <code>.check</code> như trên, hoặc <code>style</code> nội tuyến, chứ đừng đè ở <code>:root</code> hay trên <code class="st-nowrap">.form-field</code>. Hai token <code class="st-nowrap">--bs-check-active-bg</code> và <code>--bs-check-active-border-color</code> có khai báo nhưng <strong>0 rule nào đọc</strong> — chỉnh chúng không thay đổi gì.</p>
 <div class="callout callout-can-bao">
 <p>Docs 6.0 kể cả trang checkbox lẫn button-group đều dán nhãn <code>class="vstack gap-2 bd-example-indeterminate"</code> cho ví dụ disabled, còn <code>checkDisabledIndeterminate</code> thì <strong>không có thuộc tính nào</strong> bật indeterminate. Copy nguyên văn vào trang của bạn, ô đó hiện ra trống trơn: <code>grep -c indeterminate</code> trong <code>bootstrap.bundle.js</code> = <strong>0</strong>, tức không plugin Bootstrap nào đặt giúp bạn. Phải tự gán <code>el.indeterminate = true</code>.</p>
 </div>
@@ -498,18 +510,18 @@
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="at">--</span> <span class="st">&#39;--bs-check-[a-z-]*&#39;</span> assets/bootstrap/css/bootstrap.css <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>  <span class="co"># 15</span></span></code></pre></div>
 <h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
 <ul>
-<li><strong>Viết <code>.form-check-input</code>.</strong> Chuỗi <code>check-input</code> = 0 lần trong dist; lớp chết, ô trả về appearance mặc định của trình duyệt.</li>
-<li><strong>Nhét <code>.check</code> vào một <code>&lt;div&gt;</code> con.</strong> <code>:has(&gt; .check, …)</code> đòi con trực tiếp, thiếu nó <code>.form-field</code> trở về một cột.</li>
+<li><strong>Viết <code class="st-nowrap">.form-check-input</code>.</strong> Chuỗi <code class="st-nowrap">check-input</code> = 0 lần trong dist; lớp chết, ô trả về appearance mặc định của trình duyệt.</li>
+<li><strong>Nhét <code>.check</code> vào một <code>&lt;div&gt;</code> con.</strong> <code>:has(&gt; .check, …)</code> đòi con trực tiếp, thiếu nó <code class="st-nowrap">.form-field</code> trở về một cột.</li>
 <li><strong>Đặt label trước input.</strong> <code>.check:disabled ~ label</code> dùng <code>~</code> nên nhãn phía trước không mờ; <code>for</code> vẫn bấm được nhưng giao diện báo nhầm rằng ô còn bật.</li>
-<li><strong>Trông chờ <code>indeterminate</code> trong HTML.</strong> Attribute này không tồn tại với checkbox; muốn lưu trạng thái hãy dùng <code>data-*</code> của bạn rồi gán property khi dựng lại.</li>
-<li><strong>Ép màu tick bằng <code>color</code>.</strong> Dist tô <code>::before</code> bằng <code>var(--bs-theme-contrast, var(--bs-primary-contrast))</code>, đã đo là <code>color: red</code> không đổi được gì — dùng <code>.theme-*</code> hoặc <code>--bs-check-checked-bg</code>.</li>
-<li><strong>Kỳ vọng ô tự responsive theo khung.</strong> <code>.check</code> không dùng container query; nó chỉ co giãn theo <code>--bs-check-size</code> và ba lớp <code>-sm</code> / <code>-lg</code>.</li>
+<li><strong>Trông chờ <code>indeterminate</code> trong HTML.</strong> Attribute này không tồn tại với checkbox; muốn lưu trạng thái hãy dùng <code class="st-nowrap">data-*</code> của bạn rồi gán property khi dựng lại.</li>
+<li><strong>Ép màu tick bằng <code>color</code>.</strong> Dist tô <code>::before</code> bằng <code>var(--bs-theme-contrast, var(--bs-primary-contrast))</code>, đã đo là <code>color: red</code> không đổi được gì — dùng <code class="st-nowrap">.theme-*</code> hoặc <code class="st-nowrap">--bs-check-checked-bg</code>.</li>
+<li><strong>Kỳ vọng ô tự responsive theo khung.</strong> <code>.check</code> không dùng container query; nó chỉ co giãn theo <code class="st-nowrap">--bs-check-size</code> và ba lớp <code class="st-nowrap">-sm</code> / <code class="st-nowrap">-lg</code>.</li>
 </ul>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../bieu-mau/field.html">Field — khối form chuẩn</a>: cơ chế <code>:has()</code> mà trang này mượn để xếp ô và nhãn.</li>
 <li><a href="../bieu-mau/radio.html">Radio</a> và <a href="../bieu-mau/switch.html">Switch</a>: cùng họ <code>.check</code>, khác hình và khác họ token.</li>
-<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a>: hai đường <code>is-invalid</code> và <code>data-bs-validate</code> chạy đầy đủ cho cả ô checkbox.</li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a>: hai đường <code class="st-nowrap">is-invalid</code> và <code class="st-nowrap">data-bs-validate</code> chạy đầy đủ cho cả ô checkbox.</li>
 </ul>
 
       </article>

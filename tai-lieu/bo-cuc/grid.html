@@ -259,6 +259,18 @@
         <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
       </div>
     </details>
+    <details class="st-nav__group" style="--st-mau:#e879a6">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bootstrap Studio</span>
+        <span class="st-nav__count">2/2</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/studio/xuong.html">Bootstrap Studio — bàn dựng trang</a>
+        <a class="st-nav__link" href="../../tai-lieu/studio/khoi.html">Thư viện khối của Studio</a>
+      </div>
+    </details>
     <div class="st-sidebar__foot">
       <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
     </div>
@@ -281,17 +293,17 @@
 <div class="callout callout-quan-trong">
 <p><strong>Hai đổi lớn so với v5, đọc trước khi viết.</strong></p>
 <ol type="1">
-<li>Prefix breakpoint chuyển ra <strong>trước</strong> tên lớp, cách nhau bằng dấu hai chấm: <code>.col-md-6</code> → <code>.md:col-6</code>.</li>
+<li>Prefix breakpoint chuyển ra <strong>trước</strong> tên lớp, cách nhau bằng dấu hai chấm: <code class="st-nowrap">.col-md-6</code> → <code class="st-nowrap">.md:col-6</code>.</li>
 <li>Hàng (<code>.row</code>) <strong>không còn margin âm</strong> và cột <strong>không còn padding đệm</strong>. Khoảng trống giữa cột giờ do CSS <code>gap</code> tạo ra, nên một <code>.row</code> đặt ở đâu cũng vừa khít chỗ đó — không cần bọc <code>.container</code> chỉ để sửa margin nữa.</li>
 </ol>
 </div>
 <h2 id="cách-lưới-hoạt-động">Cách lưới hoạt động</h2>
 <ul>
-<li><strong>Sáu breakpoint.</strong> Tất cả đều là <code>min-width</code>, nghĩa là một lớp áp dụng cho breakpoint đó <strong>và mọi breakpoint lớn hơn</strong>. <code>.md:col-4</code> có hiệu lực ở md, lg, xl và 2xl — muốn cột nhỏ hơn ở màn to thì phải ghi lớp cho màn to đè lên.</li>
-<li><strong>Container canh giữa và đệm ngang.</strong> <code>.container</code> cho chiều rộng pixel theo breakpoint, <code>.container-fluid</code> cho 100% mọi cỡ, <code>.md:container</code> cho lai: fluent dưới md, cố định từ md trở lên.</li>
+<li><strong>Sáu breakpoint.</strong> Tất cả đều là <code class="st-nowrap">min-width</code>, nghĩa là một lớp áp dụng cho breakpoint đó <strong>và mọi breakpoint lớn hơn</strong>. <code class="st-nowrap">.md:col-4</code> có hiệu lực ở md, lg, xl và 2xl — muốn cột nhỏ hơn ở màn to thì phải ghi lớp cho màn to đè lên.</li>
+<li><strong>Container canh giữa và đệm ngang.</strong> <code>.container</code> cho chiều rộng pixel theo breakpoint, <code class="st-nowrap">.container-fluid</code> cho 100% mọi cỡ, <code>.md:container</code> cho lai: fluent dưới md, cố định từ md trở lên.</li>
 <li><strong>Row là đồ chứa của cột.</strong> Khoảng đệm (gutter) sinh ra từ <code>gap</code> của row. Các cột đánh số đã trừ sẵn khoảng gap, nên mấy cột cộng lại thành 12 sẽ nằm vừa một hàng.</li>
-<li><strong>12 cột template mỗi hàng.</strong> Tên lớp nói lên số cột template mà phần tử chiếm: <code>.col-4</code> chiếm 4/12. Bản chất thi hành là flexbox: <code>.row</code> là <code>display:flex; flex-wrap:wrap</code>, còn cột nhận <code>width: calc((100% + gutter) × 4/12 − gutter)</code> chứ không dùng <code>grid-template-columns</code>. Vì thế <code>.row &gt; *</code> áp <code>width:100%</code> cho <strong>mọi</strong> con trực tiếp — một <code>&lt;div&gt;</code> trần, một đoạn text bọc trong <code>span</code>… nằm trong row sẽ tự chiếm cả hàng dù bạn không ghi lớp cột nào.</li>
-<li><strong>Gutter cũng responsive.</strong> <code>.g-*</code> cho cả hai chiều, <code>.gx-*</code> chỉ ngang, <code>.gy-*</code> chỉ dọc, <code>.g-0</code> để xoá.</li>
+<li><strong>12 cột template mỗi hàng.</strong> Tên lớp nói lên số cột template mà phần tử chiếm: <code class="st-nowrap">.col-4</code> chiếm 4/12. Bản chất thi hành là flexbox: <code>.row</code> là <code>display:flex; flex-wrap:wrap</code>, còn cột nhận <code>width: calc((100% + gutter) × 4/12 − gutter)</code> chứ không dùng <code class="st-nowrap">grid-template-columns</code>. Vì thế <code>.row &gt; *</code> áp <code>width:100%</code> cho <strong>mọi</strong> con trực tiếp — một <code>&lt;div&gt;</code> trần, một đoạn text bọc trong <code>span</code>… nằm trong row sẽ tự chiếm cả hàng dù bạn không ghi lớp cột nào.</li>
+<li><strong>Gutter cũng responsive.</strong> <code class="st-nowrap">.g-*</code> cho cả hai chiều, <code class="st-nowrap">.gx-*</code> chỉ ngang, <code class="st-nowrap">.gy-*</code> chỉ dọc, <code class="st-nowrap">.g-0</code> để xoá.</li>
 <li><strong>Sass sinh lưới.</strong> Biến, map và mixin cho phép tự tạo bộ lớp riêng với tên ngữ nghĩa thay vì dùng lớp có sẵn.</li>
 </ul>
 <h2 id="sáu-tầng-của-lưới">Sáu tầng của lưới</h2>
@@ -318,7 +330,7 @@
 </thead>
 <tbody>
 <tr>
-<td><strong><code>max-width</code> của container</strong></td>
+<td><strong><code class="st-nowrap">max-width</code> của container</strong></td>
 <td>không (auto)</td>
 <td>540px</td>
 <td>720px</td>
@@ -328,12 +340,12 @@
 </tr>
 <tr>
 <td><strong>Prefix lớp cột</strong></td>
-<td><code>.col-</code></td>
-<td><code>.sm:col-</code></td>
-<td><code>.md:col-</code></td>
-<td><code>.lg:col-</code></td>
-<td><code>.xl:col-</code></td>
-<td><code>.2xl:col-</code></td>
+<td><code class="st-nowrap">.col-</code></td>
+<td><code class="st-nowrap">.sm:col-</code></td>
+<td><code class="st-nowrap">.md:col-</code></td>
+<td><code class="st-nowrap">.lg:col-</code></td>
+<td><code class="st-nowrap">.xl:col-</code></td>
+<td><code class="st-nowrap">.2xl:col-</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -361,7 +373,7 @@
   &lt;div class="col-6 st-cell"&gt;.col-6&lt;/div&gt;
   &lt;div class="col st-cell"&gt;.col&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
-<h3 id="theo-nội-dung-col-auto">Theo nội dung: <code>col-auto</code></h3>
+<h3 id="theo-nội-dung-col-auto">Theo nội dung: <code class="st-nowrap">col-auto</code></h3>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cột giữa rộng đúng bằng nội dung</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row"&gt;
   &lt;div class="col st-cell"&gt;.col&lt;/div&gt;
   &lt;div class="col-auto st-cell"&gt;.col-auto — nội dung dài&lt;/div&gt;
@@ -391,7 +403,7 @@
   &lt;div class="col-6 st-cell"&gt;.col-6 — luôn 50%&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
 <p>Kéo thanh trượt cỡ màn ở khung demo, hoặc thu cửa sổ trình duyệt, để thấy hàng thứ hai đổi từ 2 cột sang 3 cột ở đúng 768px.</p>
-<h3 id="đặt-số-cột-cho-cả-hàng-row-cols-">Đặt số cột cho cả hàng: <code>row-cols-*</code></h3>
+<h3 id="đặt-số-cột-cho-cả-hàng-row-cols-">Đặt số cột cho cả hàng: <code class="st-nowrap">row-cols-*</code></h3>
 <p>Thay vì ghi lớp cho từng cột, gắn lớp lên <code>.row</code>:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">row-cols responsive — hợp cho lưới card, ảnh, danh sách</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row row-cols-1 sm:row-cols-2 lg:row-cols-4 g-2"&gt;
   &lt;div class="col st-cell"&gt;Column&lt;/div&gt;
@@ -401,7 +413,7 @@
   &lt;div class="col st-cell"&gt;Column&lt;/div&gt;
   &lt;div class="col st-cell"&gt;Column&lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
-<p><code>row-cols-auto</code> trả cột về bề rộng theo nội dung. Một cột vẫn có thể tự quyết bằng <code>.col-6</code> để chiếm nửa hàng trong lưới <code>row-cols-4</code>.</p>
+<p><code class="st-nowrap">row-cols-auto</code> trả cột về bề rộng theo nội dung. Một cột vẫn có thể tự quyết bằng <code class="st-nowrap">.col-6</code> để chiếm nửa hàng trong lưới <code class="st-nowrap">row-cols-4</code>.</p>
 <h2 id="lồng-cột">Lồng cột</h2>
 <p>Muốn chia nhỏ một cột, đặt <code>.row</code> mới <strong>bên trong</strong> cột đó. Hàng lồng không cần <code>.container</code> cha, và tổng cột lồng vẫn tính theo thang 12:</p>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Hai tầng lồng</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row"&gt;
@@ -414,7 +426,7 @@
   &lt;/div&gt;
 &lt;/div&gt;</textarea></div></div></div></div>
 <div class="callout callout-ghi-chu">
-<p>Trong sổ tay này, lớp <code>st-cell</code> chỉ để kẻ khung nhìn thấy biên cột — <strong>không thuộc Bootstrap</strong>. Khi chép mã ra dự án, xoá nó và phần tử sẽ trong suốt như thường.</p>
+<p>Trong sổ tay này, lớp <code class="st-nowrap">st-cell</code> chỉ để kẻ khung nhìn thấy biên cột — <strong>không thuộc Bootstrap</strong>. Khi chép mã ra dự án, xoá nó và phần tử sẽ trong suốt như thường.</p>
 </div>
 <h2 id="khoảng-đệm-gutter">Khoảng đệm (gutter)</h2>
 <div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Gutter bằng 0 / mặc định / to</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-0 mb-3"&gt;
@@ -454,9 +466,9 @@
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="im">@include</span> <span class="fu">media-breakpoint-up(</span>lg<span class="fu">)</span> { <span class="im">@include</span> <span class="fu">make-col(</span><span class="dv">4</span><span class="fu">)</span><span class="op">;</span> }</span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <div class="callout callout-kinh-nghiem">
-<p><strong>Khi nào nên rời khỏi lớp có sẵn:</strong> khi tên lớp bắt người đọc giải mã. <code>.md:col-8</code> trong một khối <code>.sidebar</code> chấp nhận được; nhưng mười khối <code>.col-lg-4 .col-md-6</code> liên tiếp thì tốt hơn nên viết <code>@each</code> sinh <code>.card-tho</code>, <code>.tin-nong</code>… Mixin của Bootstrap sinh đúng CSS như lớp có sẵn, chỉ khác tên.</p>
+<p><strong>Khi nào nên rời khỏi lớp có sẵn:</strong> khi tên lớp bắt người đọc giải mã. <code class="st-nowrap">.md:col-8</code> trong một khối <code>.sidebar</code> chấp nhận được; nhưng mười khối <code>.col-lg-4 .col-md-6</code> liên tiếp thì tốt hơn nên viết <code>@each</code> sinh <code class="st-nowrap">.card-tho</code>, <code class="st-nowrap">.tin-nong</code>… Mixin của Bootstrap sinh đúng CSS như lớp có sẵn, chỉ khác tên.</p>
 </div>
-<p><code>make-col()</code> tính bề rộng theo <code>calc()</code> có trừ gap. Nếu bạn dùng nó <strong>ngoài</strong> một row có gap, truyền <code>$gap: 0px</code> để giữ tỉ lệ phần trăm thuần.</p>
+<p><code class="st-nowrap">make-col()</code> tính bề rộng theo <code>calc()</code> có trừ gap. Nếu bạn dùng nó <strong>ngoài</strong> một row có gap, truyền <code>$gap: 0px</code> để giữ tỉ lệ phần trăm thuần.</p>
 <h2 id="đổi-số-tầng-lưới">Đổi số tầng lưới</h2>
 <p>Cắt còn bốn tầng — nhớ dùng <code>px</code>, không dùng <code>rem</code>/<code>em</code>/<code>%</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="va">$breakpoints</span><span class="ch">:</span> (xs: <span class="dv">0</span><span class="op">,</span> sm: <span class="dv">480</span><span class="dt">px</span><span class="op">,</span> md: <span class="dv">768</span><span class="dt">px</span><span class="op">,</span> lg: <span class="dv">1024</span><span class="dt">px</span>)<span class="op">;</span></span>
@@ -464,22 +476,22 @@
 <p>Biên dịch lại sẽ sinh trọn bộ lớp cột, offset, ordering và cả tiện ích ẩn/hiện theo tầng mới.</p>
 <h2 id="ba-lỗi-hay-gặp">Ba lỗi hay gặp</h2>
 <ol type="1">
-<li><strong>Quên <code>.row</code>.</strong> Hai <code>.col-6</code> nằm cạnh nhau mà không có row cha sẽ vẫn chiếm 50% nhưng không có gap, không wrap đúng.</li>
+<li><strong>Quên <code>.row</code>.</strong> Hai <code class="st-nowrap">.col-6</code> nằm cạnh nhau mà không có row cha sẽ vẫn chiếm 50% nhưng không có gap, không wrap đúng.</li>
 <li><strong>Cột quá tổng 12</strong> không báo lỗi — nó <strong>wrap</strong> xuống hàng mới. Muốn 3 cột mỗi hàng trên desktop, phải chắc chắn tổng span ở tầng đó ≤ 12.</li>
 <li><strong>Viết <code>.col md:col-6</code> rồi thắc mắc mobile không chia đôi.</strong> Muốn mobile cũng 50%, phải nói rõ: <code>.col-6 md:col-3</code>.</li>
 </ol>
 <h2 id="luyện-tập">Luyện tập</h2>
 <ol type="1">
-<li>Dựng header ba vùng: logo (<code>.col-6</code>), menu (<code>.col-6 .md:col-3</code>), ô tìm kiếm (ẩn trên mobile, <code>.md:col-3</code>).</li>
-<li>Lưới card sản phẩm <code>row-cols-1 sm:row-cols-2 lg:row-cols-3 g-4</code>, mỗi card cao bằng nhau — dùng <code>.st-demo__width</code> để thử ở 375/576/1024px.</li>
-<li>Lồng một <code>.row</code> hai cột vào cột phải, rồi tăng gutter hàng lồng lên <code>.g-2</code> mà hàng cha giữ nguyên.</li>
+<li>Dựng header ba vùng: logo (<code class="st-nowrap">.col-6</code>), menu (<code>.col-6 .md:col-3</code>), ô tìm kiếm (ẩn trên mobile, <code class="st-nowrap">.md:col-3</code>).</li>
+<li>Lưới card sản phẩm <code>row-cols-1 sm:row-cols-2 lg:row-cols-3 g-4</code>, mỗi card cao bằng nhau — dùng <code class="st-nowrap">.st-demo__width</code> để thử ở 375/576/1024px.</li>
+<li>Lồng một <code>.row</code> hai cột vào cột phải, rồi tăng gutter hàng lồng lên <code class="st-nowrap">.g-2</code> mà hàng cha giữ nguyên.</li>
 </ol>
 <h2 id="xem-tiếp">Xem tiếp</h2>
 <ul>
 <li><a href="../bo-cuc/breakpoints.html">Điểm ngắt (Breakpoints)</a> — nguồn gốc sáu tầng và biến Sass.</li>
-<li><a href="../bo-cuc/containers.html">Container</a> — khi nào dùng <code>.container</code> thay vì <code>.container-fluid</code>.</li>
-<li><a href="../bo-cuc/columns.html">Cột &amp; Offset</a> — offset, ordering, <code>.col-auto</code> nâng cao.</li>
-<li><a href="../bo-cuc/gutters.html">Khoảng đệm</a> — toàn bộ lớp <code>.g-*</code>, <code>.gx-*</code>, <code>.gy-*</code>.</li>
+<li><a href="../bo-cuc/containers.html">Container</a> — khi nào dùng <code>.container</code> thay vì <code class="st-nowrap">.container-fluid</code>.</li>
+<li><a href="../bo-cuc/columns.html">Cột &amp; Offset</a> — offset, ordering, <code class="st-nowrap">.col-auto</code> nâng cao.</li>
+<li><a href="../bo-cuc/gutters.html">Khoảng đệm</a> — toàn bộ lớp <code class="st-nowrap">.g-*</code>, <code class="st-nowrap">.gx-*</code>, <code class="st-nowrap">.gy-*</code>.</li>
 </ul>
 
       </article>
