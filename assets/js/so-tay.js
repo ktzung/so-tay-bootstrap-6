@@ -100,7 +100,10 @@
       if (e.key === "Escape") dong();
     });
     sidebar.addEventListener("click", function (e) {
-      if (e.target.closest("a") && window.innerWidth < 1024) dong();
+      // Drawer đóng sau mỗi cú bấm ở hai hoàn cảnh: màn hẹp (vốn có) VÀ trang bàn dựng
+      // (`layout: tron`), nơi drawer được bật ở MỌI bề rộng — nếu chỉ đếm innerWidth thì
+      // ở 1440px chọn xong khối nào drawer cũng nằm đè lên sân khấu.
+      if (e.target.closest("a") && (window.innerWidth < 1024 || document.body.classList.contains("st-body--tron"))) dong();
     });
   });
 

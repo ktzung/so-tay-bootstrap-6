@@ -750,6 +750,21 @@ html[data-bs-theme="dark"] .st-hero__glow { opacity: .5; }
   .st-codecard { transform: none; }
 }
 @media (min-width: 1024px) { .st-only-mobile { display: none; } }
+
+/* Trang bàn dựng (`layout: tron`): áp CHÍNH các rule drawer ở khối max-width:1023.98px lên ở
+   MỌI bề rộng, để sân khấu lấy hết cửa sổ. Đây là bản sao có chủ đích chứ không phải `@media`
+   bị bỏ quên: CSS không cho "hoặc" một media query với một class. Sửa drawer một bên thì phải
+   sửa bên kia — hai khối dưới đây là một. */
+body.st-body--tron .st-shell { grid-template-columns: minmax(0, 1fr); }
+body.st-body--tron .st-sidebar {
+  position: fixed; inset: var(--st-topbar-h) auto 0 0; width: min(320px, 86vw); z-index: 1040;
+  transform: translateX(-102%); transition: transform .26s var(--st-ease);
+  background: var(--st-surface); box-shadow: var(--st-shadow-3);
+}
+body.st-body--tron .st-sidebar.is-open { transform: none; }
+body.st-body--tron .st-only-mobile { display: grid; }
+body.st-body--tron .st-col { max-width: none; }
+body.st-body--tron .st-rail { display: none; }
 @media (max-width: 575.98px) {
   .st-searchbtn { min-width: 0; width: 34px; justify-content: center; padding: 0; }
   .st-searchbtn__label, .st-searchbtn kbd { display: none; }
@@ -778,30 +793,50 @@ html[data-bs-theme="dark"] .st-hero__glow { opacity: .5; }
 }
 
 /* ── 14. Bootstrap Studio ───────────────────────────────────────────────── */
-/* Bàn dựng trang: khác mọi khung demo ở chỗ nó điều khiển một <iframe> thật nên cần
-   vùng hiển thị rộng hơn cột văn bản. Ba mảng — kho khối (trái), sân khấu (giữa), núm xoay
-   (dưới). Không dùng grid 3 cột dọc vì ở 390px sân khấu phải còn đủ ~330px cho iframe. */
-.st-studio { display: grid; gap: .9rem; margin: 1.6rem 0 2rem; }
-/* `min-width: 0` cho hai cột: grid item có min-width:auto nên khi iframe mang bề rộng thật
+/* Bàn dựng trang: khác mọi khung demo ở chỗ nó điều khiển một <iframe> thật.
+   Bố cục là ỨNG DỤNG, không phải bài viết: hai cột — rail (trái) và sân khấu (phải) —
+   cao đúng một màn hình, MỖI PANE CUỘN RIÊNG. Lý do đo được: bản cũ đặt núm xoay và mẫu
+   DƯỚI khung xem cao 1.356px, nên sau khi chèn khối phải cuộn qua cả trang mới đổi được màu;
+   và rail 19 khối (1.847px) nằm NGAY TRÊN khung xem ở 1024px, đẩy nó xuống y=3062. */
+.st-studio { display: grid; gap: .8rem; margin: 1.2rem 0 1rem; align-items: stretch; }
+/* `min-width: 0` cho mỗi cột: grid item có min-width:auto nên khi iframe mang bề rộng thật
    1280px, cột phải phình tới min-content và `clientWidth` của panel trả về chính 1280 —
-   studio.js đo số đó để tính tỉ lệ co, nên tỉ lệ luôn ra ~1:1 và khung bị CẮT thay vì co.
-   Panel đã có overflow:hidden (tự động về 0); bọc trơ trọi ở cột phải thì không. */
+   studio.js đo số đó để tính tỉ lệ co, nên tỉ lệ luôn ra ~1:1 và khung bị CẮT thay vì co. */
 .st-studio > * { min-width: 0; }
-/* Hai cột chỉ từ 1200px: bên dưới mức đó cột phải quá hẹp, bản 1280px co xuống dưới 30% và
-   không đọc được nữa — thà xếp chồng để khung xem lấy hết bề rộng còn hơn. */
-@media (min-width: 1200px) { .st-studio { grid-template-columns: 16.5rem minmax(0, 1fr); align-items: start; } }
+.st-studio__rail { display: grid; gap: .8rem; min-height: 0; min-width: 0; }
+.st-studio__stage { display: flex; min-height: 0; min-width: 0; }
+/* rail = LƯỚI hai hàng, không phải flex. Flex co hàng theo TỈ LỆ NỘI DUNG, nên khi cả hai
+   panel cùng tràn, panel "Trang của bạn" (nội dung 280px) bị nén tới ~50px trong khi panel
+   kho (1.900px) vẫn còn 350px — đo ở 1024px, kết quả là một cái đầu đề trôi trên khoảng trắng.
+   `minmax(0, Nfr)` chia theo hàng đợi, không theo độ dài danh sách. */
+.st-studio__rail { grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr); max-height: 30rem; }
+.st-studio__rail > .st-studio__panel { min-height: 0; min-width: 0; }
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  /* Từ_tablet trở lên có bề ngang để đặt hai panel cạnh nhau; để chúng chồng lên nhau như bản
+     cũ thì người đọc cuộn qua 26rem danh sách khối trước khi nhìn thấy trang của mình. */
+  .st-studio__rail { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); max-height: 24rem; }
+}
+@media (min-width: 1200px) {
+  .st-studio { grid-template-columns: 16rem minmax(0, 1fr); height: min(88vh, 940px); }
+  .st-studio__rail { max-height: none; }
+  .st-studio__stage > .st-studio__panel { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; width: 100%; }
+  .st-viewport { flex: 1 1 auto; height: auto; min-height: 0; }
+}
 
 .st-studio__panel {
+  display: flex; flex-direction: column;
   border: 1px solid var(--st-keyline); border-radius: var(--st-radius-sm);
   background: var(--st-surface); box-shadow: var(--st-shadow-1); overflow: hidden;
 }
 .st-studio__head {
-  display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex: 0 0 auto;
   padding: .55rem .7rem; background: linear-gradient(180deg, var(--st-surface-2), var(--st-surface));
   border-bottom: 1px solid var(--st-keyline);
   font-size: var(--st-fs-1); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--st-ink-3);
 }
-.st-studio__body { padding: .6rem; }
+/* Phần thân cuộn được: `min-height: 0` là bắt buộc, nếu flex item con luôn cao bằng nội dung
+   thì overflow:auto không bao giờ kích hoạt và rail lại đẩy cả trang dài ra. */
+.st-studio__body { padding: .6rem; overflow: auto; min-height: 0; flex: 1 1 auto; }
 
 /* Ô tìm khối */
 .st-studio__loc {
@@ -822,9 +857,9 @@ html[data-bs-theme="dark"] .st-hero__glow { opacity: .5; }
 .st-studio__block span { display: block; font-size: var(--st-fs-1); color: var(--st-ink-3); margin-top: .1rem; }
 .st-studio__block:hover { background: var(--st-surface-2); border-color: var(--st-keyline); transform: translateY(-1px); }
 .st-studio__empty { margin: .6rem .2rem; font-size: var(--st-fs-3); color: var(--st-ink-3); }
-/* Mẫu dựng sẵn: hai cột hẹp, tên đậm một dòng, mô tả lặn xuống. Cùng họ hình ảnh với `.st-studio__block`
-   nhưng đặc hơn vì chúng nằm ở cột phải cạnh sân khấu chứ không phải danh sách cuộn. */
-#st-mau { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem; }
+/* Mẫu dựng sẵn: một cột, nằm ĐẦU rail (trước kho khối) vì nó là cách nhanh nhất để có một
+   trang ra hồn. Hai cột như bản cũ khiến tên mẫu bị cắt giữa chữ. */
+#st-mau { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .7rem; }
 .st-studio__preset {
   display: grid; gap: .1rem; text-align: start; cursor: pointer; font: inherit;
   padding: .45rem .55rem; border-radius: 9px; min-width: 0;
@@ -845,43 +880,16 @@ html[data-bs-theme="dark"] .st-hero__glow { opacity: .5; }
   border: 0; border-radius: 7px; background: transparent; color: var(--st-ink-2);
 }
 .st-studio__seg button.is-on { background: var(--st-surface); color: var(--st-ink); font-weight: 600; box-shadow: var(--st-shadow-1); }
-/* Nhãn tỉ lệ do studio.js viết: "1280px co còn 61%" — nói thẳng để người đọc không đoán
+/* Nhãn tỉ lệ do studio.js viết: "1280px · co còn 67%" — nói thẳng để người đọc không đoán
    rằng chữ nhỏ nghĩa là khối bị vỡ. */
 .st-studio__tile { margin-inline-start: auto; font-size: var(--st-fs-1); color: var(--st-ink-3); font-variant-numeric: tabular-nums; }
-/* `overflow: auto` chứ không hidden: iframe mang bề rộng thật (1280px) rồi mới co bằng transform.
-   Khi tỉ lệ chạm sàn 0,42 (cửa sổ rất hẹp) phần thừa được cuộn ngang thay vì bị cắt mất. */
-.st-viewport { flex: 1 1 auto; position: relative; overflow: auto; min-height: 26rem; max-height: 74rem; padding: .9rem; background:
-  repeating-linear-gradient(45deg, var(--st-surface-2) 0 10px, var(--st-surface) 10px 20px); }
-#st-canvas {
-  /* content-box để con số khổ xem (1280/768/375) là đúng *layout viewport* bên trong iframe.
-     Với border-box, viền 2px ăn mất chiều rộng và bản 1280px rơi ngay dưới ngưỡng xl của v6
-     (1280px) — lưới `xl:` im lặng không bật. */
-  box-sizing: content-box;
-  display: block; width: 100%; margin-inline: auto; min-height: 25rem; height: auto;
-  border: 1px solid var(--st-keyline); border-radius: 10px; background: #fff;
-  box-shadow: 0 12px 34px -18px rgba(15, 23, 42, .35);
-  transform-origin: top left;
-  /* chỉ transition `transform`: chuyển đổi `width` khiến offsetWidth giữa chừng trả giá trị
-     trung gian, và bất kỳ phép đo tỉ lệ nào đọc lúc đó đều sai (xem studio.js). */
-  transition: transform .25s ease;
-}
-@media (prefers-color-scheme: dark) { #st-canvas { background: #0b0f1a; } }
-
-/* Danh sách khối đã chèn */
-#st-danh-sach { list-style: none; margin: 0; padding: .5rem; display: flex; flex-direction: column; gap: .28rem; }
-.st-studio__lop { display: flex; align-items: center; gap: .5rem; padding: .34rem .5rem; border-radius: 9px; background: var(--st-surface-2); font-size: var(--st-fs-3); }
-.st-studio__so { width: 1.35rem; height: 1.35rem; flex: 0 0 auto; display: grid; place-items: center; border-radius: 6px; background: var(--st-surface-3); font-size: var(--st-fs-1); font-weight: 700; color: var(--st-ink-3); }
-.st-studio__ten { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.st-studio__hanh { display: flex; gap: .1rem; }
-.st-studio__hanh button { font: inherit; font-size: var(--st-fs-2); line-height: 1; cursor: pointer; width: 1.4rem; height: 1.4rem; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--st-ink-3); }
-.st-studio__hanh button:hover { background: var(--st-surface); border-color: var(--st-keyline); color: var(--st-ink); }
-
-/* Núm xoay */
-.st-knob { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .55rem .6rem; }
-.st-knob + .st-knob { border-top: 1px solid var(--st-keyline); }
-.st-knob__ten { flex: 0 0 5.4rem; font-size: var(--st-fs-1); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--st-ink-3); }
-.st-sw { width: 1.5rem; height: 1.5rem; border-radius: 50%; cursor: pointer; border: 2px solid transparent; box-shadow: 0 0 0 1px var(--st-keyline) inset; padding: 0; transition: transform .15s; }
-.st-sw:hover { transform: scale(1.12); }
+/* Dải điều khiển đi NGAY DƯỚI thanh khổ xem, trên khung nhìn. Bản cũ đặt nó dưới khung nhìn
+   cao 1.356px: bấm khối xong là phải cuộn cả trang mới đổi được màu. */
+.st-studio__dieu-khien { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; padding: .45rem .6rem; border-bottom: 1px solid var(--st-keyline); background: var(--st-surface); flex: 0 0 auto; }
+.st-knob { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.st-knob__ten { font-size: var(--st-fs-1); font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--st-ink-3); }
+.st-sw { width: 1.35rem; height: 1.35rem; border-radius: 50%; cursor: pointer; border: 2px solid transparent; box-shadow: 0 0 0 1px var(--st-keyline) inset; padding: 0; transition: transform .15s; }
+.st-sw:hover { transform: scale(1.15); }
 .st-sw.is-on { border-color: var(--st-ink); box-shadow: 0 0 0 2px var(--st-surface) inset, 0 0 0 1px var(--st-keyline); }
 .st-btn {
   font: inherit; font-size: var(--st-fs-2); cursor: pointer; padding: .32rem .6rem; border-radius: 8px;
@@ -893,15 +901,51 @@ html[data-bs-theme="dark"] .st-hero__glow { opacity: .5; }
 .st-btn--go { background: var(--st-mau); border-color: var(--st-mau); color: #fff; font-weight: 600; }
 .st-btn--go:hover { filter: brightness(1.07); color: #fff; }
 
-/* Mã xuất ra */
-.st-studio__ma textarea {
-  width: 100%; box-sizing: border-box; min-height: 12rem; max-height: 26rem; resize: vertical;
-  margin: 0; padding: .7rem .8rem; border: 0; border-top: 1px solid var(--st-keyline);
-  background: var(--st-surface-2); color: var(--st-ink-2);
-  font-family: var(--st-mono); font-size: var(--st-fs-3); line-height: 1.6; tab-size: 2;
+/* `overflow: auto` trên cả hai trục: iframe mang bề rộng thật (1280px), và khi người dùng
+   chọn tỉ lệ 100% thì phần thừa PHẢI cuộn được thay vì bị cắt — đó là cách duy nhất đọc được
+   chữ 16px trong một panel 890px. Ở chế độ ứng dụng, cao độ do CSS quyết (flex/height),
+   không còn `do_cao()` nhân tỉ lệ vào chiều cao panel như bản cũ. */
+.st-viewport { position: relative; overflow: auto; height: min(68vh, 42rem); padding: .9rem; background:
+  repeating-linear-gradient(45deg, var(--st-surface-2) 0 10px, var(--st-surface) 10px 20px); }
+/* HỘP CHỨU iframe. `transform: scale()` chỉ vẽ lại — hộp layout của iframe vẫn cao bằng nội
+   dung chưa co, và Chrome lấy chính hộp đó để tính vùng cuộn: đo ở panel 1.083px, iframe
+   2.649px layout nhưng 2.178px hiển thị, nên phần sân khấu cho phép cuộn tới 2.678px — 500px
+   sọc trống đi kèm một "đáy trang" không có thật. Hộp này mang kích thước ĐÃ CO do studio.js
+   ghi vào, nên vùng cuộn khớp với cái người đọc nhìn thấy. `overflow:hidden` cắt đúng phần
+   iframe thừa; bóng đổ vì thế nằm ở đây (drop-shadow theo hình tròn góc của nội dung). */
+.st-canvas-hop { position: relative; overflow: hidden; margin-inline: auto; flex: 0 0 auto;
+  filter: drop-shadow(0 14px 26px rgba(15, 23, 42, .22)); }
+#st-canvas {
+  /* content-box để con số khổ xem (1280/768/375) là đúng *layout viewport* bên trong iframe.
+     Với border-box, viền 2px ăn mất chiều rộng và bản 1280px rơi ngay dưới ngưỡng xl của v6
+     (1280px) — lưới `xl:` im lặng không bật. */
+  box-sizing: content-box;
+  display: block; width: 100%; min-height: 25rem; height: auto;
+  border: 1px solid var(--st-keyline); border-radius: 10px; background: #fff;
+  transform-origin: top left;
+  /* chỉ transition `transform`: chuyển đổi `width` khiến offsetWidth giữa chừng trả giá trị
+     trung gian, và bất kỳ phép đo tỉ lệ nào đọc lúc đó đều sai (xem studio.js). */
+  transition: transform .25s ease;
 }
-.st-studio__chan { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .5rem .6rem; border-top: 1px solid var(--st-keyline); }
-.st-studio__dem { font-size: var(--st-fs-1); color: var(--st-ink-3); margin-inline-start: auto; }
+@media (prefers-color-scheme: dark) { #st-canvas { background: #0b0f1a; } }
+
+/* Danh sách khối đã chèn: mỗi hàng là một đích BẤM (cuộn tới + viền khối trong khung xem)
+   và một đích KÉO (đổi thứ tự). Hàng không bấm được là lỗi tương tác bản cũ: người đọc
+   thấy "6 khối" nhưng không làm gì được với nó ngoài bốn mũi tên 1,4rem. */
+#st-danh-sach { list-style: none; margin: 0; padding: .5rem; overflow: auto; min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: .28rem; }
+.st-studio__lop { display: flex; align-items: center; gap: .5rem; padding: .3rem .4rem; border-radius: 9px; background: var(--st-surface-2); font-size: var(--st-fs-3); border: 1px solid transparent; cursor: grab; }
+.st-studio__lop:hover { border-color: var(--st-keyline); }
+.st-studio__lop.is-chon { border-color: var(--st-mau); background: color-mix(in oklab, var(--st-mau) 9%, var(--st-surface)); }
+.st-studio__lop.is-denh { border-style: dashed; border-color: var(--st-mau); }
+.st-studio__lop[draggable="true"]:active { cursor: grabbing; }
+.st-studio__so { width: 1.35rem; height: 1.35rem; flex: 0 0 auto; display: grid; place-items: center; border-radius: 6px; background: var(--st-surface-3); font-size: var(--st-fs-1); font-weight: 700; color: var(--st-ink-3); }
+.st-studio__ten { flex: 1 1 auto; min-width: 0; }
+.st-studio__ten button { font: inherit; font-size: var(--st-fs-3); font-weight: 500; cursor: pointer; display: block; width: 100%; text-align: start; border: 0; background: transparent; color: var(--st-ink); padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-studio__ten button:focus-visible { outline: 2px solid var(--st-mau); outline-offset: 2px; border-radius: 4px; }
+.st-studio__hanh { display: flex; gap: .1rem; flex: 0 0 auto; }
+.st-studio__hanh button { font: inherit; font-size: var(--st-fs-2); line-height: 1; cursor: pointer; width: 1.5rem; height: 1.5rem; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--st-ink-3); }
+.st-studio__hanh button:hover { background: var(--st-surface); border-color: var(--st-keyline); color: var(--st-ink); }
+
 #st-bao {
   position: fixed; inset-inline-end: 1.1rem; inset-block-end: 1.1rem; z-index: 60;
   padding: .55rem .85rem; border-radius: 10px; font-size: var(--st-fs-3); font-weight: 600;
@@ -910,11 +954,33 @@ html[data-bs-theme="dark"] .st-hero__glow { opacity: .5; }
 }
 #st-bao.is-on { opacity: 1; transform: none; }
 
+/* Mã xuất ra: nằm NGOÀI khối ứng dụng và GẬP MẶC ĐỊNH. Để nó trần trong cột phải như bản cũ
+   là cho một textarea ~2.000px chen giữa bàn làm việc và phần đọc. */
+.st-studio__ma { margin: 0 0 1.6rem; border: 1px solid var(--st-keyline); border-radius: var(--st-radius-sm); background: var(--st-surface); box-shadow: var(--st-shadow-1); overflow: hidden; }
+.st-studio__ma > summary { cursor: pointer; padding: .55rem .7rem; font-size: var(--st-fs-1); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--st-ink-3); background: linear-gradient(180deg, var(--st-surface-2), var(--st-surface)); list-style: none; }
+.st-studio__ma > summary::-webkit-details-marker { display: none; }
+.st-studio__ma > summary::after { content: " ▾"; }
+.st-studio__ma[open] > summary::after { content: " ▴"; }
+.st-studio__ma textarea {
+  width: 100%; box-sizing: border-box; min-height: 12rem; max-height: 26rem; resize: vertical;
+  margin: 0; padding: .7rem .8rem; border: 0; border-top: 1px solid var(--st-keyline);
+  background: var(--st-surface-2); color: var(--st-ink-2); display: block;
+  font-family: var(--st-mono); font-size: var(--st-fs-3); line-height: 1.6; tab-size: 2;
+}
+.st-studio__chan { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; padding: .5rem .6rem; border-top: 1px solid var(--st-keyline); }
+.st-studio__dem { font-size: var(--st-fs-1); color: var(--st-ink-3); margin-inline-start: auto; }
+
 /* Thư viện khối: mỗi khối có nút gửi thẳng sang Studio */
 .st-khoi-thi { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.6rem 0 1.4rem; }
 
 @media print {
-  .st-studio__panel--ken, .st-knob, .st-studio__bar, .st-studio__chan, #st-bao { display: none !important; }
-  .st-studio { grid-template-columns: 1fr; }
-  #st-canvas { border: 0; min-height: 0; height: 40rem; width: 100% !important; box-shadow: none; }
+  .st-studio__dieu-khien, .st-knob, .st-studio__bar, .st-studio__chan, #st-bao, .st-studio__rail { display: none !important; }
+  .st-studio { grid-template-columns: 1fr; height: auto; }
+  .st-viewport { height: auto; overflow: visible; background: none; }
+  /* Hộp co giãn do JS định cỡ theo tỉ lệ — in thì phải trả về kích thước tự nhiên,
+     không trang giấy nào chứa một bản 0,82 lần cả. */
+  .st-canvas-hop { width: auto !important; height: auto !important; overflow: visible; filter: none; }
+  #st-canvas { border: 0; min-height: 0; height: 40rem; width: 100% !important; box-shadow: none; transform: none !important; }
+  .st-studio__ma { break-inside: avoid; }
 }
+

@@ -21,7 +21,7 @@
 })();
 </script>
 </head>
-<body class="st-body" data-trang="tai-lieu">
+<body class="st-body st-body--tron" data-trang="tai-lieu">
 <svg class="st-sprite" hidden aria-hidden="true"><defs>
 <symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
 <symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
@@ -290,28 +290,31 @@
   </ul>
 </div>
       <article class="st-article">
-<h2 id="studio-hoạt-động-thế-nào">Studio hoạt động thế nào</h2>
-<p>Ba mảng làm việc cùng nhau. <strong>Kho khối</strong> ở cột trái liệt kê mười chín khối dựng sẵn — thanh điều hướng, hero, lưới tính năng, bảng giá, thư viện ảnh, biểu mẫu, chân trang. Bấm một khối là nó được xếp xuống cuối trang của bạn. <strong>Sân khấu</strong> ở giữa là một trang web thật nằm trong iframe: Bootstrap 6 nạp đúng như cách bạn nạp trong dự án, không phải ảnh chụp, không phải mô phỏng. <strong>Ngăn dưới</strong> cho xem mã HTML mà Studio vừa tạo.</p>
-<p>Phần còn lại là bốn núm xoay: màu thương hiệu, độ bo góc, khoảng cách, và khổ xem. Mỗi núm đổi một nhóm biến CSS đã có sẵn trong <code>bootstrap.css</code> — nghĩa là thứ bạn thấy ở đây cũng chính là thứ bạn ghi được vào tệp CSS của dự án thật.</p>
-<p>Núm <strong>khổ xem</strong> đặt bề rộng <em>thật</em> cho khung nhìn: <strong>Đầy đủ</strong> là 1280px (đúng ngưỡng <code>xl</code> của v6), <strong>Rộng</strong> 1200px, <strong>Tablet</strong> 768px, <strong>Điện thoại</strong> 375px. iframe mang bề rộng đó nguyên vẹn, còn Studio thì hẹp hơn nhiều, nên bản dựng được co lại bằng <code>transform: scale()</code> và tỉ lệ ghi ngay góc phải thanh công cụ (“1280px · co còn 58%”). Chữ nhỏ đi, nhưng bố cục là bố cục desktop: nếu để khung tự nhiên ~520px, mọi lưới <code class="st-nowrap">lg:col-6</code> sẽ xếp chồng và bạn sẽ kết luận sai rằng khối bị vỡ. Trên màn hình dọc, “Đầy đủ” tự chuyển về 375px vẽ 1:1 — co một trang desktop xuống 42% thì không ai đọc được.</p>
 <div id="st-studio" class="st-studio">
+<div class="st-studio__rail">
 <div class="st-studio__panel">
 <div class="st-studio__head">
-<span>Kho khối</span>
+<span>Mẫu và kho khối</span>
 </div>
 <div class="st-studio__body">
 <input class="st-studio__loc" id="st-khoi-loc" type="search" placeholder="Tìm khối: hero, bảng giá, footer…" autocomplete="off">
+<div id="st-mau">
+
+</div>
 <div id="st-khoi-danhmuc">
 
 </div>
 </div>
+</div>
+<div class="st-studio__panel">
 <div class="st-studio__head">
 <span>Trang của bạn · <span id="st-dems">0 khối</span></span>
 </div>
 <ul id="st-danh-sach">
 </ul>
 </div>
-<div>
+</div>
+<div class="st-studio__stage">
 <div class="st-studio__panel">
 <div class="st-studio__bar">
 <div class="st-studio__seg" role="group" aria-label="Khổ xem">
@@ -328,6 +331,20 @@ Tablet
 Rộng
 </button>
 </div>
+<div class="st-studio__seg" role="group" aria-label="Tỉ lệ hiển thị">
+<button type="button" data-tile="fit">
+Vừa khung
+</button>
+<button type="button" data-tile="1">
+100%
+</button>
+<button type="button" data-tile="0.75">
+75%
+</button>
+<button type="button" data-tile="0.5">
+50%
+</button>
+</div>
 <button type="button" class="st-btn" data-toi>
 Nền sáng
 </button>
@@ -339,15 +356,7 @@ Xoá hết
 </button>
 <p><span id="st-tile" class="st-studio__tile"></span></p>
 </div>
-<div id="st-khung" class="st-viewport">
-<iframe id="st-canvas" title="Trang đang dựng trong Bootstrap Studio" loading="lazy">
-</iframe>
-</div>
-</div>
-<div class="st-studio__panel" style="margin-top:.9rem">
-<div class="st-studio__head">
-<span>Núm xoay</span>
-</div>
+<div class="st-studio__dieu-khien">
 <div class="st-knob">
 <p><span class="st-knob__ten">Màu</span> <button type="button" class="st-sw" data-hue="blue" style="background:var(--bs-blue-500)" title="blue" aria-label="Xanh dương"></button> <button type="button" class="st-sw" data-hue="indigo" style="background:var(--bs-indigo-500)" title="indigo" aria-label="Chàm"></button> <button type="button" class="st-sw" data-hue="violet" style="background:var(--bs-violet-500)" title="violet" aria-label="Tím"></button> <button type="button" class="st-sw" data-hue="purple" style="background:var(--bs-purple-500)" title="purple" aria-label="Tím huệ"></button> <button type="button" class="st-sw" data-hue="pink" style="background:var(--bs-pink-500)" title="pink" aria-label="Hồng"></button> <button type="button" class="st-sw" data-hue="red" style="background:var(--bs-red-500)" title="red" aria-label="Đỏ"></button> <button type="button" class="st-sw" data-hue="orange" style="background:var(--bs-orange-500)" title="orange" aria-label="Cam"></button> <button type="button" class="st-sw" data-hue="amber" style="background:var(--bs-amber-500)" title="amber" aria-label="Hổ phách"></button> <button type="button" class="st-sw" data-hue="yellow" style="background:var(--bs-yellow-500)" title="yellow" aria-label="Vàng"></button> <button type="button" class="st-sw" data-hue="lime" style="background:var(--bs-lime-500)" title="lime" aria-label="Chanh"></button> <button type="button" class="st-sw" data-hue="green" style="background:var(--bs-green-500)" title="green" aria-label="Xanh lá"></button> <button type="button" class="st-sw" data-hue="teal" style="background:var(--bs-teal-500)" title="teal" aria-label="Mòng két"></button> <button type="button" class="st-sw" data-hue="cyan" style="background:var(--bs-cyan-500)" title="cyan" aria-label="Lơ"></button> <button type="button" class="st-sw" data-hue="gray" style="background:var(--bs-gray-500)" title="gray" aria-label="Xám"></button> <button type="button" class="st-sw" data-hue="pewter" style="background:var(--bs-pewter-500)" title="pewter" aria-label="Thiếc"></button> <button type="button" class="st-sw" data-hue="brown" style="background:var(--bs-brown-500)" title="brown" aria-label="Nâu"></button></p>
 </div>
@@ -366,7 +375,7 @@ Tròn
 </div>
 </div>
 <div class="st-knob">
-<span class="st-knob__ten">Khoảng cách</span>
+<span class="st-knob__ten">Giãn</span>
 <div class="st-studio__seg" role="group" aria-label="Khoảng cách">
 <button type="button" data-gian="0">
 Chặt
@@ -379,17 +388,20 @@ Thoáng
 </button>
 </div>
 </div>
-<div class="st-studio__head">
-<span>Mẫu dựng sẵn</span>
 </div>
-<div id="st-mau" class="st-studio__body">
-
+<div id="st-khung" class="st-viewport">
+<div id="st-canvas-hop" class="st-canvas-hop">
+<iframe id="st-canvas" title="Trang đang dựng trong Bootstrap Studio" loading="lazy">
+</iframe>
 </div>
 </div>
-<div class="st-studio__panel st-studio__ma" style="margin-top:.9rem">
-<div class="st-studio__head">
-<span>Mã HTML của trang</span>
 </div>
+</div>
+</div>
+<details class="st-studio__ma">
+<summary>
+Mã HTML của trang · <span id="st-dem-ky">0 ký tự</span>
+</summary>
 <textarea id="st-ma" readonly spellcheck="false" aria-label="Mã HTML do Studio tạo"></textarea>
 <div class="st-studio__chan">
 <button type="button" class="st-btn st-btn--go" id="st-chep">
@@ -400,12 +412,17 @@ Tải trang .html
 </button>
 <p><span class="st-studio__dem">Tải về dùng CDN, dán vào dự án thì trỏ tới tệp trong <code>assets/</code></span></p>
 </div>
-</div>
-</div>
-</div>
+</details>
 <div id="st-bao" role="status" aria-live="polite">
 
 </div>
+<h2 id="studio-hoạt-động-thế-nào">Studio hoạt động thế nào</h2>
+<p>Bàn dựng chiếm đúng một màn hình và <strong>mỗi mảng cuộn riêng</strong>, nên không bao giờ phải rời khỏi khung xem để đổi một thứ gì đó. Cột trái là <strong>kho</strong>: năm mẫu dựng sẵn nằm trên, mười chín khối HTML xếp theo nhóm bên dưới, và cuối cột là <strong>“Trang của bạn”</strong> — danh sách khối đang có, bấm để nhảy tới, kéo để đổi thứ tự. Bên phải là <strong>sân khấu</strong>: thanh trên cùng chọn khổ xem và tỉ lệ, dải thứ hai chứa bốn núm xoay, và dưới chúng là trang thật.</p>
+<p>Sân khấu là một iframe chạy Bootstrap 6 đúng như cách bạn nạp trong dự án — không phải ảnh chụp, không phải mô phỏng. <strong>Bấm tên một khối trong “Trang của bạn” để khối đó viền tím trong khung xem</strong>; di chuột tới hàng nào thì khối tương ứng gạch đứt nét tím hàng đó. Muốn chèn, bấm một khối ở kho: nó được xếp xuống cuối trang, khung xem tự cuộn tới nó và nó sáng lên.</p>
+<p>Bốn núm xoay: màu thương hiệu, độ bo góc, khoảng cách, khổ xem. Mỗi núm đổi một nhóm biến CSS đã có sẵn trong <code>bootstrap.css</code> — nghĩa là thứ bạn thấy ở đây cũng chính là thứ bạn ghi được vào tệp CSS của dự án thật.</p>
+<p>Núm <strong>khổ xem</strong> đặt bề rộng <em>thật</em> cho khung nhìn: <strong>Đầy đủ</strong> là 1280px (đúng ngưỡng <code>xl</code> của v6), <strong>Rộng</strong> 1200px, <strong>Tablet</strong> 768px, <strong>Điện thoại</strong> 375px. iframe mang bề rộng đó nguyên vẹn, còn panel thì hẹp hơn, nên bản dựng bị co lại bằng <code>transform: scale()</code> — đó là lý do tồn tại núm <strong>tỉ lệ</strong>. Hai núm này trả lời hai câu hỏi khác nhau và cái giá của chúng đo được: ở panel 861px, “Vừa khung” cho bản 1280px thấy trọn bố cục desktop nhưng chữ 16px render ra ~10,7px; bấm <strong>100%</strong> trả chữ về đúng 16px và khung xem cuộn ngang để bạn đọc từng khối. Tỉ lệ đang dùng ghi ngay góc phải thanh công cụ (“1280px · co còn 67%”). Trên màn hình dọc, “Đầy đủ” tự chuyển về 375px vẽ 1:1 — co một trang desktop xuống 42% thì không ai đọc được.</p>
+<p><code>transform: scale()</code> chỉ vẽ lại, không đổi hộp layout của iframe, mà trình duyệt lại lấy hộp đó để tính vùng cuộn. Vì thế kích thước <strong>đã co</strong> được ghi vào một hộp bao quanh iframe (<code class="st-nowrap">.st-canvas-hop</code>, do <code>do_khung()</code> trong <code>studio.js</code> định cỡ). Không có hộp này, sân khấu cho phép cuộn tới 2.678px trong khi trang chỉ hiển thị 2.178px — bên dưới bản dựng luôn là một khoảng trống cuộn được, trông hệt như trang còn tiếp.</p>
+<p>Mã xuất ra nằm trong mục <strong>Mã HTML của trang</strong> cuối trang, gập lại theo mặc định: nó dài tới ~4.000 ký tự và để nó trần giữa bàn làm việc với phần đọc là chiếm chỗ không cần thiết.</p>
 <h2 id="núm-xoay-đang-đổi-cái-gì">Núm xoay đang đổi cái gì</h2>
 <p>Đây là toàn bộ những gì núm màu viết vào trang — cùng công thức bạn sẽ tự ghi trong tệp CSS của mình:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span> {</span>

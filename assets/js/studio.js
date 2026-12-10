@@ -430,7 +430,7 @@
   KHOI.forEach(function (k) { BY_ID[k.id] = k; });
 
   /* ── TRẠNG THÁI ─────────────────────────────────────────────────────────── */
-  var BIEN = { khoi: ["navbar", "hero-split", "features", "pricing", "cta", "footer"], hue: "violet", bo: 5, gian: 1, toi: false, khpo: 0 };
+  var BIEN = { khoi: ["navbar", "hero-split", "features", "pricing", "cta", "footer"], hue: "violet", bo: 5, gian: 1, toi: false, khpo: 0, tile: "fit" };
 
   function luu() { try { localStorage.setItem(KHO_LUU, JSON.stringify(BIEN)); } catch (e) { /* file:// chặn localStorage ở một số trình duyệt — bỏ qua, Studio vẫn chạy */ } }
   function doc() {
@@ -442,6 +442,10 @@
           b.khoi = b.khoi.filter(function (x) { return BY_ID[x]; });   // khối bị đổi tên không được làm vỡ Studio
           if (b.khoi.length) BIEN = Object.assign(BIEN, b);
         }
+        // Bản lưu cũ (trước khi có núm tỉ lệ) không có `tile`; localStorage cũng từng ghi số.
+        // Ép về chuỗi để `BIEN.tile === "fit"` và `parseFloat(BIEN.tile)` luôn tiên quyết.
+        if (typeof BIEN.tile !== "string") BIEN.tile = BIEN.tile === 1 ? "1" : "fit";
+        if (["fit", "1", "0.75", "0.5"].indexOf(BIEN.tile) < 0) BIEN.tile = "fit";
       }
     } catch (e) {}
   }
@@ -497,6 +501,8 @@
 
   /* ── VẼ ─────────────────────────────────────────────────────────────────── */
   var khung, lop, danhmuc, ma;
+  var CHON = -1;   // chỉ số khối đang được chọn trong "Trang của bạn", -1 = không khối nào
+  var NHIP = -1;   // chỉ số khối đang được di chuột tới trên hàng danh sách (viền nét đứt)
 
   function ve_canvas() {
     var tai = BIEN.khoi.length ? noi_dung()
@@ -514,6 +520,56 @@
     // Mô tả khối có chứa ký hiệu HTML thật ("Accordion bằng <details>"), và nó được nạp bằng
     // innerHTML — không escape thì trình duyệt CẤM TRÚC một thẻ <details> ngay trong danh sách.
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  /* ── CHỌN KHỐI TRONG KHUNG XEM ──────────────────────────────────────────────
+    ánh xạ hàng trong "Trang của bạn" → phần tử thật trong iframe đi qua CHÍNH chú thích
+     mà noi_dung() viết ra ("<!-- 1. Thanh điều hướng -->"). Không gắn thêm thuộc tính
+     data-* nào vào nội dung: khung xem phải hiển thị đúng mã mà nút "Chép mã" xuất ra. */
+  function phan_tu_khoi(d) {
+    var ra = [], hien = null;
+    Array.prototype.forEach.call(d.body.childNodes, function (n) {
+      if (n.nodeType === 8 && /^\s*\d+\.\s/.test(n.data)) { hien = []; ra.push(hien); return; }
+      if (n.nodeType === 1 && hien) hien.push(n);
+    });
+    return ra;
+  }
+
+  function ve_le_chon() {
+    var d;
+    try { d = khung.contentDocument; } catch (e) { return; }
+    if (!d || !d.body) return;
+    var st = d.getElementById("st-le-chon");
+    if (!st) { st = d.createElement("style"); st.id = "st-le-chon"; d.head.appendChild(st); }
+    st.textContent = ".st-chon{outline:3px solid #7c3aed;outline-offset:-3px}" +
+                     ".st-nhip{outline:2px dashed rgba(124,58,237,.65);outline-offset:-2px}";
+    phan_tu_khoi(d).forEach(function (ds, i) {
+      ds.forEach(function (el2) {
+        el2.classList.toggle("st-chon", i === CHON);
+        el2.classList.toggle("st-nhip", i === NHIP);
+      });
+    });
+  }
+
+  /* Cuộn tới khối: iframe bị co bằng transform và CHÍNH NÓ cao bằng nội dung (không tự cuộn),
+     nên thứ phải cuộn là .st-viewport. Nhân tọa độ trong iframe bằng tỉ lệ rồi cộng hiệu
+     đỉnh iframe − đỉnh panel (rect đã tính cả transform). */
+  function cuon_toi(i) {
+    var ch = el("#st-khung"), d;
+    try { d = khung.contentDocument; } catch (e) { return; }
+    if (!ch || !d) return;
+    var ds = phan_tu_khoi(d)[i];
+    if (!ds || !ds[0]) return;
+    var ti_le = parseFloat(khung.dataset.tile || "1") || 1;
+    var dich = (khung.getBoundingClientRect().top - ch.getBoundingClientRect().top) +
+               ch.scrollTop + ds[0].getBoundingClientRect().top * ti_le - 20;
+    ch.scrollTo({ top: Math.max(0, dich), behavior: "smooth" });
+  }
+
+  function chon_khoi(i) {
+    CHON = (i === CHON) ? -1 : i;
+    ve_le_chon(); ve_lop();
+    if (CHON >= 0) cuon_toi(CHON);
   }
 
   function ve_danh_sach() {
@@ -534,21 +590,27 @@
   }
 
   function ve_lop() {
-    if (!BIEN.khoi.length) { el("#st-danh-sach").innerHTML = '<p class="st-studio__empty">Trang đang trống.</p>'; return; }
+    if (!BIEN.khoi.length) { el("#st-danh-sach").innerHTML = '<p class="st-studio__empty">Trang đang trống. Bấm một khối ở trên để xếp xuống cuối trang.</p>'; return; }
     el("#st-danh-sach").innerHTML = BIEN.khoi.map(function (id, i) {
-      return '<li class="st-studio__lop" data-i="' + i + '"><span class="st-studio__so">' + (i + 1) + '</span>' +
-        '<span class="st-studio__ten">' + esc(BY_ID[id].ten) + '</span>' +
+      return '<li class="st-studio__lop" data-i="' + i + '" draggable="true">' +
+        '<span class="st-studio__so">' + (i + 1) + '</span>' +
+        '<span class="st-studio__ten"><button type="button" data-h="chọn" title="Cuộn tới khối này">' + esc(BY_ID[id].ten) + '</button></span>' +
         '<span class="st-studio__hanh">' +
         '<button type="button" data-h="len" title="Đẩy lên">↑</button>' +
         '<button type="button" data-h="xuống" title="Hạ xuống">↓</button>' +
         '<button type="button" data-h="nhân đôi" title="Nhân đôi">⧉</button>' +
         '<button type="button" data-h="xoá" title="Xoá">✕</button></span></li>';
     }).join("");
+    var hang = lop.querySelector('[data-i="' + CHON + '"]');
+    if (hang) hang.classList.add("is-chon");
   }
 
   function ve_ma() {
-    ma.value = truncate(noi_dung(), 4000);
+    var n = noi_dung();
+    ma.value = truncate(n, 4000);
     el("#st-dems").textContent = BIEN.khoi.length + " khối";
+    var d = el("#st-dem-ky");
+    if (d) d.textContent = n.length.toLocaleString("vi-VN") + " ký tự";
   }
   function truncate(s, n) { return s.length > n ? s.slice(0, n) + "\n… (còn " + (s.length - n) + " ký tự — bấm Tải .html để lấy đủ)\n" : s; }
 
@@ -557,6 +619,7 @@
     document.querySelectorAll("[data-bo]").forEach(function (b) { b.classList.toggle("is-on", +b.dataset.bo === BIEN.bo); });
     document.querySelectorAll("[data-gian]").forEach(function (b) { b.classList.toggle("is-on", +b.dataset.gian === BIEN.gian); });
     document.querySelectorAll("[data-khpo]").forEach(function (b) { b.classList.toggle("is-on", +b.dataset.khpo === BIEN.khpo); });
+    document.querySelectorAll("[data-tile]").forEach(function (b) { b.classList.toggle("is-on", b.dataset.tile === BIEN.tile); });
     var t = document.querySelector("[data-toi]");
     if (t) { t.classList.toggle("is-on", BIEN.toi); t.textContent = BIEN.toi ? "Nền tối" : "Nền sáng"; }
     // Một mẫu chỉ được coi là "đang bật" khi đúng công thức của nó còn nguyên trên trang.
@@ -567,11 +630,13 @@
     do_khung();
   }
 
-  /* KHỔ XEM. iframe mang độ rộng *thật* của thiết bị (1280/768/375), còn panel thì hẹp,
-     nên khi rộng hơn chỗ khả dụng ta co nó lại bằng transform — đúng cách trình dựng thật
-     hiển thị bản desktop trong cửa sổ nhỏ. Không co thì "Đầy đủ" chỉ là một khung 520px
-     và mọi lưới lg:col-6 đều xếp chồng: người đọc tưởng khối hỏng.
-     Chiều cao panel được nhân cùng tỉ lệ, nếu không sẽ thừa một khoảng sọc lớn dưới trang. */
+  /* KHỔ XEM + TỈ LỆ. iframe mang bề rộng *thật* của thiết bị (1280/768/375), còn panel thì hẹp,
+     nên khi rộng hơn chỗ khả dụng ta co nó lại bằng transform — đúng cách trình dựng thật hiển
+     thị bản desktop trong cửa sổ nhỏ. Không co thì "Đầy đủ" chỉ là một khung ~520px và mọi lưới
+     lg:col-6 xếp chồng: người đọc tưởng khối hỏng.
+     Núm TỈ LỆ tồn tại vì phép co tự động có cái giá đo được: ở panel 861px, bản 1280px render
+     ra chữ 10,7px (0,67) — đủ thấy bố cục, không đủ để đọc. "100%" trả chữ về 16px thật và
+     để .st-viewport cuộn ngang; đó là hai việc khác nhau, không ai làm hộ việc kia. */
   var MO_RONG = { 375: 375, 768: 768, 1200: 1200 };   // khpo = 0 nghĩa là "tự chọn" (xem do_khung)
   function do_khung() {
     var ch = el("#st-khung"); if (!ch) return;
@@ -589,24 +654,26 @@
     // ra ~0,97 và khung bị cắt thay vì co.
     var vi_en = parseFloat(getComputedStyle(khung).borderLeftWidth) || 0;
     var tu_nhien = kha_dung > 0 ? kha_dung / (rong + vi_en * 2) : 1;
-    var ti_le = Math.max(.42, Math.min(1, tu_nhien));
+    var ti_le = BIEN.tile === "fit" ? Math.min(1, tu_nhien) : parseFloat(BIEN.tile);
     khung.style.transform = ti_le < 1 ? "scale(" + ti_le.toFixed(4) + ")" : "none";
-    khung.style.marginInline = ti_le < 1 ? "0" : "auto";
+    // Hộp bao mang kích thước ĐÃ CO. Không có nó thì vùng cuộn của .st-viewport tính theo hộp
+    // layout chưa co của iframe (đo: 2.678px vùng cuộn cho một bản chỉ 2.178px hiển thị),
+    // thành ra bên dưới trang luôn là một khoảng sọc trống cuộn được.
+    var hop = el("#st-canvas-hop");
+    if (hop) {
+      hop.style.width = Math.round((rong + vi_en * 2) * ti_le) + "px";
+      hop.style.height = Math.round(khung.offsetHeight * ti_le) + "px";
+    }
     khung.dataset.tile = ti_le;
-    ti_le_el(ti_le, rong, ti_le > tu_nhien + .001);
-    do_cao(ch);
+    ti_le_el(ti_le, rong, tu_nhien, BIEN.tile);
   }
-  function ti_le_el(ti_le, rong, cuon) {
+  function ti_le_el(ti_le, rong, tu_nhien, che_do) {
     var g = el("#st-tile");
     if (!g) return;
-    g.textContent = ti_le >= .999 ? rong + "px · tỉ lệ 1:1"
-                                  : rong + "px · co còn " + Math.round(ti_le * 100) + "%" + (cuon ? " · kéo ngang" : "");
-  }
-  function do_cao(ch) {
-    ch = ch || el("#st-khung"); if (!ch) return;
-    var ti_le = parseFloat(khung.dataset.tile || "1");
-    var cao = parseFloat(khung.style.height) || khung.offsetHeight;
-    ch.style.height = Math.max(260, Math.round(cao * ti_le)) + "px";
+    var chu = rong + "px · ";
+    if (che_do !== "fit" && ti_le > tu_nhien + .001) g.textContent = chu + Math.round(ti_le * 100) + "% · kéo ngang";
+    else if (ti_le >= .999) g.textContent = chu + "tỉ lệ 1:1";
+    else g.textContent = chu + "co còn " + Math.round(ti_le * 100) + "%";
   }
 
   function ve_tat_ca() { ve_lop(); ve_canvas(); ve_ma(); ve_num(); luu(); }
@@ -614,24 +681,69 @@
   /* ── XỬ LÝ BẤM ──────────────────────────────────────────────────────────── */
   function el(s, r) { return (r || document).querySelector(s); }
 
+  var can_cuon = false;   // chỉ cuộn tới khối sau khi vẽ vì VỪA CHÈN/NHẤN chọn, không phải mỗi lần đổi màu
+
   function them(id) {
-    BIEN.khoi.push(id); ve_tat_ca();
-    var d = el("#st-khung");
-    if (d) d.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    BIEN.khoi.push(id);
+    CHON = BIEN.khoi.length - 1;
+    can_cuon = true;
+    ve_tat_ca();
   }
 
   function xu_ly_lop(e) {
     var b = e.target.closest("[data-h]"); if (!b) return;
-    var i = +b.closest("[data-i]").dataset.i, h = b.dataset.h, k = BIEN.khoi;
-    if (h === "xoá") k.splice(i, 1);
-    else if (h === "len" && i > 0) { k.splice(i - 1, 0, k.splice(i, 1)[0]); }
-    else if (h === "xuống" && i < k.length - 1) { k.splice(i + 1, 0, k.splice(i, 1)[0]); }
-    else if (h === "nhân đôi") k.splice(i + 1, 0, k[i]);
+    var hang = b.closest("[data-i]"), i = +hang.dataset.i, h = b.dataset.h, k = BIEN.khoi;
+    if (h === "chọn") { chon_khoi(i); return; }
+    if (h === "xoá") { k.splice(i, 1); if (CHON === i) CHON = -1; else if (CHON > i) CHON--; }
+    else if (h === "len" && i > 0) { k.splice(i - 1, 0, k.splice(i, 1)[0]); if (CHON === i) CHON--; else if (CHON === i - 1) CHON++; }
+    else if (h === "xuống" && i < k.length - 1) { k.splice(i + 1, 0, k.splice(i, 1)[0]); if (CHON === i) CHON++; else if (CHON === i + 1) CHON--; }
+    else if (h === "nhân đôi") { k.splice(i + 1, 0, k[i]); CHON = i + 1; can_cuon = true; }
     ve_tat_ca();
+  }
+
+  /* KÉO–THẢ để đổi thứ tự. Bốn mũi tên ↑↓ trong bản cũ là cách duy nhất và chúng rộng
+     1,4rem — chạm hỏng nhiều hơn chạm đúng; kéo cả hàng thì tự nhiên hơn. Mũi tên vẫn còn
+     (bàn phím và người dùng không kéo được), nên đây là thêm đường, không thay đường. */
+  var keo_i = -1;
+  function keo_danh_sach(e) {
+    var hang = e.target.closest("[data-i]");
+    if (e.type === "dragstart") { if (!hang) return; keo_i = +hang.dataset.i; e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", String(keo_i)); } catch (err) {} return; }
+    if (e.type === "dragover") {
+      if (keo_i < 0 || !hang) return;
+      e.preventDefault(); e.dataTransfer.dropEffect = "move";
+      lop.querySelectorAll(".is-denh").forEach(function (x) { if (x !== hang) x.classList.remove("is-denh"); });
+      hang.classList.add("is-denh");
+      return;
+    }
+    if (e.type === "drop") {
+      e.preventDefault();
+      var j = hang ? +hang.dataset.i : -1;
+      if (j >= 0 && j !== keo_i) {
+        var di = BIEN.khoi.splice(keo_i, 1)[0];
+        BIEN.khoi.splice(j, 0, di);
+        CHON = j; can_cuon = true;
+        ve_tat_ca(); bao("Đã chuyển " + BY_ID[di].ten + " xuống vị trí " + (j + 1));
+      }
+      keo_i = -1; lop.querySelectorAll(".is-denh").forEach(function (x) { x.classList.remove("is-denh"); });
+      return;
+    }
+    if (e.type === "dragend") {
+      keo_i = -1; lop.querySelectorAll(".is-denh").forEach(function (x) { x.classList.remove("is-denh"); });
+    }
+  }
+
+  /* Di chuột trên hàng = gạch khối tương ứng trong khung xem. Không có phản hồi này thì
+     người đọc không biết hàng "Bảng giá" nói về phần nào của trang đang dựng. */
+  function nhip_danh_sach(e) {
+    var hang = e.target.closest("[data-i]");
+    var i = hang ? +hang.dataset.i : -1;
+    if (i === NHIP) return;
+    NHIP = i; ve_le_chon();
   }
 
   function nap_mau(t) {
     BIEN.khoi = t.khoi.slice(); BIEN.hue = t.hue; BIEN.bo = t.bo; BIEN.gian = t.gian; BIEN.toi = t.toi;
+    CHON = -1; NHIP = -1;
     ve_tat_ca();
   }
 
@@ -703,6 +815,11 @@
     });
     danhmuc.addEventListener("input", ve_danh_sach);
     lop.addEventListener("click", xu_ly_lop);
+    lop.addEventListener("mouseover", nhip_danh_sach);
+    lop.addEventListener("mouseleave", function () { if (NHIP !== -1) { NHIP = -1; ve_le_chon(); } });
+    ["dragstart", "dragover", "drop", "dragend"].forEach(function (loai) {
+      lop.addEventListener(loai, keo_danh_sach);
+    });
 
     document.querySelectorAll("[data-hue]").forEach(function (b) {
       b.addEventListener("click", function () { BIEN.hue = b.dataset.hue; ve_tat_ca(); });
@@ -716,10 +833,15 @@
     document.querySelectorAll("[data-khpo]").forEach(function (b) {
       b.addEventListener("click", function () { BIEN.khpo = +b.dataset.khpo; ve_tat_ca(); });
     });
+    // Đổi TỈ LỆ không đổi nội dung: chỉ `transform` trên iframe, nên vẽ lại cả trang là phí
+    // (và làm mất vị trí cuộn mà người dùng đang xem).
+    document.querySelectorAll("[data-tile]").forEach(function (b) {
+      b.addEventListener("click", function () { BIEN.tile = b.dataset.tile; ve_num(); luu(); });
+    });
     document.querySelectorAll("[data-toi]").forEach(function (b) {
       b.addEventListener("click", function () { BIEN.toi = !BIEN.toi; ve_tat_ca(); });
     });
-    el("#st-xoan").addEventListener("click", function () { BIEN.khoi = []; ve_tat_ca(); bao("Đã xoá hết khối"); });
+    el("#st-xoan").addEventListener("click", function () { BIEN.khoi = []; CHON = -1; NHIP = -1; ve_tat_ca(); bao("Đã xoá hết khối"); });
     el("#st-ngau-hung").addEventListener("click", function () {
       var c = KHOI.map(function (k) { return k.id; }).filter(function (x) { return x !== "footer"; });
       BIEN.khoi = ["navbar"];
@@ -735,13 +857,17 @@
     if (h.get("mau") && MAU_TRON[h.get("mau")]) nap_mau(MAU_TRON[h.get("mau")]);
 
     ve_danh_sach(); ve_tat_ca();
-    // iframe tự đo chiều cao nội dung để tránh hai thanh cuộn lồng nhau.
+    // iframe cao đúng bằng nội dung để phần cuộn thuộc về .st-viewport — một thanh cuộn duy
+    // nhất. Nếu iframe tự cuộn thì hai thanh lồng nhau, Page Down rơi vào ô sai.
+    // Trần 16.000px (không phải 4.000 như bản cũ): ở khổ Điện thoại 375px, bảy khối xếp chồng
+    // cao 4.763px — trần cũ cắt mất 763px cuối trang, người đọc tưởng khối biến mất.
     khung.addEventListener("load", function () {
       try {
         var d = khung.contentDocument;
-        var cao = Math.max(360, d.body.scrollHeight + 8);
-        khung.style.height = Math.min(cao, 2400) + "px";
-        do_cao();
+        khung.style.height = Math.min(Math.max(360, d.body.scrollHeight + 8), 16000) + "px";
+        do_khung();
+        ve_le_chon();
+        if (can_cuon && CHON >= 0) { cuon_toi(CHON); can_cuon = false; }
       } catch (e) {}
     });
     // Panel đổi bề rộng khi thu cửa sổ → tỉ lệ co phải tính lại, nếu không khung 1280px
