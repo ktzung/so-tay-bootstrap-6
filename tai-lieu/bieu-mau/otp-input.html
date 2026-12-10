@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ô nhập OTP (OTP input) · Sổ tay Bootstrap 6</title>
+<meta name="description" content="Bootstrap 6 có plugin OtpInput: một input thật render thành nhiều ô số, tự khởi tạo bằng data-bs-otp, hỗ trợ dán, ẩn ký tự và one-time-code.">
+<meta name="generator" content="Sổ tay Bootstrap 6 — v6.0.0-alpha.2">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-bs-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="tai-lieu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="../../index.html">
+      <span class="st-brand__mark">B6</span>
+      <span class="st-brand__text">Sổ tay Bootstrap 6<em>v6.0.0-alpha.2</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://getbootstrap.com/docs/6.0/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<div class="st-shell">
+<aside class="st-sidebar" id="st-sidebar" aria-label="Mục lục sổ tay">
+  <div class="st-sidebar__in">
+    <details class="st-nav__group" style="--st-mau:#6f4cf0">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bắt đầu</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/install.html">Cài đặt Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/ai.html">Bootstrap 6 với AI và LLM</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/approach.html">Cách Bootstrap 6 được xây dựng</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/javascript.html">JavaScript của Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/browsers-devices.html">Trình duyệt & thiết bị</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/accessibility.html">Trợ năng (Accessibility)</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0ea5a4">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Hướng dẫn dựng dự án</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/quickstart.html">Quickstart với CDN</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/npm.html">Bootstrap và npm thuần</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/webpack.html">Bootstrap và Webpack</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/parcel.html">Bootstrap và Parcel</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/vite.html">Bootstrap và Vite</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/contribute.html">Đóng góp cho Bootstrap</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/migration.html">Nâng cấp từ v5 lên v6</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#e0632b">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tùy biến</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/overview.html">Tổng quan tùy biến</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/sass.html">Sass</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/options.html">Tuỳ chọn toàn cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color.html">Hệ thống màu</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/theme.html">Theme và token</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color-modes.html">Chế độ sáng / tối</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/components.html">Kiến trúc lớp thành phần</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/transitions.html">Chuyển động <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/rtl.html">RTL — viết từ phải sang trái</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/optimize.html">Tối ưu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#2563eb">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bố cục & lưới</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/breakpoints.html">Breakpoint</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/containers.html">Container</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/grid.html">Hệ thống lưới</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/columns.html">Cột</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/gutters.html">Khoảng đệm (Gutters)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/utilities.html">Tiện ích bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/z-index.html">Z-index</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/css-grid.html">CSS Grid</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0891b2">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Nội dung</span>
+        <span class="st-nav__count">5/5</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/reboot.html">Reboot</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/typography.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/images.html">Hình ảnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/tables.html">Bảng</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/prose.html">Văn bản dài (Prose) <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" open style="--st-mau:#16a34a">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Biểu mẫu</span>
+        <span class="st-nav__count">16/16</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/overview.html">Tổng quan biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/field.html">Field — khối form chuẩn <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-control.html">Ô nhập (Form control)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/checkbox.html">Checkbox</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/radio.html">Radio</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/switch.html">Switch</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/range.html">Range <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/input-group.html">Nhóm input</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/floating-labels.html">Nhãn nổi</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-adorn.html">Trang trí ô nhập (Form adorn) <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/combobox.html">Combobox <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/datepicker.html">Datepicker <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link is-active" href="../../tai-lieu/bieu-mau/otp-input.html" aria-current="page">Ô nhập OTP</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/password-strength.html">Đo độ mạnh mật khẩu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/layout.html">Bố cục biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/validation.html">Kiểm tra dữ liệu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#d6336c">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Thành phần</span>
+        <span class="st-nav__count">30/30</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/accordion.html">Accordion <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/alert.html">Alert</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/avatar.html">Avatar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/badge.html">Badge</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/breadcrumb.html">Breadcrumb</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button.html">Button</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button-group.html">Nhóm nút</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/card.html">Card</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/carousel.html">Carousel <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/chips.html">Chips <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/close-button.html">Nút đóng</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/collapse.html">Collapse</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/dialog.html">Dialog <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/drawer.html">Drawer <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/list-group.html">List group</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/menu.html">Menu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav.html">Nav</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav-overflow.html">Nav overflow <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/navbar.html">Navbar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/pagination.html">Pagination</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/placeholder.html">Placeholder</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/popover.html">Popover</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/progress.html">Progress</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/scrollspy.html">Scrollspy <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/spinner.html">Spinner</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/stepper.html">Stepper <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tab.html">Tab <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toasts.html">Toast</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toggler.html">Toggler <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tooltip.html">Tooltip</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#7c3aed">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Trợ giúp (Helpers)</span>
+        <span class="st-nav__count">9/9</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/focus-ring.html">Focus ring</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/hover-lift.html">Hover lift <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/icon-link.html">Icon link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/position.html">Position</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stacks.html">Stacks</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stretched-link.html">Stretched link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/text-truncation.html">Cắt text</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/vertical-rule.html">Vertical rule</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#475569">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tiện ích (Utilities)</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/api.html">Utility API</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/colors.html">Màu: text, nền, link <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/layout.html">Bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/flex-grid.html">Flex & Grid</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/sizing.html">Kích thước</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/spacing.html">Khoảng đệm (Spacing)</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/type.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/borders.html">Viền & góc bo</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/interactions.html">Tương tác</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
+      </div>
+    </details>
+    <div class="st-sidebar__foot">
+      <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
+    </div>
+  </div>
+</aside>
+<div class="st-scrim" id="st-scrim" hidden></div>
+  <main class="st-main" id="st-chinh">
+    <div class="st-col">
+<div class="st-masthead" style="--st-mau:#16a34a">
+  <p class="st-masthead__crumb">Biểu mẫu <span aria-hidden="true">/</span> Ô nhập OTP (OTP input)</p>
+  <h1 class="st-masthead__title">Ô nhập OTP (OTP input)</h1>
+  <p class="st-masthead__lead">OTP là thành phần mới toanh — v5 không có gì tương đương. Trang này đọc nguyên văn plugin trong bundle để bạn biết lớp nào mình viết, lớp nào JavaScript sinh, và vì sao khung demo phải bấm một cái mới ra ô.</p>
+  <ul class="st-masthead__meta">
+    <li><span>Nhóm</span><strong>Biểu mẫu</strong></li>
+    <li><span>Docs gốc</span><a href="https://getbootstrap.com/docs/6.0/forms/otp-input" target="_blank" rel="noopener">forms/otp-input</a></li>
+    <li><span>Trạng thái</span><strong class="st-tag-new">Mới ở v6</strong></li>
+  </ul>
+</div>
+      <article class="st-article">
+<div class="callout callout-quan-trong">
+<p><strong><code>OtpInput</code> là plugin thật của bundle 6.0.0-alpha.2</strong> (<code>var OtpInput = class extends BaseComponent</code>, export <code>…, Menu, NavOverflow, OtpInput, Popover, Range, …</code>). Plugin <strong>tự khởi tạo</strong>: quét <code>[data-bs-otp]</code> lúc <code>DOMContentLoaded</code>; không cần và cũng không có <code>data-bs-toggle="otp"</code> — hai chỗ khác hẳn thói quen v5.</p>
+</div>
+<h2 id="cơ-chế-một-input-thật-nhiều-ô-giả">Cơ chế: một input thật, nhiều ô giả</h2>
+<p>OTP của v6 là <strong>một <code>&lt;input&gt;</code> duy nhất</strong> được vẽ lại thành các ô. Input phủ toàn bộ khối (<code>.otp-rendered .otp-input { position: absolute; inset: 0 }</code>) với chữ và caret trong suốt; còn <code>.otp-slots</code> — khối <code>&lt;div&gt;</code> plugin tạo thêm và ghép vào cuối <code>.otp</code> — mới là thứ bạn nhìn thấy, nên máy đọc màn hình chỉ thấy <strong>một ô nhập</strong>.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Sáu ô cơ bản</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="otp" data-bs-otp onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;
+  &lt;input type="text" id="otp-co-ban" class="otp-input" maxlength="6" inputmode="numeric" autocomplete="one-time-code" aria-label="Mã xác minh"&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào khối để khởi tạo — demo chạy thật: gõ, xoá, dán thử</p></div>
+<div class="callout callout-ghi-chu">
+<p><strong>Vì sao phải bấm.</strong> Khung demo nạp mã bằng <code>innerHTML</code> <strong>sau</strong> lượt quét <code>[data-bs-otp]</code> của bundle, nên plugin không tự thấy phần tử. Trang thật không cần gì thêm; trong khung demo, <code>onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"</code> là lối khởi động tay ngắn nhất — muốn ô hiện trước khi bấm, thêm <code>onpointerenter</code> với cùng lời gọi.</p>
+</div>
+<h3 id="tự-khởi-tạo-khác-biệt-lớn-nhất">Tự khởi tạo — khác biệt lớn nhất</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> SELECTOR_DATA_OTP <span class="op">=</span> <span class="st">&quot;[data-bs-otp]&quot;</span><span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">onDocumentReady</span>(EVENT_DOMCONTENT_LOADED<span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> element <span class="kw">of</span> SelectorEngine<span class="op">.</span><span class="fu">find</span>(SELECTOR_DATA_OTP)) OtpInput<span class="op">.</span><span class="fu">getOrCreateInstance</span>(element)<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p>Đoạn trên chép nguyên văn từ <code>assets/bootstrap/js/bootstrap.bundle.js</code>. Giá trị của <code>data-bs-otp</code> không được đọc — bộ chọn chỉ xét <strong>sự hiện diện</strong>, nên <code>data-bs-otp</code> trần và <code>data-bs-otp="true"</code> như nhau. <code>onDocumentReady</code> còn gọi callback ngay nếu <code>document.readyState !== "loading"</code>, nên script đặt cuối <code>&lt;/body&gt;</code> vẫn quét kịp. Cả hai nhánh chỉ chạy <strong>một lần</strong>: DOM chèn về sau (SPA, <code>fetch</code> rồi <code>insertAdjacentHTML</code>, khung demo) buộc phải gọi <code>bootstrap.OtpInput.getOrCreateInstance(element)</code> tay.</p>
+<h2 id="kiểu-dáng-cỡ-nhóm-ô-token">Kiểu dáng: cỡ, nhóm ô, token</h2>
+<p><code>.otp-sm</code> và <code>.otp-lg</code> chỉ đổi hai token. Điều bất ngờ ở mặc định: <code>.otp</code> lấy <code>--bs-otp-size: var(--bs-btn-input-lg-min-height)</code> = <strong>2.75rem</strong>, nên <code>.otp-lg</code> không làm ô cao thêm — nó chỉ đổi cỡ chữ.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Cỡ nhỏ / mặc định / lớn</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
+  &lt;div class="otp otp-sm" data-bs-otp onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-sm-1" class="otp-input" maxlength="6" aria-label="OTP cỡ nhỏ"&gt;&lt;/div&gt;
+  &lt;div class="otp" data-bs-otp onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-md-1" class="otp-input" maxlength="6" aria-label="OTP mặc định"&gt;&lt;/div&gt;
+  &lt;div class="otp otp-lg" data-bs-otp onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-lg-1" class="otp-input" maxlength="6" aria-label="OTP cỡ lớn"&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ không đổi được ô — đây là rem cố định</p></div>
+<p>Cả tám token khai báo <strong>trên chính lớp <code>.otp</code></strong>, không ở <code>:root</code>. Một chi tiết đáng biết: <code>_render</code> đọc <code>this._input.placeholder[index]</code>, nên <code>placeholder="000000"</code> tô mật tự từng ô khi chuỗi còn trống.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đè token ngay trên khối</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="otp otp-connected" data-bs-otp style="--bs-otp-gap:.25rem;--bs-otp-size:2.5rem;--bs-otp-slot-border-radius:999px" onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;
+  &lt;input type="text" id="otp-token-1" class="otp-input" maxlength="4" placeholder="1234" aria-label="PIN bo tròn"&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô liền nhau, bo tròn như viên thuốc — ba biến, không CSS riêng</p></div>
+<h3 id="nhóm-ô-và-dấu-phân-cách">Nhóm ô và dấu phân cách</h3>
+<p><code>data-bs-groups</code> chia chuỗi thành nhóm, plugin chèn <code>&lt;div class="otp-separator"&gt;</code> giữa hai nhóm; kết hợp <code>.otp-connected</code> để viền dính trong từng nhóm và tách rời giữa các nhóm.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">123-456</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
+  &lt;div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]" data-bs-separator="-" onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-group-1" class="otp-input" maxlength="6" aria-label="Mã chia hai nhóm"&gt;&lt;/div&gt;
+  &lt;div class="otp" data-bs-otp data-bs-groups="[2,2,2]" onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-group-2" class="otp-input" maxlength="6" aria-label="Mã chia ba nhóm"&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Dán cả sáu số — dấu - do plugin chèn, không phải ký tự bạn nhập</p></div>
+<h2 id="tuỳ-chọn-đọc-nguyên-văn-từ-bundle">Tuỳ chọn — đọc nguyên văn từ bundle</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> Default$7 <span class="op">=</span> { <span class="dt">groups</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">length</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">mask</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">pasteTransformer</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">separator</span><span class="op">:</span> <span class="st">&quot;·&quot;</span><span class="op">,</span> <span class="dt">type</span><span class="op">:</span> <span class="st">&quot;numeric&quot;</span> }<span class="op">;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> DefaultType$7 <span class="op">=</span> { <span class="dt">groups</span><span class="op">:</span> <span class="st">&quot;(array|null)&quot;</span><span class="op">,</span> <span class="dt">length</span><span class="op">:</span> <span class="st">&quot;(number|null)&quot;</span><span class="op">,</span> <span class="dt">mask</span><span class="op">:</span> <span class="st">&quot;boolean&quot;</span><span class="op">,</span> <span class="dt">pasteTransformer</span><span class="op">:</span> <span class="st">&quot;(function|null)&quot;</span><span class="op">,</span> <span class="dt">separator</span><span class="op">:</span> <span class="st">&quot;string&quot;</span><span class="op">,</span> <span class="dt">type</span><span class="op">:</span> <span class="st">&quot;string&quot;</span> }<span class="op">;</span></span></code></pre></div>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tuỳ chọn</th>
+<th>Kiểu đã nghiệm</th>
+<th>Mặc định</th>
+<th>Thuộc tính dữ liệu</th>
+<th>Ghi chú từ mã nguồn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>length</code></td>
+<td><code>(number\|null)</code></td>
+<td><code>null</code></td>
+<td><code>data-bs-length</code></td>
+<td><code>null</code> → đọc <code>maxlength</code> của input; vẫn không có thì <strong>6</strong></td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>string</code></td>
+<td><code>"numeric"</code></td>
+<td><code>data-bs-type</code></td>
+<td><code>numeric</code> · <code>alphanumeric</code> · <code>alpha</code>; tên lạ rơi về <code>numeric</code></td>
+</tr>
+<tr>
+<td><code>mask</code></td>
+<td><code>boolean</code></td>
+<td><code>false</code></td>
+<td><code>data-bs-mask</code></td>
+<td>Ô hiện <code>•</code> (hằng <code>MASK_CHARACTER</code>), value thật vẫn là ký tự bạn gõ</td>
+</tr>
+<tr>
+<td><code>groups</code></td>
+<td><code>(array\|null)</code></td>
+<td><code>null</code></td>
+<td><code>data-bs-groups</code></td>
+<td>Mảng JSON kiểu <code>[3,3]</code>; dư nhóm thì lặp lại phần tử cuối</td>
+</tr>
+<tr>
+<td><code>separator</code></td>
+<td><code>string</code></td>
+<td><code>"·"</code></td>
+<td><code>data-bs-separator</code></td>
+<td>Chỉ trang trí, nằm trong khối <code>aria-hidden</code></td>
+</tr>
+<tr>
+<td><code>pasteTransformer</code></td>
+<td><code>(function\|null)</code></td>
+<td><code>null</code></td>
+<td>—</td>
+<td><strong>Chỉ truyền bằng JS</strong> — JSON không biểu diễn được hàm</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>type</code> quyết định ba thứ cùng lúc: <code>inputmode</code>, <code>pattern</code> và bộ lọc <code>/[^0-9]/g</code> (hoặc <code>/[^A-Za-z0-9]/g</code>, <code>/[^A-Za-z]/g</code>). Plugin chỉ đặt <code>inputmode</code>/<code>pattern</code>/<code>spellcheck</code> <strong>nếu input chưa có</strong>, nên ghi sẵn <code>pattern="[0-9]{6}"</code> trong HTML là cách duy nhất siết ràng buộc.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba kiểu dữ liệu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
+  &lt;div class="otp otp-connected" data-bs-otp data-bs-type="alphanumeric" onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-an-1" class="otp-input" maxlength="6" aria-label="Mã chữ và số"&gt;&lt;/div&gt;
+  &lt;div class="otp otp-connected" data-bs-otp data-bs-type="alpha" onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-al-1" class="otp-input" maxlength="6" aria-label="Chỉ chữ"&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ô đầu nhận chữ+số, ô sau chỉ nhận chữ — thử dán 'abc-123'</p></div>
+<h2 id="tương-tác-gõ-dán-xoá-bấm">Tương tác: gõ, dán, xoá, bấm</h2>
+<p>Mọi handler gắn trên <strong>input</strong>, không phải trên từng ô (<code>_addEventListeners</code>). Đọc lần lượt:</p>
+<ul>
+<li><strong>Tự nhảy ô khi gõ</strong>: <code>inputType === "insertText"</code> → <code>_selectSlot(caret)</code>; caret sau khi chèn một ký tự đúng bằng ô kế tiếp. <strong>Chặn ký tự lạ</strong>: <code>_handleBeforeInput</code> lọc trước, rỗng là <code>preventDefault()</code>.</li>
+<li><strong>Dán một lần cả mã</strong>: <code>_handlePaste</code> áp <code>pasteTransformer</code> rồi lọc; nếu chuỗi đã lọc <strong>đủ <code>length</code></strong> nó đặt <code>start = 0, end = value.length</code> — dán đè chứ không nối. Chèn bằng <code>execCommand("insertText")</code> để hoàn tác được, thất bại mới rơi về <code>setRangeText</code>.</li>
+<li><strong>Xoá lùi</strong>: <code>inputType</code> bắt đầu bằng <code>delete</code> → <code>_selectSlot(độ dài phần đầu đã lọc)</code>, caret nằm lại đúng ô vừa trống thay vì nhảy về đầu chuỗi.</li>
+<li><strong>Phím mũi tên</strong>: <code>_handleKeydown</code> <strong>thoát ngay</strong> khi <code>direction</code> của khối không phải <code>rtl</code>. Ở LTR, mũi tên là hành vi native của <code>&lt;input&gt;</code>; ô sáng theo nhờ listener <code>selectionchange</code> gắn trên <code>document</code>.</li>
+<li><strong>Bấm vào một ô</strong>: <code>_handlePointerDown</code> kẹp <code>Math.min(index, this._firstEmptyIndex())</code>. Bấm ô <strong>đã có chữ</strong> → <code>_selectSlot</code> chọn cả ký tự, gõ tiếp là đè. Bấm <strong>vượt</strong> ô trống đầu tiên → kẹp về ô trống đầu tiên.</li>
+</ul>
+<div class="callout callout-loi">
+<p><strong>Docs 6.0 viết “click any slot to jump to it”, bản alpha không làm vậy.</strong> Dòng <code>const target = Math.min(index, this._firstEmptyIndex())</code> chắn mọi cú click ngoài vùng đã điền, và caret không thể đứng sau ký tự cuối của value. Muốn lùi vào giữa chuỗi đã đầy, dùng phím mũi tên.</p>
+</div>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ẩn ký tự (mask) và ô khoá</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
+  &lt;div class="otp otp-connected" data-bs-otp data-bs-mask="true" onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-mask-1" class="otp-input" maxlength="6" aria-label="Mã ẩn ký tự"&gt;&lt;/div&gt;
+  &lt;div class="otp otp-connected" data-bs-otp onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-disabled-1" class="otp-input" maxlength="6" value="123456" disabled aria-label="Mã đã khoá"&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Gõ sáu ký tự — ô hiện • nhưng value vẫn là chữ bạn nhập. Ô dưới disabled, không bấm được</p></div>
+<h2 id="trợ-năng-autocompleteone-time-code-là-mấu-chốt">Trợ năng: autocomplete=“one-time-code” là mấu chốt</h2>
+<div class="callout callout-kinh-nghiem">
+<p><strong>Đặt <code>autocomplete="one-time-code"</code> ngay trong HTML, đừng chờ plugin.</strong> <code>_setupInput</code> có thêm thuộc tính này nếu input chưa có, nhưng iOS/Safari đọc danh sách autofill <strong>lúc dựng trang</strong>: thiếu thuộc tính thì điện thoại không gợi ý mã vừa gửi, người dùng phải nhìn app tin nhắn và gõ tay sáu số. Android và SMS Retriever cũng cần đúng giá trị ấy. Trên di động, một thuộc tính đổi trải nghiệm nhiều hơn mọi tuỳ chọn <code>mask</code> cộng lại — cùng lý do nên ghi sẵn <code>inputmode="numeric"</code>.</p>
+</div>
+<p>Vì control thật là input đơn nên không cần <code>aria-label</code> riêng cho từng chữ số, và <code>.otp-slots</code> đã mang <code>aria-hidden="true"</code>. Việc của bạn: đặt <strong>một</strong> tên cho ô, thêm <code>aria-describedby</code> nếu có hướng dẫn, và đặt <code>name</code> để mã gửi được kèm form.</p>
+<h2 id="api-javascript">API JavaScript</h2>
+<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> otp <span class="op">=</span> bootstrap<span class="op">.</span><span class="at">OtpInput</span><span class="op">.</span><span class="fu">getOrCreateInstance</span>(el<span class="op">,</span> {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">length</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">pasteTransformer</span><span class="op">:</span> raw <span class="kw">=&gt;</span> raw<span class="op">.</span><span class="fu">match</span>(<span class="ss">/</span><span class="sc">\d{6}</span><span class="ss">/</span>)<span class="op">?.</span>[<span class="dv">0</span>] <span class="op">??</span> raw   <span class="co">// &quot;Mã của bạn: 123456&quot; -&gt; &quot;123456&quot;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>otp<span class="op">.</span><span class="fu">getValue</span>()          <span class="co">// &quot;123456&quot; — chuỗi thô, không bị mask</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>otp<span class="op">.</span><span class="fu">setValue</span>(<span class="st">&quot;12ab34&quot;</span>)  <span class="co">// sanitize theo type trước khi render -&gt; &quot;1234&quot;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>otp<span class="op">.</span><span class="fu">focus</span>()<span class="op">;</span> otp<span class="op">.</span><span class="fu">clear</span>()<span class="op">;</span>      <span class="co">// caret ở ô trống đầu tiên / reset cả cờ complete</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>otp<span class="op">.</span><span class="fu">dispose</span>()           <span class="co">// gỡ listener, xoá .otp-slots, bỏ .otp-rendered</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>el<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&quot;complete.bs.otpInput&quot;</span><span class="op">,</span> <span class="bu">event</span> <span class="kw">=&gt;</span> <span class="fu">verifyCode</span>(<span class="bu">event</span><span class="op">.</span><span class="at">value</span>))</span></code></pre></div>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sự kiện</th>
+<th>Khi nào</th>
+<th>Dữ liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input.bs.otpInput</code></td>
+<td>Mỗi lần giá trị đổi — gõ, xoá, dán, <code>setValue</code></td>
+<td><code>event.value</code></td>
+</tr>
+<tr>
+<td><code>complete.bs.otpInput</code></td>
+<td>Value vừa đủ <code>length</code> <strong>và</strong> khác giá trị đầy đủ trước đó</td>
+<td><code>event.value</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>NAME = "otpInput"</code> nên data key là <code>bs.otpInput</code> và hậu tố event <code>.bs.otpInput</code> (viết hoa <code>I</code>). <code>getValue</code> bỏ qua mask: đừng log <code>event.value</code> — coi nó như credential.</p>
+<h2 id="mười-ba-lớp-họ-otp-ai-viết-ai-sinh">Mười ba lớp họ otp: ai viết, ai sinh</h2>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Lớp</th>
+<th>Nguồn</th>
+<th>Bằng chứng trong bundle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.otp</code></td>
+<td><strong>bạn</strong></td>
+<td>khối bọc, nơi khai tám token</td>
+</tr>
+<tr>
+<td><code>.otp-connected</code></td>
+<td><strong>bạn</strong></td>
+<td>0 lần xuất hiện trong JS — thuần CSS, ép <code>gap: 0</code></td>
+</tr>
+<tr>
+<td><code>.otp-sm</code>, <code>.otp-lg</code></td>
+<td><strong>bạn</strong></td>
+<td>0 lần trong JS; chỉ gán token</td>
+</tr>
+<tr>
+<td><code>.otp-badge-space</code></td>
+<td><strong>bạn</strong></td>
+<td><code>.otp-rendered.otp-badge-space { padding-inline-end: 2.5rem }</code> — chỗ cho badge của trình quản lý mật khẩu</td>
+</tr>
+<tr>
+<td><code>.otp-input</code></td>
+<td>plugin</td>
+<td><code>input.classList.add(CLASS_NAME_INPUT)</code> — viết tay cũng không thừa, nhưng không cần</td>
+</tr>
+<tr>
+<td><code>.otp-rendered</code></td>
+<td>plugin</td>
+<td>bật ở <code>_renderSlots</code>, tắt ở <code>dispose</code> — <strong>công tắc thật</strong> của cả giao diện</td>
+</tr>
+<tr>
+<td><code>.otp-slots</code></td>
+<td>plugin</td>
+<td><code>&lt;div&gt;</code> tạo mới, <code>aria-hidden="true"</code>, <code>pointer-events: none</code></td>
+</tr>
+<tr>
+<td><code>.otp-slot</code>, <code>.otp-separator</code></td>
+<td>plugin</td>
+<td>một <code>&lt;div&gt;</code> mỗi ký tự; separator chỉ có khi khai <code>groups</code></td>
+</tr>
+<tr>
+<td><code>.otp-slot-filled</code>, <code>.otp-slot-active</code>, <code>.otp-slot-selected</code></td>
+<td>plugin</td>
+<td>ba dòng <code>classList.toggle(...)</code> cuối <code>_render</code>: có ký tự · đang có caret · đang được chọn</td>
+</tr>
+</tbody>
+</table></div>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Token</th>
+<th>Mặc định trong <code>.otp</code></th>
+<th>Đổi để làm gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bs-otp-size</code></td>
+<td><code>var(--bs-btn-input-lg-min-height)</code></td>
+<td>bề ngang và bề cao một ô</td>
+</tr>
+<tr>
+<td><code>--bs-otp-gap</code></td>
+<td><code>0.5rem</code></td>
+<td>hở giữa các ô (<code>.otp-connected</code> ép về 0)</td>
+</tr>
+<tr>
+<td><code>--bs-otp-font-size</code></td>
+<td><code>var(--bs-btn-input-font-size)</code></td>
+<td>chữ trong ô</td>
+</tr>
+<tr>
+<td><code>--bs-otp-slot-bg</code></td>
+<td><code>var(--bs-btn-input-bg)</code></td>
+<td>nền ô</td>
+</tr>
+<tr>
+<td><code>--bs-otp-slot-fg</code></td>
+<td><code>var(--bs-btn-input-fg)</code></td>
+<td>màu chữ, cả caret giả</td>
+</tr>
+<tr>
+<td><code>--bs-otp-slot-border-width</code></td>
+<td><code>var(--bs-border-width)</code></td>
+<td>viền, đồng thời là margin âm khi nối ô</td>
+</tr>
+<tr>
+<td><code>--bs-otp-slot-border-color</code></td>
+<td><code>var(--bs-border-color)</code></td>
+<td><code>.otp.is-invalid .otp-slot</code> đè đúng biến này</td>
+</tr>
+<tr>
+<td><code>--bs-otp-slot-border-radius</code></td>
+<td><code>var(--bs-radius-5)</code></td>
+<td>bo góc</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="validation-cho-otp">Validation cho OTP</h2>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">data-bs-validate và is-invalid</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;form data-bs-validate="valid" onsubmit="event.preventDefault()"&gt;
+  &lt;div class="form-field"&gt;
+    &lt;label class="form-label" for="otp-v1"&gt;Mã xác minh&lt;/label&gt;
+    &lt;div class="otp otp-connected" data-bs-otp onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-v1" class="otp-input" name="code" maxlength="6" required pattern="[0-9]{6}" inputmode="numeric" autocomplete="one-time-code" placeholder="000000" aria-describedby="otp-help"&gt;&lt;/div&gt;
+    &lt;div class="form-text" id="otp-help"&gt;Viền đổi theo :user-invalid / :user-valid, không cần JS.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="form-field"&gt;
+    &lt;div class="otp otp-connected is-invalid" data-bs-otp onpointerdown="bootstrap.OtpInput.getOrCreateInstance(this)"&gt;&lt;input type="text" id="otp-v2" class="otp-input" maxlength="6" value="123" aria-invalid="true" aria-label="Mã sai"&gt;&lt;/div&gt;
+    &lt;div class="invalid-feedback"&gt;Mã không đúng, thử lại.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Ô trên: gõ &lt;6 số rồi bấm ra ngoài để thấy đỏ, đủ 6 số để thấy xanh. Ô dưới sơn đỏ bằng .is-invalid — dòng chữ chỉ hiện ở ô dưới</p></div>
+<p><code>.otp.is-invalid .otp-slot</code> sơn viền đỏ, <code>.otp.is-valid .otp-slot</code> sơn xanh; cặp <code>[data-bs-validate] .otp:user-invalid</code> và <code>[data-bs-validate~="valid"] .otp:user-valid</code> làm y hệt mà không cần script. Nhưng <strong><code>data-bs-validate</code> không hiển thị <code>.invalid-feedback</code> cho OTP</strong>: quy tắc của dist là <code>[data-bs-validate] :user-invalid ~ .invalid-feedback</code>, đòi phần tử báo lỗi làm <strong>anh em kề sau input</strong>, mà input lại nằm một mình trong <code>.otp</code>. Muốn có dòng chữ thì bật <code>.is-invalid</code> trên <code>.otp</code> như ô thứ hai, hoặc viết quy tắc <code>:has()</code> của riêng bạn.</p>
+<h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
+<ul>
+<li><strong>Không thấy ô nào hiện ra.</strong> Thiếu <code>.otp-rendered</code>: script chưa nạp, phần tử sinh sau <code>DOMContentLoaded</code>, hoặc quên <code>data-bs-otp</code> → gọi <code>bootstrap.OtpInput.getOrCreateInstance(el)</code>.</li>
+<li><strong>Input không có tên</strong> với máy đọc màn hình: thêm <code>aria-label</code> hoặc <code>&lt;label for&gt;</code>.</li>
+<li><strong><code>data-bs-groups="3,3"</code></strong> không parse được nên ở lại là chuỗi, <code>_typeCheckConfig</code> <strong>ném <code>TypeError</code></strong> cho cả instance — không im lặng. Phải viết <code>data-bs-groups="[3,3]"</code>. Tương tự, <code>data-bs-separator=""</code> bị ép thành <code>null</code> trong khi kiểu khai là <code>string</code> → cùng lỗi đó.</li>
+<li><strong>Ô không bao giờ đỏ khi thiếu số.</strong> Plugin đặt <code>pattern="[0-9]*"</code> — chuỗi rỗng vẫn khớp. Hãy tự ghi <code>pattern="[0-9]{6}"</code> trước khi plugin chạy, vì <code>_setupInput</code> không đè thuộc tính đã tồn tại.</li>
+<li><strong>Đè token ở <code>:root</code> không ăn.</strong> Tám biến khai ngay trên <code>.otp</code>; chỉ phần tử mang lớp (hoặc selector đặc hiệu hơn) thắng.</li>
+<li><strong>Dựa vào <code>type="number"</code> hay <code>type="password"</code>.</strong> <code>_setupInput</code> đổi cả hai về <code>text</code>; spinner và dấu chấm native biến mất. Muốn ẩn ký tự thì dùng <code>data-bs-mask="true"</code>.</li>
+<li><strong>Chèn OTP bằng <code>innerHTML</code> về sau.</strong> Không ai quét lại <code>[data-bs-otp]</code>; tạo instance thủ công và nhớ <code>dispose()</code> khối cũ khi thay thế, kẻo sót listener gắn trên <code>document</code>.</li>
+</ul>
+<h2 id="từ-v5-lên">Từ v5 lên</h2>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>v5</th>
+<th>v6 (alpha.2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không có OTP; tự nối sáu <code>.form-control</code> + script chuyển ô</td>
+<td><code>OtpInput</code> trong bundle, <code>data-bs-otp</code> là đủ</td>
+</tr>
+<tr>
+<td>Sáu input ⇒ sáu <code>aria-label</code>, autofocus thủ công</td>
+<td>Một input ⇒ một tên, plugin tự đặt caret vào ô</td>
+</tr>
+<tr>
+<td>Dán tay từng số, hoặc tự viết handler <code>paste</code></td>
+<td><code>_handlePaste</code> + <code>pasteTransformer</code>, dán sáu số một lần</td>
+</tr>
+<tr>
+<td><code>.form-control</code> gánh màu, cỡ, viền từng ô</td>
+<td>Tám token <code>--bs-otp-*</code> trên <code>.otp</code>, không đụng form control</td>
+</tr>
+<tr>
+<td><code>was-validated</code> / <code>needs-validation</code></td>
+<td>Hai lớp đó <strong>0 kết quả</strong> ở v6: dùng <code>is-invalid</code> hoặc <code>data-bs-validate</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="xem-tiếp">Xem tiếp</h2>
+<ul>
+<li><a href="../bieu-mau/form-control.html">Ô nhập (Form control)</a> — họ <code>.form-control</code> mà OTP mượn token cỡ chữ.</li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a> — hai đường <code>is-*</code> và <code>data-bs-validate</code> chi tiết hơn.</li>
+<li><a href="../bieu-mau/field.html">Field — khối form chuẩn</a> — nơi đặt nhãn và <code>form-text</code> cho ô OTP.</li>
+<li><a href="../bat-dau/javascript.html">JavaScript của Bootstrap 6</a> — namespace <code>window.bootstrap</code> và data API.</li>
+</ul>
+
+      </article>
+<footer class="st-foot"><nav class="st-flips" aria-label="Sang trang kế tiếp"><a class="st-flip st-flip--prev" href="../../tai-lieu/bieu-mau/datepicker.html"><span>Trang trước</span><strong>Datepicker</strong></a><a class="st-flip st-flip--next" href="../../tai-lieu/bieu-mau/password-strength.html"><span>Trang sau</span><strong>Đo độ mạnh mật khẩu</strong></a></nav><div class="st-foot__note"><p><strong>Nguồn.</strong> Trang này bám sát docs chính thức <a href="https://getbootstrap.com/docs/6.0/forms/otp-input" target="_blank" rel="noopener">forms/otp-input</a> của Bootstrap v6.0.0-alpha.2. Toàn bộ CSS/JS đã tải về thư mục <code>assets/bootstrap/</code> nên sổ tay chạy được khi mất mạng.</p></div></footer>    </div>
+  </main>
+<div class="st-rail"><nav class="st-toc" aria-label="Trong trang này"><p class="st-toc__title">Trong trang này</p><a class="st-toc__link st-toc__link--2" href="#cơ-chế-một-input-thật-nhiều-ô-giả">Cơ chế: một input thật, nhiều ô giả</a><a class="st-toc__link st-toc__link--3" href="#tự-khởi-tạo-khác-biệt-lớn-nhất">Tự khởi tạo — khác biệt lớn nhất</a><a class="st-toc__link st-toc__link--2" href="#kiểu-dáng-cỡ-nhóm-ô-token">Kiểu dáng: cỡ, nhóm ô, token</a><a class="st-toc__link st-toc__link--3" href="#nhóm-ô-và-dấu-phân-cách">Nhóm ô và dấu phân cách</a><a class="st-toc__link st-toc__link--2" href="#tuỳ-chọn-đọc-nguyên-văn-từ-bundle">Tuỳ chọn — đọc nguyên văn từ bundle</a><a class="st-toc__link st-toc__link--2" href="#tương-tác-gõ-dán-xoá-bấm">Tương tác: gõ, dán, xoá, bấm</a><a class="st-toc__link st-toc__link--2" href="#trợ-năng-autocompleteone-time-code-là-mấu-chốt">Trợ năng: autocomplete=“one-time-code” là mấu chốt</a><a class="st-toc__link st-toc__link--2" href="#api-javascript">API JavaScript</a><a class="st-toc__link st-toc__link--2" href="#mười-ba-lớp-họ-otp-ai-viết-ai-sinh">Mười ba lớp họ otp: ai viết, ai sinh</a><a class="st-toc__link st-toc__link--2" href="#validation-cho-otp">Validation cho OTP</a><a class="st-toc__link st-toc__link--2" href="#lỗi-hay-gặp">Lỗi hay gặp</a><a class="st-toc__link st-toc__link--2" href="#từ-v5-lên">Từ v5 lên</a><a class="st-toc__link st-toc__link--2" href="#xem-tiếp">Xem tiếp</a></nav></div>
+</div>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>btn-solid</code>, <code>md:col-6</code>, <code>light-dark</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="../../assets/bootstrap/js/bootstrap.bundle.iife.js"></script>
+<script src="../../assets/js/highlight/highlight.min.js"></script>
+<script src="../../assets/js/highlight/languages/xml.min.js"></script>
+<script src="../../assets/js/highlight/languages/css.min.js"></script>
+<script src="../../assets/js/highlight/languages/scss.min.js"></script>
+<script src="../../assets/js/highlight/languages/javascript.min.js"></script>
+<script src="../../assets/js/highlight/languages/typescript.min.js"></script>
+<script src="../../assets/js/highlight/languages/json.min.js"></script>
+<script src="../../assets/js/highlight/languages/bash.min.js"></script>
+<script src="../../assets/js/du-lieu.js"></script>
+<script src="../../assets/js/so-tay.js" defer></script>

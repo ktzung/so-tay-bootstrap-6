@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrap và Parcel · Sổ tay Bootstrap 6</title>
+<meta name="description" content="Nạp Bootstrap 6 vào dự án Parcel: lệnh cài, entry HTML, script npm, Sass tự động, cache và HMR.">
+<meta name="generator" content="Sổ tay Bootstrap 6 — v6.0.0-alpha.2">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-bs-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="tai-lieu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="../../index.html">
+      <span class="st-brand__mark">B6</span>
+      <span class="st-brand__text">Sổ tay Bootstrap 6<em>v6.0.0-alpha.2</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://getbootstrap.com/docs/6.0/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<div class="st-shell">
+<aside class="st-sidebar" id="st-sidebar" aria-label="Mục lục sổ tay">
+  <div class="st-sidebar__in">
+    <details class="st-nav__group" style="--st-mau:#6f4cf0">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bắt đầu</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/install.html">Cài đặt Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/ai.html">Bootstrap 6 với AI và LLM</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/approach.html">Cách Bootstrap 6 được xây dựng</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/javascript.html">JavaScript của Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/browsers-devices.html">Trình duyệt & thiết bị</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/accessibility.html">Trợ năng (Accessibility)</a>
+      </div>
+    </details>
+    <details class="st-nav__group" open style="--st-mau:#0ea5a4">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Hướng dẫn dựng dự án</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/quickstart.html">Quickstart với CDN</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/npm.html">Bootstrap và npm thuần</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/webpack.html">Bootstrap và Webpack</a>
+        <a class="st-nav__link is-active" href="../../tai-lieu/huong-dan/parcel.html" aria-current="page">Bootstrap và Parcel</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/vite.html">Bootstrap và Vite</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/contribute.html">Đóng góp cho Bootstrap</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/migration.html">Nâng cấp từ v5 lên v6</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#e0632b">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tùy biến</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/overview.html">Tổng quan tùy biến</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/sass.html">Sass</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/options.html">Tuỳ chọn toàn cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color.html">Hệ thống màu</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/theme.html">Theme và token</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color-modes.html">Chế độ sáng / tối</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/components.html">Kiến trúc lớp thành phần</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/transitions.html">Chuyển động <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/rtl.html">RTL — viết từ phải sang trái</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/optimize.html">Tối ưu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#2563eb">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bố cục & lưới</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/breakpoints.html">Breakpoint</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/containers.html">Container</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/grid.html">Hệ thống lưới</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/columns.html">Cột</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/gutters.html">Khoảng đệm (Gutters)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/utilities.html">Tiện ích bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/z-index.html">Z-index</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/css-grid.html">CSS Grid</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0891b2">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Nội dung</span>
+        <span class="st-nav__count">5/5</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/reboot.html">Reboot</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/typography.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/images.html">Hình ảnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/tables.html">Bảng</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/prose.html">Văn bản dài (Prose) <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#16a34a">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Biểu mẫu</span>
+        <span class="st-nav__count">16/16</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/overview.html">Tổng quan biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/field.html">Field — khối form chuẩn <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-control.html">Ô nhập (Form control)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/checkbox.html">Checkbox</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/radio.html">Radio</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/switch.html">Switch</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/range.html">Range <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/input-group.html">Nhóm input</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/floating-labels.html">Nhãn nổi</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-adorn.html">Trang trí ô nhập (Form adorn) <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/combobox.html">Combobox <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/datepicker.html">Datepicker <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/otp-input.html">Ô nhập OTP <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/password-strength.html">Đo độ mạnh mật khẩu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/layout.html">Bố cục biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/validation.html">Kiểm tra dữ liệu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#d6336c">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Thành phần</span>
+        <span class="st-nav__count">30/30</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/accordion.html">Accordion <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/alert.html">Alert</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/avatar.html">Avatar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/badge.html">Badge</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/breadcrumb.html">Breadcrumb</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button.html">Button</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button-group.html">Nhóm nút</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/card.html">Card</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/carousel.html">Carousel <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/chips.html">Chips <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/close-button.html">Nút đóng</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/collapse.html">Collapse</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/dialog.html">Dialog <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/drawer.html">Drawer <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/list-group.html">List group</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/menu.html">Menu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav.html">Nav</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav-overflow.html">Nav overflow <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/navbar.html">Navbar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/pagination.html">Pagination</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/placeholder.html">Placeholder</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/popover.html">Popover</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/progress.html">Progress</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/scrollspy.html">Scrollspy <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/spinner.html">Spinner</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/stepper.html">Stepper <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tab.html">Tab <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toasts.html">Toast</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toggler.html">Toggler <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tooltip.html">Tooltip</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#7c3aed">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Trợ giúp (Helpers)</span>
+        <span class="st-nav__count">9/9</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/focus-ring.html">Focus ring</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/hover-lift.html">Hover lift <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/icon-link.html">Icon link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/position.html">Position</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stacks.html">Stacks</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stretched-link.html">Stretched link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/text-truncation.html">Cắt text</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/vertical-rule.html">Vertical rule</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#475569">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tiện ích (Utilities)</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/api.html">Utility API</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/colors.html">Màu: text, nền, link <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/layout.html">Bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/flex-grid.html">Flex & Grid</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/sizing.html">Kích thước</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/spacing.html">Khoảng đệm (Spacing)</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/type.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/borders.html">Viền & góc bo</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/interactions.html">Tương tác</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
+      </div>
+    </details>
+    <div class="st-sidebar__foot">
+      <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
+    </div>
+  </div>
+</aside>
+<div class="st-scrim" id="st-scrim" hidden></div>
+  <main class="st-main" id="st-chinh">
+    <div class="st-col">
+<div class="st-masthead" style="--st-mau:#0ea5a4">
+  <p class="st-masthead__crumb">Hướng dẫn dựng dự án <span aria-hidden="true">/</span> Bootstrap và Parcel</p>
+  <h1 class="st-masthead__title">Bootstrap và Parcel</h1>
+  <p class="st-masthead__lead">Parcel là lộ trình ít giấy tờ nhất trong bốn trang `huong-dan`: không tệp cấu hình, một dependency build, Sass được tự cài khi Parcel ngửi thấy `.scss`. Trang này chép đúng recipe chính thức và tách bạch điều đo được trên dist khỏi điều chỉ nằm trong tài liệu.</p>
+  <ul class="st-masthead__meta">
+    <li><span>Nhóm</span><strong>Hướng dẫn dựng dự án</strong></li>
+    <li><span>Docs gốc</span><a href="https://getbootstrap.com/docs/6.0/guides/parcel" target="_blank" rel="noopener">guides/parcel</a></li>
+    
+  </ul>
+</div>
+      <article class="st-article">
+<div class="callout callout-quan-trong">
+<p><strong>Ba điều làm hỏng quy trình ngay từ đầu.</strong> Một: <code>index.html</code> phải nạp JS bằng <code>&lt;script type="module"&gt;</code> — thiếu chữ <code>module</code> thì <code>import * as bootstrap from 'bootstrap'</code> là lỗi cú pháp và mọi plugin chết im lặng. Hai: <code>@use "bootstrap/scss/bootstrap"</code> chỉ chạy khi Bootstrap đến từ <strong>npm</strong>; bản dist vendored không giao tệp <code>.scss</code> nào (đo: <code>find assets/bootstrap -name '*.scss' | wc -l</code> = <strong>0</strong>). Ba: không còn Popper — engine định vị của v6 là Floating UI, nên <code>@floating-ui/dom</code> là dependency thật mà Parcel phải giải hộ bạn. Máy soạn thảo này <strong>không cài Parcel</strong>: các lệnh build ở dưới theo tài liệu chính thức, còn số đo thì đo thẳng trên dist.</p>
+</div>
+<h2 id="vì-sao-chọn-parcel-khi-nào-thì-không">Vì sao chọn Parcel, khi nào thì không</h2>
+<p>Docs mô tả Parcel là bundler “zero-configuration”: bạn đưa cho nó một tệp HTML, nó tự dựng đồ thị phụ thuộc, tự biên dịch Sass, tự nén, tự gắn fingerprint. Với Bootstrap 6, cái giá bạn trả gần bằng <strong>không</strong>: recipe chính thức chỉ gồm một dependency build, một cây thư mục ba nhánh và hai dòng <code>import</code>. Đó là lý do Parcel hợp với prototype, trang chiến dịch, bài tập, hoặc dự án nhỏ mà bạn không muốn bảo trì tệp cấu hình.</p>
+<p>Ba việc sau thì nên sang trang khác: bạn cần kiểm soát chi tiết đầu ra (tách chunk, đặt tên tệp, alias, loader riêng cho từng loại asset) → <a href="webpack.html">webpack</a>; bạn cần dev server quen thuộc trên repo lớn đã có hệ plugin → <a href="vite.html">vite</a>; bạn không dùng bundler nào cả, chỉ nạp tệp dựng sẵn → <a href="../bat-dau/install.html">cài đặt</a>. Còn nếu câu hỏi là “mở <code>file://</code> hay chạy server”, Parcel không phải câu trả lời — xem <a href="quickstart.html">quickstart</a>.</p>
+<h2 id="cài-đặt-và-cây-thư-mục">Cài đặt và cây thư mục</h2>
+<p>Docs chạy đúng bốn lệnh, theo thứ tự này:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> my-project <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> my-project</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> init <span class="at">-y</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> i <span class="at">--save-dev</span> parcel</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> i <span class="at">--save</span> bootstrap @floating-ui/dom vanilla-calendar-pro</span></code></pre></div>
+<p>Câu đáng chú ý trong docs: “Unlike our Webpack guide, there’s only a single build tool dependency here. Parcel will automatically install language transformers (like Sass) as it detects them.” Tức bạn <strong>không</strong> tự cài <code>sass</code> như bên Vite — Parcel tự đi mua khi gặp <code>.scss</code>.</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Package</th>
+<th>Mua gì</th>
+<th>Bỏ được không (theo docs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>parcel</code> (dev)</td>
+<td>lệnh <code>parcel serve</code> / <code>parcel build</code>, dev server, pipeline Sass/CSS/JS</td>
+<td>không — đây là lộ trình</td>
+</tr>
+<tr>
+<td><code>bootstrap</code></td>
+<td>mã JS ESM <strong>và</strong> toàn bộ thư mục <code>scss/</code> để <code>@use</code> biên dịch được</td>
+<td>không</td>
+</tr>
+<tr>
+<td><code>@floating-ui/dom</code></td>
+<td>định vị phần tử nổi cho menu, popover, tooltip</td>
+<td>có, nếu không dùng ba thứ đó</td>
+</tr>
+<tr>
+<td><code>vanilla-calendar-pro</code></td>
+<td>lịch cho datepicker</td>
+<td>có, nếu không dùng datepicker</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dựng khung thư mục — docs viết liền một dòng, hãy tách ra để chắc chắn shell nở cú pháp brace (<code>bash</code>/<code>zsh</code> nở; <code>cmd.exe</code> và PowerShell thì không):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="dt">{src</span><span class="op">,</span><span class="dt">src/js</span><span class="op">,</span><span class="dt">src/scss}</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">touch</span> src/index.html src/js/main.js src/scss/styles.scss</span></code></pre></div>
+<pre class="text"><code>my-project/
+├── src/
+│   ├── index.html        # entry point truyền thẳng trên CLI
+│   ├── js/main.js        # import * as bootstrap from &#39;bootstrap&#39;
+│   └── scss/styles.scss  # @use &quot;bootstrap/scss/bootstrap&quot;
+├── package.json
+└── package-lock.json</code></pre>
+<h2 id="entry-point-và-npm-scripts">Entry point và npm scripts</h2>
+<p>Docs không đưa tệp cấu hình Parcel nào — “Parcel itself requires no configuration file by design”. Thứ Parcel cần là <strong>một trang HTML</strong> và <strong>một npm script</strong>. Nguyên văn <code>src/index.html</code> của docs:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode html"><code class="sourceCode html"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;!doctype</span> html<span class="dt">&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="ot"> lang</span><span class="op">=</span><span class="st">&quot;en&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> charset</span><span class="op">=</span><span class="st">&quot;utf-8&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">meta</span><span class="ot"> name</span><span class="op">=</span><span class="st">&quot;viewport&quot;</span><span class="ot"> content</span><span class="op">=</span><span class="st">&quot;width=device-width, initial-scale=1&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>Bootstrap w/ Parcel<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">link</span><span class="ot"> rel</span><span class="op">=</span><span class="st">&quot;stylesheet&quot;</span><span class="ot"> href</span><span class="op">=</span><span class="st">&quot;scss/styles.scss&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">script</span><span class="ot"> type=</span><span class="st">&quot;module&quot;</span><span class="ot"> src</span><span class="op">=</span><span class="st">&quot;js/main.js&quot;</span><span class="dt">&gt;&lt;/</span><span class="kw">script</span><span class="dt">&gt;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;container py-4 px-3 mx-auto&quot;</span><span class="dt">&gt;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>Hello, Bootstrap and Parcel!<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">button</span><span class="ot"> class</span><span class="op">=</span><span class="st">&quot;btn-solid theme-primary&quot;</span><span class="dt">&gt;</span>Primary button<span class="dt">&lt;/</span><span class="kw">button</span><span class="dt">&gt;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div>
+<p>Hai chi tiết dễ bỏ qua: <code>&lt;link rel="stylesheet" href="scss/styles.scss"&gt;</code> trỏ thẳng vào <strong><code>.scss</code></strong> — webpack và Vite không đi đường đó, còn Parcel biên dịch giúp bạn; và dự án tiếng Việt thì đổi <code>lang="en"</code> thành <code>lang="vi"</code>. Cái nút cũng nên mang <code>type="button"</code> nếu bạn đặt nó trong <code>&lt;form&gt;</code>, vì nút không có <code>type</code> sẽ submit thật.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Phần thân trang docs đưa vào src/index.html</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="container py-4 px-3 mx-auto"&gt;
+  &lt;h1&gt;Bootstrap qua Parcel&lt;/h1&gt;
+  &lt;button class="btn-solid theme-primary" type="button"&gt;Primary button&lt;/button&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Đây là lúc bạn biết CSS đã vào: nút có nền, container có lề — Parcel render từ src/, không cần config</p></div>
+<p>Script mà docs thêm vào <code>package.json</code>, rồi chạy <code>npm start</code>:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;scripts&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;start&quot;</span><span class="fu">:</span> <span class="st">&quot;parcel serve src/index.html --public-url / --dist-dir dist&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p><code>--public-url /</code> đặt gốc URL cho mọi đường dẫn Parcel sinh ra trong HTML đầu ra — thiếu nó mà site nằm trong thư mục con thì asset 404; <code>--dist-dir dist</code> chốt chỗ đặt sản phẩm. Docs chỉ thêm script <code>start</code>; bản production dùng lệnh <code>npx parcel build src/index.html --dist-dir dist</code> trên cùng entry.</p>
+<h2 id="nạp-css-use-sass-hay-nhập-thẳng-dist">Nạp CSS: <code>@use</code> Sass hay nhập thẳng dist</h2>
+<p>Docs nối CSS bằng một dòng trong <code>src/scss/styles.scss</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode scss"><code class="sourceCode scss"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Import all of Bootstrap&#39;s CSS</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">@use</span> <span class="st">&quot;bootstrap/scss/bootstrap&quot;</span><span class="op">;</span></span></code></pre></div>
+<p>Đường kia ngắn hơn và <strong>không cần Sass</strong>: nhập thẳng tệp dựng sẵn từ npm package bằng <code>import "bootstrap/dist/css/bootstrap.min.css";</code>. Chọn đường nào là chọn xem bạn mua cái gì. Con đường <code>@use</code> mua <strong>quyền chọn từng phần</strong> — ngừng <code>@use</code> cả cụm mà nhập từng partial thì số block sinh ra giảm thật. Nó <strong>không</strong> mua tree-shaking: không có khâu nào đọc HTML của bạn để cắt selector không dùng, nên <code>@use "bootstrap/scss/bootstrap"</code> vẫn biên dịch nguyên khối <strong>4.713 rule block</strong> mà dist khai báo. Nếu nhu cầu chỉ là <em>đổi giá trị</em> thì Sass là thừa: <code>bootstrap.css</code> đã chứa <strong>1.119</strong> token <code>--bs-*</code>, nạp <code>dist/css/bootstrap.min.css</code> rồi đè token là đủ và rẻ hơn — xem <a href="../tuy-bien/sass.html">Sass</a>.</p>
+<div class="callout callout-can-bao">
+<p><strong>Parcel tự cài transformer nghĩa là Parcel tự đi mua đồ lúc build.</strong> Trên máy cá nhân thì tiện; trên CI kín mạng thì đó là bước nhảy không ai hẹn trước. Docs gợi ý đường an toàn: tự chạy <code>npm i --save-dev @parcel/transformer-sass</code> ngay từ đầu, để transformer nằm sẵn trong <code>node_modules</code> và build không phải hỏi ai.</p>
+</div>
+<h2 id="nạp-js-bare-specifier-và-19-class">Nạp JS: bare specifier và 19 class</h2>
+<p>Docs nối JS bằng một dòng trong <code>src/js/main.js</code>, và <strong>chỉ</strong> một dòng — CSS đã vào qua thẻ <code>&lt;link&gt;</code>, nên khác trang Vite ở đây:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Import all of Bootstrap&#39;s JS</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> <span class="op">*</span> <span class="im">as</span> bootstrap <span class="im">from</span> <span class="st">&#39;bootstrap&#39;</span></span></code></pre></div>
+<p>“Floating UI and Vanilla Calendar Pro will be imported automatically through Bootstrap” — không phải phép màu. Các tệp ESM trong package Bootstrap tham chiếu <strong>bare specifier</strong>: đo trong <code>assets/bootstrap/js/bootstrap.min.js</code>, chuỗi <code>@floating-ui/dom</code> và <code>vanilla-calendar-pro</code> mỗi cái xuất hiện <strong>1</strong> lần. Trình duyệt không tự giải hai tên đó (nó cần import map), Parcel thì giải được vì chúng nằm trong <code>node_modules</code>. Đây chính xác là chỗ bundler trả tiền cho bạn. Muốn cắt kích thước, docs đưa hai dòng sau — lưu ý <code>assets/bootstrap/js/</code> của sổ tay chỉ có bốn tệp gộp, không có <code>js/dist/*.js</code> rời, nên cách nhập lẻ này chỉ chạy khi Bootstrap đến từ npm:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> Alert <span class="im">from</span> <span class="st">&#39;bootstrap/js/dist/alert&#39;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { Tooltip<span class="op">,</span> Toast<span class="op">,</span> Popover } <span class="im">from</span> <span class="st">&#39;bootstrap&#39;</span></span></code></pre></div>
+<p>Nhập cả namespace thì bạn giữ nguyên <strong>19 class</strong> mà bundle export: <code>Alert, Button, Carousel, Collapse, Combobox, Datepicker, Dialog, Drawer, Menu, NavOverflow, OtpInput, Popover, Range, ScrollSpy, Strength, Tab, Toast, Toggler, Tooltip</code>. Cả hai cách nhập đều để lại cùng một hệ quả lúc chạy: <code>data-bs-toggle</code> chỉ nhận <strong>12</strong> giá trị (<code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code>), và với bản ESM thì <code>type="module"</code> là bắt buộc, không phải gợi ý.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Data API chạy sau một dòng import</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3"&gt;
+  &lt;button class="btn-solid theme-primary" type="button" data-bs-toggle="collapse" data-bs-target="#parcelJs"&gt;Bấm để mở collapse&lt;/button&gt;
+  &lt;div class="collapse" id="parcelJs"&gt;
+    &lt;div class="card card-body"&gt;Collapse là một trong 19 class export. Parcel đã giải xong đồ thị mô-đun nên data API nhận lệnh; quên module thì khối này đứng im.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để mở — không cần viết JS khởi tạo, chỉ cần thẻ script khai báo module</p></div>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nút đóng thật của Alert</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="alert" role="alert"&gt;
+  Alert đóng được bằng &lt;code&gt;data-bs-dismiss="alert"&lt;/code&gt;, không cần một dòng JS nào.
+  &lt;button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"&gt;&lt;/button&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm dấu × — alert biến mất, phát close.bs.alert rồi closed.bs.alert; data-bs-dismiss chỉ có Alert, Dialog, Drawer, Toast nghe</p></div>
+<h2 id="dev-server-cache-fingerprint-và-hmr">Dev server, cache, fingerprint và HMR</h2>
+<ul>
+<li><strong>Cache.</strong> Parcel giữ đồ thị mô-đun đã biên dịch trong <code>.parcel-cache</code> ở gốc dự án, nên lần build sau chỉ làm lại phần thay đổi. Thêm <code>.parcel-cache/</code> và <code>dist/</code> vào <code>.gitignore</code>.</li>
+<li><strong>Fingerprint.</strong> Bản build production gắn hash nội dung vào tên asset, nhờ đó đặt <code>Cache-Control</code> dài hạn mà không sợ trình duyệt giữ tệp cũ. Muốn biết Parcel xuất tên nào thì <code>ls dist/</code> sau khi build, đừng đoán trước.</li>
+<li><strong>HMR.</strong> Parcel bơm cập nhật vào trang đang chạy: sửa stylesheet thì style bị thay còn DOM nguyên, nghĩa là tab đang bật và collapse đang mở vẫn còn. Cái <strong>không</strong> cập nhật là <strong>vị trí</strong> phần tử nổi — Floating UI tính lúc mở (đo: <code>computePosition</code> <strong>8</strong> lần, <code>floatingConfig</code> <strong>13</strong> lần, còn <code>Popper</code>, <code>createPopper</code>, <code>popperConfig</code> gộp lại <strong>0</strong> lần trong <code>assets/bootstrap/js/bootstrap.bundle.js</code>), nên popup đang mở sẽ lệch cho tới khi bạn đóng rồi mở lại. Đó là hành vi đúng, không phải HMR hỏng.</li>
+<li><strong>Watch.</strong> <code>parcel serve</code> theo dõi đúng những tệp bước vào đồ thị. Một tệp không được nhắc tới trong HTML lẫn trong bất kỳ <code>import</code> nào thì nằm ngoài — Parcel không đoán, khác bundler khai <code>entry</code> tường minh.</li>
+</ul>
+<div class="callout callout-meo">
+<p><strong>Nghiệm nhanh xem JS có thật sự vào trang.</strong> Mở console trên dev server và gõ <code>bootstrap.Tooltip.VERSION</code> — ra <code>"6.0.0-alpha.2"</code> nghĩa là đồ thị mô-đun đã nối xong. Muốn in số phiên bản thì phải đi qua một class: <code>bootstrap.VERSION</code> <strong>không tồn tại</strong>. Ra <code>ReferenceError: bootstrap is not defined</code> thì gần như luôn do thiếu <code>type="module"</code>, không phải do Parcel.</p>
+</div>
+<h2 id="parcel-so-với-vite-và-webpack">Parcel so với Vite và webpack</h2>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Parcel</th>
+<th>Vite</th>
+<th>webpack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tệp cấu hình</td>
+<td>không có, theo thiết kế</td>
+<td>docs đưa <code>vite.config.js</code> ba khoá</td>
+<td><code>webpack.config.js</code>, bắt buộc</td>
+</tr>
+<tr>
+<td>Dependency build</td>
+<td>chỉ <code>parcel</code></td>
+<td><code>vite</code>, cộng <code>sass</code> nếu dùng SCSS</td>
+<td><code>webpack</code> + <code>webpack-cli</code> + loader</td>
+</tr>
+<tr>
+<td>Đọc <code>.scss</code></td>
+<td>Parcel tự cài <code>@parcel/transformer-sass</code></td>
+<td>bạn phải cài <code>sass</code></td>
+<td>bạn cài <code>sass</code> + <code>sass-loader</code></td>
+</tr>
+<tr>
+<td>Entry</td>
+<td>tệp HTML truyền trên CLI</td>
+<td><code>root</code> trỏ vào <code>src</code></td>
+<td><code>entry</code> trong config</td>
+</tr>
+<tr>
+<td>Đường ra production</td>
+<td><code>parcel build</code>, tự gắn hash</td>
+<td><code>vite build</code>, tự xoá <code>outDir</code> cần <code>emptyOutDir</code></td>
+<td><code>mode: "production"</code>, bạn tự đặt tên</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-ghi-chu">
+<p><strong>Đo ở đâu, đọc ở đâu.</strong> Các con số byte, <code>find</code> và <code>grep</code> ở mục dưới chạy trên <code>assets/bootstrap/</code> của sổ tay (6.0.0-alpha.2) và tái tạo được ngay. Ngược lại, trang này <strong>không</strong> có số nào về Parcel: không thời gian <code>parcel serve</code> khởi động, không dung lượng <code>dist/</code> sau build, không tốc độ HMR — vì máy soạn không có Parcel và không có <code>node_modules</code>; bảng so sánh trên vì thế so bằng <strong>tính chất</strong>. Recipe, cây thư mục và bốn lệnh cài đặt lấy từ <a  href="../../tai-lieu/huong-dan/parcel.html">Bootstrap and Parcel</a> (nghiệm ngày 10-12-2026); cơ chế cache, fingerprint và HMR lấy từ tài liệu Parcel.</p>
+</div>
+<h2 id="nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</h2>
+<p>Kết quả trong dấu bình luận là <strong>số byte</strong>; tôi ghi kèm dạng phân cách hàng nghìn cho khớp phần còn lại của trang. Chạy từ gốc sổ tay, trên <code>assets/bootstrap/</code> của 6.0.0-alpha.2.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> assets/bootstrap/js/bootstrap.bundle.js       <span class="co"># 396623  = 396.623 B</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> assets/bootstrap/js/bootstrap.bundle.min.js   <span class="co"># 268398  = 268.398 B</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> assets/bootstrap/js/bootstrap.min.js          <span class="co"># 188503  = 188.503 B</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> assets/bootstrap/css/bootstrap.css            <span class="co"># 544558  = 544.558 B</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> assets/bootstrap/css/bootstrap.min.css        <span class="co"># 418457  = 418.457 B</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-c</span> <span class="op">&lt;</span> assets/bootstrap/css/bootstrap-utilities.min.css  <span class="co"># 146587 · grid.min.css = 99489</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Parcel mua gì bằng npm mà dist không giao</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> assets/bootstrap <span class="at">-name</span> <span class="st">&#39;*.scss&#39;</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>          <span class="co"># 0 — nên @use không chạy được ở đây</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> assets/bootstrap <span class="at">-name</span> <span class="st">&#39;*.map&#39;</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>           <span class="co"># 0 — sourcemap treo, devtools báo 404 vô hại</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> assets/bootstrap/css <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-c</span> rtl                 <span class="co"># 0 — không có bản RTL, đường đúng là dir=&quot;rtl&quot;</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co"># bundler phải giải gì</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;@floating-ui/dom&#39;</span> assets/bootstrap/js/bootstrap.min.js <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>      <span class="co"># 1</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;vanilla-calendar-pro&#39;</span> assets/bootstrap/js/bootstrap.min.js <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>  <span class="co"># 1</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;Popper\|createPopper\|popperConfig&#39;</span> assets/bootstrap/js/bootstrap.bundle.js <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>  <span class="co"># 0</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;computePosition&#39;</span> assets/bootstrap/js/bootstrap.bundle.js <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>    <span class="co"># 8</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;floatingConfig&#39;</span>  assets/bootstrap/js/bootstrap.bundle.js <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>     <span class="co"># 13</span></span></code></pre></div>
+<p>Phép trừ đáng giá nhất từ bốn con số đầu: <code>bootstrap.bundle.min.js</code> nặng hơn <code>bootstrap.min.js</code> đúng <strong>79.895 B</strong>, tức trọn phần Floating UI cộng Vanilla Calendar Pro mà Parcel nhặt hộ bạn từ <code>node_modules</code>. Muốn đọc tiếp về cắt kích thước, xem <a href="../tuy-bien/optimize.html">tối ưu</a> và <a href="../tien-ich/api.html">API JavaScript</a>.</p>
+<h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
+<ul>
+<li><strong><code>Unexpected token 'export'</code> kèm <code>typeof bootstrap === "undefined"</code></strong> — quên <code>type="module"</code>. Bootstrap 6 giao ESM đúng nghĩa, thẻ <code>&lt;script&gt;</code> trần không đọc được.</li>
+<li><strong>Tin rằng Parcel cần plugin Sass cho CSS dựng sẵn</strong> — không. Nhập <code>dist/css/bootstrap.min.css</code> thì chẳng có <code>.scss</code> nào bước vào đồ thị, Parcel không gọi transformer nào, và bạn cũng không cần <code>@parcel/transformer-sass</code>.</li>
+<li><strong>Vẫn khai <code>popperConfig</code> cho tooltip</strong> — option của v5 đã chết, tên của v6 là <code>floatingConfig</code>; chuỗi <code>popperConfig</code> xuất hiện <strong>0</strong> lần trong bundle.</li>
+<li><strong>Sửa <code>$theme-colors</code> trong <code>styles.scss</code> rồi thắc mắc vì sao không đổi</strong> — nếu bạn <em>nhập</em> CSS dist thì không ai đọc biến Sass đó. Sass chỉ ăn khi <code>@use "bootstrap/scss/bootstrap"</code> và package đến từ npm; bản vendored không ship <code>.scss</code> (đo: 0 tệp).</li>
+<li><strong><code>Failed to resolve module specifier "@floating-ui/dom"</code></strong> — dấu hiệu bạn đang mở tệp ESM bằng trình duyệt thay vì qua bundler. Qua Parcel thì lỗi này biến mất vì dependency đã nằm trong <code>node_modules</code>.</li>
+<li><strong>Trang trắng khi mở <code>src/index.html</code> bằng <code>file://</code></strong> — lộ trình Parcel phục vụ từ <code>dist/</code> qua dev server; hãy mở đúng URL mà <code>parcel serve</code> in ra.</li>
+</ul>
+<h2 id="bài-tập">Bài tập</h2>
+<ol type="1">
+<li>Build hai bản từ cùng một dự án Parcel: một nhập <code>@use "bootstrap/scss/bootstrap"</code>, một nhập <code>dist/css/bootstrap.min.css</code>. Đo <code>wc -c</code> hai tệp CSS trong <code>dist/</code>, giải thích vì sao lệch nhỏ hơn bạn đoán, và chỉ ra điều duy nhất bản Sass làm được mà bản dist không làm được.</li>
+<li>Bỏ <code>vanilla-calendar-pro</code> khỏi <code>package.json</code> rồi chuyển sang <code>import { Tooltip } from 'bootstrap'</code>. Parcel báo gì, và <code>bootstrap.Tooltip.VERSION</code> in ra gì trong console của dev server?</li>
+<li>Mở một tooltip trên dev server, sửa <code>--bs-spacer</code> trong <code>styles.scss</code> rồi lưu. Ghi lại: tooltip còn mở không, vị trí đúng hay lệch, vì sao — đối chiếu với mục Dev server, cache, fingerprint và HMR.</li>
+</ol>
+<h2 id="xem-tiếp">Xem tiếp</h2>
+<ul>
+<li><a href="vite.html">Bootstrap và Vite</a></li>
+<li><a href="webpack.html">Bootstrap và webpack</a></li>
+<li><a href="npm.html">Bootstrap và npm</a></li>
+<li><a href="../tuy-bien/sass.html">Sass — còn cần nữa không</a></li>
+</ul>
+
+      </article>
+<footer class="st-foot"><nav class="st-flips" aria-label="Sang trang kế tiếp"><a class="st-flip st-flip--prev" href="../../tai-lieu/huong-dan/webpack.html"><span>Trang trước</span><strong>Bootstrap và Webpack</strong></a><a class="st-flip st-flip--next" href="../../tai-lieu/huong-dan/vite.html"><span>Trang sau</span><strong>Bootstrap và Vite</strong></a></nav><div class="st-foot__note"><p><strong>Nguồn.</strong> Trang này bám sát docs chính thức <a href="https://getbootstrap.com/docs/6.0/guides/parcel" target="_blank" rel="noopener">guides/parcel</a> của Bootstrap v6.0.0-alpha.2. Toàn bộ CSS/JS đã tải về thư mục <code>assets/bootstrap/</code> nên sổ tay chạy được khi mất mạng.</p></div></footer>    </div>
+  </main>
+<div class="st-rail"><nav class="st-toc" aria-label="Trong trang này"><p class="st-toc__title">Trong trang này</p><a class="st-toc__link st-toc__link--2" href="#vì-sao-chọn-parcel-khi-nào-thì-không">Vì sao chọn Parcel, khi nào thì không</a><a class="st-toc__link st-toc__link--2" href="#cài-đặt-và-cây-thư-mục">Cài đặt và cây thư mục</a><a class="st-toc__link st-toc__link--2" href="#entry-point-và-npm-scripts">Entry point và npm scripts</a><a class="st-toc__link st-toc__link--2" href="#nạp-css-use-sass-hay-nhập-thẳng-dist">Nạp CSS: @use Sass hay nhập thẳng dist</a><a class="st-toc__link st-toc__link--2" href="#nạp-js-bare-specifier-và-19-class">Nạp JS: bare specifier và 19 class</a><a class="st-toc__link st-toc__link--2" href="#dev-server-cache-fingerprint-và-hmr">Dev server, cache, fingerprint và HMR</a><a class="st-toc__link st-toc__link--2" href="#parcel-so-với-vite-và-webpack">Parcel so với Vite và webpack</a><a class="st-toc__link st-toc__link--2" href="#nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</a><a class="st-toc__link st-toc__link--2" href="#lỗi-hay-gặp">Lỗi hay gặp</a><a class="st-toc__link st-toc__link--2" href="#bài-tập">Bài tập</a><a class="st-toc__link st-toc__link--2" href="#xem-tiếp">Xem tiếp</a></nav></div>
+</div>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>btn-solid</code>, <code>md:col-6</code>, <code>light-dark</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="../../assets/bootstrap/js/bootstrap.bundle.iife.js"></script>
+<script src="../../assets/js/highlight/highlight.min.js"></script>
+<script src="../../assets/js/highlight/languages/xml.min.js"></script>
+<script src="../../assets/js/highlight/languages/css.min.js"></script>
+<script src="../../assets/js/highlight/languages/scss.min.js"></script>
+<script src="../../assets/js/highlight/languages/javascript.min.js"></script>
+<script src="../../assets/js/highlight/languages/typescript.min.js"></script>
+<script src="../../assets/js/highlight/languages/json.min.js"></script>
+<script src="../../assets/js/highlight/languages/bash.min.js"></script>
+<script src="../../assets/js/du-lieu.js"></script>
+<script src="../../assets/js/so-tay.js" defer></script>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chips (thành phần MỚI ở v6) · Sổ tay Bootstrap 6</title>
+<meta name="description" content="Chip mới của Bootstrap 6: bốn lớp .chip, trạng thái active, nút bỏ, và sự thật là không có plugin Chips nào cả.">
+<meta name="generator" content="Sổ tay Bootstrap 6 — v6.0.0-alpha.2">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-bs-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="tai-lieu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="../../index.html">
+      <span class="st-brand__mark">B6</span>
+      <span class="st-brand__text">Sổ tay Bootstrap 6<em>v6.0.0-alpha.2</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://getbootstrap.com/docs/6.0/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<div class="st-shell">
+<aside class="st-sidebar" id="st-sidebar" aria-label="Mục lục sổ tay">
+  <div class="st-sidebar__in">
+    <details class="st-nav__group" style="--st-mau:#6f4cf0">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bắt đầu</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/install.html">Cài đặt Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/ai.html">Bootstrap 6 với AI và LLM</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/approach.html">Cách Bootstrap 6 được xây dựng</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/javascript.html">JavaScript của Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/browsers-devices.html">Trình duyệt & thiết bị</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/accessibility.html">Trợ năng (Accessibility)</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0ea5a4">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Hướng dẫn dựng dự án</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/quickstart.html">Quickstart với CDN</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/npm.html">Bootstrap và npm thuần</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/webpack.html">Bootstrap và Webpack</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/parcel.html">Bootstrap và Parcel</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/vite.html">Bootstrap và Vite</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/contribute.html">Đóng góp cho Bootstrap</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/migration.html">Nâng cấp từ v5 lên v6</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#e0632b">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tùy biến</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/overview.html">Tổng quan tùy biến</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/sass.html">Sass</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/options.html">Tuỳ chọn toàn cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color.html">Hệ thống màu</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/theme.html">Theme và token</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color-modes.html">Chế độ sáng / tối</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/components.html">Kiến trúc lớp thành phần</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/transitions.html">Chuyển động <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/rtl.html">RTL — viết từ phải sang trái</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/optimize.html">Tối ưu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#2563eb">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bố cục & lưới</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/breakpoints.html">Breakpoint</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/containers.html">Container</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/grid.html">Hệ thống lưới</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/columns.html">Cột</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/gutters.html">Khoảng đệm (Gutters)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/utilities.html">Tiện ích bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/z-index.html">Z-index</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/css-grid.html">CSS Grid</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0891b2">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Nội dung</span>
+        <span class="st-nav__count">5/5</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/reboot.html">Reboot</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/typography.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/images.html">Hình ảnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/tables.html">Bảng</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/prose.html">Văn bản dài (Prose) <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#16a34a">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Biểu mẫu</span>
+        <span class="st-nav__count">16/16</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/overview.html">Tổng quan biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/field.html">Field — khối form chuẩn <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-control.html">Ô nhập (Form control)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/checkbox.html">Checkbox</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/radio.html">Radio</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/switch.html">Switch</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/range.html">Range <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/input-group.html">Nhóm input</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/floating-labels.html">Nhãn nổi</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-adorn.html">Trang trí ô nhập (Form adorn) <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/combobox.html">Combobox <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/datepicker.html">Datepicker <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/otp-input.html">Ô nhập OTP <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/password-strength.html">Đo độ mạnh mật khẩu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/layout.html">Bố cục biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/validation.html">Kiểm tra dữ liệu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" open style="--st-mau:#d6336c">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Thành phần</span>
+        <span class="st-nav__count">30/30</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/accordion.html">Accordion <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/alert.html">Alert</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/avatar.html">Avatar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/badge.html">Badge</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/breadcrumb.html">Breadcrumb</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button.html">Button</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button-group.html">Nhóm nút</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/card.html">Card</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/carousel.html">Carousel <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link is-active" href="../../tai-lieu/thanh-phan/chips.html" aria-current="page">Chips</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/close-button.html">Nút đóng</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/collapse.html">Collapse</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/dialog.html">Dialog <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/drawer.html">Drawer <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/list-group.html">List group</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/menu.html">Menu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav.html">Nav</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav-overflow.html">Nav overflow <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/navbar.html">Navbar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/pagination.html">Pagination</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/placeholder.html">Placeholder</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/popover.html">Popover</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/progress.html">Progress</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/scrollspy.html">Scrollspy <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/spinner.html">Spinner</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/stepper.html">Stepper <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tab.html">Tab <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toasts.html">Toast</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toggler.html">Toggler <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tooltip.html">Tooltip</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#7c3aed">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Trợ giúp (Helpers)</span>
+        <span class="st-nav__count">9/9</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/focus-ring.html">Focus ring</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/hover-lift.html">Hover lift <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/icon-link.html">Icon link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/position.html">Position</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stacks.html">Stacks</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stretched-link.html">Stretched link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/text-truncation.html">Cắt text</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/vertical-rule.html">Vertical rule</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#475569">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tiện ích (Utilities)</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/api.html">Utility API</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/colors.html">Màu: text, nền, link <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/layout.html">Bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/flex-grid.html">Flex & Grid</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/sizing.html">Kích thước</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/spacing.html">Khoảng đệm (Spacing)</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/type.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/borders.html">Viền & góc bo</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/interactions.html">Tương tác</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
+      </div>
+    </details>
+    <div class="st-sidebar__foot">
+      <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
+    </div>
+  </div>
+</aside>
+<div class="st-scrim" id="st-scrim" hidden></div>
+  <main class="st-main" id="st-chinh">
+    <div class="st-col">
+<div class="st-masthead" style="--st-mau:#d6336c">
+  <p class="st-masthead__crumb">Thành phần <span aria-hidden="true">/</span> Chips (thành phần MỚI ở v6)</p>
+  <h1 class="st-masthead__title">Chips (thành phần MỚI ở v6)</h1>
+  <p class="st-masthead__lead">Ở v6, tag chọn được và xoá được cuối cùng cũng vào lõi: `.chip`. Nhưng tên lớp không trùng tên trang, và toàn bộ hành vi gán chip cho Combobox — nên đừng đi tìm plugin `Chips`.</p>
+  <ul class="st-masthead__meta">
+    <li><span>Nhóm</span><strong>Thành phần</strong></li>
+    <li><span>Docs gốc</span><a href="https://getbootstrap.com/docs/6.0/components/chips" target="_blank" rel="noopener">components/chips</a></li>
+    <li><span>Trạng thái</span><strong class="st-tag-new">Mới ở v6</strong></li>
+  </ul>
+</div>
+      <article class="st-article">
+<div class="callout callout-quan-trong">
+<p><strong>Ba lệch tên phải nhớ trước khi gõ.</strong> Trang tài liệu và danh mục gọi là <em>Chips</em>, còn dist chỉ khai báo số ít: <strong><code>.chip</code> <code>.chip-dismiss</code> <code>.chip-icon</code> <code>.chip-img</code></strong> (4 lớp, không có biến thể cỡ, không có prefix breakpoint). Bundle <code>bootstrap.bundle.js</code> <strong>không có plugin Chips</strong> — <code>window.bootstrap</code> vẫn đúng 19 plugin như cũ. Và mọi code <code>chip-input</code> / <code>data-bs-chips</code> bạn gặp ở bản alpha trước đều đã chết: <code>grep -c -- '.chip-input' assets/bootstrap/css/bootstrap.css</code> ra <strong>0</strong>.</p>
+</div>
+<h2 id="bốn-lớp-của-chip">Bốn lớp của chip</h2>
+<p><code>.chip</code> là <code>inline-flex</code> cao cố định, nên nó giữ nguyên cỡ khi nằm trong chữ to — khác hẳn <code>.badge</code>.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Bốn biến thể</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
+  &lt;span class="chip"&gt;Chip cơ bản&lt;/span&gt;
+  &lt;span class="chip"&gt;&lt;img src="../../assets/anh/bench-1.svg" class="chip-img" width="16" height="16" alt=""&gt;Có ảnh&lt;/span&gt;
+  &lt;span class="chip"&gt;&lt;span class="chip-icon"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"&gt;&lt;path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/&gt;&lt;/svg&gt;&lt;/span&gt;Có icon&lt;/span&gt;
+  &lt;span class="chip"&gt;Bỏ được&lt;button type="button" class="chip-dismiss" aria-label="Bỏ"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;line x1="4" y1="4" x2="12" y2="12"/&gt;&lt;line x1="12" y1="4" x2="4" y2="12"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm × ở đây chưa xoá được — chip đứng một mình không có JS</p></div>
+<p>Màu <strong>không</strong> lấy từ lớp riêng nào của chip mà lấy từ token <code>.theme-*</code> đang kế thừa. Đọc nguyên văn rule <code>.chip</code> trong dist:</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Token</th>
+<th>Giá trị mặc định</th>
+<th>Đổi khi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bs-chip-color</code> / <code>-bg</code> / <code>-border-color</code></td>
+<td><code>--bs-theme-fg</code>, <code>--bs-theme-bg-subtle</code> (dự phòng <code>--bs-bg-2</code>), <code>transparent</code></td>
+<td>hover đổi <code>bg</code> (chỉ chip tương tác); <code>.active</code> đổi cả ba</td>
+</tr>
+<tr>
+<td><code>--bs-chip-selected-color</code> / <code>-bg</code> / <code>-border-color</code></td>
+<td><code>--bs-theme-contrast</code>, <code>--bs-theme-bg</code>, <code>--bs-theme-bg</code></td>
+<td><code>.chip.active</code> đọc lại ba token này</td>
+</tr>
+<tr>
+<td><code>--bs-chip-height</code> / <code>-padding-x</code> / <code>-gap</code></td>
+<td><code>1.75rem</code> / <code>0.625rem</code> / <code>0.3125rem</code></td>
+<td><code>.combobox-control &gt; .chip</code> ghi đè chiều cao</td>
+</tr>
+<tr>
+<td><code>--bs-chip-img-size</code> / <code>-icon-size</code> / <code>-dismiss-size</code></td>
+<td><code>1.25rem</code> / <code>1rem</code> / <code>1rem</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>--bs-chip-font-size</code> / <code>-font-weight</code> / <code>-line-height</code></td>
+<td><strong>không được gán</strong>, chỉ đọc với dự phòng <code>0.875rem</code> / <code>400</code> / <code>1.25rem</code></td>
+<td>đây là ba đường thoát cho CSS của bạn</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tổng cộng <code>grep -oE -- '--bs-chip-[a-z-]*'</code> ra <strong>18</strong> tên; 15 cái gán ngay trong <code>.chip</code>, 3 cái chỉ đọc.</p>
+<h2 id="tương-tác-màu-và-trạng-thái">Tương tác, màu và trạng thái</h2>
+<p>Rule cursor/hover của dist là <code>:is(:any-link, button, [role=button], [role=link])</code>. Nghĩa hẹp và gắt: <code>&lt;span class="chip"&gt;</code> đứng một mình <strong>không</strong> đổi màu khi rê chuột, dù bạn gắn <code>onclick</code> tay. <code>.active</code> đảo chip sang nền đặc; <code>.disabled</code> (hoặc <code>disabled</code> thật trên <code>&lt;button&gt;</code>) đặt <code>pointer-events:none</code> và mờ <code>0.65</code>.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Tương tác, active, disabled</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
+  &lt;span class="chip theme-success"&gt;span — không hover&lt;/span&gt;
+  &lt;a class="chip theme-danger" href="#"&gt;a — có hover&lt;/a&gt;
+  &lt;button type="button" class="chip theme-primary" onclick="this.classList.toggle('active')"&gt;Chưa chọn&lt;/button&gt;
+  &lt;button type="button" class="chip theme-primary active" onclick="this.classList.toggle('active')"&gt;Đã chọn&lt;/button&gt;
+  &lt;button type="button" class="chip theme-primary active disabled"&gt;Disabled&lt;/button&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Rê chuột rồi bấm: span trần đứng yên, ba button bật/tắt .active</p></div>
+<p>Về màu, docs 6.0 nói chip mặc định dùng token <code>subtle</code> và <code>text</code>. Bản alpha.2 chỉ có nửa đầu: nền lấy <code>--bs-theme-bg-subtle</code>, chữ lấy <code>--bs-theme-fg</code> — <strong>không có <code>.theme-text</code></strong> (<code>grep -o '\.theme-text'</code> = 0). Vì <code>.theme-*</code> chỉ gán biến CSS chứ không vẽ gì, bạn có thể tô cả một nhóm chip bằng cách đặt nó trên phần tử cha:</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Một theme cho cả nhóm</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2 theme-accent"&gt;
+  &lt;span class="chip"&gt;Học kỳ 1&lt;/span&gt;
+  &lt;span class="chip"&gt;Học kỳ 2&lt;/span&gt;
+  &lt;span class="chip active"&gt;Đã đăng ký&lt;/span&gt;
+  &lt;span class="badge"&gt;Badge cùng hàng cũng đổi màu theo&lt;/span&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chỉ phần tử cha mang .theme-accent; chip kế thừa biến --bs-theme-*</p></div>
+<div class="callout callout-loi">
+<p><strong><code>.chip-dismiss</code> không tự ẩn chip.</strong> <code>enableDismissTrigger()</code> trong bundle chỉ được gọi cho 4 thành phần — <code>Alert</code>, <code>Dialog</code>, <code>Drawer</code>, <code>Toast</code> — nên <code>data-bs-dismiss="chip"</code> là mã chết. Các handler <code>.chip-dismiss</code> duy nhất tồn tại đăng ký trên <code>this._element</code> của <strong>Combobox</strong> (<code>EventHandler.on(this._element, 'click.bs.combobox', '.chip-dismiss', …)</code>), tức ngoài <code>.combobox-control</code> thì chẳng ai nghe. Nút × của bạn phải tự bind, hoặc dùng một dòng inline: <code>onclick="this.closest('.chip').remove()"</code>.</p>
+</div>
+<h2 id="chip-đại-diện-sinh-viên">Chip đại diện sinh viên</h2>
+<p><code>.chip-img</code> bo tròn và kéo sát mép trái bằng <code>margin-inline-start: -0.375rem</code>. Nếu muốn dùng <code>.avatar</code> cho đồng bộ với phần còn lại của giao diện, chú ý chiều cao: chip <code>1.75rem</code> (28px) còn <code>.avatar-sm</code> là <code>2rem</code> (32px) — avatar sẽ tràn khung. Hạ bằng token, đừng hạ bằng <code>height</code>.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chip sinh viên</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2"&gt;
+  &lt;span class="chip theme-primary"&gt;&lt;img src="../../assets/anh/bench-1.svg" class="chip-img" width="20" height="20" alt=""&gt;Lê Minh Anh · 22010234&lt;/span&gt;
+  &lt;span class="chip theme-info"&gt;&lt;span class="avatar avatar-sm" style="--bs-avatar-size: 1.25rem"&gt;&lt;img src="../../assets/anh/bench-1.svg" class="avatar-img" alt=""&gt;&lt;/span&gt;Trần Quốc Bảo · 22010517&lt;/span&gt;
+  &lt;span class="chip"&gt;&lt;span class="chip-icon"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"&gt;&lt;path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/&gt;&lt;/svg&gt;&lt;/span&gt;Khách vãng lai&lt;/span&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Cả ba chip cùng cao 28px — avatar phải ép về 1.25rem qua --bs-avatar-size</p></div>
+<p>Xem thêm cỡ và trạng thái trực tuyến trong <a href="../thanh-phan/avatar.html">Avatar</a>.</p>
+<h2 id="chọn-nhiều-giá-trị-để-lọc">Chọn nhiều giá trị để lọc</h2>
+<p>Câu hỏi quyết định thiết kế: dist báo “đã chọn” bằng gì? Trả lời bằng số liệu — CSS có <strong>10</strong> rule <code>:has(input:checked)</code>, nhưng tất cả thuộc <code>.btn-check</code> và <code>.switch</code>; <strong>không có rule nào cho <code>.chip</code></strong>. Vậy <code>checkbox</code> ẩn kiểu <code>.btn-check</code> sẽ <em>không</em> tô màu chip. Chip chỉ sáng lên khi có lớp <code>.active</code>, và lớp đó do bạn bật — đúng như những gì Combobox làm nội bộ (<code>chip.classList.toggle("active", selected)</code>).</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chip lọc học phần</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2 mb-3" data-chip-loc&gt;
+  &lt;button type="button" class="chip theme-primary" data-loai="web" onclick="this.classList.toggle('active')"&gt;Web&lt;/button&gt;
+  &lt;button type="button" class="chip theme-primary" data-loai="mobile" onclick="this.classList.toggle('active')"&gt;Mobile&lt;/button&gt;
+  &lt;button type="button" class="chip theme-primary active" data-loai="ctdl" onclick="this.classList.toggle('active')"&gt;Cấu trúc dữ liệu&lt;/button&gt;
+&lt;/div&gt;
+&lt;ul class="list-unstyled mb-0" data-danh-sach&gt;
+  &lt;li class="mb-2" data-loai="web"&gt;&lt;span class="chip theme-info"&gt;Bootstrap 6&lt;/span&gt; Lập trình web&lt;/li&gt;
+  &lt;li class="mb-2" data-loai="ctdl"&gt;&lt;span class="chip theme-info"&gt;Đồ án 1&lt;/span&gt; Cấu trúc dữ liệu&lt;/li&gt;
+  &lt;li data-loai="mobile"&gt;&lt;span class="chip theme-info"&gt;Flutter&lt;/span&gt; Lập trình di động&lt;/li&gt;
+&lt;/ul&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm chip — .active bật/tắt thật ngay trong khung; phần lọc danh sách cần đoạn JS dưới</p></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> nhom <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;[data-chip-loc]&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> danhSach <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">&#39;[data-danh-sach]&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>nhom<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&#39;click&#39;</span><span class="op">,</span> (<span class="bu">event</span>) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chip <span class="op">=</span> <span class="bu">event</span><span class="op">.</span><span class="at">target</span><span class="op">.</span><span class="fu">closest</span>(<span class="st">&#39;.chip&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>chip) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  chip<span class="op">.</span><span class="at">classList</span><span class="op">.</span><span class="fu">toggle</span>(<span class="st">&#39;active&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  chip<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">&#39;aria-pressed&#39;</span><span class="op">,</span> <span class="bu">String</span>(chip<span class="op">.</span><span class="at">classList</span><span class="op">.</span><span class="fu">contains</span>(<span class="st">&#39;active&#39;</span>)))<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chon <span class="op">=</span> [<span class="op">...</span>nhom<span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">&#39;.chip.active&#39;</span>)]<span class="op">.</span><span class="fu">map</span>((c) <span class="kw">=&gt;</span> c<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">loai</span>)<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> mon <span class="kw">of</span> danhSach<span class="op">.</span><span class="at">children</span>) {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> co <span class="op">=</span> mon<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">loai</span><span class="op">.</span><span class="fu">split</span>(<span class="st">&#39; &#39;</span>)<span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    mon<span class="op">.</span><span class="at">hidden</span> <span class="op">=</span> chon<span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>chon<span class="op">.</span><span class="fu">some</span>((l) <span class="kw">=&gt;</span> co<span class="op">.</span><span class="fu">includes</span>(l))<span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p>Đoạn mã dùng <code>data-*</code> thay vì <code>id</code>. Lý do thực dụng: khung demo nhúng markup bằng <code>innerHTML</code> vào <strong>cùng tài liệu</strong> với các demo khác, nên hai khối cùng <code>id="loc"</code> sẽ khiến <code>getElementById</code> luôn trả khối đầu tiên và bộ lọc khối thứ hai im lặng không chạy. Nếu buộc phải dùng id, luôn xuất phát từ <code>event.target.closest('[data-chip-loc]')</code> rồi <code>querySelector</code> trong đó.</p>
+<h2 id="chip-nhập-liệu-tạo-động">Chip nhập liệu tạo động</h2>
+<p>Đừng tự viết lại cái này. <a href="../bieu-mau/combobox.html">Combobox</a> chế độ nhiều giá trị render đúng <code>.chip</code> bên trong <code>.combobox-control</code>, kèm điều hướng bàn phím (mũi tên, <code>Shift</code> kéo vùng, <code>Ctrl+A</code>, <code>Backspace</code> xoá chip cuối), <code>role="group"</code> + <code>aria-label</code> cho từng chip, và submit một field per value. Đây là chỗ duy nhất <code>.chip-dismiss</code> có hành vi thật.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chip tạo bằng Enter</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-wrap gap-2 align-items-center"&gt;
+  &lt;span class="chip theme-info"&gt;HTML&lt;button type="button" class="chip-dismiss" aria-label="Bỏ HTML" onclick="this.closest('.chip').remove()"&gt;&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"&gt;&lt;line x1="4" y1="4" x2="12" y2="12"/&gt;&lt;line x1="12" y1="4" x2="4" y2="12"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;span class="chip theme-info"&gt;CSS&lt;/span&gt;
+  &lt;input class="form-control w-12" placeholder="Kỹ năng mới, Enter"
+    onkeydown="if(event.key==='Enter'&amp;&amp;this.value.trim()){var c=document.createElement('span');c.className='chip theme-info';c.append(this.value.trim());this.parentNode.insertBefore(c,this);this.value=''}"&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Gõ một kỹ năng rồi bấm Enter — chip mới chèn ngay trước ô nhập; bấm × trên chip HTML để xoá</p></div>
+<p>Bản đầy đủ cho dự án — chip mới cũng phải có nút × và nhãn trợ năng:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">taoChip</span>(ten<span class="op">,</span> khoChua) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chip <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">&#39;span&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  chip<span class="op">.</span><span class="at">className</span> <span class="op">=</span> <span class="st">&#39;chip theme-info&#39;</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  chip<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">&#39;role&#39;</span><span class="op">,</span> <span class="st">&#39;group&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  chip<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">&#39;aria-label&#39;</span><span class="op">,</span> ten)<span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> nut <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">&#39;button&#39;</span>)<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  nut<span class="op">.</span><span class="at">type</span> <span class="op">=</span> <span class="st">&#39;button&#39;</span><span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  nut<span class="op">.</span><span class="at">className</span> <span class="op">=</span> <span class="st">&#39;chip-dismiss&#39;</span><span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  nut<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">&#39;aria-label&#39;</span><span class="op">,</span> <span class="st">&#39;Bỏ &#39;</span> <span class="op">+</span> ten)<span class="op">;</span>   <span class="co">// trợ năng đọc &quot;Bỏ HTML&quot;, không đọc &quot;nút&quot;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  nut<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span> <span class="st">&#39;&lt;svg viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;&#39;</span> <span class="op">+</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39; stroke-linecap=&quot;round&quot;&gt;&lt;line x1=&quot;4&quot; y1=&quot;4&quot; x2=&quot;12&quot; y2=&quot;12&quot;/&gt;&lt;line x1=&quot;12&quot; y1=&quot;4&quot; x2=&quot;4&quot; y2=&quot;12&quot;/&gt;&lt;/svg&gt;&#39;</span><span class="op">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  nut<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">&#39;click&#39;</span><span class="op">,</span> () <span class="kw">=&gt;</span> chip<span class="op">.</span><span class="fu">remove</span>())<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  chip<span class="op">.</span><span class="fu">append</span>(ten<span class="op">,</span> nut)<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  khoChua<span class="op">.</span><span class="fu">append</span>(chip)<span class="op">;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> chip<span class="op">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<div class="callout callout-kinh-nghiem">
+<p><strong>Bẫy lặp giá trị.</strong> Người dùng gõ “React” hai lần là hai chip giống hệt nhau, và <code>querySelector('.chip')</code> không phân biệt được. Combobox giải quyết bằng cách tái dùng option đã có thay vì tạo chip mới — docs của nó nêu rõ “chuỗi nhập lại không tạo chip thứ hai”. Tự viết thì khử trùng trước: <code>if ([...khoChua.children].some((c) =&gt; c.textContent.trim() === ten)) return;</code>.</p>
+</div>
+<h2 id="v5-không-có-chips-dựng-tay-thế-nào">v5 không có Chips — dựng tay thế nào</h2>
+<p>Bootstrap 5 chưa từng có chip; dân dev Việt hay tạm bịa bằng <code>.badge .rounded-pill</code>. Nếu bạn đang nâng cấp một trang v5, đây là khoảng 9 dòng CSS mà hồi đó ai cũng phải tự viết:</p>
+<pre class="text"><code>.chip5 {
+  display: inline-flex; align-items: center; gap: .3125rem;
+  height: 1.75rem; padding-inline: .625rem; border-radius: 50rem;
+  font-size: .875rem; line-height: 1.25rem; white-space: nowrap;
+  background: var(--bs-secondary-bg-subtle); color: var(--bs-body-color); /* tên v5 — v6 đổi thành --bs-fg-body */
+  border: 1px solid transparent;
+}
+.chip5.active { background: var(--bs-primary); color: #fff; }
+.chip5 &gt; .btn-close { width: .75rem; height: .75rem; background-size: .75rem; }</code></pre>
+<p>Bản v6 thay bằng một lớp, và các giá trị trên trở thành token chỉnh được mà không cần ghi đè:</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Bạn từng viết ở v5</th>
+<th>v6 dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.badge.rounded-pill</code> + CSS tay cho <code>height</code>/<code>padding</code></td>
+<td><code>.chip</code></td>
+</tr>
+<tr>
+<td><code>.badge</code> + <code>.btn-close</code> + <code>float-end</code></td>
+<td><code>.chip-dismiss</code> (nút trần, tự canh)</td>
+</tr>
+<tr>
+<td><code>.btn .btn-outline-primary</code> + <code>.btn-check</code> để toggle</td>
+<td><code>.chip.active</code> — nhưng tự bind JS</td>
+</tr>
+<tr>
+<td><code>img.rounded-circle</code> trong badge</td>
+<td><code>.chip-img</code> (tự thụt <code>-0.375rem</code> vào mép trái)</td>
+</tr>
+<tr>
+<td>plugin tagify/select2 bên thứ ba</td>
+<td>Combobox <code>data-bs-multiple="true"</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chip-hay-badge-chip-dài-trên-màn-hẹp">Chip hay badge, chip dài trên màn hẹp</h2>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Nhu cầu</th>
+<th>Chọn</th>
+<th>Vì sao</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Đếm số tin nhắn, nhãn trạng thái “Đang học”</td>
+<td><code>.badge</code></td>
+<td><code>.badge</code> co theo <code>font-size</code> cha (<code>clamp(12px, 0.75em, 0.75em)</code>), nên nó nằm vừa trong heading</td>
+</tr>
+<tr>
+<td>Danh sách tag người dùng chọn/bỏ được</td>
+<td><code>.chip</code></td>
+<td>có <code>.active</code>, <code>.disabled</code>, <code>.chip-dismiss</code>; cao cố định nên các chip cùng hàng thẳng hàng tuyệt đối</td>
+</tr>
+<tr>
+<td>Hiển thị giá trị đã chọn cạnh ô nhập</td>
+<td><code>.chip</code> trong Combobox</td>
+<td><code>.combobox-control &gt; .chip</code> tự hạ chiều cao theo <code>--bs-combobox-control-chip-height</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>.chip</code> đặt <code>white-space: nowrap</code>, nên tên học phần dài sẽ đẩy chip tràn khung trên máy 375px. Đừng bỏ <code>nowrap</code> — hãy bọc nhãn trong <code>span</code> và cho nó co lại:</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Chip dài ở 375px</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex flex-column gap-2"&gt;
+  &lt;span class="chip theme-danger"&gt;&lt;span&gt;Phương pháp nghiên cứu khoa học ngành CNTT — học phần tự chọn nhóm 7&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="chip theme-primary min-w-0"&gt;&lt;span class="text-truncate min-w-0"&gt;Phương pháp nghiên cứu khoa học ngành CNTT — học phần tự chọn nhóm 7&lt;/span&gt;&lt;button type="button" class="chip-dismiss" aria-label="Bỏ" onclick="this.closest('.chip').remove()"&gt;&amp;#215;&lt;/button&gt;&lt;/span&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Chọn 375 px ở ô bề rộng trên thanh công cụ: chip trên tràn, chip dưới cắt dấu ba chấm</p></div>
+<p><code>min-w-0</code> là mấu chốt: <code>.chip</code> là flex item với <code>min-width:auto</code> nên từ chối co dưới bề rộng nội dung; cả chip lẫn nhãn bên trong đều phải gỡ trần tối thiểu đó. Cơ chế đầy đủ ở <a href="../tro-giup/text-truncation.html">Cắt text</a>.</p>
+<div class="callout callout-can-bao">
+<p>Chip chỉ khác “chọn/không chọn” bằng màu nền và viền. Đừng bắt người đọc đoán: bật thêm <code>aria-pressed</code> (khối JS ở trên) hoặc đổi nội dung nhãn. Ngược lại, <code>role="group"</code> mà Combobox gán cho chip là để nút × bên trong có tên đọc được — đừng nhân bản nó lên chip tĩnh không có nút nào.</p>
+</div>
+<h2 id="xem-tiếp">Xem tiếp</h2>
+<ul>
+<li><a href="../thanh-phan/badge.html">Badge</a> — khi nào đếm và trạng thái nên dùng badge.</li>
+<li><a href="../thanh-phan/avatar.html">Avatar</a> — token <code>--bs-avatar-size</code> và các cỡ.</li>
+<li><a href="../bieu-mau/combobox.html">Combobox</a> — chủ sở hữu thật của chip nhập liệu.</li>
+<li><a href="../thanh-phan/button-group.html">Nhóm nút</a> — lựa chọn thay thế khi tag là hành động chứ không phải giá trị.</li>
+<li><a href="../tro-giup/text-truncation.html">Cắt text</a> — <code>text-truncate</code> trong flex.</li>
+</ul>
+
+      </article>
+<footer class="st-foot"><nav class="st-flips" aria-label="Sang trang kế tiếp"><a class="st-flip st-flip--prev" href="../../tai-lieu/thanh-phan/carousel.html"><span>Trang trước</span><strong>Carousel</strong></a><a class="st-flip st-flip--next" href="../../tai-lieu/thanh-phan/close-button.html"><span>Trang sau</span><strong>Nút đóng</strong></a></nav><div class="st-foot__note"><p><strong>Nguồn.</strong> Trang này bám sát docs chính thức <a href="https://getbootstrap.com/docs/6.0/components/chips" target="_blank" rel="noopener">components/chips</a> của Bootstrap v6.0.0-alpha.2. Toàn bộ CSS/JS đã tải về thư mục <code>assets/bootstrap/</code> nên sổ tay chạy được khi mất mạng.</p></div></footer>    </div>
+  </main>
+<div class="st-rail"><nav class="st-toc" aria-label="Trong trang này"><p class="st-toc__title">Trong trang này</p><a class="st-toc__link st-toc__link--2" href="#bốn-lớp-của-chip">Bốn lớp của chip</a><a class="st-toc__link st-toc__link--2" href="#tương-tác-màu-và-trạng-thái">Tương tác, màu và trạng thái</a><a class="st-toc__link st-toc__link--2" href="#chip-đại-diện-sinh-viên">Chip đại diện sinh viên</a><a class="st-toc__link st-toc__link--2" href="#chọn-nhiều-giá-trị-để-lọc">Chọn nhiều giá trị để lọc</a><a class="st-toc__link st-toc__link--2" href="#chip-nhập-liệu-tạo-động">Chip nhập liệu tạo động</a><a class="st-toc__link st-toc__link--2" href="#v5-không-có-chips-dựng-tay-thế-nào">v5 không có Chips — dựng tay thế nào</a><a class="st-toc__link st-toc__link--2" href="#chip-hay-badge-chip-dài-trên-màn-hẹp">Chip hay badge, chip dài trên màn hẹp</a><a class="st-toc__link st-toc__link--2" href="#xem-tiếp">Xem tiếp</a></nav></div>
+</div>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>btn-solid</code>, <code>md:col-6</code>, <code>light-dark</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="../../assets/bootstrap/js/bootstrap.bundle.iife.js"></script>
+<script src="../../assets/js/highlight/highlight.min.js"></script>
+<script src="../../assets/js/highlight/languages/xml.min.js"></script>
+<script src="../../assets/js/highlight/languages/css.min.js"></script>
+<script src="../../assets/js/highlight/languages/scss.min.js"></script>
+<script src="../../assets/js/highlight/languages/javascript.min.js"></script>
+<script src="../../assets/js/highlight/languages/typescript.min.js"></script>
+<script src="../../assets/js/highlight/languages/json.min.js"></script>
+<script src="../../assets/js/highlight/languages/bash.min.js"></script>
+<script src="../../assets/js/du-lieu.js"></script>
+<script src="../../assets/js/so-tay.js" defer></script>

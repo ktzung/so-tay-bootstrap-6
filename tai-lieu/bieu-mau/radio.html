@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio (chọn một phương án) · Sổ tay Bootstrap 6</title>
+<meta name="description" content="Radio trong Bootstrap 6: lớp .radio đặt thẳng trên input, nhóm điều khiển bằng name, radio card bằng form-field-card, validation thuần CSS.">
+<meta name="generator" content="Sổ tay Bootstrap 6 — v6.0.0-alpha.2">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-bs-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="tai-lieu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="../../index.html">
+      <span class="st-brand__mark">B6</span>
+      <span class="st-brand__text">Sổ tay Bootstrap 6<em>v6.0.0-alpha.2</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://getbootstrap.com/docs/6.0/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<div class="st-shell">
+<aside class="st-sidebar" id="st-sidebar" aria-label="Mục lục sổ tay">
+  <div class="st-sidebar__in">
+    <details class="st-nav__group" style="--st-mau:#6f4cf0">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bắt đầu</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/install.html">Cài đặt Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/ai.html">Bootstrap 6 với AI và LLM</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/approach.html">Cách Bootstrap 6 được xây dựng</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/javascript.html">JavaScript của Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/browsers-devices.html">Trình duyệt & thiết bị</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/accessibility.html">Trợ năng (Accessibility)</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0ea5a4">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Hướng dẫn dựng dự án</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/quickstart.html">Quickstart với CDN</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/npm.html">Bootstrap và npm thuần</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/webpack.html">Bootstrap và Webpack</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/parcel.html">Bootstrap và Parcel</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/vite.html">Bootstrap và Vite</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/contribute.html">Đóng góp cho Bootstrap</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/migration.html">Nâng cấp từ v5 lên v6</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#e0632b">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tùy biến</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/overview.html">Tổng quan tùy biến</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/sass.html">Sass</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/options.html">Tuỳ chọn toàn cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color.html">Hệ thống màu</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/theme.html">Theme và token</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color-modes.html">Chế độ sáng / tối</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/components.html">Kiến trúc lớp thành phần</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/transitions.html">Chuyển động <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/rtl.html">RTL — viết từ phải sang trái</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/optimize.html">Tối ưu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#2563eb">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bố cục & lưới</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/breakpoints.html">Breakpoint</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/containers.html">Container</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/grid.html">Hệ thống lưới</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/columns.html">Cột</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/gutters.html">Khoảng đệm (Gutters)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/utilities.html">Tiện ích bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/z-index.html">Z-index</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/css-grid.html">CSS Grid</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0891b2">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Nội dung</span>
+        <span class="st-nav__count">5/5</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/reboot.html">Reboot</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/typography.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/images.html">Hình ảnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/tables.html">Bảng</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/prose.html">Văn bản dài (Prose) <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" open style="--st-mau:#16a34a">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Biểu mẫu</span>
+        <span class="st-nav__count">16/16</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/overview.html">Tổng quan biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/field.html">Field — khối form chuẩn <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-control.html">Ô nhập (Form control)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/checkbox.html">Checkbox</a>
+        <a class="st-nav__link is-active" href="../../tai-lieu/bieu-mau/radio.html" aria-current="page">Radio</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/switch.html">Switch</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/range.html">Range <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/input-group.html">Nhóm input</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/floating-labels.html">Nhãn nổi</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-adorn.html">Trang trí ô nhập (Form adorn) <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/combobox.html">Combobox <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/datepicker.html">Datepicker <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/otp-input.html">Ô nhập OTP <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/password-strength.html">Đo độ mạnh mật khẩu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/layout.html">Bố cục biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/validation.html">Kiểm tra dữ liệu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#d6336c">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Thành phần</span>
+        <span class="st-nav__count">30/30</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/accordion.html">Accordion <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/alert.html">Alert</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/avatar.html">Avatar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/badge.html">Badge</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/breadcrumb.html">Breadcrumb</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button.html">Button</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button-group.html">Nhóm nút</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/card.html">Card</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/carousel.html">Carousel <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/chips.html">Chips <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/close-button.html">Nút đóng</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/collapse.html">Collapse</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/dialog.html">Dialog <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/drawer.html">Drawer <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/list-group.html">List group</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/menu.html">Menu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav.html">Nav</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav-overflow.html">Nav overflow <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/navbar.html">Navbar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/pagination.html">Pagination</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/placeholder.html">Placeholder</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/popover.html">Popover</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/progress.html">Progress</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/scrollspy.html">Scrollspy <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/spinner.html">Spinner</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/stepper.html">Stepper <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tab.html">Tab <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toasts.html">Toast</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toggler.html">Toggler <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tooltip.html">Tooltip</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#7c3aed">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Trợ giúp (Helpers)</span>
+        <span class="st-nav__count">9/9</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/focus-ring.html">Focus ring</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/hover-lift.html">Hover lift <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/icon-link.html">Icon link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/position.html">Position</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stacks.html">Stacks</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stretched-link.html">Stretched link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/text-truncation.html">Cắt text</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/vertical-rule.html">Vertical rule</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#475569">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tiện ích (Utilities)</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/api.html">Utility API</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/colors.html">Màu: text, nền, link <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/layout.html">Bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/flex-grid.html">Flex & Grid</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/sizing.html">Kích thước</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/spacing.html">Khoảng đệm (Spacing)</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/type.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/borders.html">Viền & góc bo</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/interactions.html">Tương tác</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
+      </div>
+    </details>
+    <div class="st-sidebar__foot">
+      <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
+    </div>
+  </div>
+</aside>
+<div class="st-scrim" id="st-scrim" hidden></div>
+  <main class="st-main" id="st-chinh">
+    <div class="st-col">
+<div class="st-masthead" style="--st-mau:#16a34a">
+  <p class="st-masthead__crumb">Biểu mẫu <span aria-hidden="true">/</span> Radio (chọn một phương án)</p>
+  <h1 class="st-masthead__title">Radio (chọn một phương án)</h1>
+  <p class="st-masthead__lead">v6 bỏ hẳn bộ ba `.form-check`: radio bây giờ là `&lt;input type="radio" class="radio"&gt;` nằm trong khối `.form-field`, viên tròn vẽ bằng CSS thuần chứ không phải SVG. Mọi con số dưới đây đo trên bản dist `6.0.0-alpha.2`, kèm hai chỗ tài liệu 6.0 đi trước mã dựng sẵn.</p>
+  <ul class="st-masthead__meta">
+    <li><span>Nhóm</span><strong>Biểu mẫu</strong></li>
+    <li><span>Docs gốc</span><a href="https://getbootstrap.com/docs/6.0/forms/radio" target="_blank" rel="noopener">forms/radio</a></li>
+    
+  </ul>
+</div>
+      <article class="st-article">
+<div class="callout callout-quan-trong">
+<p>Bốn điều người đến từ v5 phải biết trước khi gõ:</p>
+<ul>
+<li><code>.form-check</code>, <code>.form-check-input</code>, <code>.form-check-label</code>: <strong>0 rule</strong> trong <code>bootstrap.css</code>, <strong>0 lần</strong> trong <code>bootstrap.bundle.js</code>.</li>
+<li>Lớp <code>.radio</code> gắn <strong>trên chính input</strong> — bằng chứng là bộ chọn <code>.radio:checked</code>, <code>.radio:focus-visible</code>, <code>.radio:disabled ~ label</code>. Không còn phần tử bọc, không còn lớp riêng cho nhãn.</li>
+<li>Nhóm radio chạy bằng thuộc tính <code>name</code> gốc của HTML; <code>data-bs-toggle</code> <strong>không</strong> nhận giá trị nào cho radio (bundle chỉ nghe 12 giá trị đã nghiệm, không có <code>radio</code>, và chuỗi <code>radio</code> xuất hiện <strong>0 lần</strong> trong bundle).</li>
+<li>Bù lại, v6 cho sẵn <strong>thẻ chọn</strong> bằng <code>.form-field-card</code> — thứ mà v5 bắt bạn tự viết CSS.</li>
+</ul>
+</div>
+<h2 id="khung-tối-giản-input-label-không-gì-thêm">Khung tối giản: input + label, không gì thêm</h2>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba radio cùng name</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
+  &lt;input class="radio" type="radio" name="ht" id="ht1" checked&gt; &lt;label for="ht1"&gt;Giao tiêu chuẩn&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-field"&gt;
+  &lt;input class="radio" type="radio" name="ht" id="ht2"&gt; &lt;label for="ht2"&gt;Giao nhanh trong ngày&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-field"&gt;
+  &lt;input class="radio" type="radio" name="ht" id="ht3"&gt; &lt;label for="ht3"&gt;Nhận tại cửa hàng&lt;/label&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm chọn — viên tròn bung ra bằng transition; đây là thành phần thuần CSS nên kéo giãn cửa sổ không đổi gì</p></div>
+<p><code>.form-field</code> là <code>display: grid; gap: .5rem</code>, và ngay khi dist thấy <code>.form-field:has(&gt; .radio)</code> nó đổi sang <code>grid-template-columns: auto 1fr</code>: radio vào cột 1, nhãn vào cột 2. Đo <code>getComputedStyle</code> trên khối đầu tiên trong khung 936 px: <code>20px 908px</code> — cột 1 đúng bằng <code>--bs-radio-size</code> — cùng <code>column-gap: 8px</code>, <code>align-items: start</code>, <code>justify-self: start</code> trên nhãn. Không cần <code>.mb-3</code> hay lớp định vị nào thêm.</p>
+<p><strong>Viên tròn vẽ bằng gì?</strong> Dist <strong>không</strong> có token icon cho radio: <code>grep -oE -- '--bs-radio-[a-z-]*' assets/bootstrap/css/bootstrap.css | sort -u</code> ra đúng 8 cái — <code>size margin-block bg border-color checked-bg checked-border-color disabled-bg disabled-opacity</code>. <code>.check</code> có 15 token, gồm <code>--bs-check-icon-checked</code> và <code>--bs-check-icon-indeterminate</code> vẽ bằng <code>mask-image</code>; phía radio, <code>--bs-radio-icon-*</code> = <strong>0 kết quả</strong>. Hình dạng đến từ một pseudo thuần CSS, đo bằng <code>getComputedStyle</code>:</p>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Phần tử</th>
+<th>Giá trị đo được</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.radio</code></td>
+<td><code>appearance: none</code> · <code>20px × 20px</code> · <code>border-radius: 50%</code> · <code>border: 1px solid</code> · <code>background-color: rgb(255,255,255)</code> · <code>position: relative</code></td>
+</tr>
+<tr>
+<td><code>.radio::before</code></td>
+<td><code>content: ""</code> · <code>position: absolute</code> · <code>inset: 5px</code> · <code>8px × 8px</code> · <code>background-color: currentcolor</code> · <code>border-radius: 50%</code> · <code>opacity: 0</code> · <code>transform: matrix(0,0,0,0,0,0)</code> · <code>mask-image: none</code></td>
+</tr>
+<tr>
+<td><code>.radio:checked::before</code></td>
+<td><code>opacity: 1</code> · <code>transform: matrix(1,0,0,1,0,0)</code> · <code>background-color: rgb(255,255,255)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Cái chấm <strong>là</strong> một hình tròn <code>::before</code> co lại rồi phồng lên, màu lấy theo <code>currentcolor</code> nên đổi theo màu chữ chứ không phải SVG nhúng trong token. Vì <code>inset</code> tính bằng <code>calc(var(--bs-radio-size) * 0.25)</code>, đè <code>--bs-radio-size</code> là cả ô lẫn chấm cùng lớn — không phải chỉnh hai nơi.</p>
+<div class="callout callout-ghi-chu">
+<p>Đếm trên dist: <strong>19 rule</strong> có selector <strong>mở đầu</strong> bằng <code>.radio</code>, <strong>35 rule</strong> chạm tới <code>.radio</code> nếu tính cả nhánh <code>:has()</code> của <code>.form-field</code> và <code>[data-bs-validate]</code>. Ba cái tên trong họ, từ <code>grep -oE '\.radio[a-z0-9-]*' assets/bootstrap/css/bootstrap.css | sort | uniq -c</code>: <code>.radio</code> 39, <code>.radio-sm</code> 2, <code>.radio-lg</code> 2.</p>
+</div>
+<h2 id="cỡ-nhỏ-và-cỡ-lớn-kéo-theo-cỡ-chữ-của-nhãn">Cỡ nhỏ và cỡ lớn kéo theo cỡ chữ của nhãn</h2>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Ba cỡ radio</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
+  &lt;input class="radio radio-sm" type="radio" name="size1" id="s1" checked&gt; &lt;label for="s1"&gt;Nhỏ — .radio-sm&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-field"&gt;
+  &lt;input class="radio" type="radio" name="size2" id="s2" checked&gt; &lt;label for="s2"&gt;Mặc định&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-field"&gt;
+  &lt;input class="radio radio-lg" type="radio" name="size3" id="s3" checked&gt; &lt;label for="s3"&gt;Lớn — .radio-lg&lt;/label&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ba ô mang name khác nhau để cùng ở trạng thái chọn — chữ 'Nhỏ' và 'Lớn' đổi cỡ theo lớp size</p></div>
+<p>Số đo từ <code>getComputedStyle</code>: <code>.radio-sm</code> → ô <strong>16px</strong>, nhãn <strong>14px</strong>, <code>margin-block</code> 2px; mặc định → <strong>20px</strong>, nhãn <strong>16px</strong>; <code>.radio-lg</code> → <strong>24px</strong>, nhãn <strong>20px</strong>, <code>margin-block</code> 6px. Hai rule <code>.radio-sm + label</code> và <code>.radio-lg + label</code> đòi nhãn là <strong>anh em kề ngay sau</strong> input: đặt nhãn trước thì cỡ ô vẫn đổi mà chữ vẫn 16px.</p>
+<h2 id="nhóm-radio-và-mô-tả-đi-kèm">Nhóm radio và mô tả đi kèm</h2>
+<p>Cùng <code>name</code> là toàn bộ cơ chế loại trừ. Đo thật: <code>#ht1</code> đang checked, gọi <code>#ht2.click()</code> thì cặp giá trị <code>checked</code> chuyển từ <code>[true, false]</code> sang <code>[false, true]</code> — không dòng JS nào của Bootstrap tham gia. Muốn cả nhóm dùng chung nhãn, đặt cả nhóm trong <code>&lt;fieldset class="form-field"&gt;</code> với <code>&lt;legend class="form-label"&gt;</code>: <code>:has(&gt; .radio)</code> vẫn bật hai cột, legend và radio cùng cột 1, nhãn cột 2.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Mỗi phương án một dòng mô tả</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
+  &lt;input class="radio" type="radio" name="goi" id="g1" checked&gt;
+  &lt;div class="form-field-content"&gt;&lt;label for="g1" class="fw-medium"&gt;Gói Cơ bản&lt;/label&gt;&lt;small class="form-text"&gt;29.000đ — có quảng cáo&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="form-field"&gt;
+  &lt;input class="radio" type="radio" name="goi" id="g2"&gt;
+  &lt;div class="form-field-content"&gt;&lt;label for="g2" class="fw-medium"&gt;Gói Không quảng cáo&lt;/label&gt;&lt;small class="form-text"&gt;59.000đ — tải offline&lt;/small&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào dòng chữ nhỏ vẫn chọn được — .form-field-content rơi xuống cột 2</p></div>
+<p><code>.form-field-content</code> chỉ có <strong>một rule</strong>: <code>display: flex; flex-direction: column; align-items: flex-start</code>. Tài liệu 6.0 nói lớp này “bảo đảm khoảng cách hợp lý”, nhưng đo thì <code>gap: normal</code> — <strong>dist không khai gap</strong>. Muốn nhãn và mô tả hở đều, thêm <code>.gap-3</code> (<code>gap: 0.5rem</code>, đúng nhịp của <code>.form-field</code>).</p>
+<h2 id="màu-token-thì-ít-theme--thì-mạnh-tay">Màu: token thì ít, <code>theme-*</code> thì mạnh tay</h2>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Đổi màu bằng theme-*</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
+  &lt;input class="radio theme-primary" type="radio" name="mau1" id="m1" checked&gt; &lt;label for="m1"&gt;Primary&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-field"&gt;
+  &lt;input class="radio theme-success" type="radio" name="mau2" id="m2" checked&gt; &lt;label for="m2"&gt;Success&lt;/label&gt;
+&lt;/div&gt;
+&lt;div class="form-field"&gt;
+  &lt;input class="radio theme-accent" type="radio" name="mau3" id="m3"&gt; &lt;label for="m3"&gt;Accent&lt;/label&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Ba ô mang name khác nhau để cả ba màu cùng hiện — dòng Accent chưa chọn mà vẫn đặc</p></div>
+<p>Ô được chọn mặc định đọc cặp <code>--bs-control-checked-bg</code> / <code>--bs-control-checked-border-color</code>. Dòng Accent ở trên chưa ai chọn mà vẫn đặc, vì chính rule nền của <code>.radio</code> đã đọc token theme:</p>
+<pre class="text"><code>.radio         { background-color: var(--bs-theme-bg, var(--bs-radio-bg));
+                 border: 1px solid var(--bs-theme-bg, var(--bs-radio-border-color)); }
+.radio:checked { color: var(--bs-theme-contrast, var(--bs-primary-contrast));
+                 background-color: var(--bs-theme-bg, var(--bs-radio-checked-bg)); }</code></pre>
+<p><code>--bs-theme-bg</code> do <code>.theme-*</code> gán và <strong>kế thừa được</strong>, nên lớp màu ảnh hưởng cả trạng thái chưa chọn.</p>
+<div class="callout callout-loi">
+<p>Tài liệu 6.0 viết “Modify the appearance of <strong>checked</strong> radios by adding <code>.theme-{color}</code>”. Ở alpha.2 điều đó sai: đo <code>.radio.theme-primary</code> ở trạng thái <strong>chưa chọn</strong> cho <code>background-color: oklch(0.6 0.24 240)</code> và <code>border-color</code> y hệt — ô đặc như đã được chọn, mà chấm giữa vẫn lấy màu chữ thường nên thành vệt tối. Tệ hơn, đặt <code>.theme-success</code> trên <strong>phần tử cha</strong> cũng rò xuống: đo một <code>&lt;label class="form-field-card theme-success"&gt;</code> chứa radio chưa chọn, ô bên trong đã xanh (<code>oklch(0.64 0.22 160)</code>). Muốn chỉ tô khi chọn, đừng dùng <code>theme-*</code>: đè token trên input, <code>style="--bs-radio-checked-bg: …; --bs-radio-checked-border-color: …"</code>.</p>
+</div>
+<h2 id="radio-card-.form-field-card-lo-phần-bọc-bạn-lo-phần-màu">Radio card: <code>.form-field-card</code> lo phần bọc, bạn lo phần màu</h2>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nhóm radio dạng thẻ</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="vstack gap-3" style="max-width: 28rem"&gt;
+  &lt;label class="form-field-card"&gt;&lt;input class="radio" type="radio" name="card" id="c1" checked&gt; &lt;span class="d-block fw-semibold"&gt;Tại bàn làm việc&lt;/span&gt; &lt;small class="form-text"&gt;Nhận ngay, không phí ship&lt;/small&gt;&lt;/label&gt;
+  &lt;label class="form-field-card"&gt;&lt;input class="radio" type="radio" name="card" id="c2"&gt; &lt;span class="d-block fw-semibold"&gt;Tại quầy giao dịch&lt;/span&gt; &lt;small class="form-text"&gt;Mở cửa 8:00–17:00&lt;/small&gt;&lt;/label&gt;
+  &lt;label class="form-field-card"&gt;&lt;input class="radio" type="radio" name="card" id="c3"&gt; &lt;span class="d-block fw-semibold"&gt;Chuyển phát nhanh&lt;/span&gt; &lt;small class="form-text"&gt;2–3 ngày làm việc&lt;/small&gt;&lt;/label&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm vào góc nào của thẻ cũng chọn được — thẻ đang chọn đổi nền và có viền xám</p></div>
+<p>Họ <code>.form-field-card</code> có <strong>4 rule</strong>: rule nền (<code>position: relative</code>, <code>padding: calc(var(--bs-spacer) * .75)</code> = 12px, <code>cursor: pointer</code>, <code>border: var(--bs-border-width) solid transparent</code>, <code>border-radius: var(--bs-radius-7)</code> = 12px), <code>:hover</code> (<code>--bs-bg-1</code>), <code>label::before</code> phủ <code>inset: 0</code>, và <strong><code>:has(:checked)</code> có thật</strong> — <code>.form-field-card:has(:checked)</code>. Đo trên Chromium: thẻ chưa chọn <code>border-color: rgba(0,0,0,0)</code>, thẻ đã chọn <code>background: oklch(.976 …)</code> + <code>border-color: oklch(.84 …)</code>; <code>elementFromPoint</code> ở mép dưới-trái trả về chính nhãn, tức cả thẻ là vùng bấm.</p>
+<p>Điều dist <strong>không</strong> làm: tô màu nhấn. Hai giá trị trên đều xám trung tính, và không có token nào cho trạng thái đã chọn của thẻ. Muốn thẻ sáng theo màu thương hiệu, tự viết <code>:has()</code> — đoạn CSS mà v5 bắt bạn tự mò:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* v6 alpha.2 chưa sinh rule này — đưa vào stylesheet của dự án */</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">.radio-card-chon</span><span class="in">:has(:checked)</span> {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">border-color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-primary-bg</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">background-color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--bs-primary-bg-subtle</span><span class="fu">)</span><span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h2 id="kiểm-tra-dữ-liệu-hai-đường-đều-thuần-css">Kiểm tra dữ liệu: hai đường, đều thuần CSS</h2>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">is-invalid và data-bs-validate trên radio</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="form-field"&gt;
+  &lt;input class="radio is-invalid" type="radio" name="loi" id="e1"&gt; &lt;label for="e1"&gt;Đỏ vì lớp is-invalid trên input&lt;/label&gt;
+  &lt;div class="invalid-feedback"&gt;Chọn một phương án để tiếp tục.&lt;/div&gt;
+&lt;/div&gt;
+&lt;form onsubmit="return false" data-bs-validate="valid" style="max-width: 28rem"&gt;
+  &lt;div class="form-field"&gt;
+    &lt;label class="form-label"&gt;Hình thức nhận hàng&lt;/label&gt;
+    &lt;input class="radio" type="radio" name="nhan" id="e2" required&gt; &lt;label for="e2"&gt;Tại cửa hàng&lt;/label&gt;
+    &lt;div class="invalid-feedback"&gt;Bạn chưa chọn hình thức nhận.&lt;/div&gt;
+    &lt;div class="valid-feedback"&gt;Đã chọn.&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" class="btn btn-solid theme-primary"&gt;Gửi&lt;/button&gt;
+&lt;/form&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm 'Gửi' ở khối dưới: :user-invalid chỉ bật sau tương tác thật, không bật lúc tải trang</p></div>
+<p>Đường một: <code>.radio.is-invalid { --bs-radio-border-color: var(--bs-danger-border); --bs-radio-checked-bg: var(--bs-danger-bg); --bs-radio-checked-border-color: var(--bs-danger-bg) }</code>, <code>.radio.is-valid</code> đối xứng với <code>success</code>. Đường hai: <code>[data-bs-validate] .radio:user-invalid</code> — pseudo gốc trình duyệt, không cần JS Bootstrap (chuỗi <code>data-bs-validate</code> xuất hiện <strong>0 lần</strong> trong bundle). Cả hai còn nối vào nhãn qua <code>:has()</code>: bộ chọn <code>.form-field:has(.radio.is-invalid) label</code> và bản <code>[data-bs-validate] .form-field:has(.radio:user-invalid) label</code> cùng đặt <code>color: var(--bs-danger-fg)</code>. Nghiệm sau <code>form.requestSubmit()</code>: viền ô thành <code>oklab(.75 …)</code>, nhãn thành <code>oklch(.504 .185 20)</code>, <code>.invalid-feedback</code> chuyển <code>display: block</code> — với điều kiện feedback là <strong>anh em đứng sau</strong> input.</p>
+<div class="callout callout-meo">
+<p>Ràng buộc <code>required</code> áp cho <strong>cả nhóm cùng <code>name</code></strong>, nên chỉ gắn vào input đầu tiên của nhóm. Gắn cả ba thì ba ô cùng đỏ, và sau khi chọn, hai ô kia vẫn giữ trạng thái lỗi. Muốn tô cả nhóm, đánh dấu trên <code>.form-field</code> cha hoặc dùng <code>aria-invalid</code>, đừng nhân lớp trên từng input.</p>
+</div>
+<h2 id="radio-hay-select.form-control">Radio hay <code>select.form-control</code>?</h2>
+<p><code>select.form-control</code> cao <strong>38px</strong>, <code>appearance: none</code>, caret gắn bằng <code>background-image: var(--bs-control-select-bg)</code> và <code>padding-inline-end: calc(var(--bs-control-padding-x) * 3)</code> = 36px; <code>[multiple]</code> hoặc <code>size</code> khác <code>1</code> thì dist gỡ caret.</p>
+<ul>
+<li><strong>≤ 5–7 phương án và việc chọn là quyết định chính</strong> → radio: mọi lựa chọn hiện ra ngay, không phải bấm mở.</li>
+<li><strong>Danh sách dài hoặc phương án phụ</strong> → <code>select.form-control</code>: mười dòng radio sẽ chiếm chỗ cả biểu mẫu.</li>
+<li><strong>Cần mô tả, giá tiền, ảnh cho từng phương án</strong> → <code>.form-field-card</code>, vì <code>&lt;option&gt;</code> chỉ chứa được chữ.</li>
+</ul>
+<h2 id="đối-chiếu-v5-v6">Đối chiếu v5 → v6</h2>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>v5 (SAI ở v6)</th>
+<th>v6 (ĐÚNG)</th>
+<th>Vì sao đổi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;div class="form-check"&gt;</code> bọc ngoài</td>
+<td><code>&lt;div class="form-field"&gt;</code></td>
+<td>Khối lưới chung cho nhãn, mô tả, feedback</td>
+</tr>
+<tr>
+<td><code>&lt;input class="form-check-input" type="radio"&gt;</code></td>
+<td><code>&lt;input class="radio" type="radio"&gt;</code></td>
+<td>Bỏ một tầng bọc; trạng thái đọc trên chính input</td>
+</tr>
+<tr>
+<td><code>&lt;label class="form-check-label"&gt;</code></td>
+<td><code>&lt;label for&gt;</code> trần, <code>.form-label</code> cho nhãn chung</td>
+<td>Dist đã có <code>.radio-sm + label</code>, nhãn không cần lớp riêng</td>
+</tr>
+<tr>
+<td>SVG nền cho ô chọn</td>
+<td><code>::before</code> + <code>currentcolor</code> + <code>border-radius: 50%</code></td>
+<td>Radio không có token <code>icon-*</code>, theo màu chữ</td>
+</tr>
+<tr>
+<td><code>data-bs-toggle="button"</code> cho mọi radio dạng nút</td>
+<td><code>.btn-check</code> + <code>&lt;label class="btn btn-solid"&gt;</code> chỉ khi muốn dạng nút</td>
+<td>Radio thường không cần <code>data-bs-toggle</code> nào</td>
+</tr>
+<tr>
+<td>“Card radio” tự viết CSS từ đầu</td>
+<td><code>.form-field-card</code> + <code>:has(:checked)</code> dựng sẵn</td>
+<td>v6 lo phần bọc và viền xám, bạn thêm màu nhấn</td>
+</tr>
+<tr>
+<td><code>.was-validated</code> / JS thêm lớp</td>
+<td><code>[data-bs-validate]</code> hoặc <code>is-invalid</code></td>
+<td><code>:user-invalid</code> gốc thay bước trung gian</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
+<ol type="1">
+<li><strong>Dán nguyên markup v5.</strong> <code>.form-check</code> không có rule nào: radio hiện ô tròn trần, không lỗi cú pháp, không cảnh báo.</li>
+<li><strong>Nhầm <code>class="radio"</code> với <code>type="radio"</code>.</strong> <code>type</code> mới cho nó trạng thái chọn; <code>&lt;span class="radio"&gt;</code> tròn nhưng không bao giờ <code>:checked</code>.</li>
+<li><strong>Ba radio không loại trừ nhau.</strong> Thiếu <code>name</code>, hoặc <code>name</code> lệch nhau vì copy-paste. Đây là cơ chế HTML thuần.</li>
+<li><strong>Quên <code>aria-label</code> khi không có nhãn nhìn thấy.</strong> Radio vẫn cần tên cho công nghệ hỗ trợ — docs 6.0 nói rõ.</li>
+<li><strong>Nhãn không đổi cỡ.</strong> <code>.radio-sm + label</code> đòi nhãn kề ngay sau input; chèn icon hay bọc nhãn vào <code>.form-field-content</code> đều làm rule thôi ăn.</li>
+<li><strong><code>theme-*</code> trên phần tử bọc.</strong> <code>--bs-theme-bg</code> kế thừa xuống, tô đầy mọi radio bên trong kể cả ô chưa chọn.</li>
+<li><strong>Đè <code>--bs-radio-size</code> ở <code>:root</code>.</strong> Không ăn: tám token khai báo <strong>ngay trên lớp</strong> <code>.radio</code>. Đè trên chính input hoặc phần tử bọc gần nhất.</li>
+<li><strong>Đợi JS Bootstrap đổi giao diện.</strong> Bundle có 0 lần chuỗi <code>radio</code>; tự đọc <code>input[name=...]:checked</code>.</li>
+</ol>
+<h2 id="xem-tiếp">Xem tiếp</h2>
+<ul>
+<li><a href="../bieu-mau/field.html">Field — khối form chuẩn</a>: đủ họ <code>.form-field</code>, <code>.form-field-card</code>, <code>.form-group</code>.</li>
+<li><a href="../bieu-mau/checkbox.html">Checkbox</a>: cùng họ nhưng có token <code>icon-*</code> và trạng thái indeterminate.</li>
+<li><a href="../bieu-mau/switch.html">Switch</a>: bản 23 rule của cùng câu chuyện “lớp trên input”.</li>
+<li><a href="../bieu-mau/validation.html">Kiểm tra dữ liệu</a>: hai pha lỗi/xanh và bộ selector <code>[data-bs-validate]</code>.</li>
+<li><a href="../thanh-phan/menu.html">Menu</a>: khi danh sách dài hơn mức radio gánh nổi nhưng vẫn chỉ chọn một.</li>
+</ul>
+
+      </article>
+<footer class="st-foot"><nav class="st-flips" aria-label="Sang trang kế tiếp"><a class="st-flip st-flip--prev" href="../../tai-lieu/bieu-mau/checkbox.html"><span>Trang trước</span><strong>Checkbox</strong></a><a class="st-flip st-flip--next" href="../../tai-lieu/bieu-mau/switch.html"><span>Trang sau</span><strong>Switch</strong></a></nav><div class="st-foot__note"><p><strong>Nguồn.</strong> Trang này bám sát docs chính thức <a href="https://getbootstrap.com/docs/6.0/forms/radio" target="_blank" rel="noopener">forms/radio</a> của Bootstrap v6.0.0-alpha.2. Toàn bộ CSS/JS đã tải về thư mục <code>assets/bootstrap/</code> nên sổ tay chạy được khi mất mạng.</p></div></footer>    </div>
+  </main>
+<div class="st-rail"><nav class="st-toc" aria-label="Trong trang này"><p class="st-toc__title">Trong trang này</p><a class="st-toc__link st-toc__link--2" href="#khung-tối-giản-input-label-không-gì-thêm">Khung tối giản: input + label, không gì thêm</a><a class="st-toc__link st-toc__link--2" href="#cỡ-nhỏ-và-cỡ-lớn-kéo-theo-cỡ-chữ-của-nhãn">Cỡ nhỏ và cỡ lớn kéo theo cỡ chữ của nhãn</a><a class="st-toc__link st-toc__link--2" href="#nhóm-radio-và-mô-tả-đi-kèm">Nhóm radio và mô tả đi kèm</a><a class="st-toc__link st-toc__link--2" href="#màu-token-thì-ít-theme--thì-mạnh-tay">Màu: token thì ít, theme-* thì mạnh tay</a><a class="st-toc__link st-toc__link--2" href="#radio-card-.form-field-card-lo-phần-bọc-bạn-lo-phần-màu">Radio card: .form-field-card lo phần bọc, bạn lo phần màu</a><a class="st-toc__link st-toc__link--2" href="#kiểm-tra-dữ-liệu-hai-đường-đều-thuần-css">Kiểm tra dữ liệu: hai đường, đều thuần CSS</a><a class="st-toc__link st-toc__link--2" href="#radio-hay-select.form-control">Radio hay select.form-control?</a><a class="st-toc__link st-toc__link--2" href="#đối-chiếu-v5-v6">Đối chiếu v5 → v6</a><a class="st-toc__link st-toc__link--2" href="#lỗi-hay-gặp">Lỗi hay gặp</a><a class="st-toc__link st-toc__link--2" href="#xem-tiếp">Xem tiếp</a></nav></div>
+</div>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>btn-solid</code>, <code>md:col-6</code>, <code>light-dark</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="../../assets/bootstrap/js/bootstrap.bundle.iife.js"></script>
+<script src="../../assets/js/highlight/highlight.min.js"></script>
+<script src="../../assets/js/highlight/languages/xml.min.js"></script>
+<script src="../../assets/js/highlight/languages/css.min.js"></script>
+<script src="../../assets/js/highlight/languages/scss.min.js"></script>
+<script src="../../assets/js/highlight/languages/javascript.min.js"></script>
+<script src="../../assets/js/highlight/languages/typescript.min.js"></script>
+<script src="../../assets/js/highlight/languages/json.min.js"></script>
+<script src="../../assets/js/highlight/languages/bash.min.js"></script>
+<script src="../../assets/js/du-lieu.js"></script>
+<script src="../../assets/js/so-tay.js" defer></script>

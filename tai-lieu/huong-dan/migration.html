@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nâng cấp từ v5 lên v6 · Sổ tay Bootstrap 6</title>
+<meta name="description" content="Bảng đối chiếu v5 → v6 trên dist đã nghiệm: lớp bị bỏ, lớp mới, JavaScript, Sass, màu sắc, breakpoint, kèm quy trình migrate sáu bước.">
+<meta name="generator" content="Sổ tay Bootstrap 6 — v6.0.0-alpha.2">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/fonts.css">
+<link rel="stylesheet" href="../../assets/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="../../assets/css/so-tay.css">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('st-theme') || 'auto';
+    var c = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-bs-theme', t === 'auto' ? c : t);
+    document.documentElement.setAttribute('data-st-theme-pref', t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body class="st-body" data-trang="tai-lieu">
+<svg class="st-sprite" hidden aria-hidden="true"><defs>
+<symbol id="st-i-light" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3.1"/><path d="M8 1.2v1.5M8 13.3v1.5M14.8 8h-1.5M2.7 8H1.2M12.8 3.2l-1.1 1.1M4.3 11.7l-1.1 1.1M12.8 12.8l-1.1-1.1M4.3 4.3 3.2 3.2" stroke-linecap="round"/></symbol>
+<symbol id="st-i-dark" viewBox="0 0 16 16"><path d="M13.4 9.8A5.8 5.8 0 0 1 6.2 2.6a5.8 5.8 0 1 0 7.2 7.2Z" stroke-linejoin="round"/></symbol>
+<symbol id="st-i-auto" viewBox="0 0 16 16"><rect x="1.6" y="2.6" width="12.8" height="9" rx="1.5"/><path d="M5.2 13.6h5.6M8 11.6v2M8 2.6v9"/></symbol>
+<symbol id="st-i-search" viewBox="0 0 16 16"><circle cx="6.7" cy="6.7" r="4.5"/><path d="m10.1 10.1 3.3 3.3" stroke-linecap="round"/></symbol>
+<symbol id="st-i-menu" viewBox="0 0 16 16"><path d="M2.2 4.2h11.6M2.2 8h11.6M2.2 11.8h11.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-ext" viewBox="0 0 16 16"><path d="M6.6 3.4H3.4v9.2h9.2V9.4"/><path d="M9.6 2.4h4v4"/><path d="M13.6 2.4 7.4 8.6" stroke-linecap="round"/></symbol>
+<symbol id="st-i-chev" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<a class="st-skip" href="#st-chinh">Nhảy tới nội dung chính</a>
+<header class="st-topbar">
+  <div class="st-topbar__in">
+    <button class="st-iconbtn st-only-mobile" id="st-menu-btn" aria-label="Mở mục lục" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-menu"/></svg>
+    </button>
+    <a class="st-brand" href="../../index.html">
+      <span class="st-brand__mark">B6</span>
+      <span class="st-brand__text">Sổ tay Bootstrap 6<em>v6.0.0-alpha.2</em></span>
+    </a>
+    <div class="st-topbar__spacer"></div>
+    <button class="st-searchbtn" id="st-search-open">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <span class="st-searchbtn__label">Tìm trong sổ tay…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <div class="st-menu" data-st-menu>
+      <button class="st-iconbtn" data-st-menu-btn aria-label="Chọn giao diện sáng tối" aria-expanded="false">
+        <svg class="st-icon-active" viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>
+      </button>
+      <div class="st-menu__pop">
+        <p class="st-menu__cap">Giao diện</p>
+        <button class="st-menu__item" data-st-theme-value="light"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-light"/></svg>Sáng</button>
+        <button class="st-menu__item" data-st-theme-value="dark"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-dark"/></svg>Tối</button>
+        <button class="st-menu__item" data-st-theme-value="auto"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-auto"/></svg>Theo hệ thống</button>
+      </div>
+    </div>
+    <a class="st-iconbtn" href="https://getbootstrap.com/docs/6.0/" target="_blank" rel="noopener" title="Docs chính thức (tiếng Anh)">
+      <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#st-i-ext"/></svg>
+    </a>
+  </div>
+</header>
+<div class="st-progress"><i id="st-progress-bar"></i></div>
+<div class="st-shell">
+<aside class="st-sidebar" id="st-sidebar" aria-label="Mục lục sổ tay">
+  <div class="st-sidebar__in">
+    <details class="st-nav__group" style="--st-mau:#6f4cf0">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bắt đầu</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/install.html">Cài đặt Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/ai.html">Bootstrap 6 với AI và LLM</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/approach.html">Cách Bootstrap 6 được xây dựng</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/css-variables.html">Biến CSS trong Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/javascript.html">JavaScript của Bootstrap 6</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/browsers-devices.html">Trình duyệt & thiết bị</a>
+        <a class="st-nav__link" href="../../tai-lieu/bat-dau/accessibility.html">Trợ năng (Accessibility)</a>
+      </div>
+    </details>
+    <details class="st-nav__group" open style="--st-mau:#0ea5a4">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Hướng dẫn dựng dự án</span>
+        <span class="st-nav__count">7/7</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/quickstart.html">Quickstart với CDN</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/npm.html">Bootstrap và npm thuần</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/webpack.html">Bootstrap và Webpack</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/parcel.html">Bootstrap và Parcel</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/vite.html">Bootstrap và Vite</a>
+        <a class="st-nav__link" href="../../tai-lieu/huong-dan/contribute.html">Đóng góp cho Bootstrap</a>
+        <a class="st-nav__link is-active" href="../../tai-lieu/huong-dan/migration.html" aria-current="page">Nâng cấp từ v5 lên v6</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#e0632b">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tùy biến</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/overview.html">Tổng quan tùy biến</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/sass.html">Sass</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/options.html">Tuỳ chọn toàn cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color.html">Hệ thống màu</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/theme.html">Theme và token</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/color-modes.html">Chế độ sáng / tối</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/components.html">Kiến trúc lớp thành phần</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/transitions.html">Chuyển động <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/rtl.html">RTL — viết từ phải sang trái</a>
+        <a class="st-nav__link" href="../../tai-lieu/tuy-bien/optimize.html">Tối ưu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#2563eb">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Bố cục & lưới</span>
+        <span class="st-nav__count">8/8</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/breakpoints.html">Breakpoint</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/containers.html">Container</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/grid.html">Hệ thống lưới</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/columns.html">Cột</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/gutters.html">Khoảng đệm (Gutters)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/utilities.html">Tiện ích bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/z-index.html">Z-index</a>
+        <a class="st-nav__link" href="../../tai-lieu/bo-cuc/css-grid.html">CSS Grid</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#0891b2">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Nội dung</span>
+        <span class="st-nav__count">5/5</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/reboot.html">Reboot</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/typography.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/images.html">Hình ảnh</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/tables.html">Bảng</a>
+        <a class="st-nav__link" href="../../tai-lieu/noi-dung/prose.html">Văn bản dài (Prose) <span class="st-tag-new">mới</span></a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#16a34a">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Biểu mẫu</span>
+        <span class="st-nav__count">16/16</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/overview.html">Tổng quan biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/field.html">Field — khối form chuẩn <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-control.html">Ô nhập (Form control)</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/checkbox.html">Checkbox</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/radio.html">Radio</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/switch.html">Switch</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/range.html">Range <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/input-group.html">Nhóm input</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/floating-labels.html">Nhãn nổi</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/form-adorn.html">Trang trí ô nhập (Form adorn) <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/combobox.html">Combobox <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/datepicker.html">Datepicker <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/otp-input.html">Ô nhập OTP <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/password-strength.html">Đo độ mạnh mật khẩu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/layout.html">Bố cục biểu mẫu</a>
+        <a class="st-nav__link" href="../../tai-lieu/bieu-mau/validation.html">Kiểm tra dữ liệu</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#d6336c">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Thành phần</span>
+        <span class="st-nav__count">30/30</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/accordion.html">Accordion <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/alert.html">Alert</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/avatar.html">Avatar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/badge.html">Badge</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/breadcrumb.html">Breadcrumb</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button.html">Button</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/button-group.html">Nhóm nút</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/card.html">Card</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/carousel.html">Carousel <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/chips.html">Chips <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/close-button.html">Nút đóng</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/collapse.html">Collapse</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/dialog.html">Dialog <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/drawer.html">Drawer <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/list-group.html">List group</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/menu.html">Menu <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav.html">Nav</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/nav-overflow.html">Nav overflow <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/navbar.html">Navbar <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/pagination.html">Pagination</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/placeholder.html">Placeholder</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/popover.html">Popover</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/progress.html">Progress</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/scrollspy.html">Scrollspy <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/spinner.html">Spinner</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/stepper.html">Stepper <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tab.html">Tab <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toasts.html">Toast</a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/toggler.html">Toggler <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/thanh-phan/tooltip.html">Tooltip</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#7c3aed">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Trợ giúp (Helpers)</span>
+        <span class="st-nav__count">9/9</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/focus-ring.html">Focus ring</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/hover-lift.html">Hover lift <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/icon-link.html">Icon link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/position.html">Position</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stacks.html">Stacks</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/stretched-link.html">Stretched link</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/text-truncation.html">Cắt text</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/vertical-rule.html">Vertical rule</a>
+        <a class="st-nav__link" href="../../tai-lieu/tro-giup/visually-hidden.html">Ẩn cho mắt, giữ cho máy đọc</a>
+      </div>
+    </details>
+    <details class="st-nav__group" style="--st-mau:#475569">
+      <summary>
+        <span class="st-nav__dot"></span>
+        <span class="st-nav__group-title">Tiện ích (Utilities)</span>
+        <span class="st-nav__count">10/10</span>
+        <svg class="st-nav__chev" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#st-i-chev"/></svg>
+      </summary>
+      <div class="st-nav__items">
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/api.html">Utility API</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/colors.html">Màu: text, nền, link <span class="st-tag-new">mới</span></a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/layout.html">Bố cục</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/flex-grid.html">Flex & Grid</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/sizing.html">Kích thước</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/spacing.html">Khoảng đệm (Spacing)</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/type.html">Kiểu chữ</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/borders.html">Viền & góc bo</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/interactions.html">Tương tác</a>
+        <a class="st-nav__link" href="../../tai-lieu/tien-ich/effects.html">Hiệu ứng</a>
+      </div>
+    </details>
+    <div class="st-sidebar__foot">
+      <p>Bám sát docs chính thức <strong>v6.0.0-alpha.2</strong>. Bootstrap 6 đang ở giai đoạn alpha nên API còn có thể đổi.</p>
+    </div>
+  </div>
+</aside>
+<div class="st-scrim" id="st-scrim" hidden></div>
+  <main class="st-main" id="st-chinh">
+    <div class="st-col">
+<div class="st-masthead" style="--st-mau:#0ea5a4">
+  <p class="st-masthead__crumb">Hướng dẫn dựng dự án <span aria-hidden="true">/</span> Nâng cấp từ v5 lên v6</p>
+  <h1 class="st-masthead__title">Nâng cấp từ v5 lên v6</h1>
+  <p class="st-masthead__lead">Trang này dành cho lúc bạn dán nguyên khối HTML của dự án v5 vào bản v6 và **không thấy lỗi nào trong console** — trang vẫn vẽ, chỉ là màu nền biến mất, nút thành ô vuông mờ, dropdown bấm không ăn. Mọi con số trong cột "đo trên dist" ở đây là kết quả grep thật trên `assets/bootstrap/css/bootstrap.css` và `assets/bootstrap/js/bootstrap.bundle.js` của bản 6.0.0-alpha.2 mà sổ tay vendored, chạy lại được bằng lệnh ở cuối trang.</p>
+  <ul class="st-masthead__meta">
+    <li><span>Nhóm</span><strong>Hướng dẫn dựng dự án</strong></li>
+    <li><span>Docs gốc</span><a href="https://getbootstrap.com/docs/6.0/guides/migration" target="_blank" rel="noopener">guides/migration</a></li>
+    
+  </ul>
+</div>
+      <article class="st-article">
+<div class="callout callout-quan-trong">
+<p><strong>Ba thay đổi làm hỏng trang im lặng</strong>, theo đúng nghĩa không có một dòng lỗi nào:</p>
+<ol type="1">
+<li><code>.bg-light</code> và <code>.text-dark</code> <strong>không còn rule nào</strong> (đo: 0 và 0). Nền sáng/tối không biến mất khỏi thiết kế — nó chuyển sang token và <code>light-dark()</code>, nên khối cũ chỉ đơn giản là không còn ai áp style.</li>
+<li><code>.btn-primary</code> <strong>= 0</strong>. v6 tách kiểu khỏi màu: <code>.btn-solid</code> quyết định hình thái, <code>.theme-primary</code> quyết định bảng màu. Thiếu một trong hai, nút vẫn là phần tử hợp lệ và vẫn có padding — chỉ là không màu.</li>
+<li>Popper <strong>không còn được nạp</strong>. <code>Popper</code> = 0, <code>createPopper</code> = 0, <code>computePosition</code> = 8 trong bundle: engine đã đổi sang Floating UI. <code>popperConfig</code> (đo: 0) vì thế bị bỏ qua chứ không báo lỗi — menu và popover vẫn mở, chỉ là mọi tinh chỉnh định vị của bạn chết im lặng.</li>
+</ol>
+<p>Ba dạng hỏng cần phân biệt để khỏi đoán mò: <strong>chết im lặng</strong> (lớp bị xoá hẳn như <code>.modal-*</code>, <code>.dropdown-*</code>, <code>.form-check*</code> → phần tử trả về style mặc định), <strong>chết có thông báo</strong> (<code>destroy()</code> → <code>dispose()</code>, mất global <code>bootstrap</code>), và <strong>chết nửa vời</strong> (option cũ bị bỏ qua, token cũ không còn ai đọc). Chỉ dạng thứ hai nhắc bạn, nên đừng migrate bằng console.</p>
+</div>
+<h2 id="đối-chiếu-lớp-css-theo-nhóm">Đối chiếu lớp CSS theo nhóm</h2>
+<h3 id="màu-và-nền">Màu và nền</h3>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>v5 (mô tả lịch sử)</th>
+<th>v6</th>
+<th>đo trên dist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 màu theme, có <code>light</code> và <code>dark</code></td>
+<td>9 họ token <code>--bs-&lt;họ&gt;-base</code>: <code>accent, danger, info, inverse, primary, secondary, success, theme, warning</code></td>
+<td><code>--bs-*-base</code> = <strong>9</strong>; <code>--bs-light-</code> = <strong>0</strong>, <code>--bs-dark-</code> = <strong>0</strong></td>
+</tr>
+<tr>
+<td><code>.bg-light</code>, <code>.bg-dark</code></td>
+<td><code>.bg-body</code>, <code>.bg-subtle-&lt;họ&gt;</code>, <code>.bg-muted-&lt;họ&gt;</code>, <code>.bg-1 … .bg-4</code></td>
+<td><code>.bg-light</code> = <strong>0</strong>; <code>.bg-subtle-*</code> = 8 tên, <code>.bg-muted-*</code> = 8 tên, <code>.bg-1..4</code> mỗi lớp 1 rule</td>
+</tr>
+<tr>
+<td><code>.text-dark</code>, <code>.text-light</code></td>
+<td><code>.fg-inverse</code>, <code>.fg-emphasis-*</code>, <code>.fg-contrast-*</code>, <code>.fg-1 … .fg-4</code></td>
+<td><code>.text-dark</code> = <strong>0</strong>; <code>.fg-emphasis-*</code> = 8, <code>.fg-contrast-*</code> = 8</td>
+</tr>
+<tr>
+<td><code>.text-primary</code> (màu chữ)</td>
+<td><code>.fg-primary</code></td>
+<td>họ <code>fg-*</code> thay hẳn họ <code>text-&lt;màu&gt;</code></td>
+</tr>
+<tr>
+<td><code>.text-primary-emphasis</code></td>
+<td><code>.fg-emphasis-primary</code></td>
+<td><code>.text-*-emphasis</code> = <strong>0</strong></td>
+</tr>
+<tr>
+<td><code>.text-bg-primary</code> (nền + chữ tự chọn)</td>
+<td><code>.bg-subtle-primary</code> + <code>.fg-emphasis-primary</code></td>
+<td><code>.text-bg-*</code> = <strong>0</strong></td>
+</tr>
+<tr>
+<td><code>--bs-bg-opacity: 1</code> + <code>rgba()</code></td>
+<td><code>.bg-opacity-&lt;n&gt;</code> sinh bằng <code>color-mix()</code></td>
+<td><code>--bs-bg-opacity</code> = <strong>0</strong>; <code>.bg-opacity-&lt;n&gt;</code> = 10 lớp</td>
+</tr>
+<tr>
+<td>bảng màu hex + tint/shade Sass</td>
+<td><code>oklch()</code> + <code>color-mix()</code> + <code>light-dark()</code></td>
+<td><code>oklch(</code> = <strong>262</strong>, <code>color-mix(</code> = <strong>311</strong>, <code>light-dark(</code> = <strong>85</strong>, hex = <strong>5</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Nền và chữ v6: không còn light/dark</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-2"&gt;
+  &lt;div class="col-6 bg-subtle-primary fg-emphasis-primary p-4"&gt;.bg-subtle-primary .fg-emphasis-primary&lt;/div&gt;
+  &lt;div class="col-6 bg-muted-secondary fg-body p-4"&gt;.bg-muted-secondary .fg-body&lt;/div&gt;
+  &lt;div class="col-6 bg-1 fg-1 p-4"&gt;.bg-1 .fg-1&lt;/div&gt;
+  &lt;div class="col-6 bg-body fg-3 p-4"&gt;.bg-body .fg-3&lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Kéo giãn cửa sổ — các ô này không đổi màu, đổi chế độ sáng/tối thì đổi</p></div>
+<h3 id="nút">Nút</h3>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>v5 (mô tả lịch sử)</th>
+<th>v6</th>
+<th>đo trên dist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.btn .btn-primary</code></td>
+<td><code>.btn-solid .theme-primary</code></td>
+<td><code>.btn-primary</code> = <strong>0</strong>, <code>.btn-solid</code> = 20</td>
+</tr>
+<tr>
+<td><code>.btn-outline-primary</code></td>
+<td><code>.btn-outline .theme-primary</code></td>
+<td><code>.btn-outline</code> = 20</td>
+</tr>
+<tr>
+<td><code>.btn-link</code></td>
+<td><code>.btn-link</code> (giữ tên, đổi cơ chế màu)</td>
+<td><code>.btn-link</code> = 14</td>
+</tr>
+<tr>
+<td><code>.btn-close</code></td>
+<td><code>.btn-close</code></td>
+<td><code>.btn-close</code> = 10</td>
+</tr>
+<tr>
+<td><code>.btn-sm</code>, <code>.btn-lg</code></td>
+<td>giữ nguyên</td>
+<td>mỗi lớp 1 rule</td>
+</tr>
+<tr>
+<td>(v5 không có)</td>
+<td><code>.btn-subtle</code>, <code>.btn-icon</code>, <code>.btn-group</code></td>
+<td><code>.btn-subtle</code> = 20, <code>.btn-icon</code> = 13, <code>.btn-group</code> = 47</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>theme-*</code> hợp lệ ở alpha.2 có <strong>13</strong> tên: <code>primary secondary success danger warning info accent muted inverse contrast border subtle reset</code>, xuất hiện <strong>15</strong> lần và <strong>toàn bộ nằm trong <code>@layer helpers</code></strong>. Mỗi lớp gán 9 token (<code>--bs-theme-base/-fg/-fg-emphasis/-bg/-bg-subtle/…</code>), tức muốn đổi màu một thành phần thì đổi lớp, không đổi rule của thành phần.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">Kiểu và màu là hai lớp độc lập</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="row g-3"&gt;
+  &lt;div class="col d-flex flex-wrap gap-2"&gt;
+    &lt;button type="button" class="btn-solid theme-primary"&gt;Lưu&lt;/button&gt;
+    &lt;button type="button" class="btn-solid theme-danger"&gt;Xóa&lt;/button&gt;
+    &lt;button type="button" class="btn-outline theme-secondary"&gt;Hủy&lt;/button&gt;
+    &lt;button type="button" class="btn-subtle theme-info"&gt;Chi tiết&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="col card card-subtle theme-warning p-4"&gt;
+    &lt;p class="fg-body mb-0"&gt;Khối kế thừa `.theme-warning`.&lt;/p&gt;
+    &lt;div class="theme-reset"&gt;&lt;span class="fg-emphasis-primary"&gt;Con này dùng `.theme-reset` để về mặc định.&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Đổi .theme-* trên nút, giữ nguyên .btn-solid — và ngược lại</p></div>
+<h3 id="form">Form</h3>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>v5 (mô tả lịch sử)</th>
+<th>v6</th>
+<th>đo trên dist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.form-check</code>, <code>.form-check-input</code>, <code>.form-check-label</code></td>
+<td>markup mới theo <code>field</code>/<code>switch</code>/<code>radio</code></td>
+<td>chuỗi <code>form-check</code> = <strong>0</strong></td>
+</tr>
+<tr>
+<td><code>.form-select</code></td>
+<td>Combobox</td>
+<td>chuỗi <code>form-select</code> = <strong>0</strong>; <code>.combobox</code> = 51, <code>.combobox-control</code> = 36</td>
+</tr>
+<tr>
+<td><code>.form-label</code></td>
+<td><code>.form-label</code> + khối <code>.form-field</code></td>
+<td><code>.form-label</code> = 9, <code>.form-field</code> = 59</td>
+</tr>
+<tr>
+<td><code>.form-control</code>, <code>.input-group</code>, <code>.form-floating</code></td>
+<td>giữ nguyên</td>
+<td>112 · 46 · có mặt</td>
+</tr>
+<tr>
+<td><code>.invalid-feedback</code>, <code>$form-validation-states</code></td>
+<td>token suy từ theme, map đổi tên <code>$validation-states</code></td>
+<td>docs 6.0 mục Forms/validation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="component-đổi-tên">Component đổi tên</h3>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>v5</th>
+<th>v6</th>
+<th>đo trên dist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.modal</code>, <code>.modal-dialog</code>, <code>.modal-content</code>, <code>.modal-backdrop</code>, <code>.modal-header/-body/-footer</code></td>
+<td><code>&lt;dialog&gt;</code> gốc + <code>.dialog</code>, <code>.dialog-header</code>, <code>.dialog-body</code>, <code>.dialog-footer</code></td>
+<td><code>.modal</code> = <strong>0</strong>; họ <code>.dialog*</code> = 58 lần xuất hiện</td>
+</tr>
+<tr>
+<td><code>.dropdown</code>, <code>.dropdown-menu</code>, <code>.dropdown-item</code>, <code>.dropdown-toggle</code>, <code>.dropup/-start/-end</code></td>
+<td><code>.menu</code>, <code>.menu-item</code>, <code>.menu-divider</code>, <code>.menu-header</code>; hướng đặt qua option, không cần wrapper</td>
+<td><code>.dropdown</code> = <strong>0</strong>; họ <code>.menu*</code> = 82</td>
+</tr>
+<tr>
+<td><code>.offcanvas</code>, <code>.offcanvas-body</code></td>
+<td><code>.drawer</code>, <code>.drawer-body</code></td>
+<td><code>.offcanvas</code> = <strong>0</strong>; họ <code>.drawer*</code> = 198</td>
+</tr>
+<tr>
+<td><code>.fade</code>, <code>.collapsing</code></td>
+<td><code>.collapse</code> + <code>.collapse-instant</code>; <code>@keyframes</code> cho step</td>
+<td><code>.fade</code> = 3, <code>.collapsing</code> = <strong>0</strong></td>
+</tr>
+<tr>
+<td><code>.carousel</code> + <code>data-bs-ride="carousel"</code></td>
+<td><code>data-bs-autoplay="true"</code></td>
+<td>docs mục Carousel</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thành phần hoàn toàn mới so với v5 (mỗi cái có trang riêng trong sổ tay): <code>accordion</code>, <code>avatar</code>, <code>carousel</code> viết lại, <code>chips</code>, <code>combobox</code>, <code>datepicker</code>, <code>field</code>, <code>form-adorn</code>, <code>hover-lift</code>, <code>icon-link</code>, <code>nav-overflow</code>, <code>otp-input</code>, <code>password-strength</code>, <code>prose</code>, <code>range</code>, <code>scrollspy</code>, <code>stepper</code>, <code>toggler</code>, <code>vertical-rule</code>.</p>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">modal → dialog: cùng ý nghĩa, khác cả element lẫn attribute</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#v6-dialog-demo"&gt;Mở dialog&lt;/button&gt;
+&lt;dialog id="v6-dialog-demo" class="dialog"&gt;
+  &lt;div class="dialog-header"&gt;Xác nhận xóa đơn #1024&lt;/div&gt;
+  &lt;div class="dialog-body"&gt;&lt;p class="mb-0"&gt;Trong v5 khối này là div + `.modal.fade`. v6 dùng element `dialog` gốc nên backdrop, focus trap và cuộn đều do trình duyệt và top layer lo.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="dialog-footer"&gt;&lt;button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog"&gt;Đóng&lt;/button&gt;&lt;/div&gt;
+&lt;/dialog&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để mở — dialog đang mở sẽ chặn click ở demo bên dưới, hãy đóng lại</p></div>
+<div class="st-demo" data-st-demo data-mode="split"><div class="st-demo__bar"><span class="st-demo__label">dropdown → menu</span><div class="st-demo__tools"><div class="st-demo__modes" role="group" aria-label="Chế độ xem"><button type="button" class="st-demo__mode" data-mode="view" title="Chỉ xem kết quả">Kết quả</button><button type="button" class="st-demo__mode" data-mode="split" title="Chia đôi mã và kết quả">Chia đôi</button><button type="button" class="st-demo__mode" data-mode="code" title="Chỉ xem mã">Mã</button></div><select class="st-demo__width" aria-label="Bề rộng khung xem" title="Hẹp khung xem. Chỉ đổi bố cục những thành phần dùng container query (.grid, .navbar-expand, .card-group, .list-group, .stepper, .drawer). Lớp theo breakpoint như .md:col-6 phụ thuộc bề rộng CỬA SỔ — phải kéo giãn cửa sổ trình duyệt, không đổi bằng nút này."><option value="">Tự do</option><option value="375">375 px · xs</option><option value="576">576 px · sm</option><option value="768">768 px · md</option><option value="1024">1024 px · lg</option><option value="1280">1280 px · xl</option><option value="1536">1536 px · 2xl</option></select><button type="button" class="st-demo__act" data-act="reset" title="Khôi phục mã gốc">Làm lại</button><button type="button" class="st-demo__act" data-act="copy" title="Sao chép mã">Chép</button></div></div><div class="st-demo__body"><div class="st-demo__pane st-demo__pane--view"><div class="st-demo__canvas"></div></div><div class="st-demo__pane st-demo__pane--code"><div class="st-demo__editor"><div class="st-demo__ln" aria-hidden="true">1</div><textarea class="st-demo__src" spellcheck="false" aria-label="Mã HTML của ví dụ">&lt;div class="d-flex gap-2"&gt;
+  &lt;button type="button" class="btn-outline theme-secondary" data-bs-toggle="menu" data-bs-target="#v6-menu-demo"&gt;Tệp&lt;/button&gt;
+  &lt;div id="v6-menu-demo" class="menu"&gt;
+    &lt;button type="button" class="menu-item"&gt;Mở gần đây&lt;/button&gt;
+    &lt;div class="menu-divider"&gt;&lt;/div&gt;
+    &lt;button type="button" class="menu-item"&gt;Xuất PDF&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</textarea></div></div></div><p class="st-demo__hint">Bấm để mở menu; muốn đổi hướng dùng option placement, không có .dropup</p></div>
+<h3 id="breakpoint-và-prefix">Breakpoint và prefix</h3>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>v5</th>
+<th>v6</th>
+<th>đo trên dist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.col-md-6</code>, <code>.offset-lg-2</code>, <code>.d-xl-flex</code></td>
+<td><code>.md:col-6</code>, <code>.lg:offset-2</code>, <code>.xl:d-flex</code></td>
+<td>prefix <code>2xl:</code> xuất hiện <strong>543</strong> lần (viết escape <code>\32 xl\:</code>)</td>
+</tr>
+<tr>
+<td><code>.xxl:*</code></td>
+<td><code>.2xl:*</code></td>
+<td>tầng sáu tên <code>2xl</code>, không phải <code>xxl</code></td>
+</tr>
+<tr>
+<td><code>.container-sm</code></td>
+<td><code>.sm:container</code></td>
+<td><code>.sm\:container</code> = 7 rule</td>
+</tr>
+<tr>
+<td><code>.navbar-expand-md</code></td>
+<td><code>.md:navbar-expand</code></td>
+<td><code>navbar-expand</code> = 43</td>
+</tr>
+<tr>
+<td><code>.table-responsive-md</code></td>
+<td><code>.md:table-responsive</code></td>
+<td>đủ sáu tầng</td>
+</tr>
+<tr>
+<td><code>lg</code> = 992, <code>xl</code> = 1200, <code>xxl</code> = 1400</td>
+<td><code>lg</code> = <strong>1024</strong>, <code>xl</code> = <strong>1280</strong>, <code>2xl</code> = <strong>1536</strong></td>
+<td>container: 540 / 720 / 960 / 1200 / 1440</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hai cái bẫy khi migrate phần này:</p>
+<ul>
+<li><strong>Grep thường sẽ báo 0 giả.</strong> dist escape lớp bắt đầu bằng chữ số thành <code>.\32 xl\:col-6</code>, nên <code>grep '\.2xl\\:'</code> không bao giờ khớp. Phải giải mã escape trước (lệnh ở mục Nghiệm lại).</li>
+<li><strong>Prefix không nói loại query.</strong> Đo trên dist: <strong>150</strong> khối <code>@media</code> và <strong>36</strong> khối <code>@container</code>. Stack, <code>.grid</code>, <code>.card-group</code>, <code>.list-group-*</code>, <code>.stepper-overflow</code>, <code>.table-stacked</code> bám <strong>khối cha</strong>; lưới, offset, <code>.d-*</code>, <code>.sticky-top</code>, container bám <strong>cửa sổ</strong>. Đổi bề rộng khung demo không làm đổi nhóm thứ hai.</li>
+</ul>
+<h3 id="helper-và-utility">Helper và utility</h3>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>v5</th>
+<th>v6</th>
+<th>đo trên dist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.mw-100</code>, <code>.mh-100</code></td>
+<td><code>.max-w-100</code>, <code>.max-h-100</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>.mt-n3</code>, <code>.me-n2</code></td>
+<td><code>ms--1 ms--2 me--1 me--2</code> (âm, hai bậc)</td>
+<td>bản đầy đủ như v5 không còn</td>
+</tr>
+<tr>
+<td><code>$spacers</code> 6 bậc</td>
+<td>13 bậc, <strong>giá trị đổi</strong>: <code>.p-3</code> = <code>0.5rem</code> (v5 là <code>1rem</code>), <code>.p-5</code> = <code>1rem</code>, <code>.p-7</code> = <code>1.5rem</code></td>
+<td>đo trực tiếp rule <code>.p-3</code></td>
+</tr>
+<tr>
+<td><code>.row</code> margin âm + padding cột</td>
+<td><code>gap</code> gốc, cột không padding đệm</td>
+<td><code>.row</code> = 165 lần xuất hiện</td>
+</tr>
+<tr>
+<td><code>.d-print-none</code></td>
+<td><code>.print:d-none</code> theo docs — <strong>dist chưa sinh</strong> prefix <code>print:</code></td>
+<td><code>print\:</code> = <strong>0</strong>, <code>hover:</code> trên utility màu = 28 lớp <code>hover:link-&lt;n&gt;</code></td>
+</tr>
+<tr>
+<td><code>.carousel-dark</code></td>
+<td><code>data-bs-theme="dark"</code></td>
+<td>docs mục Carousel</td>
+</tr>
+<tr>
+<td><code>bootstrap.rtl.css</code></td>
+<td>không có tệp RTL; dist dùng logical property</td>
+<td><code>find assets/bootstrap -iname '*rtl*'</code> = <strong>0</strong>; <code>.mt-3</code> dùng <code>margin-block-start</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="đối-chiếu-javascript">Đối chiếu JavaScript</h2>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Khía cạnh</th>
+<th>v5 (mô tả lịch sử)</th>
+<th>v6</th>
+<th>đo trên dist</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khởi tạo</td>
+<td><code>&lt;script src&gt;</code> thường + global <code>bootstrap.Tooltip</code></td>
+<td>ESM-only: <code>import { Tooltip } from 'bootstrap'</code>, CDN phải thêm <code>type="module"</code></td>
+<td><code>window.bootstrap</code> = <strong>0</strong>; <code>export { … }</code> có đúng <strong>19</strong> class</td>
+</tr>
+<tr>
+<td>Data API</td>
+<td>tự chạy</td>
+<td>vẫn tự chạy, nhưng <code>data-bs-toggle</code> chỉ nhận 12 giá trị: <code>button collapse combobox datepicker dialog drawer menu nav-overflow popover tab toggler tooltip</code></td>
+<td>không còn <code>modal</code>, <code>dropdown</code>, <code>pill</code>, <code>ride</code></td>
+</tr>
+<tr>
+<td>Option định vị</td>
+<td><code>popperConfig</code></td>
+<td><code>floatingConfig</code></td>
+<td><code>popperConfig</code> = <strong>0</strong>, <code>floatingConfig</code> = 13</td>
+</tr>
+<tr>
+<td>Option mặc định toàn cục</td>
+<td><code>bootstrap.defaults</code> / <code>setDefaults()</code></td>
+<td>không tồn tại ở alpha.2</td>
+<td><code>setDefaults</code> = <strong>0</strong></td>
+</tr>
+<tr>
+<td><code>data-bs-config</code></td>
+<td>đọc JSON từ attribute</td>
+<td>Tooltip/Popover gọi <code>_mergeConfigObj(config)</code> <strong>thiếu element</strong>, nên data attribute bị bỏ qua; chuỗi <code>data-bs-config</code> cũng = 0</td>
+<td><code>_mergeConfigObj</code> = 4</td>
+</tr>
+<tr>
+<td>Sự kiện</td>
+<td><code>show.bs.tooltip</code>, <code>shown.bs.modal</code>, …</td>
+<td>tên vẫn vậy nhưng <strong>ghép lúc chạy</strong> từ 17 hằng <code>EVENT_KEY$N = `.bs.&lt;plugin&gt;`</code></td>
+<td><code>grep 'show.bs.'</code> = <strong>0</strong> (không có literal nào)</td>
+</tr>
+<tr>
+<td>Chờ hoạt ảnh xong</td>
+<td>nghe <code>shown.bs.*</code></td>
+<td><code>show()</code> / <code>hide()</code> / <code>toggle()</code> / <code>close()</code> trả Promise → <code>await collapse.show()</code></td>
+<td>docs mục JavaScript</td>
+</tr>
+<tr>
+<td>Hủy</td>
+<td><code>destroy()</code></td>
+<td><code>dispose()</code></td>
+<td><code>dispose(</code> = 35, <code>destroy(</code> = 9 (còn nhưng là API nội bộ của Floating UI)</td>
+</tr>
+<tr>
+<td>Instance</td>
+<td>một element một plugin</td>
+<td>mỗi <strong>loại</strong> plugin một instance trên element; hai loại khác nhau dùng chung được; <code>Data.getAny()</code> bị bỏ</td>
+<td>docs mục JavaScript</td>
+</tr>
+<tr>
+<td>Thông báo lỗi kiểu</td>
+<td><code>Tooltip: Option "animation"...</code></td>
+<td><code>TOOLTIP: Option "animation" provided type "string" but expected type "boolean".</code> — NAME viết HOA, <code>expected type</code> là regex nguyên văn</td>
+<td>đọc quanh chuỗi <code>provided type</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="đối-chiếu-sass-và-pipeline-build">Đối chiếu Sass và pipeline build</h2>
+<div class="st-table-wrap"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>v5 (mô tả lịch sử)</th>
+<th>v6</th>
+<th>ghi chú đo được</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@import "bootstrap/scss/bootstrap"</code></td>
+<td><code>@use "bootstrap/scss/bootstrap"</code></td>
+<td>biến/mixin nằm sau namespace <code>bootstrap.</code>; thiếu namespace là “Undefined variable”</td>
+</tr>
+<tr>
+<td><code>$theme-colors: (primary: #0d6efd, …)</code></td>
+<td>9 họ token <code>--bs-&lt;họ&gt;-base</code> + map merge <strong>sâu</strong> qua <code>defaults()</code></td>
+<td>ghi key khác là đủ, không phải thay cả map; <code>$utilities</code> vẫn merge <strong>nông</strong></td>
+</tr>
+<tr>
+<td><code>_variables.scss</code>, <code>_variables-dark.scss</code>, <code>_maps.scss</code></td>
+<td><code>_config.scss</code>, <code>_colors.scss</code>, <code>_theme.scss</code></td>
+<td>docs mục Sass</td>
+</tr>
+<tr>
+<td><code>$grid-breakpoints</code>, <code>breakpoint-infix()</code></td>
+<td><code>$breakpoints</code>, <code>breakpoint-prefix()</code> trả <code>"md\:"</code></td>
+<td>mixin loop exposes <code>$prefix</code></td>
+</tr>
+<tr>
+<td><code>$enable-dark-mode</code>, <code>$enable-caret</code>, <code>$enable-negative-margins</code>, <code>$prefix</code></td>
+<td>bỏ cả bốn</td>
+<td>màu tối đến từ <code>light-dark()</code>; caret phải tự thêm icon</td>
+</tr>
+<tr>
+<td><code>$*-rgb</code>, <code>rgba()</code></td>
+<td>bỏ, chuyển sang <code>oklch()</code>/<code>color-mix()</code></td>
+<td>hex chỉ còn 5 lần trong CSS biên dịch</td>
+</tr>
+<tr>
+<td>RFS</td>
+<td>bỏ hẳn</td>
+<td>typography dùng <code>rem</code> + <code>clamp()</code></td>
+</tr>
+<tr>
+<td><code>*-focus-box-shadow</code></td>
+<td>mixin <code>focus-ring()</code> + token <code>--bs-focus-ring-*</code></td>
+<td>docs mục Sass</td>
+</tr>
+<tr>
+<td>Nạp Sass từ dự án</td>
+<td>dist <strong>không ship SCSS</strong></td>
+<td><code>find assets/bootstrap -name '*.scss'</code> = <strong>0</strong> — mọi <code>$enable-*</code> chỉ ăn nếu bạn tự build</td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-can-bao">
+<p><strong>Cascade cũng đổi luật.</strong> Statement <code>@layer</code> khai <strong>11</strong> tên theo trật tự <code>colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities</code>. Token <code>:root</code> nằm <strong>ngoài mọi layer</strong>, và phép kiểm brace-aware trên dist bản này đếm được đúng <strong>24</strong> rule block unlayered (4 block <code>:root, :host</code>, 2 <code>[data-bs-theme]</code>, 3 <code>.fade</code>, 7 <code>.collapse</code>, 8 block <code>@keyframes</code>). Vì block ngoài layer thắng mọi block trong layer, <code>@layer custom</code> của bạn <strong>thua</strong> cả 24 block đó: đè <code>.collapse</code> hay token nền bằng một layer riêng sẽ không ăn — ghi đè ngoài layer hoặc tăng đặc tính selector.</p>
+</div>
+<h2 id="quy-trình-migrate-sáu-bước">Quy trình migrate sáu bước</h2>
+<p><strong>(1) Quét lớp chết trước khi sửa bất cứ gì.</strong> Đây là bước duy nhất bắt được kiểu hỏng im lặng. Chạy đoạn JS sau trong Console — trên dự án cũ, hoặc ngay trên trang sổ tay này để tự nghiệm (kết quả phải là bảng rỗng vì trang chỉ dùng lớp có thật). Bootstrap cũng ship một agent skill riêng cho việc migrate — <a  href="https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-v5-v6-migration" target="_blank" rel="noopener"><code>skills/bootstrap-v5-v6-migration</code></a>, cài bằng <code>npx skills add twbs/bootstrap</code> — nhưng nó thay bạn làm bước (1), không thay bạn đọc bảng ở trên:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>(<span class="kw">async</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Đường dẫn tới dist v6 mà dự án đang nạp; trên sổ tay là tệp vendored.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> url <span class="op">=</span> <span class="st">&#39;../../assets/bootstrap/css/bootstrap.css&#39;</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> t <span class="op">=</span> <span class="cf">await</span> (<span class="cf">await</span> <span class="fu">fetch</span>(url))<span class="op">.</span><span class="fu">text</span>()<span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  t <span class="op">=</span> t<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\/\*[\s\S]*?\*\/</span><span class="ss">/g</span><span class="op">,</span> <span class="st">&#39;&#39;</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>       <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\\([0-9a-fA-F]{1,6})[ \t\r\n\f]?</span><span class="ss">/g</span><span class="op">,</span> (_<span class="op">,</span> h) <span class="kw">=&gt;</span> <span class="bu">String</span><span class="op">.</span><span class="fu">fromCodePoint</span>(<span class="pp">parseInt</span>(h<span class="op">,</span> <span class="dv">16</span>)))</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>       <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\\</span><span class="ss">:/g</span><span class="op">,</span> <span class="st">&#39;</span><span class="sc">\u0000</span><span class="st">&#39;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>       <span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\\([^\n\r\f0-9a-fA-F\u0000])</span><span class="ss">/g</span><span class="op">,</span> <span class="st">&#39;$1&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> kho <span class="op">=</span> <span class="kw">new</span> <span class="bu">Set</span>()<span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> sel <span class="kw">of</span> t<span class="op">.</span><span class="fu">match</span>(<span class="ss">/</span><span class="sc">[^{}]+(?</span><span class="ss">=</span><span class="sc">\{)</span><span class="ss">/g</span>) <span class="op">||</span> []) {</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">const</span> m <span class="kw">of</span> sel<span class="op">.</span><span class="fu">match</span>(<span class="ss">/</span><span class="sc">\.[-\w\u0000]+</span><span class="ss">/g</span>) <span class="op">||</span> []) kho<span class="op">.</span><span class="fu">add</span>(m<span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span>)<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\u</span><span class="ss">0000/g</span><span class="op">,</span> <span class="st">&#39;:&#39;</span>))<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> boQua <span class="op">=</span> <span class="ss">/</span><span class="sc">^(</span><span class="ss">st-</span><span class="sc">|</span><span class="ss">bd-</span><span class="sc">|</span><span class="ss">callout</span><span class="sc">|</span><span class="ss">js-</span><span class="sc">|</span><span class="ss">my-</span><span class="sc">)</span><span class="ss">/</span><span class="op">;</span>   <span class="co">// lớp của riêng dự án bạn</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chet <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>()<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> el <span class="kw">of</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">&#39;[class]&#39;</span>)) {</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">const</span> lop <span class="kw">of</span> el<span class="op">.</span><span class="fu">getAttribute</span>(<span class="st">&#39;class&#39;</span>)<span class="op">.</span><span class="fu">split</span>(<span class="ss">/</span><span class="sc">\s+</span><span class="ss">/</span>)) {</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="op">!</span>lop <span class="op">||</span> kho<span class="op">.</span><span class="fu">has</span>(lop) <span class="op">||</span> boQua<span class="op">.</span><span class="fu">test</span>(lop)) <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      chet<span class="op">.</span><span class="fu">set</span>(lop<span class="op">,</span> (chet<span class="op">.</span><span class="fu">get</span>(lop) <span class="op">||</span> <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">table</span>([<span class="op">...</span>chet]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> b[<span class="dv">1</span>] <span class="op">-</span> a[<span class="dv">1</span>]))<span class="op">;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="st">&#39;xử lý&#39;</span><span class="op">,</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">&#39;[class]&#39;</span>)<span class="op">.</span><span class="at">length</span><span class="op">,</span> <span class="st">&#39;phần tử —&#39;</span><span class="op">,</span> chet<span class="op">.</span><span class="at">size</span><span class="op">,</span> <span class="st">&#39;lớp không có trong dist&#39;</span>)<span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>})()<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bản chạy trên server, không cần trình duyệt: đếm token class trong HTML cũ.</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rhoE</span> <span class="st">&#39;class[[:space:]]*=[[:space:]]*&quot;[^&quot;]*&quot;&#39;</span> src/ <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">|</span> <span class="fu">sed</span> <span class="st">&#39;s/.*=//; s/&quot;//g&#39;</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="st">&#39; &#39;</span> <span class="st">&#39;\n&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-rn</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-40</span></span></code></pre></div>
+<p><strong>(2) Quét JS API cũ.</strong> Lệnh này bắt các chỗ sẽ <em>ném</em> lỗi, khác bước (1):</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rnE</span> <span class="st">&#39;bootstrap\.[A-Z][A-Za-z]+|\.destroy\(|popperConfig|bootstrap\.defaults|window\.bootstrap&#39;</span> src/ <span class="kw">|</span> <span class="fu">head</span> <span class="at">-40</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-rnE</span> <span class="st">&#39;(show|hide|toggle)\(([^)]*)\)\.|addEventListener\(.[a-z]+\.bs\.&#39;</span> src/ <span class="kw">|</span> <span class="fu">head</span> <span class="at">-20</span></span></code></pre></div>
+<p>Đổi global → <code>import { Tooltip } from "bootstrap"</code>, <code>destroy()</code> → <code>dispose()</code>, <code>popperConfig</code> → <code>floatingConfig</code>, và thay <code>data-bs-toggle="modal"/"dropdown"</code> bằng <code>"dialog"/"menu"</code>.</p>
+<p><strong>(3) Đổi nền và màu sang token.</strong> Thay mọi <code>.bg-light</code>/<code>.bg-dark</code>/<code>.text-dark</code> theo bảng ở trên. Nếu bạn từng đè <code>--bs-bg-opacity</code>, bỏ đi: lớp <code>.bg-opacity-&lt;n&gt;</code> giờ tự tính bằng <code>color-mix()</code>. Đừng quên <code>data-bs-theme</code> <strong>không gán màu</strong> — nó chỉ đặt <code>color-scheme</code> và <code>--bs-shadow-strength</code>; chế độ tối đến từ các cặp <code>light-dark()</code>.</p>
+<p><strong>(4) <code>modal</code> → <code>dialog</code>.</strong> Đổi element sang <code>&lt;dialog class="dialog"&gt;</code>, backdrop/focus trap/scroll lock do trình duyệt và plugin lo, nên bỏ hết JS tự khóa scroll của v5. <code>show()</code> trả Promise: <code>await dialog.show()</code> thay cho nghe <code>shown.bs.modal</code>. Muốn tắt hoạt ảnh: <code>.dialog-instant</code>.</p>
+<p><strong>(5) <code>dropdown</code> → <code>menu</code>.</strong> Bỏ wrapper <code>.dropdown</code> và lớp <code>.dropdown-toggle</code>; toggle và <code>.menu</code> là hai anh em cùng cấp. Hướng mở đặt bằng <code>data-bs-placement</code>. Nếu menu bị khung cha cắt, dùng <code>data-bs-strategy="fixed"</code>.</p>
+<p><strong>(6) Bật <code>dir</code> nếu dự án cần RTL.</strong> Không có tệp RTL nào để nạp (đo: 0). Những gì bạn phải làm là đặt <code>dir="rtl"</code> trên <code>&lt;html&gt;</code> — dist dùng logical property nên margin/padding đảo đúng — rồi soát lại ba thứ tự viết tay: icon có hướng, <code>text-align</code> cứng, và <code>border-left/right</code> (đổi sang <code>border-inline-*</code>).</p>
+<h2 id="nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="va">CSS</span><span class="op">=</span>assets/bootstrap/css/bootstrap.css</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="va">JS</span><span class="op">=</span>assets/bootstrap/js/bootstrap.bundle.js</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Lớp v5 đã chết: mỗi dòng phải in ra 0.</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> lop <span class="kw">in</span> <span class="st">&#39;\.bg-light&#39;</span> <span class="st">&#39;\.text-dark&#39;</span> <span class="st">&#39;\.text-bg-&#39;</span> <span class="st">&#39;\.btn-primary&#39;</span> <span class="st">&#39;\.modal&#39;</span> <span class="st">&#39;\.dropdown&#39;</span> <span class="st">&#39;\.offcanvas&#39;</span> <span class="st">&#39;form-check&#39;</span> <span class="st">&#39;\.collapsing&#39;</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">printf</span> <span class="st">&quot;%-14s %s\n&quot;</span> <span class="st">&quot;</span><span class="va">$lop</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&quot;</span><span class="va">$lop</span><span class="st">&quot;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span> <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">&#39; &#39;</span><span class="va">)</span><span class="st">&quot;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="at">--</span> <span class="st">&#39;--bs-light-\|--bs-dark-\|--bs-bg-opacity&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 0</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="at">--</span> <span class="st">&#39;--bs-[a-z]*-base:&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># 9  họ màu</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;\.btn-solid&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                      <span class="co"># 20</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;\.theme-[a-z0-9-]*&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>     <span class="co"># 13 tên theme-*</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;oklch(&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                           <span class="co"># 262</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;color-mix(&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                       <span class="co"># 311</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;light-dark(&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                      <span class="co"># 85</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-oE</span> <span class="st">&#39;#[0-9a-fA-F]{3,8}\b&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>             <span class="co"># 5</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;@supports&#39;</span> <span class="va">$CSS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                        <span class="co"># 1  (không có fallback oklch/color-mix)</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;Popper\|createPopper\|popperConfig&#39;</span> <span class="va">$JS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>             <span class="co"># 0 — không còn Popper</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;computePosition&#39;</span> <span class="va">$JS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                   <span class="co"># 8</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;floatingConfig&#39;</span> <span class="va">$JS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                    <span class="co"># 13</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;window\.bootstrap\|setDefaults\|show\.bs\.&#39;</span> <span class="va">$JS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>     <span class="co"># 0 (event ghép lúc chạy)</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-o</span> <span class="st">&#39;dispose(&#39;</span> <span class="va">$JS</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>                          <span class="co"># 35</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="fu">find</span> assets/bootstrap <span class="at">-name</span> <span class="st">&#39;*.scss&#39;</span> <span class="at">-o</span> <span class="at">-iname</span> <span class="st">&#39;*rtl*&#39;</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>        <span class="co"># 0</span></span></code></pre></div>
+<p>Lệnh giải mã escape để đếm đúng họ <code>2xl:*</code> (grep trần sẽ ra 0):</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-</span> <span class="op">&lt;&lt;&#39;PY&#39;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="st">import re</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="st">t = open(&#39;assets/bootstrap/css/bootstrap.css&#39;, encoding=&#39;utf-8&#39;).read()</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="st">print(&#39;lop 2xl:* =&#39;, len(re.findall(r&#39;\.\\32 ?xl\\:&#39;, t)))          # 543</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="st">for fam in (&#39;col-6&#39;, &#39;d-flex&#39;, &#39;container&#39;):                 # doi ten ho can do</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="st">    print(fam, sorted({m.replace(&#39;\\32 &#39;, &#39;2&#39;)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="st">                       for m in re.findall(r&#39;\.(\\32 ?xl|sm|md|lg|xl)\\:&#39; + fam + r&#39;\b&#39;, t)}))</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code></pre></div>
+<h2 id="lỗi-hay-gặp">Lỗi hay gặp</h2>
+<ul>
+<li><strong>Đổi <code>.btn-primary</code> thành <code>.btn .btn-primary</code> rồi than nút mất màu.</strong> Thiếu <code>.theme-*</code> thì nút solid không có bảng màu; thiếu <code>.btn-solid</code> thì <code>.theme-primary</code> chỉ gán token không ai đọc.</li>
+<li><strong>Dán <code>.modal.fade.show</code> nguyên si từ v5.</strong> Cả <code>.modal</code> lẫn <code>.collapsing</code> đều 0 rule; plugin v6 cũng không nghe toggle <code>"modal"</code>. Phải sang <code>&lt;dialog&gt;</code> + <code>data-bs-toggle="dialog"</code>.</li>
+<li><strong>Tin <code>grep '\.2xl\\:'</code> ra 0 rồi kết luận v6 không có tầng sáu.</strong> dist escape <code>\32</code> — dùng lệnh giải mã ở trên.</li>
+<li><strong>Giữ <code>popperConfig</code>.</strong> Không lỗi, không warning, chỉ là mọi tùy chỉnh offset/flip biến mất.</li>
+<li><strong>Kỳ vọng <code>data-bs-config</code> trên tooltip chạy như v5.</strong> Hai plugin này bỏ qua nó.</li>
+<li><strong>Nạp bundle mà quên <code>type="module"</code>.</strong> ESM-only, không còn UMD, không còn global — triệu chứng là <code>ReferenceError: bootstrap is not defined</code> trong khi data API vẫn chạy (nó tự khởi động).</li>
+<li><strong>Đè style trong <code>@layer custom</code>.</strong> 27 khối dist mở ở cấp cao nhất ngoài mọi layer (<code>:root,</code>, <code>[data-bs-theme=…]</code>, <code>.fade</code>, <code>.collapse</code>, <code>@property</code>, <code>@keyframes</code>) thắng bạn; ghi ngoài layer.</li>
+<li><strong>Giữ <code>.row { margin-inline: -var(--bs-gutter-x) }</code> tự chế từ v5.</strong> v6 dùng <code>gap</code> gốc, margin âm thừa sẽ lệch lưới cả cột.</li>
+<li><strong>Dựa vào <code>@supports</code> để fallback trình duyệt cũ.</strong> Dist chỉ có <strong>1</strong> khối <code>@supports</code> và không có fallback cho <code>oklch</code>/<code>color-mix</code>/<code>light-dark</code>; mốc hỗ trợ là Chrome/Edge 138, Firefox 147, Safari 26 (docs chính thức).</li>
+</ul>
+<h2 id="bài-tập">Bài tập</h2>
+<ol type="1">
+<li>Lấy một trang bất kỳ trong dự án v5 của bạn, chạy đoạn JS ở bước (1), rồi đối chiếu bảng kết quả với các mục Màu/Nút/Form ở trên. Với mỗi lớp chết, ghi lại lớp thay thế và số đo trong dist mà bạn tin là bằng chứng.</li>
+<li>Viết lại một dropdown v5 (<code>.dropdown</code> + <code>.dropdown-menu</code> + <code>.dropdown-item</code> + <code>popperConfig</code>) thành menu v6, sau đó chứng minh bằng grep rằng tệp của bạn không còn chuỗi <code>dropdown</code> và <code>popperConfig</code> nào.</li>
+<li>Chuyển một modal v5 sang <code>&lt;dialog class="dialog"&gt;</code>, dùng <code>await dialog.show()</code> thay cho nghe <code>shown.bs.modal</code>, và thêm <code>.dialog-instant</code> để so sánh cảm giác hoạt ảnh.</li>
+</ol>
+<h2 id="xem-tiếp">Xem tiếp</h2>
+<ul>
+<li><a href="../tuy-bien/color.html">Hệ thống màu</a> — cách 9 họ token và <code>light-dark()</code> thay bảng màu hex.</li>
+<li><a href="../thanh-phan/dialog.html">Dialog</a> và <a href="../thanh-phan/menu.html">Menu</a> — hai component đổi tên nhiều nhất.</li>
+<li><a href="../tuy-bien/sass.html">Sass</a> — <code>@use</code>, <code>defaults()</code>, và những <code>$enable-*</code> không còn.</li>
+<li><a href="../tien-ich/api.html">API JavaScript</a> — 19 plugin, instance, <code>dispose()</code>.</li>
+<li><a href="../bo-cuc/breakpoints.html">Breakpoint</a> — sm/md/lg/xl/2xl và container mới.</li>
+</ul>
+
+      </article>
+<footer class="st-foot"><nav class="st-flips" aria-label="Sang trang kế tiếp"><a class="st-flip st-flip--prev" href="../../tai-lieu/huong-dan/contribute.html"><span>Trang trước</span><strong>Đóng góp cho Bootstrap</strong></a><a class="st-flip st-flip--next" href="../../tai-lieu/tuy-bien/overview.html"><span>Trang sau</span><strong>Tổng quan tùy biến</strong></a></nav><div class="st-foot__note"><p><strong>Nguồn.</strong> Trang này bám sát docs chính thức <a href="https://getbootstrap.com/docs/6.0/guides/migration" target="_blank" rel="noopener">guides/migration</a> của Bootstrap v6.0.0-alpha.2. Toàn bộ CSS/JS đã tải về thư mục <code>assets/bootstrap/</code> nên sổ tay chạy được khi mất mạng.</p></div></footer>    </div>
+  </main>
+<div class="st-rail"><nav class="st-toc" aria-label="Trong trang này"><p class="st-toc__title">Trong trang này</p><a class="st-toc__link st-toc__link--2" href="#đối-chiếu-lớp-css-theo-nhóm">Đối chiếu lớp CSS theo nhóm</a><a class="st-toc__link st-toc__link--3" href="#màu-và-nền">Màu và nền</a><a class="st-toc__link st-toc__link--3" href="#nút">Nút</a><a class="st-toc__link st-toc__link--3" href="#form">Form</a><a class="st-toc__link st-toc__link--3" href="#component-đổi-tên">Component đổi tên</a><a class="st-toc__link st-toc__link--3" href="#breakpoint-và-prefix">Breakpoint và prefix</a><a class="st-toc__link st-toc__link--3" href="#helper-và-utility">Helper và utility</a><a class="st-toc__link st-toc__link--2" href="#đối-chiếu-javascript">Đối chiếu JavaScript</a><a class="st-toc__link st-toc__link--2" href="#đối-chiếu-sass-và-pipeline-build">Đối chiếu Sass và pipeline build</a><a class="st-toc__link st-toc__link--2" href="#quy-trình-migrate-sáu-bước">Quy trình migrate sáu bước</a><a class="st-toc__link st-toc__link--2" href="#nghiệm-lại-bằng-lệnh">Nghiệm lại bằng lệnh</a><a class="st-toc__link st-toc__link--2" href="#lỗi-hay-gặp">Lỗi hay gặp</a><a class="st-toc__link st-toc__link--2" href="#bài-tập">Bài tập</a><a class="st-toc__link st-toc__link--2" href="#xem-tiếp">Xem tiếp</a></nav></div>
+</div>
+<div class="st-modal" id="st-search" hidden role="dialog" aria-modal="true" aria-label="Tìm kiếm trong sổ tay">
+  <div class="st-modal__box">
+    <div class="st-modal__head">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><use href="#st-i-search"/></svg>
+      <input id="st-q" type="search" placeholder="Tìm theo tên trang, lớp CSS, từ khoá…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <p class="st-modal__tip" id="st-tip">Thử gõ <code>btn-solid</code>, <code>md:col-6</code>, <code>light-dark</code> — tên lớp CSS được ưu tiên hơn văn xuôi.</p>
+    <ul class="st-results" id="st-results"></ul>
+    <div class="st-modal__foot"><span><kbd>↑</kbd><kbd>↓</kbd> di chuyển</span><span><kbd>Enter</kbd> mở trang</span></div>
+  </div>
+</div>
+<script src="../../assets/bootstrap/js/bootstrap.bundle.iife.js"></script>
+<script src="../../assets/js/highlight/highlight.min.js"></script>
+<script src="../../assets/js/highlight/languages/xml.min.js"></script>
+<script src="../../assets/js/highlight/languages/css.min.js"></script>
+<script src="../../assets/js/highlight/languages/scss.min.js"></script>
+<script src="../../assets/js/highlight/languages/javascript.min.js"></script>
+<script src="../../assets/js/highlight/languages/typescript.min.js"></script>
+<script src="../../assets/js/highlight/languages/json.min.js"></script>
+<script src="../../assets/js/highlight/languages/bash.min.js"></script>
+<script src="../../assets/js/du-lieu.js"></script>
+<script src="../../assets/js/so-tay.js" defer></script>
